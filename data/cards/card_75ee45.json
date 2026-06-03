@@ -1,0 +1,116 @@
+{
+  "id": "card_75ee45",
+  "slug": "ncp-archpreview",
+  "type": "paper",
+  "title": "NCP-ArchPreview: Next Concept Prediction for Latent-Space Language Models",
+  "hook": "Next-token prediction is a very short horizon. This model also learns to predict discrete concepts spanning many tokens — and feeds those predictions back to guide generation.",
+  "key_points": [
+    "Adds Next Concept Prediction (NCP) alongside ordinary next-token prediction during autoregressive pretraining.",
+    "Concepts are discrete codes built by product-quantizing the model's own hidden states into a concept vocabulary.",
+    "A dedicated Concept Module predicts future concepts; those predictions are fed back to the token level to steer generation.",
+    "Token-level autoregressive decoding is preserved, so the model stays a drop-in language model.",
+    "Framed as a step toward latent-space language models that plan above the token horizon."
+  ],
+  "content_html": "\u003cp\u003eStandard language models are trained on one horizon: predict the very next token. NCP-ArchPreview, from a team including Dahua Lin and Bowen Zhou, argues that this is too myopic and adds a second, longer-range objective on top — Next Concept Prediction.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe trick is that \u0026quot;concepts\u0026quot; aren't hand-defined. The model builds a discrete concept vocabulary by product-quantizing its own hidden states, so a concept is a code that summarizes a stretch of several tokens. A dedicated Concept Module then learns to predict \u003cem\u003efuture\u003c/em\u003e concepts, and those predictions are fed back into the token-level stream to guide what gets generated next. Ordinary autoregressive token decoding is preserved throughout, so the result is still a usable language model rather than a new inference regime.\u003c/p\u003e\n\u003cp\u003eThe authors position this as a move toward latent-space language models — systems that do some of their planning above the token horizon rather than committing to one word at a time. This is a technical report on an architecture preview, so read the results as a direction rather than a settled benchmark claim. NCP Team, arXiv 2026.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "NCP Team",
+      "Jiaqi Cao",
+      "Chiyu Chen",
+      "Shuang Cheng",
+      "Biqing Qi",
+      "Dahua Lin",
+      "Bowen Zhou"
+    ],
+    "url": "https://arxiv.org/abs/2609.10715",
+    "published_at": "2026-09-09",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "pretraining",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "training",
+    "architecture",
+    "foundational"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-09-14",
+  "date": "2026-09-09",
+  "related": [
+    {
+      "id": "card_b85342",
+      "slug": "next-latent-prediction",
+      "type": "paper",
+      "title": "Next-Latent Prediction: Beyond Next-Token",
+      "hook": "Microsoft's NextLat teaches a transformer to predict its own next hidden state, not just the next token - building a compact internal world model and decoding up to 3.3x faster.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-06-17"
+    },
+    {
+      "id": "card_5d2914",
+      "slug": "latent-context-language-models",
+      "type": "paper",
+      "title": "Latent Context Language Models: Compressing the Prompt, Not the Cache",
+      "hook": "Instead of shrinking the KV cache, compress the prompt itself: a small encoder folds a long context into a few latent embeddings that a bigger decoder reads — letting agents skim and expand on demand.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-06-08"
+    },
+    {
+      "id": "card_85f66a",
+      "slug": "scaling-laws",
+      "type": "paper",
+      "title": "Scaling Laws for Neural Language Models",
+      "hook": "Loss doesn't drop randomly as models grow — it follows a smooth power law in size, data, and compute. That predictability is what made betting on bigger models rational.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2020-01-23"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_75ee45#0",
+      "format": "flip",
+      "prompt": "What does Next Concept Prediction add on top of next-token prediction?",
+      "back_html": "\u003cp\u003eA second, harder objective: predict discrete \u003cem\u003econcepts\u003c/em\u003e that span multiple tokens, learned alongside the usual token-level autoregressive loss.\u003c/p\u003e"
+    },
+    {
+      "id": "card_75ee45#1",
+      "format": "quiz",
+      "prompt": "Where does NCP-ArchPreview's concept vocabulary come from?",
+      "choices": [
+        {
+          "text": "Product quantization of the model's own hidden states",
+          "correct": true
+        },
+        {
+          "text": "A human-curated ontology of topics",
+          "correct": false
+        },
+        {
+          "text": "The tokenizer's merge table",
+          "correct": false
+        },
+        {
+          "text": "An external knowledge graph",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe concept vocabulary is built directly from the model's hidden states via product quantization — no external supervision.\u003c/p\u003e"
+    },
+    {
+      "id": "card_75ee45#2",
+      "format": "flip",
+      "prompt": "How do the predicted concepts influence what the model actually generates?",
+      "back_html": "\u003cp\u003eA dedicated Concept Module predicts future concepts, and those predictions are fed back down to the token level to guide subsequent generation.\u003c/p\u003e"
+    }
+  ]
+}

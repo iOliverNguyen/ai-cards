@@ -1,0 +1,109 @@
+{
+  "id": "card_29f258",
+  "slug": "compression-hurts-larger-models",
+  "type": "paper",
+  "title": "When Bigger Becomes Brittle: Compression Hurts More as Models Scale",
+  "hook": "Small models quietly repair damage from quantization and pruning; large ones mostly don't. Compression that looks harmless at 1B can be costly at scale.",
+  "key_points": [
+    "Benchmark scores after compression mix two things: the damage done, and how much the rest of the network compensates.",
+    "The study isolates in-context retrieval, which runs through a small, identifiable set of attention heads.",
+    "An exact decomposition splits ablation loss into the part other components restore and the part that reaches the output.",
+    "For comparable damage, small models restore most of the loss; large models retain most of it.",
+    "Compressing those heads instead of ablating them shows the same pattern — compensation weakens with scale."
+  ],
+  "content_html": "\u003cp\u003eQuantization and pruning are usually judged by benchmark scores after the fact. Gupta et al. (Nov 2026) point out that those scores hide two opposing forces: compression damages some components, and the rest of the network partly compensates. The score only records what's left.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eTo pull the two apart, they focus on in-context retrieval, a capability carried by a small, identifiable set of attention heads. They decompose the expected loss from ablating those heads exactly into the part the rest of the network restores (attributed to the components doing the restoring) and the part that reaches the output, then compare across model sizes.\u003c/p\u003e\n\u003cp\u003eThe finding runs against intuition: for damage of comparable size, smaller models restore most of the loss, while larger models retain most of it, because the compensating responses offset less as models grow. Compressing the heads, rather than ablating them, produces the same pattern. The practical warning: a compression recipe validated on small models may not transfer safely to large ones.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Gautam Gupta",
+      "Dikshant Kukreja",
+      "Unique Kumar",
+      "Avni Mittal",
+      "Deepanshu Dabas",
+      "Kshitij Sah",
+      "Erik Cambria",
+      "Rajiv Ratn Shah",
+      "Zhengkui Wang",
+      "Avinash Anand"
+    ],
+    "url": "https://arxiv.org/abs/2611.07891",
+    "published_at": "2026-11-05",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "quantization",
+    "interpretability",
+    "papers-this-week"
+  ],
+  "tags": [
+    "efficiency",
+    "interpretability",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-11-09",
+  "date": "2026-11-05",
+  "related": [
+    {
+      "id": "card_bda1c4",
+      "slug": "why-post-training-quantization-works",
+      "type": "paper",
+      "title": "Why Does Post-Training Quantization Work?",
+      "hook": "Every quantized weight injects error, and errors should compound with depth. In pretrained models they largely cancel — and this paper explains the two mechanisms behind that.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-10"
+    },
+    {
+      "id": "card_72ef98",
+      "slug": "illusion-of-equivalency-quantization",
+      "type": "paper",
+      "title": "The Illusion of Equivalency: Why 'Same Accuracy' Doesn't Mean 'Same Model'",
+      "hook": "Two quantized models can score identically on accuracy while disagreeing on which individual examples they get right — a gap standard benchmarks are structurally blind to.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-07-09"
+    },
+    {
+      "id": "card_d8acfa",
+      "slug": "broken-on-arrival-quantized-models",
+      "type": "paper",
+      "title": "Broken on Arrival: Some Official Low-Bit Model Downloads Don't Work",
+      "hook": "An audit of 305 official Ollama code-model tags found seven that barely solve anything. The files weren't corrupted. The quantization recipe was the problem.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-25"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_29f258#0",
+      "format": "flip",
+      "prompt": "Why can't a benchmark score alone tell you how much compression damaged a model?",
+      "back_html": "\u003cp\u003eThe output loss is damage minus whatever the rest of the network compensates for. A score only sees the remainder, not the two parts.\u003c/p\u003e"
+    },
+    {
+      "id": "card_29f258#1",
+      "format": "quiz",
+      "prompt": "For comparable damage to retrieval heads, how do small and large models differ?",
+      "choices": [
+        {
+          "text": "Small models restore most of the loss; large models pass most of it to the output",
+          "correct": true
+        },
+        {
+          "text": "Large models restore more because they have more redundant heads",
+          "correct": false
+        },
+        {
+          "text": "Both restore about the same fraction regardless of size",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eCompensating responses offset less of the damage as models grow — the counterintuitive result that makes larger models more brittle to compression.\u003c/p\u003e"
+    }
+  ]
+}

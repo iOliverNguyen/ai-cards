@@ -1,0 +1,123 @@
+{
+  "id": "card_066b56",
+  "slug": "unreal-retrieval-long-context",
+  "type": "paper",
+  "title": "UNREAL: One Model for Retrieval and Long-Context Evidence Selection",
+  "hook": "RAG and long-context models both have to find the relevant evidence. UNREAL lets the LLM do that with its own hidden states, from one long prompt up to a 21M-chunk index.",
+  "key_points": [
+    "UNREAL encodes chunks and builds retrieval queries from a frozen LLM's internal representations.",
+    "It adds under 500K trainable parameters and leaves the backbone unchanged.",
+    "On a 21M-chunk Wikipedia index it beats retriever-reranker systems: HotpotQA recall rises from 49.1% to 73.2%.",
+    "In long-context mode it removes distractors before generation, lifting NoLiMa at 128K from 1.0% to 24.83%.",
+    "It cuts FLOPs and time-to-first-token compared with full-context inference beyond roughly 32K tokens."
+  ],
+  "content_html": "\u003cp\u003eKinderman, Hoffer, Blau, Chmiel, Banner, Soudry and Ginsburg (arXiv, October 2026) ask whether one mechanism inside the model can select evidence at any scale, from a single long prompt to an entire corpus. UNREAL encodes chunks and derives retrieval queries directly from a frozen LLM's hidden states. It adds fewer than 500K trainable parameters and doesn't touch the backbone.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eResults\u003c/h2\u003e\n\u003cp\u003eOn a 3B-token, 21M-chunk Wikipedia index, all four UNREAL backbones the authors tried outperform state-of-the-art retriever-reranker pipelines. Recall rises from 49.1% to 73.2% on HotpotQA and from 31.7% to 60.1% on 2WikiMultiHopQA. Applied to long-context tasks, the same selector strips distractors before generation: NoLiMa accuracy at 128K tokens goes from 1.0% to 24.83%, and LV-Eval F1 at 256K from 49.97% to 54.66%.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eRetrieval and long context are usually treated as competing approaches. This paper argues they share a foundation: the model's own sense of what is relevant. That also pays off in efficiency, with FLOPs and time-to-first-token dropping below full-context inference from about 32K tokens onward.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Edan Kinderman",
+      "Elad Hoffer",
+      "Yochai Blau",
+      "Brian Chmiel",
+      "Ron Banner",
+      "Daniel Soudry",
+      "Boris Ginsburg"
+    ],
+    "url": "https://arxiv.org/abs/2610.08463",
+    "published_at": "2026-10-06",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "rag",
+    "context-memory",
+    "papers-this-week"
+  ],
+  "tags": [
+    "rag",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-08",
+  "date": "2026-10-06",
+  "related": [
+    {
+      "id": "card_02ad74",
+      "slug": "retrieval-augmented-generation",
+      "type": "paper",
+      "title": "Retrieval-Augmented Generation (RAG)",
+      "hook": "Why force a model to memorize everything? RAG lets it look things up — fetch relevant documents, then answer from that evidence instead of frozen weights alone.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2020-05-22"
+    },
+    {
+      "id": "card_667a26",
+      "slug": "dense-passage-retrieval",
+      "type": "paper",
+      "title": "Dense Passage Retrieval (DPR)",
+      "hook": "Keyword search misses answers that use different words. DPR embeds questions and passages into one vector space and retrieves by meaning — the backbone of modern vector search.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2020-04-10"
+    },
+    {
+      "id": "card_e80acb",
+      "slug": "wildtrace-long-context-benchmark-gap",
+      "type": "paper",
+      "title": "WILDTRACE: Benchmarking Natural Evidence Trails in Long-Context Reasoning",
+      "hook": "Most long-context tests plant a fake 'needle' in a haystack. Real evidence doesn't look like that — passing needle tests may not mean a model can truly reason over a document.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-10"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_b43f8e",
+      "slug": "what-is-rag",
+      "type": "concept",
+      "title": "Why RAG? Grounding LLMs in Your Data",
+      "hook": "An LLM only knows what it was trained on — until it's stale, private, or just wrong. RAG bolts on a search step so the model answers from your data and can cite it.",
+      "importance": 4,
+      "difficulty": "intro",
+      "date": "2026-06-02"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_066b56#0",
+      "format": "flip",
+      "prompt": "What two problems does UNREAL treat as one?",
+      "back_html": "\u003cp\u003eCorpus retrieval (RAG) and evidence selection inside a long prompt. Both mean picking relevant chunks, just at different scales.\u003c/p\u003e"
+    },
+    {
+      "id": "card_066b56#1",
+      "format": "quiz",
+      "prompt": "Where do UNREAL's chunk encodings and retrieval queries come from?",
+      "choices": [
+        {
+          "text": "The frozen LLM's own internal representations, plus under 500K new parameters",
+          "correct": true
+        },
+        {
+          "text": "A separately trained dense retriever and a cross-encoder reranker",
+          "correct": false
+        },
+        {
+          "text": "A fully fine-tuned copy of the LLM backbone",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe backbone stays unchanged, and a small add-on reads its hidden states to select evidence.\u003c/p\u003e"
+    },
+    {
+      "id": "card_066b56#2",
+      "format": "flip",
+      "prompt": "How does UNREAL help on long-context tasks?",
+      "back_html": "\u003cp\u003eIt removes distractor chunks before generation. On NoLiMa at 128K tokens, accuracy went from 1.0% to 24.83%, and compute and time-to-first-token drop beyond about 32K tokens.\u003c/p\u003e"
+    }
+  ]
+}

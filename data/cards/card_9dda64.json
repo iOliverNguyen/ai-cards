@@ -1,0 +1,106 @@
+{
+  "id": "card_9dda64",
+  "slug": "millie-2-177b-on-phone",
+  "type": "paper",
+  "title": "Millie 2: A 177B Model With 1M Context on a Phone",
+  "hook": "69.5 GB of compressed weights and attention cache on a phone with 12 GB of RAM. Millie 2 makes it work by betting on what's already in memory.",
+  "key_points": [
+    "Runs a 177B-parameter model with a million-token context on a 12 GB phone; weights plus attention data total 69.5 GB.",
+    "Weights stream from storage: it predicts which experts a layer will use and favors experts already resident in RAM.",
+    "Residency-Biased Attention scores a compact index of the full history and gives a bonus to KV blocks already in RAM.",
+    "Missing blocks are fetched while earlier layers compute, hiding storage latency.",
+    "On an iPhone 18 Pro: 14.1 tokens/s at short context, 9.9 tokens/s answering over a million-token document."
+  ],
+  "content_html": "\u003cp\u003eBen Krause's Millie 2 runs a 177-billion-parameter language model with a million-token context on a phone with 12 GB of RAM. At that length its compressed weights and attention data take up 69.5 GB, nearly six times the available memory. The trick is to avoid loading most of it and to bet on what's already in RAM.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eHow it works\u003c/h2\u003e\n\u003cp\u003eWeights stream from storage. For each layer, the system predicts which experts the mixture-of-experts router will pick and biases selection toward experts already in memory. Attention gets the same treatment with \u003cstrong\u003eResidency-Biased Attention\u003c/strong\u003e: an earlier layer's state scores a compact index of the full history, with a bonus for key/value blocks already resident. Missing blocks are fetched while earlier layers are still computing, and the destination layer then attends over its selected blocks. To recover quality, the compressed weights stay fixed and only their shared scales are trained, under the same expert-selection constraints the phone uses.\u003c/p\u003e\n\u003ch2\u003eResults\u003c/h2\u003e\n\u003cp\u003eOn an iPhone 18 Pro the model generates 14.1 tokens/s at short context and 9.9 tokens/s answering a question over a million-token document. The author reports it scores close to its parent model on reasoning, coding, instruction-following and agentic benchmarks, and also runs browser and Android agents with inference on the phone itself.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Ben Krause"
+    ],
+    "url": "https://arxiv.org/abs/2611.41874",
+    "published_at": "2026-11-30",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "inference",
+    "moe",
+    "papers-this-week"
+  ],
+  "tags": [
+    "efficiency",
+    "inference",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-12-04",
+  "date": "2026-11-30",
+  "related": [
+    {
+      "id": "card_c8b391",
+      "slug": "edge0-ssd-streaming-moe",
+      "type": "paper",
+      "title": "Edge0: Predict the Routing, Then Stream the Experts off an SSD",
+      "hook": "Offloading MoE experts to SSD fails because you learn which experts you need too late. Edge0 predicts next layer's routing a token ahead — and then just uses the prediction as the routing.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-09-16"
+    },
+    {
+      "id": "card_01016a",
+      "slug": "freetoken-edge-native-moe-serving",
+      "type": "paper",
+      "title": "FreeToken: Serving Frontier MoE Models on the Machine You Own",
+      "hook": "Instead of treating a laptop as a tiny datacenter GPU, FreeToken treats the whole machine as one elastic inference platform — and runs a 753B model on a single workstation card.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-17"
+    },
+    {
+      "id": "card_e8e6f5",
+      "slug": "probabilistic-kv-cache-eviction",
+      "type": "paper",
+      "title": "KV Cache Eviction, Formalized",
+      "hook": "Everyone drops KV cache entries with clever heuristics. Formalize the problem properly and it turns into expectation estimation — which finally lets you correct for what you threw away.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-08-28"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_9dda64#0",
+      "format": "flip",
+      "prompt": "How does Millie 2 fit a 177B mixture-of-experts model on a 12 GB phone?",
+      "back_html": "\u003cp\u003eIt streams weights from storage, predicting which experts each layer will need and preferring experts whose weights are already in RAM.\u003c/p\u003e"
+    },
+    {
+      "id": "card_9dda64#1",
+      "format": "quiz",
+      "prompt": "What does Residency-Biased Attention do?",
+      "choices": [
+        {
+          "text": "Scores a compact index of the history and favors KV blocks already in RAM",
+          "correct": true
+        },
+        {
+          "text": "Drops all KV cache older than a fixed window",
+          "correct": false
+        },
+        {
+          "text": "Recomputes keys and values from scratch for every token",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eAn earlier layer's state scores the full-history index with a bonus for resident blocks; missing ones are fetched while earlier layers compute.\u003c/p\u003e"
+    },
+    {
+      "id": "card_9dda64#2",
+      "format": "flip",
+      "prompt": "How does Millie 2 recover quality lost to its memory tricks?",
+      "back_html": "\u003cp\u003eIt keeps the compressed weights fixed and trains only their shared scales, under the same expert-selection constraints used on the phone.\u003c/p\u003e"
+    }
+  ]
+}

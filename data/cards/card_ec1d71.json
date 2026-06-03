@@ -1,0 +1,95 @@
+{
+  "id": "card_ec1d71",
+  "slug": "evaluator-correlation-regret-guarantee",
+  "type": "paper",
+  "title": "A 0.995 Correlation Can Still Pick a Bad Policy",
+  "hook": "Simulators and LLM judges are validated with one correlation number, then trusted to choose models. That number can guarantee almost nothing about the choices you make with it.",
+  "key_points": [
+    "Ask what an evaluator's agreement statistic guarantees: the worst-case regret, in real success lost, from choices made with it.",
+    "With K policies, a correlation r guarantees anything only if 1 − r² \u003c 2.92/K.",
+    "None of 51 correlations in eleven robot-evaluation papers guarantees routing within 5 points; even r = 0.995 allows a 14.4-point loss.",
+    "MMRV, a rank-violation metric robot papers already report, gives a guarantee linear in its value and is never looser in their tables.",
+    "Within-task rankings alone can't certify deployment: an evaluator can rank every task right and still deploy the worst policy."
+  ],
+  "content_html": "\u003cp\u003eSimulators, world models, translation metrics and LLM judges stand in for expensive real-world outcomes. Their agreement with reality is usually summarized by one correlation and then treated as license to pick checkpoints or route tasks. Michele Viola asks what that number actually guarantees, defining the guarantee as the worst real success rate you could lose by trusting any evaluator with that reported value.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eCorrelation is often vacuous\u003c/h2\u003e\n\u003cp\u003eWith \u003cem\u003eK\u003c/em\u003e candidate policies, a correlation \u003cem\u003er\u003c/em\u003e guarantees anything only if 1 − r² \u0026lt; 2.92/K. None of the 51 correlations printed in eleven robot-evaluation papers guarantees routing within five points of the best choice. The highest, 0.995, can't rule out a 14.4-point loss. In four larger audits, 766 of 798 correlations were vacuous.\u003c/p\u003e\n\u003ch2\u003eBetter numbers and a validation card\u003c/h2\u003e\n\u003cp\u003eMMRV (mean maximum rank violation), which robot papers already report, has a guarantee that is linear in its value, and on every published table examined it was never looser than the correlation's. There is a further limit: no statistic that only compares policies \u003cem\u003ewithin\u003c/em\u003e tasks can certify which policy to deploy, because an evaluator can order every task correctly and still deploy the worst policy. Deployment also needs each policy's mean. The author proposes a validation card listing what to publish, plus a library that converts a reported number into the regret it allows.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Michele Viola"
+    ],
+    "url": "https://arxiv.org/abs/2611.41627",
+    "published_at": "2026-11-30",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evaluation",
+    "robotics",
+    "papers-this-week"
+  ],
+  "tags": [
+    "benchmark",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-12-04",
+  "date": "2026-11-30",
+  "related": [
+    {
+      "id": "card_0b95c3",
+      "slug": "shared-errors-keys-teachers-graders",
+      "type": "paper",
+      "title": "Taught Alike, Graded Alike: Why Better Models Share Mistakes",
+      "hook": "When frontier models all 'get it wrong' together, the answer key is often what's wrong. Many shared errors come from our keys, teachers and graders, not from the models.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "card_cb57ae",
+      "slug": "happyworld-bench-world-model-reliability",
+      "type": "paper",
+      "title": "HappyWorld-Bench: Do Generated Worlds Hold Up When You Poke Them?",
+      "hook": "A world model that looks great on first render can still forget the room you just left. HappyWorld-Bench grades whether worlds stay consistent and respond correctly as agents interact.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-09-21"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_ec1d71#0",
+      "format": "flip",
+      "prompt": "What does this paper use as the 'guarantee' of an evaluator statistic?",
+      "back_html": "\u003cp\u003eThe largest regret (real success rate lost against the best choice) that any evaluator with that reported value could cause.\u003c/p\u003e"
+    },
+    {
+      "id": "card_ec1d71#1",
+      "format": "quiz",
+      "prompt": "Why is a single correlation often vacuous for choosing among many policies?",
+      "choices": [
+        {
+          "text": "It guarantees anything only if 1 − r² \u003c 2.92/K, which gets very strict as K grows",
+          "correct": true
+        },
+        {
+          "text": "Correlations can't be computed for more than a few policies",
+          "correct": false
+        },
+        {
+          "text": "High correlation always implies the best policy is ranked first",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eWith many policies, even r = 0.995 can't rule out a 14.4-point loss; 766 of 798 correlations in four larger audits were vacuous.\u003c/p\u003e"
+    },
+    {
+      "id": "card_ec1d71#2",
+      "format": "flip",
+      "prompt": "Why can't within-task rankings alone certify which policy to deploy?",
+      "back_html": "\u003cp\u003eAn evaluator can order policies correctly on every task and still deploy the worst overall; deployment also needs each policy's mean performance.\u003c/p\u003e"
+    }
+  ]
+}

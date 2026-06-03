@@ -1,0 +1,145 @@
+{
+  "id": "card_220047",
+  "slug": "arex-2-self-improving-agents",
+  "type": "paper",
+  "title": "AREX-2: Teaching Agents to Keep Improving Their Own Answers",
+  "hook": "Self-improvement at test time needs two skills: making a better draft, and staying useful over many rounds. AREX-2 learns both where feedback is verifiable, then carries them to deep research.",
+  "key_points": [
+    "Defines self-improvement as iteratively refining a solution at test time, not updating weights.",
+    "Splits it into reflection (produce a better solution than the current one) and long-horizon execution (stay effective over many rounds).",
+    "Bets both skills are domain-agnostic, so they can be learned where supervision is easy.",
+    "Trains on synthesized long-horizon improvement trajectories from ML engineering and algorithmic programming, which give verifiable feedback.",
+    "The Qwen3.8-27B-based agent scores 81.8 on MLE-bench Lite and 70.7 on Frontier-CS.",
+    "Transfers to deep research (84.0 BrowseComp, 92.2 GAIA) and keeps improving as its round budget grows."
+  ],
+  "content_html": "\u003cp\u003eAREX-2, from Qian et al. (arXiv, September 2026), treats self-improvement as a test-time skill: an agent takes its current solution and keeps refining it, round after round. The authors split this into two parts, reflection and long-horizon execution, and argue that neither depends on the domain. If so, both can be learned where feedback is cheap and verifiable.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eHow it works\u003c/h2\u003e\n\u003cp\u003eThe team synthesizes long-horizon improvement trajectories from machine-learning engineering and algorithmic programming. Both domains give a checkable signal and reward sustained iteration, so each round's progress can be measured. They then train an agent built on Qwen3.8-27B on this data.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eThe agent scores strongly in its training domains (81.8 on MLE-bench Lite, 70.7 on Frontier-CS). The more telling result is transfer: it also does well on deep-research benchmarks (84.0 on BrowseComp, 52.6 on HLE, 92.2 on GAIA, 93.8 on DeepSearchQA), and the authors report it keeps improving as its budget of rounds grows. The broader lesson is that \u0026quot;keep making it better\u0026quot; may be a general skill. You can teach it with verifiable tasks and use it in fuzzier ones.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Hongjin Qian",
+      "Chaofan Li",
+      "Kun Luo",
+      "Wenqing Wei",
+      "Jianlyu Chen",
+      "Shuqi Lu",
+      "Yuyang Hu",
+      "Hongwang Xiao",
+      "Hui Wang",
+      "Chaozhuo Li",
+      "Qiwei Ye",
+      "Zhicheng Dou",
+      "Defu Lian",
+      "Zheng Liu"
+    ],
+    "url": "https://arxiv.org/abs/2609.38288",
+    "published_at": "2026-09-29",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "agents",
+    "synthetic-data",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "reasoning",
+    "training",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-01",
+  "date": "2026-09-29",
+  "related": [
+    {
+      "id": "card_971f11",
+      "slug": "self-improving-agents-survey",
+      "type": "paper",
+      "title": "Self-Improvements in Modern Agentic Systems: A Survey",
+      "hook": "Self-improving agents are leaving the lab for production. This survey, co-authored by Jürgen Schmidhuber, gives the field a shared vocabulary for what an agent can update about itself, and what drives that update.",
+      "importance": 3,
+      "difficulty": "intro",
+      "date": "2026-07-14"
+    },
+    {
+      "id": "card_cff050",
+      "slug": "asymmetric-capacity-self-refinement",
+      "type": "paper",
+      "title": "Where to Spend Model Size in Self-Refinement",
+      "hook": "Generate, critique, revise — three stages, and most systems use the same big model for all three. The critic barely needs to be big; the reviser absolutely does.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-21"
+    },
+    {
+      "id": "card_26a94f",
+      "slug": "agents-a1-scaling-the-horizon",
+      "type": "paper",
+      "title": "Scaling the Horizon, Not the Parameters",
+      "hook": "A 35B mixture-of-experts agent matches trillion-parameter models on long-horizon tasks — by scaling how long its trajectories run, not how big its weights are.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-06-29"
+    },
+    {
+      "id": "card_301a91",
+      "slug": "minimal-harness-mle-agents",
+      "type": "paper",
+      "title": "Strong Models Don't Need Elaborate Harnesses for ML Engineering",
+      "hook": "Multi-agent orchestrators, retrieval subagents, hand-built pipelines — on ML-engineering benchmarks, none of it beat a single coding agent with read, write, and bash, given the same model and time.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-09-30"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_220047#0",
+      "format": "flip",
+      "prompt": "Which two capabilities does AREX-2 say test-time self-improvement rests on?",
+      "back_html": "\u003cp\u003e\u003cstrong\u003eReflection\u003c/strong\u003e, which turns the current solution into a better one, and \u003cstrong\u003elong-horizon execution\u003c/strong\u003e, which keeps that iteration effective across many rounds.\u003c/p\u003e"
+    },
+    {
+      "id": "card_220047#1",
+      "format": "quiz",
+      "prompt": "Why does AREX-2 train on ML engineering and algorithmic programming tasks?",
+      "choices": [
+        {
+          "text": "They give verifiable feedback and reward sustained iteration",
+          "correct": true
+        },
+        {
+          "text": "They are the domains where the final benchmarks are measured",
+          "correct": false
+        },
+        {
+          "text": "They need no reflection, so they isolate long-horizon execution",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe authors assume reflection and long-horizon execution are domain-agnostic, so they learn them where supervision is cheap and checkable, then test transfer to other domains such as deep research.\u003c/p\u003e"
+    },
+    {
+      "id": "card_220047#2",
+      "format": "quiz",
+      "prompt": "What evidence supports AREX-2's claim that the skills are domain-agnostic?",
+      "choices": [
+        {
+          "text": "Training on code and ML tasks transfers to deep-research benchmarks like BrowseComp and GAIA",
+          "correct": true
+        },
+        {
+          "text": "It scores highest on MLE-bench Lite, the domain it trained on",
+          "correct": false
+        },
+        {
+          "text": "It needs fewer rounds than baselines to reach its best answer",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eStrong in-domain scores alone don't show generality. The transfer to deep research, a domain absent from training, is what backs the claim.\u003c/p\u003e"
+    }
+  ]
+}

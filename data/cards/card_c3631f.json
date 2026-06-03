@@ -1,0 +1,138 @@
+{
+  "id": "card_c3631f",
+  "slug": "swarm-telepathy-kv-cache-transfer",
+  "type": "paper",
+  "title": "Swarm Telepathy: Agents From Different Model Families Swap KV-Caches Instead of Text",
+  "hook": "Multi-agent systems usually talk in text, so every receiver re-reads what the sender already processed. SwaT passes the KV-cache directly, even across model families.",
+  "key_points": [
+    "Text messages between agents limit bandwidth and force the receiver to re-run prefill over the same content.",
+    "Earlier KV-cache transfer needed same-family models or still required the receiver to prefill text.",
+    "SwaT is billed as the first cross-family, prefill-free KV-cache transfer; tested on 12 LLMs across 6 families.",
+    "With KV-cache compaction it beat text-to-text messaging by a mean 40% in accuracy and 4x in wall-clock speed.",
+    "A VLM sender can pass vision ability to a text-only receiver, despite SwaT being trained on text only.",
+    "Both models stay frozen; the bridge trains on under 50M tokens in under 1 GPU-day."
+  ],
+  "content_html": "\u003cp\u003eWhen LLM agents collaborate, one writes a text summary and the next reads it. That squeezes rich internal state into tokens and makes the receiver recompute what the sender already worked out. Abdulrahman Alabdulkareem, Dan Gutfreund and colleagues (arXiv, October 2026) propose \u003cstrong\u003eSwarm Telepathy (SwaT)\u003c/strong\u003e: hand over the KV-cache, the model's stored attention keys and values, instead.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eKV-cache sharing has been shown before, but only between models of the same family, or with the receiver still prefilling text. SwaT is presented as the first method that works across families with no prefill. Both models stay frozen, and the learned bridge needs under 50M tokens and under one GPU-day to train. Paired with KV-cache compaction, it beat text messaging by a mean 40% in accuracy and ran 4x faster on average, across 17 benchmarks, 12 LLMs and 6 families.\u003c/p\u003e\n\u003cp\u003eThe most striking result: a vision-language sender can pass visual information to a text-only receiver, beating text-to-text communication, even though SwaT never saw images in training. One caution: related work finds the trainable link between agents can also erode safety alignment, so \u0026quot;latent\u0026quot; channels need their own audits.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Abdulrahman Alabdulkareem",
+      "Irene Tenison",
+      "Yang Zhang",
+      "Yada Zhu",
+      "Boris Katz",
+      "Dan Gutfreund"
+    ],
+    "url": "https://arxiv.org/abs/2610.15095",
+    "published_at": "2026-10-10",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "agents",
+    "inference",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "efficiency",
+    "inference",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-15",
+  "date": "2026-10-10",
+  "related": [
+    {
+      "id": "card_673431",
+      "slug": "latent-communication-link-safety",
+      "type": "paper",
+      "title": "The Link Is the Attack Surface",
+      "hook": "Let agents talk in hidden states instead of text and you save tokens — but the small trainable link between them can quietly undo safety alignment, without touching either agent.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-09-30"
+    },
+    {
+      "id": "card_688904",
+      "slug": "kv-cache-and-batching",
+      "type": "concept",
+      "title": "The KV Cache \u0026 Continuous Batching",
+      "hook": "Generating one token reuses every prior key and value - that growing cache is why LLM inference is memory-bound, and continuous batching is how servers fight back.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-11-09"
+    },
+    {
+      "id": "card_813970",
+      "slug": "multi-agent-information-bottleneck",
+      "type": "paper",
+      "title": "When Do Multi-Agent Systems Help? An Information Bottleneck Perspective",
+      "hook": "Multi-agent LLM setups help sometimes and hurt other times, with no clear pattern — until you view them as an information bottleneck problem: compressing context helps only when it loses less than it saves.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-17"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_688904",
+      "slug": "kv-cache-and-batching",
+      "type": "concept",
+      "title": "The KV Cache \u0026 Continuous Batching",
+      "hook": "Generating one token reuses every prior key and value - that growing cache is why LLM inference is memory-bound, and continuous batching is how servers fight back.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-11-09"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_c3631f#0",
+      "format": "flip",
+      "prompt": "What two costs does text-based communication impose on LLM multi-agent systems?",
+      "back_html": "\u003cp\u003eLow bandwidth, because messages are squeezed into discrete tokens, and redundant compute, because the receiver has to prefill text the sender already processed.\u003c/p\u003e"
+    },
+    {
+      "id": "card_c3631f#1",
+      "format": "quiz",
+      "prompt": "What did earlier KV-cache transfer methods lack that SwaT adds?",
+      "choices": [
+        {
+          "text": "Working across model families without the receiver prefilling text",
+          "correct": true
+        },
+        {
+          "text": "Any way to move a KV-cache between two models at all",
+          "correct": false
+        },
+        {
+          "text": "Support for models larger than 7B parameters",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003ePrior methods either required same-family models or couldn't work across context, so the receiver still had to prefill. SwaT is cross-family and prefill-free.\u003c/p\u003e"
+    },
+    {
+      "id": "card_c3631f#2",
+      "format": "quiz",
+      "prompt": "Which surprising capability transfer did SwaT show?",
+      "choices": [
+        {
+          "text": "A vision-language sender gave a text-only receiver access to visual information",
+          "correct": true
+        },
+        {
+          "text": "A small receiver gained the sender's full parameter count",
+          "correct": false
+        },
+        {
+          "text": "The receiver learned new skills permanently through fine-tuning",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eEven though SwaT was trained only on text, a VLM sender's cache let a text-only LLM beat text-to-text messaging on vision tasks. Both models stay frozen.\u003c/p\u003e"
+    }
+  ]
+}

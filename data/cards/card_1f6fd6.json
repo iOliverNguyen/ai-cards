@@ -1,0 +1,106 @@
+{
+  "id": "card_1f6fd6",
+  "slug": "qwenputer-risc-v-cpu-in-weights",
+  "type": "blog",
+  "title": "Qwenputer: A RISC-V CPU Compiled Into Qwen's Weights",
+  "hook": "No training, no external runtime: a compiler adds a working 32-bit RISC-V CPU to Qwen 3.5 4B, with RAM held in Gated DeltaNet state. The model executes programs while it decodes.",
+  "key_points": [
+    "Weights are set directly by a compiler. No gradient steps are involved, and Qwen's original weights stay untouched.",
+    "11 added layers sit in front of Qwen's 32: attention heads do lookups, FFNs do arithmetic, Gated DeltaNet heads hold RAM.",
+    "With gate and write strength set to 1 and one-hot keys, each delta-rule write overwrites exactly one row. Recurrent state becomes exact RAM.",
+    "Implements RV32IM plus Zba, passes the official riscv-tests, and ran 18M instructions free-running without an error.",
+    "Normal text stays close to base Qwen. The cost: an 18.8 GB checkpoint and several decoded tokens per CPU instruction."
+  ],
+  "content_html": "\u003cp\u003eA hobbyist project called Qwenputer adds a real 32-bit RISC-V core to a stock Qwen 3.5 4B. The CPU is not learned: a compiler writes it in as 11 extra layers ahead of Qwen's own 32. Attention heads handle lookups, feed-forward units do arithmetic, and Gated DeltaNet heads store registers, memory, and the program counter. Each instruction becomes a few decoded tokens (an address, a value, a step), so the program runs as the model generates.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eAccording to the author's write-up, the new piece is making delta-rule memory exact and addressable inside a production model, building on earlier fast-weight work. Gate and write strength are set to 1 and keys are one-hot, so every write replaces a single row and every read is exact. Qwen calls the CPU through the tool-call format it already knows, with no external tool runtime. The author reports that it passes the official riscv-tests, matches qemu, and ran 18 million instructions without a single error. They also report better scores on long-arithmetic sets than base Qwen, while ordinary text stays close to the original model.\u003c/p\u003e\n\u003cp\u003eThese are the author's own results from a blog post, not peer-reviewed. The trade-offs are significant: the checkpoint is 18.8 GB, mostly zero padding. Running it needs a custom driver, so plain \u003ccode\u003egenerate()\u003c/code\u003e does not work yet. Each CPU instruction costs several tokens, so big computations take seconds. The author also frames exact control over recurrent layers as a testbed for AI-safety research. It continues the \u0026quot;compile, don't train\u0026quot; line of work, here using cheap fixed-size recurrent state as working memory.\u003c/p\u003e",
+  "source": {
+    "name": "Reddit r/LocalLLaMA (write-up at divagr.com)",
+    "authors": [
+      "/u/LatentSpacer"
+    ],
+    "url": "https://reddit.com/r/LocalLLaMA/comments/1xhmo1q/someone_built_a_32bit_riscv_cpu_directly_inside",
+    "published_at": "2026-10-28",
+    "license": "Reddit post (link-out)"
+  },
+  "topic_ids": [
+    "transformers",
+    "ssm-mamba",
+    "interpretability"
+  ],
+  "tags": [
+    "architecture",
+    "interpretability",
+    "open-source"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-29",
+  "date": "2026-10-28",
+  "related": [
+    {
+      "id": "card_81321b",
+      "slug": "torchwright-compiled-transformers",
+      "type": "blog",
+      "title": "Compile a Transformer Instead of Training One",
+      "hook": "Write a computation graph in ordinary Python and get back the weights of a vanilla transformer that executes it — a real Phi-3 checkpoint, with zero gradient steps anywhere in the pipeline.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-24"
+    },
+    {
+      "id": "card_8d7636",
+      "slug": "fast-weight-attention-continual-learning",
+      "type": "paper",
+      "title": "Fast Weight Attention: Which Pair Is the Memory Learning From?",
+      "hook": "If a recurrent state is really an online learner, then what it trains on matters. This paper argues most fast-weight rules quietly use the wrong (key, value) pair.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-08-27"
+    },
+    {
+      "id": "card_7a7031",
+      "slug": "program-as-weights",
+      "type": "paper",
+      "title": "Program-as-Weights: A Programming Paradigm for Fuzzy Functions",
+      "hook": "PAW compiles a natural-language function spec into a small reusable adapter instead of prompting an LLM every call — matching a 32B model's quality at a fiftieth of the memory.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-02"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_1f6fd6#0",
+      "format": "flip",
+      "prompt": "How does Qwenputer turn Gated DeltaNet state into exact, addressable RAM?",
+      "back_html": "\u003cp\u003eIt sets the gate and write strength to 1 and uses one-hot keys. Each write then overwrites exactly one row of the state, and a one-hot query reads back that exact value.\u003c/p\u003e"
+    },
+    {
+      "id": "card_1f6fd6#1",
+      "format": "quiz",
+      "prompt": "How were Qwenputer's CPU weights obtained?",
+      "choices": [
+        {
+          "text": "A compiler set every weight directly, with no training",
+          "correct": true
+        },
+        {
+          "text": "Fine-tuning Qwen on RISC-V execution traces",
+          "correct": false
+        },
+        {
+          "text": "Distilling a CPU emulator into Qwen's existing layers",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe author says no training is involved. A compiler builds the circuit into 11 extra layers and dimensions, and Qwen's original weights are left unchanged.\u003c/p\u003e"
+    },
+    {
+      "id": "card_1f6fd6#2",
+      "format": "flip",
+      "prompt": "Why is a recurrent state an attractive place to keep the CPU's memory?",
+      "back_html": "\u003cp\u003eA Gated DeltaNet head's state has a fixed size as the conversation grows. An attention KV cache keeps growing with every token.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "id": "card_4595e1",
+  "slug": "gracefulrl-fail-gracefully",
+  "type": "paper",
+  "title": "Training Language Models to Fail Gracefully",
+  "hook": "Outcome-only RL quietly teaches models to guess: a long shot always beats a safe fallback. GracefulRL trains them to know when to back off instead.",
+  "key_points": [
+    "When success is the only way to earn reward, a safe fallback always scores worse than a long-shot attempt — RL rewards guessing.",
+    "That incentive is costly when a wrong action can corrupt a database or ship broken code.",
+    "Naively adding intermediate reward for falling back is brittle because of unfavorable optimization dynamics.",
+    "GracefulRL reshapes the optimization landscape so fallback emerges from outcome-level rewards alone — no annotations, no verifier.",
+    "Trained models largely keep their task-solving ability while selectively falling back when acting would be unreliable."
+  ],
+  "content_html": "\u003cp\u003eReinforcement learning makes language models better at tasks, but it has a quiet side effect: if success is the only thing that earns reward, a safe \u0026quot;I'll stop here\u0026quot; is always worse than a long-shot attempt. The model learns to guess — fine on a math quiz, costly when the wrong action corrupts a database or ships broken code.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe authors propose training models to \u003cem\u003efail gracefully\u003c/em\u003e: keep succeeding where possible, but switch to a safe fallback policy when acting would be unreliable. Simply adding an intermediate reward for falling back turns out to be brittle under policy gradients, so their method, GracefulRL, reshapes the optimization landscape so that this behavior emerges from outcome-level reward signals alone — without labels saying when to fall back and without an inference-time verifier. Across a range of tasks and model scales, trained models largely preserve their task-solving capability while backing off selectively. The broader claim: RL can teach models not just to succeed, but to reason about the limits of their own capabilities. Daman Arora, Andrea Zanette, and colleagues, arXiv, October 2026.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Daman Arora",
+      "Xuecheng Liu",
+      "Himanshu Gaurav Singh",
+      "Fahim Tajwar",
+      "Abitha Thankaraj",
+      "Ruslan Salakhutdinov",
+      "Haiwen Feng",
+      "Yuda Song",
+      "Andrea Zanette"
+    ],
+    "url": "https://arxiv.org/abs/2610.20401",
+    "published_at": "2026-10-14",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "rlhf",
+    "papers-this-week"
+  ],
+  "tags": [
+    "alignment",
+    "safety",
+    "training",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-10-15",
+  "date": "2026-10-14",
+  "related": [
+    {
+      "id": "card_45c9df",
+      "slug": "agentic-abstention",
+      "type": "paper",
+      "title": "Agentic Abstention: Do Agents Know When to Stop?",
+      "hook": "Across 28,000+ tasks, agents often can't tell when to quit — some never give up when they should, others bail out only after dozens of wasted tool calls.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-06-27"
+    },
+    {
+      "id": "card_dff496",
+      "slug": "post-training-confidence-calibration",
+      "type": "paper",
+      "title": "Post-Training Shifts Confidence: SFT, RL, and OPD Shape Calibration Differently",
+      "hook": "SFT, RL, and on-policy distillation all boost reasoning accuracy — but they leave completely different fingerprints on when a model's confidence signal can actually be trusted.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-07-15"
+    },
+    {
+      "id": "card_3e0124",
+      "slug": "group-relative-policy-optimization",
+      "type": "paper",
+      "title": "GRPO: Group Relative Policy Optimization",
+      "hook": "GRPO dropped the value network from PPO and scored each answer against a group of sampled siblings — the cheap RL recipe that made DeepSeek-R1's reasoning trainable.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2024-02-05"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_4595e1#0",
+      "format": "flip",
+      "prompt": "Why does outcome-only reinforcement learning push models toward guessing?",
+      "back_html": "\u003cp\u003eIf reward comes only from success, taking a safe fallback always earns less than a long-shot attempt — so the policy learns to try anyway, even when acting is unreliable.\u003c/p\u003e"
+    },
+    {
+      "id": "card_4595e1#1",
+      "format": "quiz",
+      "prompt": "Why isn't 'just add a reward for falling back' enough?",
+      "choices": [
+        {
+          "text": "Naive policy gradients with intermediate fallback reward are brittle due to unfavorable optimization dynamics",
+          "correct": true
+        },
+        {
+          "text": "It requires a separate verifier model at inference time",
+          "correct": false
+        },
+        {
+          "text": "It needs human annotations marking every case where the model should abstain",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe paper finds the naive approach optimizes poorly; GracefulRL reshapes the landscape instead, and needs neither annotations nor an inference-time verifier.\u003c/p\u003e"
+    },
+    {
+      "id": "card_4595e1#2",
+      "format": "flip",
+      "prompt": "What does 'failing gracefully' mean for a GracefulRL-trained model?",
+      "back_html": "\u003cp\u003ePreserve successful behavior whenever possible, but execute a safe fallback policy when it judges that acting would be unreliable.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "id": "card_8a2e09",
+  "slug": "proper-scoring-policy-optimization",
+  "type": "paper",
+  "title": "Beyond Sharpening: GRPO Doubles Down on Its Most Frequent Answer, Even When Wrong",
+  "hook": "GRPO's gains come mostly from sharpening, and the sharpening is baked into its pass@1 objective. Split that objective apart and half of it rewards confidence, not correctness.",
+  "key_points": [
+    "Splits single-sample error into 4 layers: fixed by lower temperature, fixed by majority vote, correct-but-minority, never sampled.",
+    "GRPO cuts errors almost only in the first two layers, the ones sharpening alone can fix.",
+    "The correct-but-minority layer grows: GRPO concentrates on the most frequent answer even when it is wrong.",
+    "The never-sampled layer is unchanged, so GRPO doesn't teach answers the model couldn't already produce.",
+    "Treat sampled answers as a forecast: pass@1 = ½ Brier term + ½ Σ q(a)², a proper score plus a pure concentration bonus."
+  ],
+  "content_html": "\u003cp\u003eIs RL for reasoning teaching models anything new, or just making them more confident in what they already knew? Zhengyuan Fan (arXiv, November 2026) argues that GRPO really does sharpen, and that the sharpening is built into its objective. Pass@1, the chance one sample is correct, rewards concentration as well as correctness.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eError in four layers\u003c/h2\u003e\n\u003cp\u003eThe paper looks at sharpening in reverse, through the single-sample error rate, and splits that error exactly into four parts: errors that lowering the temperature would remove, errors that majority voting would remove, errors where the correct answer is sampled but loses the vote, and errors where the correct answer never shows up. In the author's measurements, GRPO cuts the first two almost exclusively. The third \u003cem\u003egrows\u003c/em\u003e, because the policy piles mass onto its most frequent answer even when that answer is wrong. The fourth doesn't change.\u003c/p\u003e\n\u003ch2\u003eA forecasting view of the objective\u003c/h2\u003e\n\u003cp\u003eTreat the distribution of sampled answers q as a probabilistic forecast of the correct answer. Then pass@1 decomposes exactly into half a Brier-score term, a proper scoring rule that rewards being calibrated and right, plus half of Σ q(a)², which only measures how peaked the distribution is. The second term is the sharpening pressure. The paper builds a \u0026quot;proper scoring\u0026quot; policy optimization on this view to counter it. The abstract we have cuts off before the method details, so see the paper for the exact recipe and results. This fits a growing set of findings (see the Sharpening Tax card) that RL post-training trades coverage for consistency.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Zhengyuan Fan"
+    ],
+    "url": "https://arxiv.org/abs/2611.37158",
+    "published_at": "2026-11-27",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "rlhf",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "reasoning",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "deep",
+  "created_at": "2026-11-30",
+  "date": "2026-11-27",
+  "related": [
+    {
+      "id": "card_3e0124",
+      "slug": "group-relative-policy-optimization",
+      "type": "paper",
+      "title": "GRPO: Group Relative Policy Optimization",
+      "hook": "GRPO dropped the value network from PPO and scored each answer against a group of sampled siblings — the cheap RL recipe that made DeepSeek-R1's reasoning trainable.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2024-02-05"
+    },
+    {
+      "id": "card_c86b1a",
+      "slug": "sharpening-tax-post-training",
+      "type": "paper",
+      "title": "Sharpening Tax in Post-Training",
+      "hook": "RL post-training makes agents more reliable on one try — but base models given enough attempts often solve more tasks. This paper puts a number on that lost coverage.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-10-01"
+    },
+    {
+      "id": "card_6845d0",
+      "slug": "power-sampling-coverage-mismatch",
+      "type": "paper",
+      "title": "More Correct Mass, Worse Answers: Where Power Sampling Breaks",
+      "hook": "Sharpening a model's distribution can push more probability onto correct reasoning paths and still make the final answer worse — by up to 18.5 points. The culprit is coverage, not correctness.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-08-14"
+    },
+    {
+      "id": "card_0d6ade",
+      "slug": "proper-scoring-rules-llm-forecasting",
+      "type": "paper",
+      "title": "Proper Scoring Rules Are Not Interchangeable as Training Objectives",
+      "hook": "Five scoring rules that all reward honest probabilities in theory produced five differently-behaved forecasters in practice — same accuracy, different shape of error.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-28"
+    },
+    {
+      "id": "card_812537",
+      "slug": "self-consistency",
+      "type": "paper",
+      "title": "Self-Consistency Improves Chain-of-Thought Reasoning",
+      "hook": "Sample the model many times, let each run reason its own way, then take the majority answer - diverse reasoning paths vote out individual errors.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2022-03-21"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_3e0124",
+      "slug": "group-relative-policy-optimization",
+      "type": "paper",
+      "title": "GRPO: Group Relative Policy Optimization",
+      "hook": "GRPO dropped the value network from PPO and scored each answer against a group of sampled siblings — the cheap RL recipe that made DeepSeek-R1's reasoning trainable.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2024-02-05"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_8a2e09#0",
+      "format": "flip",
+      "prompt": "According to this paper, where does GRPO's sharpening come from?",
+      "back_html": "\u003cp\u003eFrom its training objective itself. Pass@1 splits exactly into a proper-scoring (Brier) term plus a Σ q(a)² term that rewards concentrating the answer distribution, whether or not the top answer is right.\u003c/p\u003e"
+    },
+    {
+      "id": "card_8a2e09#1",
+      "format": "quiz",
+      "prompt": "Which error layer grows under GRPO training?",
+      "choices": [
+        {
+          "text": "The correct answer is sampled but is not the most frequent answer",
+          "correct": true
+        },
+        {
+          "text": "Errors removed by lowering the sampling temperature",
+          "correct": false
+        },
+        {
+          "text": "Errors removed by majority voting",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eGRPO mostly removes temperature- and majority-vote-fixable errors, but it sharpens the most frequent answer even when wrong, so correct minority answers get sampled less often.\u003c/p\u003e"
+    },
+    {
+      "id": "card_8a2e09#2",
+      "format": "quiz",
+      "prompt": "What happens to errors where the correct answer is never sampled?",
+      "choices": [
+        {
+          "text": "They stay essentially unchanged",
+          "correct": true
+        },
+        {
+          "text": "They shrink the most of any layer",
+          "correct": false
+        },
+        {
+          "text": "They turn into majority-vote errors",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe paper measures that this fourth layer doesn't move: GRPO reweights answers the model already produces rather than discovering new correct ones.\u003c/p\u003e"
+    }
+  ]
+}

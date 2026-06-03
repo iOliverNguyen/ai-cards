@@ -1,0 +1,116 @@
+{
+  "id": "card_d38a96",
+  "slug": "deletion-tuning",
+  "type": "paper",
+  "title": "Deletion Tuning: Zeroing Under 0.05% of Weights Matches Full Fine-Tuning",
+  "hook": "How little must a pretrained LLM change to learn something new? Reportedly, just switching off a tiny set of existing weights — no new values at all — matches full fine-tuning.",
+  "key_points": [
+    "Claim: zeroing fewer than 0.05% of a pretrained LLM's weights matches full fine-tuning (FFT) at scale.",
+    "Holds across three post-training regimes: RL with verifiable rewards, supervised fine-tuning, on-policy distillation.",
+    "Method learns a binary mask over the gate projection in transformer blocks; no weights are added or changed otherwise.",
+    "The trained mask is hundreds to thousands of times smaller than the corresponding FFT checkpoint.",
+    "Implies much post-training capability is already latent in the base model, waiting to be unlocked."
+  ],
+  "content_html": "\u003cp\u003eA paper shared on r/LocalLLaMA (November 2026) asks how little of a pretrained LLM has to change for it to gain new capabilities. Its answer is startling: zeroing fewer than 0.05% of the weights, with nothing else modified, matches full fine-tuning at scale.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe method\u003c/h2\u003e\n\u003cp\u003e\u003cstrong\u003eDeletion Tuning\u003c/strong\u003e learns a binary mask over the gate projection of each transformer block. Weights the mask selects are set to zero; every other weight stays exactly as pretrained. The authors report this matches full fine-tuning across three post-training regimes — reinforcement learning with verifiable rewards, supervised fine-tuning, and on-policy distillation.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eUnlike LoRA, which adds small trainable matrices, Deletion Tuning adds no new values at all — it only removes. The trained mask is hundreds to thousands of times smaller than a full fine-tuned checkpoint. Echoing the lottery ticket idea, it suggests that much of what post-training \u0026quot;teaches\u0026quot; is already in the base model and mainly needs unlocking. This card is based on the paper's abstract as posted; check the original for scale and benchmark details before relying on it.\u003c/p\u003e",
+  "source": {
+    "name": "Reddit r/LocalLLaMA (paper abstract)",
+    "authors": [
+      "/u/Thrumpwart"
+    ],
+    "url": "https://reddit.com/r/LocalLLaMA/comments/1xswmb7/the_surprising_effectiveness_of_deleting_weights",
+    "published_at": "2026-11-10",
+    "license": "Link post; see original paper"
+  },
+  "topic_ids": [
+    "finetuning",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-12",
+  "date": "2026-11-10",
+  "related": [
+    {
+      "id": "card_cae140",
+      "slug": "lora",
+      "type": "paper",
+      "title": "LoRA: Low-Rank Adaptation",
+      "hook": "Why retrain billions of weights when you can freeze them all and train tiny add-on matrices instead? LoRA tunes under ~1% of the parameters with near-full-fine-tune quality.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2021-06-17"
+    },
+    {
+      "id": "card_0eb81a",
+      "slug": "lottery-ticket-hypothesis",
+      "type": "paper",
+      "title": "The Lottery Ticket Hypothesis",
+      "hook": "You can prune over 90% of a trained network and keep its accuracy. The catch: a tiny 'winning ticket' subnetwork was hiding inside the dense one from the start.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2018-03-09"
+    },
+    {
+      "id": "card_5f10e6",
+      "slug": "adapter-capacity-in-bits",
+      "type": "paper",
+      "title": "How Many Bits Can a LoRA Adapter Write?",
+      "hook": "Everyone treats a LoRA adapter as a skill, not a record of its training data. Weighed in bits, it stores a couple per trainable parameter — and where you put them matters more than how many.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-23"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_cae140",
+      "slug": "lora",
+      "type": "paper",
+      "title": "LoRA: Low-Rank Adaptation",
+      "hook": "Why retrain billions of weights when you can freeze them all and train tiny add-on matrices instead? LoRA tunes under ~1% of the parameters with near-full-fine-tune quality.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2021-06-17"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_d38a96#0",
+      "format": "flip",
+      "prompt": "What does Deletion Tuning actually learn during post-training?",
+      "back_html": "\u003cp\u003eA binary mask over the gate projection of transformer blocks — it only zeroes existing weights (under 0.05% of them), with no other modification.\u003c/p\u003e"
+    },
+    {
+      "id": "card_d38a96#1",
+      "format": "quiz",
+      "prompt": "Why is a Deletion Tuning result cheap to store and ship?",
+      "choices": [
+        {
+          "text": "The trained binary mask is hundreds to thousands of times smaller than a full fine-tuned checkpoint",
+          "correct": true
+        },
+        {
+          "text": "It quantizes the whole model to 2-bit weights",
+          "correct": false
+        },
+        {
+          "text": "It stores low-rank update matrices like LoRA",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eOnly which weights to zero must be saved, so the artifact is a tiny mask rather than a full copy of the model.\u003c/p\u003e"
+    },
+    {
+      "id": "card_d38a96#2",
+      "format": "flip",
+      "prompt": "What does matching full fine-tuning by only deleting weights suggest about base models?",
+      "back_html": "\u003cp\u003eMuch of what post-training adds may already be latent in the pretrained model; switching off a tiny set of weights can be enough to unlock it.\u003c/p\u003e"
+    }
+  ]
+}

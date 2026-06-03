@@ -1,0 +1,133 @@
+{
+  "id": "card_bfd452",
+  "slug": "heelo-agent-native-primitives",
+  "type": "paper",
+  "title": "HEELO: Agent-Native Primitives for the Last Mile to Real-World Tasks",
+  "hook": "Agents can reach a tool or resource and still fail to use it well. HEELO packages each resource with its own resident LLM, so the competence to apply it travels with it.",
+  "key_points": [
+    "The 'last mile': real-world tasks fail at the step from reaching a resource to applying it correctly in context.",
+    "Agent-native primitive: a resource bundled with a resident LLM that applies it in context and talks to other primitives.",
+    "HEELO composes the primitives a task needs into a graph, verifies against environment evidence, and revises failing primitives.",
+    "New or improved primitives are admitted to the library only after validation, so the library grows over time.",
+    "Authors report Terminal-Bench 4.0 resolution rising from 37.3% (Codex alone) to 55.5% on the same backbone.",
+    "Plugged in via MCP, frontier coding agents finished far more of 46 real-world tasks (9 alone vs. 35–39 with HEELO)."
+  ],
+  "content_html": "\u003cp\u003eFrontier coding agents still stumble on real-world benchmarks. Jin et al. (Nov 2026) locate the failure in what they call the last mile: the agent can reach the right resource, but applying it correctly is left to the caller — so every harness rebuilds that know-how from scratch.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eTheir fix is the agent-native primitive: a resource packaged with a resident LLM that knows how to apply it in context and can talk to other primitives. HEELO, the accompanying harness-engineering framework, builds a per-task graph from a library of these primitives, checks the outcome against evidence from the environment, revises the primitives a failure points to, and admits new or improved ones only after validation.\u003c/p\u003e\n\u003cp\u003eThe authors instantiate eight primitive families and report gains on 20+ benchmarks — for example, Terminal-Bench 4.0 resolution rising from 37.3% under Codex to 55.5% on the same backbone, and ToolBench pass rate from 55.8% to 75.1%. On their own 46 real-world tasks, frontier coding agents connected through HEELO's MCP server completed roughly four times as many tasks as on their own. These are the authors' numbers; the transferable idea is that tool competence can live with the tool rather than in every caller's harness.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Haibo Jin",
+      "Peng Kuang",
+      "Xiaopeng Yuan",
+      "Lucheng Fu",
+      "Jerry Wang",
+      "Xucheng Yu",
+      "Yaoning Yu",
+      "Dehao Wu",
+      "Runguo Li",
+      "Colin Su",
+      "Jingxuan Sun",
+      "Xuyang Liu",
+      "Haojing Luo",
+      "Haohan Wang"
+    ],
+    "url": "https://arxiv.org/abs/2611.07461",
+    "published_at": "2026-11-05",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "benchmark",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-11-09",
+  "date": "2026-11-05",
+  "related": [
+    {
+      "id": "card_a75120",
+      "slug": "jit-agent-harness-generation",
+      "type": "paper",
+      "title": "JIT-Agent: Scaling Harness Intelligence via Just-in-Time Harness Evolution",
+      "hook": "If the harness matters as much as the model, why is it still hand-written? JIT-Agent trains a model whose whole job is to synthesize a fresh harness for whatever task shows up.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-26"
+    },
+    {
+      "id": "card_c24f1d",
+      "slug": "harness-handbook",
+      "type": "paper",
+      "title": "Harness Handbook: Making Evolving Agent Harnesses Readable, Navigable, and Editable",
+      "hook": "An agent is only as good as its harness — the code that builds prompts, manages state, calls tools. The real bottleneck isn't editing that code, it's finding where a behavior lives in a huge codebase.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-14"
+    },
+    {
+      "id": "card_4cd318",
+      "slug": "envharness",
+      "type": "paper",
+      "title": "EnvHarness: Awakening Static Worlds for Agent Learning",
+      "hook": "Agents outgrow the environments we hand-build for them. Instead of writing new worlds, wrap the old one in a programmable layer that reshapes it around the agent's current weaknesses.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-20"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_bfd452#0",
+      "format": "flip",
+      "prompt": "What is the 'last mile to the real world' failure HEELO targets?",
+      "back_html": "\u003cp\u003eAgents get a resource within reach (a tool, API, environment) but fail at actually applying it correctly in context — so each harness has to rebuild that competence itself.\u003c/p\u003e"
+    },
+    {
+      "id": "card_bfd452#1",
+      "format": "quiz",
+      "prompt": "What makes a primitive 'agent-native' in HEELO?",
+      "choices": [
+        {
+          "text": "It bundles a resource with a resident LLM that applies it in context and communicates with other primitives",
+          "correct": true
+        },
+        {
+          "text": "It is a plain tool schema exposed to the calling agent over MCP",
+          "correct": false
+        },
+        {
+          "text": "It is a fine-tuned copy of the calling model specialized for one benchmark",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eInstead of leaving application competence to the caller, each primitive carries its own LLM that knows how to use the resource.\u003c/p\u003e"
+    },
+    {
+      "id": "card_bfd452#2",
+      "format": "quiz",
+      "prompt": "How does HEELO keep its primitive library from accumulating bad changes?",
+      "choices": [
+        {
+          "text": "It verifies results against environment evidence and admits new or revised primitives only after validation",
+          "correct": true
+        },
+        {
+          "text": "It retrains the backbone model whenever a primitive fails",
+          "correct": false
+        },
+        {
+          "text": "It keeps every primitive variant and lets the caller choose at runtime",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eFailures implicate specific primitives, which get revised; changes enter the library only once validated.\u003c/p\u003e"
+    }
+  ]
+}

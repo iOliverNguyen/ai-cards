@@ -1,0 +1,116 @@
+{
+  "id": "card_467da1",
+  "slug": "coding-agents-have-converged",
+  "type": "paper",
+  "title": "Coding Agents Have Converged: The SWE-bench Leaderboard Can't Order Its Top Entries",
+  "hook": "The top two SWE-bench Verified entries each resolve 396 of 500 instances. An audit of 254 submissions finds the leaderboard's small gaps don't support reading it as a ranking at all.",
+  "key_points": [
+    "Audit of 254 SWE-bench submissions across four splits, done without running any models.",
+    "On Verified, the leading two entries each resolve 396 of 500; the top ten share 285 successes and 51 failures, leaving only 164 discriminating instances.",
+    "Frontier solution sets show median nesting of 0.935 against a score-implied baseline of 0.774 — successes are strongly shared, not independent.",
+    "Scores depend on the model-scaffold pair: within-model scaffold ranges reach 29.8 points, vs. an 8.8-point spread across the entire top thirty.",
+    "Exact paired McNemar tests separate none of the 29 adjacent Verified top-thirty pairs at alpha=0.05; the larger Test split separates 14 of 23.",
+    "Recommendation: report comparison-set-specific resolution and model-scaffold provenance instead of treating small aggregate gaps as rank."
+  ],
+  "content_html": "\u003cp\u003eLeaderboards invite a reading: entry 3 is better than entry 4. This audit checks whether SWE-bench's published verdicts actually support that reading, using 254 submissions across four splits and no model runs at all. They mostly don't.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe arithmetic is stark. On Verified, the top two entries each resolve 396 of 500 instances. The top ten share 285 successes and 51 failures outright, leaving 164 instances that can distinguish any of them — and frontier solution sets show median nesting of 0.935 against a score-implied baseline of 0.774, meaning the systems are largely succeeding and failing together rather than carving out different competencies. Worse for ranking, a leaderboard row is a model-scaffold pair: observed within-model scaffold ranges reach 29.8 percentage points, against an 8.8-point spread across the entire top thirty, and six of nine cell-mean interaction tests survive Holm correction (though the authors note the observational design doesn't identify causal scaffold effects). Exact paired McNemar tests separate none of the 29 adjacent Verified top-thirty pairs at alpha=0.05; the larger Test split manages 14 of 23. A leader-based rule yields three descriptive tiers, two after correction — and the authors are careful that non-rejection isn't equivalence. They release the partition and a five-step audit protocol, and argue for reporting comparison-set-specific resolution and model-scaffold provenance rather than treating small aggregate gaps as established rank. arXiv 2026.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Fengshuo Liu",
+      "Ying Liu",
+      "Ruize Sun",
+      "Lie Luo",
+      "Siyuan Guo"
+    ],
+    "url": "https://arxiv.org/abs/2609.17394",
+    "published_at": "2026-09-15",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evaluation",
+    "ai-for-code",
+    "papers-this-week"
+  ],
+  "tags": [
+    "benchmark",
+    "agent",
+    "paper",
+    "reasoning"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-09-17",
+  "date": "2026-09-15",
+  "related": [
+    {
+      "id": "card_3e4a5d",
+      "slug": "swe-bench",
+      "type": "paper",
+      "title": "SWE-bench: Can Language Models Resolve Real GitHub Issues?",
+      "hook": "Test a coding agent on real GitHub issues with real test suites - not toy problems - and the bar turns out to be much harder than HumanEval suggested.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2023-10-10"
+    },
+    {
+      "id": "card_7f92e0",
+      "slug": "budget-dependent-rankings",
+      "type": "paper",
+      "title": "Who Thinks Best Depends on How Long You Let Them",
+      "hook": "Change the token budget and the leaderboard changes with it. Model rankings reversed on every benchmark tested — which means a single-budget eval is measuring the budget as much as the model.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-12"
+    },
+    {
+      "id": "card_ddce7e",
+      "slug": "agent-benchmark-protocol-validity",
+      "type": "paper",
+      "title": "Do Agent Benchmarks Measure Capability?",
+      "hook": "An agent score only means something if the task still requires the skill it claims to test. Auditing 2,385 traces, two-thirds showed the agent taking a shortcut instead.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-24"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_467da1#0",
+      "format": "flip",
+      "prompt": "Why does the number of *discriminating* instances matter more than the headline score?",
+      "back_html": "\u003cp\u003eThe top ten SWE-bench Verified entries share 285 successes and 51 failures, so only 164 of 500 instances actually distinguish them. Rank differences have to be earned on that small set, not the full benchmark.\u003c/p\u003e"
+    },
+    {
+      "id": "card_467da1#1",
+      "format": "quiz",
+      "prompt": "What does a within-model scaffold range of 29.8 points, against an 8.8-point top-thirty spread, imply?",
+      "choices": [
+        {
+          "text": "The harness around a model can move the score more than the gap between the top thirty entries",
+          "correct": true
+        },
+        {
+          "text": "Larger models are more sensitive to prompt wording than smaller ones",
+          "correct": false
+        },
+        {
+          "text": "Scaffolds add variance but never change the ranking",
+          "correct": false
+        },
+        {
+          "text": "SWE-bench instances are too easy for frontier models",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eA leaderboard row is a model-scaffold pair, not a model. When swapping scaffolds moves one model by up to 29.8 points and the whole top thirty spans 8.8, the ordering says more about harness engineering than model capability.\u003c/p\u003e"
+    },
+    {
+      "id": "card_467da1#2",
+      "format": "flip",
+      "prompt": "The paper's statistical tests separate none of the 29 adjacent top-thirty pairs. Does that mean those systems are equivalent?",
+      "back_html": "\u003cp\u003eNo — the authors are explicit that non-rejection does not establish equivalence. It means the evidence doesn't support ordering them, which is a different claim from showing they're the same.\u003c/p\u003e"
+    }
+  ]
+}

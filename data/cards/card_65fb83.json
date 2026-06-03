@@ -1,0 +1,124 @@
+{
+  "id": "card_65fb83",
+  "slug": "conflicting-looks-multimodal-reasoning",
+  "type": "paper",
+  "title": "Wait, Which Look Should Multimodal Reasoning Models Believe?",
+  "hook": "Multimodal reasoning models glance at the image several times while thinking, and when two glances disagree, they simply trust the latest one, even when it's wrong.",
+  "key_points": [
+    "Multimodal reasoning models often look at the image again mid-trace, but later looks are no more accurate than earlier ones.",
+    "Different looks can yield contradictory visual clues for the same image and question.",
+    "When clues conflict, the final answer follows the most recent clue, even if an earlier one was correct.",
+    "Just telling the model its clues conflict, without saying which is right, substantially improves accuracy.",
+    "PINC detects conflicts from trace text alone and makes the model keep reasoning, without changing the model."
+  ],
+  "content_html": "\u003cp\u003eMultimodal reasoning models write a reasoning trace before answering, and they often \u0026quot;look again\u0026quot; at the image partway through. Li Ma, Yan Zhuang, Jiawen Deng, and Fuji Ren show that those later looks are no more accurate than earlier ones, and that two looks at the same image can produce contradictory clues.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eWhen that happens, the model doesn't weigh the evidence: its final answer follows whichever clue came last, even when the earlier one was right. Simply telling the model that its clues conflict, without saying which is correct, cuts the influence of a wrong late clue and raises accuracy substantially.\u003c/p\u003e\n\u003cp\u003eThat motivates PINC. After the model finishes reasoning, PINC holds back the answer and scans the trace for conflicting clues; if it finds one, it notifies the model, which keeps reasoning to a new answer. The detector works on trace text only, so it is trained entirely on synthetic traces, and PINC improves accuracy both on conflicting samples and on the rest, without modifying the underlying model. Ma et al., arXiv, November 2026.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Li Ma",
+      "Yan Zhuang",
+      "Jiawen Deng",
+      "Fuji Ren"
+    ],
+    "url": "https://arxiv.org/abs/2611.37695",
+    "published_at": "2026-11-27",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "vlms",
+    "papers-this-week"
+  ],
+  "tags": [
+    "multimodal",
+    "reasoning",
+    "vision",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-30",
+  "date": "2026-11-27",
+  "related": [
+    {
+      "id": "card_896f54",
+      "slug": "multimodal-cot-limits",
+      "type": "paper",
+      "title": "Look Light, Think Heavy: The Limits of Multimodal Chain-of-Thought",
+      "hook": "Chain-of-thought should make models think harder. For vision-language tasks this study finds it's no free lunch — it can hurt perception, and models keep talking while they stop looking.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-06-21"
+    },
+    {
+      "id": "card_43ddc8",
+      "slug": "lookaway-thinking-vlms-long-video",
+      "type": "paper",
+      "title": "LookAway: Take Notes, Then Stop Watching the Video",
+      "hook": "A reasoning VLM re-reads the whole video's KV cache at every token. LookAway has it write notes first, then hides the video, at a fraction of the decode cost.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-11-18"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_7d42a1",
+      "slug": "chain-of-thought",
+      "type": "paper",
+      "title": "Chain-of-Thought Prompting",
+      "hook": "Ask a big model to 'think step by step' and its math and logic scores jump. Reasoning was there all along — you just had to ask it to show its work.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2022-01-28"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_65fb83#0",
+      "format": "flip",
+      "prompt": "When a multimodal reasoning model's visual clues conflict, which one does its final answer follow?",
+      "back_html": "\u003cp\u003eThe most recent clue, even when an earlier clue was the correct one: a recency bias.\u003c/p\u003e"
+    },
+    {
+      "id": "card_65fb83#1",
+      "format": "quiz",
+      "prompt": "What simple intervention reduced the damage from a wrong later clue?",
+      "choices": [
+        {
+          "text": "Telling the model its clues conflict, without saying which is correct",
+          "correct": true
+        },
+        {
+          "text": "Giving the model a higher-resolution image",
+          "correct": false
+        },
+        {
+          "text": "Forcing the model to stop after its first look",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eMerely flagging the conflict let the model reconsider, which improved accuracy substantially.\u003c/p\u003e"
+    },
+    {
+      "id": "card_65fb83#2",
+      "format": "quiz",
+      "prompt": "Why can PINC's conflict detector be trained entirely on synthetic text?",
+      "choices": [
+        {
+          "text": "It detects conflicts from the reasoning trace's text alone",
+          "correct": true
+        },
+        {
+          "text": "It retrains the vision encoder on synthetic images",
+          "correct": false
+        },
+        {
+          "text": "It uses the image pixels as labels",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003ePINC inspects only the written trace, so it needs no images and doesn't modify the original model.\u003c/p\u003e"
+    }
+  ]
+}

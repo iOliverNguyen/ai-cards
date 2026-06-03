@@ -1,0 +1,134 @@
+{
+  "id": "card_7b3ea2",
+  "slug": "llm-judge-length-position-bias",
+  "type": "paper",
+  "title": "LLM Judges: Control Length First, Then Position Bias Takes Over",
+  "hook": "Ask an LLM which summary is better and the longer one wins 74% of the time. Hold length fixed and answer order starts deciding the verdict instead.",
+  "key_points": [
+    "In uncontrolled pairwise comparisons, the longer summary won 74% of decided pairs.",
+    "Enforcing a fixed length budget cut that to 57%, and position bias then became the main problem.",
+    "Swapping the order of the two candidates flipped the verdict on up to 53% of pairs.",
+    "The favored slot is the one next to the article, so it shows up as recency or primacy depending on prompt layout.",
+    "Adding an 'Equal' option plus reflection reduced order disagreement by 44–65% in all eight settings."
+  ],
+  "content_html": "\u003cp\u003eLLMs now both write summaries and grade them, but a judge's biases can drown out real quality differences. Zarei and colleagues (arXiv, November 2026) summarized 200 recent Guardian Science articles with four open-weight models and compared the summaries using four LLM judges. They found the biases come in layers: remove one and the next takes over.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003e\u003cstrong\u003eLength comes first.\u003c/strong\u003e Without controls, the longer summary won 74% of decided pairs. Holding summaries to a fixed length budget (with a Divide-Verify-Refine procedure) brought that down to 57%.\u003c/p\u003e\n\u003cp\u003e\u003cstrong\u003eThen position.\u003c/strong\u003e With length controlled and the judge forced to pick a winner, swapping the order of the two candidates flipped the verdict on up to 53% of pairs. The favored slot is the one closest to the source article, so it looks like recency bias in one prompt layout and primacy bias in another. Pairs that flip are only slightly more similar than pairs judged consistently. The authors read this as position being a fallback when quality is hard to separate.\u003c/p\u003e\n\u003cp\u003e\u003cstrong\u003eThe fix\u003c/strong\u003e is to give the judge an \u0026quot;Equal\u0026quot; option and ask it to reflect. That cut total order disagreement by 44–65% in all eight judge-placement settings. Their recommendation is to design both sides together: control candidate length, and run judges on order-swapped pairs with Equal plus reflection. These checks measure a judge's self-consistency, not agreement with humans.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Alireza Zarei",
+      "Jonathn Chang",
+      "Radoslav Koynov",
+      "Rosan Sharma",
+      "Andreas Henrich",
+      "Philipp Wieder"
+    ],
+    "url": "https://arxiv.org/abs/2611.37292",
+    "published_at": "2026-11-27",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evaluation",
+    "papers-this-week"
+  ],
+  "tags": [
+    "benchmark",
+    "nlp",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-30",
+  "date": "2026-11-27",
+  "related": [
+    {
+      "id": "card_9e3d97",
+      "slug": "prompt-lottery-llm-judge",
+      "type": "paper",
+      "title": "Prompt Lottery: Rephrasing an LLM Judge's Prompt Can Flip Model Rankings",
+      "hook": "Reword an LLM judge's prompt without changing its meaning, and the verdicts shift, sometimes enough to reverse which model wins.",
+      "importance": 3,
+      "difficulty": "intro",
+      "date": "2026-10-27"
+    },
+    {
+      "id": "card_69173c",
+      "slug": "llm-judges-too-generous-without-reference",
+      "type": "paper",
+      "title": "LLM Judges Can Be Too Generous When There's No Reference Answer",
+      "hook": "Grade without an answer key and an LLM judge tends to wave wrong answers through — hand it the reference, and up to 85% of those verdicts flip to incorrect.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-14"
+    },
+    {
+      "id": "card_a8d096",
+      "slug": "anchoring-bias-llm-judges",
+      "type": "paper",
+      "title": "Anchoring Bias in LLM-as-a-Judge Systems",
+      "hook": "Show an LLM judge a previous score as mere context metadata and its rating drifts toward that number. Judgments you assumed were independent are quietly anchored to each other.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-26"
+    },
+    {
+      "id": "card_9328c5",
+      "slug": "chatbot-arena",
+      "type": "paper",
+      "title": "Chatbot Arena: Ranking LLMs by Human Preference",
+      "hook": "How do you rank chatbots when there's no single right answer? Let people pick the better of two anonymous replies, then aggregate the votes into a leaderboard.",
+      "importance": 4,
+      "difficulty": "intro",
+      "date": "2024-03-07"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_7b3ea2#0",
+      "format": "flip",
+      "prompt": "Why does position bias show up once length is controlled?",
+      "back_html": "\u003cp\u003ePosition acts as a fallback. When quality differences are hard to tell apart, the judge leans on which slot an answer is in, so order-swapped comparisons flip.\u003c/p\u003e"
+    },
+    {
+      "id": "card_7b3ea2#1",
+      "format": "quiz",
+      "prompt": "Which protocol change reduced order disagreement the most?",
+      "choices": [
+        {
+          "text": "Offering an 'Equal' option and asking the judge to reflect",
+          "correct": true
+        },
+        {
+          "text": "Forcing the judge to always pick a winner",
+          "correct": false
+        },
+        {
+          "text": "Placing the longer summary first",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eEqual + reflection reduced total order disagreement by 44–65% across all eight judge-placement settings. Forced choice is what exposed the up-to-53% flip rate.\u003c/p\u003e"
+    },
+    {
+      "id": "card_7b3ea2#2",
+      "format": "quiz",
+      "prompt": "What do this paper's bias diagnostics measure?",
+      "choices": [
+        {
+          "text": "A judge's self-consistency under length and order changes",
+          "correct": true
+        },
+        {
+          "text": "Agreement with human preference labels",
+          "correct": false
+        },
+        {
+          "text": "The factual accuracy of each summary",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThey are label-free invariance checks. The authors say explicitly that they measure self-consistency, not agreement with humans.\u003c/p\u003e"
+    }
+  ]
+}

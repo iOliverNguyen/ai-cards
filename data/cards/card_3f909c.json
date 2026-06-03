@@ -1,0 +1,105 @@
+{
+  "id": "card_3f909c",
+  "slug": "linear-superposition-two-thoughts",
+  "type": "paper",
+  "title": "Your Transformer Can Hold Two Thoughts at Once: Linear Superposition in LLMs",
+  "hook": "Average the inputs of two unrelated texts and an LLM predicts, roughly, the average of their next-token distributions — a surprising linearity hiding inside a very non-linear machine.",
+  "key_points": [
+    "Superposition Linearity Hypothesis: linearly combined inputs from two text streams yield a mix of each stream's next-token distribution.",
+    "The authors argue this is intrinsic to the Transformer architecture, not something training creates.",
+    "Linearity actually tends to weaken as pretraining progresses.",
+    "Lightweight fine-tuning substantially restores it, shrinking the gap to the average of the individual distributions.",
+    "A guided decoding procedure disentangles the mix, producing two coherent continuations from one forward pass."
+  ],
+  "content_html": "\u003cp\u003eLLMs are stacks of non-linear components, so you would not expect them to respect addition. Tikhonov and colleagues (arXiv, September 2026) find that they partly do: blend the inputs of two separate text streams and the model's prediction comes out close to a superposition of the two streams' individual next-token distributions.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe authors call this the Superposition Linearity Hypothesis and argue it comes from the Transformer architecture itself rather than from training — in fact the effect tends to fade as pretraining goes on. Lightweight fine-tuning can bring much of it back, measurably reducing the divergence between the model's prediction and the average of the separate distributions.\u003c/p\u003e\n\u003cp\u003eThe payoff is a guided decoding method that pulls the blended output apart, so one forward pass can carry two coherent continuations at once. Whether that becomes a practical throughput trick is open; as an interpretability result, it is a clean demonstration that linear structure survives in places you would not look for it. Not to be confused with feature superposition in the \u0026quot;toy models\u0026quot; sense, which is about packing many features into few dimensions.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Pavel Tikhonov",
+      "Anton Korznikov",
+      "Matvey Mikhalchuk",
+      "Nikita Dragunov",
+      "Temurbek Rahmatullaev",
+      "Polina Druzhinina",
+      "Anton Razzhigaev",
+      "Ivan Oseledets",
+      "Elena Tutubalina"
+    ],
+    "url": "https://arxiv.org/abs/2609.29845",
+    "published_at": "2026-09-24",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "interpretability",
+    "transformers",
+    "papers-this-week"
+  ],
+  "tags": [
+    "interpretability",
+    "architecture",
+    "inference",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "deep",
+  "created_at": "2026-09-28",
+  "date": "2026-09-24",
+  "related": [
+    {
+      "id": "card_321aee",
+      "slug": "toy-models-superposition",
+      "type": "paper",
+      "title": "Toy Models of Superposition",
+      "hook": "Why is a single neuron so hard to interpret? It may be doing several jobs at once. Networks pack more features than they have neurons by overlapping them.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2022-09-14"
+    },
+    {
+      "id": "card_23931b",
+      "slug": "linear-representation-hypothesis-group-action",
+      "type": "paper",
+      "title": "The Linear Representation Hypothesis Needs a Group Action",
+      "hook": "\"Concepts are directions in activation space\" sounds like one claim. It's really a family — and which one you're testing depends on what you count as the same representation.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-22"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_3f909c#0",
+      "format": "flip",
+      "prompt": "What does the Superposition Linearity Hypothesis claim?",
+      "back_html": "\u003cp\u003eWhen inputs from two distinct text streams are linearly combined, the model's output is a superposition (mix) of the two individual next-token distributions.\u003c/p\u003e"
+    },
+    {
+      "id": "card_3f909c#1",
+      "format": "quiz",
+      "prompt": "How does this linearity change over the course of pretraining?",
+      "choices": [
+        {
+          "text": "It tends to diminish as pretraining progresses",
+          "correct": true
+        },
+        {
+          "text": "It only emerges late in pretraining",
+          "correct": false
+        },
+        {
+          "text": "It stays constant throughout training",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe authors see linearity as an architectural property that training erodes rather than builds — which is why light fine-tuning can restore it.\u003c/p\u003e"
+    },
+    {
+      "id": "card_3f909c#2",
+      "format": "flip",
+      "prompt": "What practical trick does the paper build on top of superposition?",
+      "back_html": "\u003cp\u003eA guided decoding procedure that disentangles the superposed output, generating two coherent continuations from a single forward pass.\u003c/p\u003e"
+    }
+  ]
+}

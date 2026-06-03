@@ -1,0 +1,98 @@
+{
+  "id": "card_236720",
+  "slug": "rank-ece-calibration",
+  "type": "paper",
+  "title": "Measuring Calibration Without the Binning Problem",
+  "hook": "Expected Calibration Error is the standard reliability metric — and provably impossible to estimate accurately without assumptions. rankECE compares neighbors instead of bins.",
+  "key_points": [
+    "A perfectly calibrated model's forecast f(X) equals the true probability that Y=1; calibration error measures the gap.",
+    "ECE is the most widely used measure but cannot be estimated with guaranteed accuracy in an assumption-free setting.",
+    "In practice everyone approximates ECE by bucketing predictions into bins, which makes the answer depend on bin choice.",
+    "rankECE instead compares points with neighboring values of the predicted probability f(X) — a ranking, not a partition.",
+    "The authors give theoretical guarantees and empirics showing rankECE is a better proxy for true ECE than binned approximations.",
+    "Practical upshot: if you report ECE, your number is partly an artifact of your binning."
+  ],
+  "content_html": "\u003cp\u003eAccuracy tells you how often a model is right. Calibration tells you whether to trust the number it\nattaches to that answer — and for anything downstream of a probability (triage, ranking,\nexpected-value decisions), calibration is the property that matters. The standard yardstick is\nExpected Calibration Error.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe awkward fact, which Chatterjee and Barber take as their starting point, is that ECE is known to\nbe impossible to estimate with guaranteed accuracy in an assumption-free setting. What the field\nactually computes is a binned approximation: chop predicted probabilities into buckets, compare\neach bucket's average prediction to its observed frequency. That works, but the answer depends on\nhow you drew the buckets, which is a knob nobody reports and everyone tunes by default.\u003c/p\u003e\n\u003cp\u003eTheir alternative, \u003cstrong\u003erankECE\u003c/strong\u003e, drops the partition. It compares each point against others with\nneighboring values of the predicted probability — using the local ordering of predictions rather\nthan an arbitrary grid over them. They give theoretical guarantees plus empirical results arguing\nthat rankECE is a better proxy for the true ECE than the binned approximations in common use. If\nyou report calibration numbers, it's worth knowing how much of yours is the metric and how much is\nthe model. Paper on \u003ca href=\"https://arxiv.org/abs/2609.13100\"\u003earXiv\u003c/a\u003e.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Anirban Chatterjee",
+      "Rina Foygel Barber"
+    ],
+    "url": "https://arxiv.org/abs/2609.13100",
+    "published_at": "2026-09-11",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evaluation",
+    "generalization",
+    "papers-this-week"
+  ],
+  "tags": [
+    "benchmark",
+    "classic-ml",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-09-14",
+  "date": "2026-09-11",
+  "related": [
+    {
+      "id": "card_0d6ade",
+      "slug": "proper-scoring-rules-llm-forecasting",
+      "type": "paper",
+      "title": "Proper Scoring Rules Are Not Interchangeable as Training Objectives",
+      "hook": "Five scoring rules that all reward honest probabilities in theory produced five differently-behaved forecasters in practice — same accuracy, different shape of error.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-28"
+    },
+    {
+      "id": "card_9b754f",
+      "slug": "precision-recall-f1",
+      "type": "concept",
+      "title": "Precision, Recall \u0026 F1",
+      "hook": "On rare events, a model can be 99% accurate and still useless. Precision and recall reveal what accuracy hides.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-06-02"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_236720#0",
+      "format": "flip",
+      "prompt": "What does it mean for a probabilistic model to be perfectly calibrated?",
+      "back_html": "\u003cp\u003eThe true probability of the outcome exactly matches the forecasted probability: when the model says 0.7, the event happens 70% of the time.\u003c/p\u003e"
+    },
+    {
+      "id": "card_236720#1",
+      "format": "quiz",
+      "prompt": "What is the core problem with Expected Calibration Error as used in practice?",
+      "choices": [
+        {
+          "text": "It can't be estimated with guaranteed accuracy assumption-free, so people use binned approximations",
+          "correct": true
+        },
+        {
+          "text": "It only applies to models with more than two output classes",
+          "correct": false
+        },
+        {
+          "text": "It requires access to the model's internal weights",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eECE is known to be impossible to estimate with guaranteed accuracy in an assumption-free setting; the binned approximations everyone ships are a workaround, not a solution.\u003c/p\u003e"
+    },
+    {
+      "id": "card_236720#2",
+      "format": "flip",
+      "prompt": "What does rankECE compare instead of bins?",
+      "back_html": "\u003cp\u003ePoints with neighboring values of the predicted probability f(X) — using the ranking of predictions rather than partitioning them into buckets.\u003c/p\u003e"
+    }
+  ]
+}

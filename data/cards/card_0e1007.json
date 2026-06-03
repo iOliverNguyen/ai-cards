@@ -1,0 +1,154 @@
+{
+  "id": "card_0e1007",
+  "slug": "effective-attention-set-size",
+  "type": "paper",
+  "title": "How Many Context Tokens Does Attention Actually Use?",
+  "hook": "Keep only each head's top-attended tokens and loss barely moves. But add background text and the set you need keeps growing, even when there's nothing new to retrieve.",
+  "key_points": [
+    "Without retraining, each head, layer, and query keeps only its highest-weight tokens, with the original weights left as they are.",
+    "Effective attention set size is the smallest such set that keeps the rise in NLL within a chosen loss tolerance.",
+    "Small sets can stay close to full attention, and picking tokens by attention weight beats picking them at random by a wide margin.",
+    "Longer context raises the set size needed for the same targets, even as its share of the context falls.",
+    "Extra background pushes a fixed supporting fact down the attention ranking and drains its attention mass.",
+    "Renormalizing the kept weights shrinks the required set a lot, so how tokens are combined matters as much as which are picked."
+  ],
+  "content_html": "\u003cp\u003eLanguage models get very long context windows, but how much of that context does a prediction really depend on? Timur Mudarisov, Mikhail Burtsev, and Radu State answer this through attention. At every head, layer, and query they keep only the highest-weighted tokens and watch how much the loss rises. Fairly small sets keep loss near the full-attention baseline, although the size needed varies from model to model.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eCompetition, not information\u003c/h2\u003e\n\u003cp\u003eThe interesting part is what makes the required set grow. When the context is lengthened while the prediction targets stay the same, the model needs more tokens, even though the fraction of the context it uses goes down over the tested range. In a controlled setup with one fixed supporting fact, adding background text pushes that fact's tokens down the attention ranking and takes away some of their attention mass. The authors build conditional theoretical models to show how this competition for softmax mass can drive set sizes up \u003cem\u003ewithout\u003c/em\u003e any more distinct information to retrieve. It's another sign that long context isn't free.\u003c/p\u003e\n\u003ch2\u003eSelection vs. aggregation\u003c/h2\u003e\n\u003cp\u003eChoosing tokens by attention weight clearly beats choosing them at random. The selected sets also show geometric structure, but the authors caution that geometric separation alone doesn't prove the loss is preserved. Renormalizing the kept weights, so they sum to one again, substantially lowers the required set size. Effective context use therefore depends on how the selected tokens are combined as well as on which ones are kept. This matters for sparse-attention and KV-eviction methods that throw away tokens and then reuse the remaining weights unchanged.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Timur Mudarisov",
+      "Mikhail Burtsev",
+      "Radu State"
+    ],
+    "url": "https://arxiv.org/abs/2609.37879",
+    "published_at": "2026-09-29",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "attention-mechanisms",
+    "context-memory",
+    "papers-this-week"
+  ],
+  "tags": [
+    "attention",
+    "interpretability",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-01",
+  "date": "2026-09-29",
+  "related": [
+    {
+      "id": "card_7ed03d",
+      "slug": "what-is-attention",
+      "type": "concept",
+      "title": "What Is Attention?",
+      "hook": "Attention lets a model decide what to focus on: it scores how relevant each piece of input is to the current question, then blends them by those scores.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2018-06-24"
+    },
+    {
+      "id": "card_c356e9",
+      "slug": "attention-sinks-self-concentration",
+      "type": "paper",
+      "title": "It's Not RoPE That Creates Attention Sinks",
+      "hook": "The first token of a sequence hoards attention and grows enormous activations, whatever token it happens to be. The culprit isn't positional encoding — it's the causal mask itself.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-09-08"
+    },
+    {
+      "id": "card_1f7be3",
+      "slug": "random-attention-kv-eviction",
+      "type": "paper",
+      "title": "Random Attention: The KV Eviction Score Was Doing Nothing",
+      "hook": "Every KV cache evictor scores tokens to decide what to drop. Protect the prompt and evict the rest at random, and you match the best scorer — while serving 32–43% faster.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-03"
+    },
+    {
+      "id": "card_8d25b8",
+      "slug": "information-abundance-paradox",
+      "type": "paper",
+      "title": "The Information Abundance Paradox: Long Context Can Undermine What a Model Knows",
+      "hook": "If the answer is always in the context window, the model stops bothering to learn it. Past an intermediate context length, more training context makes a model weaker without its crutch.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-12"
+    },
+    {
+      "id": "card_4088cd",
+      "slug": "sparsepr-training-free-sparse-attention",
+      "type": "paper",
+      "title": "SparsePR: Training-Free Sparse Attention for Video Generation",
+      "hook": "Skipping attention blocks in a video model is cheap; knowing what you threw away is the hard part. SparsePR partitions queries by response and then reconstructs the missing residual.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-08-19"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_7ed03d",
+      "slug": "what-is-attention",
+      "type": "concept",
+      "title": "What Is Attention?",
+      "hook": "Attention lets a model decide what to focus on: it scores how relevant each piece of input is to the current question, then blends them by those scores.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2018-06-24"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_0e1007#0",
+      "format": "flip",
+      "prompt": "How does the paper measure a model's 'effective attention set size'?",
+      "back_html": "\u003cp\u003eIt keeps only each head's top-weighted tokens, with their original weights, and finds the smallest set that keeps the increase in NLL within a chosen loss tolerance. No retraining is involved.\u003c/p\u003e"
+    },
+    {
+      "id": "card_0e1007#1",
+      "format": "quiz",
+      "prompt": "What happens to a fixed supporting fact when more background text is added to the context?",
+      "choices": [
+        {
+          "text": "Its tokens drop in the attention ranking and get less attention mass",
+          "correct": true
+        },
+        {
+          "text": "Its attention mass stays the same because the fact is still relevant",
+          "correct": false
+        },
+        {
+          "text": "Its tokens rise in the ranking because they stand out from the noise",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eBackground tokens compete for the same softmax mass. The fact gets pushed down the ranking, so you have to keep a larger set to hold on to it.\u003c/p\u003e"
+    },
+    {
+      "id": "card_0e1007#2",
+      "format": "quiz",
+      "prompt": "Why does renormalizing the retained attention weights shrink the required set size?",
+      "choices": [
+        {
+          "text": "The required set depends on how the kept representations are combined, not just on which are kept",
+          "correct": true
+        },
+        {
+          "text": "Renormalization switches the selection rule from attention-based to random",
+          "correct": false
+        },
+        {
+          "text": "Renormalization adds information that wasn't in the context",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eChanging only how the same selected tokens are weighted cuts the needed set substantially. So aggregation is part of what determines effective set size.\u003c/p\u003e"
+    }
+  ]
+}

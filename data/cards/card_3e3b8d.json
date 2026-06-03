@@ -1,0 +1,139 @@
+{
+  "id": "card_3e3b8d",
+  "slug": "domain-normalized-multi-teacher-opd",
+  "type": "paper",
+  "title": "Domain-Normalized Multi-Teacher On-Policy Distillation",
+  "hook": "Merging math, code, and instruction-following specialists into one student fails quietly: the loudest teacher wins. Normalizing each teacher's feedback fixes it.",
+  "key_points": [
+    "Multi-teacher on-policy distillation (MOPD) routes each prompt to its domain specialist, which grades the student token by token.",
+    "In Qwen3.5 at three sizes, the MOPD student didn't beat one taught by the best single specialist.",
+    "Cause: instruction-following feedback is several times more spread out than math feedback, so it dominates updates.",
+    "DN-MOPD keeps the routing but rescales each domain's feedback by its measured spread.",
+    "It beats MOPD on average across six benchmarks at every size and recovers most of the lost math gain.",
+    "Controls show the gain comes mostly from turning instruction-following down, not math up."
+  ],
+  "content_html": "\u003cp\u003eA common recipe for building an all-round model: RL-train separate specialists for math, code, and instruction following, then merge them by letting each teach a single student on its own samples — multi-teacher on-policy distillation (MOPD). Xin Li and colleagues found that in Qwen3.5 models at three sizes, the merged student didn't beat one taught by the best single specialist, and captured little of the math specialist's edge.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe diagnosis is about scale, not routing. Instruction-following feedback was several times more spread out than math feedback, so it swamped the student's updates. Their fix, Domain-Normalized MOPD, keeps the routing and rescales each domain's feedback by its measured spread. Across six public benchmarks it improved the average over MOPD at every size, over three seeds and two answer-length limits, and recovered most of the lost math gain. Fixed-weight controls near the measured ratios worked about as well — the lesson being that combining teachers means deciding not only who teaches, but how loud each one gets.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Xin Li",
+      "Hao Jiang",
+      "Xin Gao",
+      "Annan Wang",
+      "Yuchen Xie",
+      "Jinghao Guo",
+      "Xingwei Qu",
+      "Yichi Zhang",
+      "Chau Yuen"
+    ],
+    "url": "https://arxiv.org/abs/2609.35347",
+    "published_at": "2026-09-28",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "distillation",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "reasoning",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "deep",
+  "created_at": "2026-10-01",
+  "date": "2026-09-28",
+  "related": [
+    {
+      "id": "card_78c27d",
+      "slug": "mopd-router-token-level-teacher-routing",
+      "type": "paper",
+      "title": "MOPD-Router: Pick the Teacher Per Token, Not Per Prompt",
+      "hook": "Multi-teacher distillation usually sends each prompt to one domain expert. MOPD-Router lets every teacher weigh in on every token — no domain labels needed.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-25"
+    },
+    {
+      "id": "card_63a204",
+      "slug": "direct-on-policy-distillation",
+      "type": "paper",
+      "title": "Weak-to-Strong Generalization via Direct On-Policy Distillation",
+      "hook": "RL post-training gets pricier as models scale, since it needs the strong model's own rollouts. Direct-OPD reuses a cheap RL run on a small model instead, transferring the direction RL moved it.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-07-06"
+    },
+    {
+      "id": "card_c31cb7",
+      "slug": "knowledge-distillation",
+      "type": "paper",
+      "title": "Distilling the Knowledge in a Neural Network",
+      "hook": "A big model's softened probabilities say more than hard labels - they reveal how classes relate, so training a small model to mimic them transfers knowledge a one-hot target never could.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2015-03-09"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_c31cb7",
+      "slug": "knowledge-distillation",
+      "type": "paper",
+      "title": "Distilling the Knowledge in a Neural Network",
+      "hook": "A big model's softened probabilities say more than hard labels - they reveal how classes relate, so training a small model to mimic them transfers knowledge a one-hot target never could.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2015-03-09"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_3e3b8d#0",
+      "format": "flip",
+      "prompt": "Why did plain multi-teacher on-policy distillation underdeliver on math?",
+      "back_html": "\u003cp\u003eInstruction-following feedback was several times more spread out than math feedback, so it dominated the shared student's updates.\u003c/p\u003e"
+    },
+    {
+      "id": "card_3e3b8d#1",
+      "format": "quiz",
+      "prompt": "What does DN-MOPD change relative to MOPD?",
+      "choices": [
+        {
+          "text": "It rescales each domain's feedback by its measured spread, keeping the routing",
+          "correct": true
+        },
+        {
+          "text": "It replaces domain routing with a learned token-level router",
+          "correct": false
+        },
+        {
+          "text": "It trains the student offline on teacher outputs instead of its own samples",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eRouting decides \u003cem\u003ewhich\u003c/em\u003e specialist teaches; DN-MOPD adds a per-domain normalization that decides \u003cem\u003ehow strongly\u003c/em\u003e its feedback counts.\u003c/p\u003e"
+    },
+    {
+      "id": "card_3e3b8d#2",
+      "format": "quiz",
+      "prompt": "According to the controls, where does most of DN-MOPD's gain come from?",
+      "choices": [
+        {
+          "text": "Turning down instruction-following feedback",
+          "correct": true
+        },
+        {
+          "text": "Turning up math feedback alone",
+          "correct": false
+        },
+        {
+          "text": "Adding more teachers",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eFixed-weight controls show the benefit is mainly from damping the over-loud instruction-following signal.\u003c/p\u003e"
+    }
+  ]
+}

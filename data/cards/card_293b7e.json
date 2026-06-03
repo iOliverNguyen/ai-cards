@@ -1,0 +1,125 @@
+{
+  "id": "card_293b7e",
+  "slug": "hico-bench-verified-social-agents",
+  "type": "paper",
+  "title": "HICO-Bench: Social Agents Must Agree on a Plan That Actually Works",
+  "hook": "A conversation can sound like a success and still end in a broken plan: 36% of chats that LLM judges rated highly for goal completion failed when the agreed plan was actually checked.",
+  "key_points": [
+    "HICO-Bench: 180 everyday coordination scenarios (scheduling, resource allocation, authorization) with two agents holding private info.",
+    "After talking, each agent records the agreed plan on its own; a program checks that both records match and satisfy both sides' private constraints.",
+    "Paired worlds: each scenario has two versions that differ in one private condition, so the correct plan differs between them.",
+    "Across 13 LLMs, 36% of conversations rated highly for goal completion fail the verified check.",
+    "PaCPO assigns credit turn by turn: after each turn it asks for a tentative plan and checks it in both versions.",
+    "PaCPO raises Qwen3-8B's verified success rate from 20.4% to 28.3%."
+  ],
+  "content_html": "\u003cp\u003eMost social-agent benchmarks ask an LLM judge whether a conversation went well. Kang et al. check what the conversation actually produced. In HICO-Bench, two agents with private information work through an everyday coordination task, and each then writes down the plan it thinks they agreed on. A program checks whether the two records match and satisfy both sides' hidden constraints. Across 13 LLMs, 36% of conversations that judges rated highly for goal completion failed that check.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eEach of the 180 scenarios comes in two versions that share the same public context but differ in one private condition, so a plan that works in one version is wrong in the other. A Verified Success needs both a program-checked Feasibility pass and an LLM-judged Integrity pass, meaning the conversation actually supports the recorded plan. The paired setup also drives the authors' training method, Paired-Credit Policy Optimization (PaCPO). After each turn, PaCPO asks the agent for a tentative plan, checks it in both versions, and rewards turns after which the plans fit their own version. This turns a reward that arrives only at the end of the conversation into turn-level credit. PaCPO lifts Qwen3-8B's verified success from 20.4% to 28.3%. The broader lesson echoes other judge-reliability work: when an outcome can be checked, check the outcome, not just the transcript. Caixin Kang et al., arXiv 2026 (arxiv.org/abs/2610.20195).\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Caixin Kang",
+      "Ke Wang",
+      "Yuchuan Wu",
+      "Xiaoqiang Wang",
+      "Ling Li",
+      "Bingxue Qiu",
+      "Yongbin Li",
+      "Yoichi Sato"
+    ],
+    "url": "https://arxiv.org/abs/2610.20195",
+    "published_at": "2026-10-14",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "agents",
+    "evals-safety",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "benchmark",
+    "training",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-15",
+  "date": "2026-10-14",
+  "related": [
+    {
+      "id": "card_69173c",
+      "slug": "llm-judges-too-generous-without-reference",
+      "type": "paper",
+      "title": "LLM Judges Can Be Too Generous When There's No Reference Answer",
+      "hook": "Grade without an answer key and an LLM judge tends to wave wrong answers through — hand it the reference, and up to 85% of those verdicts flip to incorrect.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-14"
+    },
+    {
+      "id": "card_f41ce2",
+      "slug": "agentworld-long-horizon-collaboration",
+      "type": "paper",
+      "title": "AgentWorld: Benchmarking Long-Horizon Collaboration of Multi-agent LLMs",
+      "hook": "Teams of 3–20 LLM agents with different roles must coordinate for 50+ rounds in an MMORPG sandbox. The best model finishes just 52% of tasks, and a new metric measures wasted effort.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-09-25"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_293b7e#0",
+      "format": "flip",
+      "prompt": "Why isn't an LLM judge rating the conversation enough to evaluate a social agent?",
+      "back_html": "\u003cp\u003eA fluent conversation can still end in a plan that doesn't fit the participants. On HICO-Bench, 36% of highly rated conversations failed once their plans were checked.\u003c/p\u003e"
+    },
+    {
+      "id": "card_293b7e#1",
+      "format": "quiz",
+      "prompt": "What counts as a Verified Success on HICO-Bench?",
+      "choices": [
+        {
+          "text": "The plans both agents recorded match and meet both sides' private conditions, and the conversation supports them",
+          "correct": true
+        },
+        {
+          "text": "An LLM judge gives the conversation a high goal-completion score",
+          "correct": false
+        },
+        {
+          "text": "Both agents say they're satisfied at the end of the chat",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eA program checks Feasibility (the records match and meet both sides' constraints), and an LLM judge checks Integrity (the conversation supports the plan). A Verified Success needs both.\u003c/p\u003e"
+    },
+    {
+      "id": "card_293b7e#2",
+      "format": "flip",
+      "prompt": "How does PaCPO turn a reward that only arrives at the end into credit for individual turns?",
+      "back_html": "\u003cp\u003eAfter each turn it asks the agent for a tentative plan and checks it in both versions of the scenario. Turns after which those plans fit their own version get rewarded.\u003c/p\u003e"
+    },
+    {
+      "id": "card_293b7e#3",
+      "format": "quiz",
+      "prompt": "Why does each HICO-Bench scenario come in two versions that differ in one private condition?",
+      "choices": [
+        {
+          "text": "The correct plan differs between them, so an agent has to actually draw out the private information",
+          "correct": true
+        },
+        {
+          "text": "To double the dataset size cheaply",
+          "correct": false
+        },
+        {
+          "text": "To test whether the LLM judge gives the same score twice",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eBoth versions share the same public context, so a generic plan can't pass both. Only exchanging the private detail leads to the right plan, and PaCPO uses this pairing to assign credit.\u003c/p\u003e"
+    }
+  ]
+}

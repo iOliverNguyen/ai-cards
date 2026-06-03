@@ -1,0 +1,92 @@
+{
+  "id": "card_e75023",
+  "slug": "poem-predicting-rl-outcomes",
+  "type": "paper",
+  "title": "PoEM: Predicting RL Outcomes from Existing Policies",
+  "hook": "New reward function, no new RL run: combine the log-policies of models already tuned on other rewards and approximate the policy RL would have produced.",
+  "key_points": [
+    "RL post-training is costly and usually re-run from scratch whenever the reward changes or rewards are combined.",
+    "If a new reward is a linear combination of existing rewards, the new log-policy is the same combination of existing log-policies.",
+    "Even when rewards aren't linearly related, log-policies across rewards often span an approximately low-rank subspace.",
+    "Combination weights can be estimated from reward or basis-policy outputs on samples alone.",
+    "Validated on synthetic and real rewards across text and image models."
+  ],
+  "content_html": "\u003cp\u003eEvery time a lab changes its reward model or wants to blend objectives, RL post-training starts over. Hamidieh, Daras and Torralba (arXiv, September 2026) ask whether you can predict the result instead.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe starting point is exact: if the new reward is a linear combination of rewards you already trained on, the target policy in log-space is the same combination of the existing log-policies. The surprise is empirical — even for rewards that are not linearly connected, RL-trained log-policies tend to occupy an approximately low-rank subspace. PoEM estimates the mixing weights using only reward or basis-policy outputs on samples, then approximates the target policy with no additional RL. The authors validate it on synthetic and real rewards in both text and image domains.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Kimia Hamidieh",
+      "Giannis Daras",
+      "Antonio Torralba"
+    ],
+    "url": "https://arxiv.org/abs/2609.30226",
+    "published_at": "2026-09-24",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "rlhf",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "alignment",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-09-28",
+  "date": "2026-09-24",
+  "related": [
+    {
+      "id": "card_dc0a43",
+      "slug": "rlvr-domain-fusion-merge-mix-mopd",
+      "type": "paper",
+      "title": "Three Ways to Fuse Domain Experts, Compared",
+      "hook": "Merge task vectors, pool the RL data, or distil from multiple teachers? Average scores differ by 1.4 points — but on a single benchmark the gap hits 8.6.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-08-27"
+    },
+    {
+      "id": "card_3e0124",
+      "slug": "group-relative-policy-optimization",
+      "type": "paper",
+      "title": "GRPO: Group Relative Policy Optimization",
+      "hook": "GRPO dropped the value network from PPO and scored each answer against a group of sampled siblings — the cheap RL recipe that made DeepSeek-R1's reasoning trainable.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2024-02-05"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_e75023#0",
+      "format": "flip",
+      "prompt": "When is PoEM's prediction exact in principle?",
+      "back_html": "\u003cp\u003eWhen the new reward is a linear combination of existing rewards: then the new policy in log-space is the same linear combination of the existing log-policies.\u003c/p\u003e"
+    },
+    {
+      "id": "card_e75023#1",
+      "format": "quiz",
+      "prompt": "What observation lets PoEM work beyond linearly related rewards?",
+      "choices": [
+        {
+          "text": "Log-policies from RL on different rewards often span an approximately low-rank subspace",
+          "correct": true
+        },
+        {
+          "text": "All reward functions are secretly linear in the model's hidden states",
+          "correct": false
+        },
+        {
+          "text": "RL policies converge to the same solution regardless of reward",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eIf the policies live in a low-rank space, a new reward's policy can be approximated as a weighted mix of existing ones.\u003c/p\u003e"
+    }
+  ]
+}

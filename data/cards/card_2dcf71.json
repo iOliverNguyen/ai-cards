@@ -1,0 +1,136 @@
+{
+  "id": "card_2dcf71",
+  "slug": "vla-online-rl-single-layer",
+  "type": "paper",
+  "title": "Reinforcement Learning for VLAs Requires Updating Only a Single Layer",
+  "hook": "How much of a robot foundation model must stay trainable during online RL? For several VLAs, the answer is one layer of the action expert.",
+  "key_points": [
+    "A layer-wise study asks how much of a pretrained VLA needs to be trainable during online RL, not just supervised fine-tuning.",
+    "On five LIBERO tasks, updating one deeper action-expert layer of pi-0.5 matches full transformer-block fine-tuning.",
+    "Even single components within one layer can support online adaptation.",
+    "Updating one layer shifts attention in the frozen layers downstream, so the computation changes beyond the edited layer.",
+    "Similar trends hold for MolmoAct2 and GR00T-N1.6, and single-layer RL hit 30/30 on three real precision tasks."
+  ],
+  "content_html": "\u003cp\u003eOnline RL can push vision-language-action (VLA) models past what their demonstrations taught them, but fine-tuning a whole robot foundation model is costly. Yueru Jia, Perry Dong, Dorsa Sadigh, Chelsea Finn, and Shanghang Zhang ask how much of a pretrained VLA actually needs to change. They run a layer-by-layer study in which the VLA is trained alongside an edit policy and a critic.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eOn five LIBERO tasks, updating a single deeper layer of pi-0.5's action expert performs about as well as fine-tuning all of the transformer blocks, and several other layers come close. Even individual components inside one layer can carry the adaptation. That doesn't mean the rest of the network stays the same: localized updates redistribute attention in the frozen layers downstream.\u003c/p\u003e\n\u003cp\u003eThe pattern also shows up on MolmoAct2 and GR00T-N1.6. On three real-world precision manipulation tasks, single-layer adaptation succeeded on 30 of 30 trials per task, matching full fine-tuning under the same RL setup. It echoes earlier LLM findings that RL post-training can be strikingly localized. Jia et al., arXiv, November 2026.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Yueru Jia",
+      "Perry Dong",
+      "Dorsa Sadigh",
+      "Chelsea Finn",
+      "Shanghang Zhang"
+    ],
+    "url": "https://arxiv.org/abs/2611.37735",
+    "published_at": "2026-11-27",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "robotics",
+    "finetuning",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "efficiency",
+    "agent",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-30",
+  "date": "2026-11-27",
+  "related": [
+    {
+      "id": "card_b7dfd5",
+      "slug": "single-transformer-layer-rl",
+      "type": "paper",
+      "title": "Is One Layer Enough? Training A Single Transformer Layer Can Match Full-Parameter RL Training",
+      "hook": "Full-parameter RL post-training updates every layer — but this study finds that training just ONE middle layer alone often recovers all the gains, and sometimes more.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-02"
+    },
+    {
+      "id": "card_c29d4b",
+      "slug": "vla-rl-low-rank-timestep-modules",
+      "type": "paper",
+      "title": "The Low-Rank Structure of VLA Reinforcement Learning",
+      "hook": "When RL fine-tunes a robot policy, where does the learning actually go? Mostly into a tiny, overlooked timestep module, as a low-rank update you can steer without any more training.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-28"
+    },
+    {
+      "id": "card_a22cab",
+      "slug": "rl-generalist-robot-policy-improvement",
+      "type": "paper",
+      "title": "Reinforcement Learning Enables Scaling Generalist Robot Policy Improvement",
+      "hook": "RL fine-tuning of robot foundation models has mostly targeted one task at a time. A generalist policy can instead improve online across many tasks at once — even ones it never practiced.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-11-04"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_dd8539",
+      "slug": "rt-2",
+      "type": "paper",
+      "title": "RT-2: Vision-Language-Action Models",
+      "hook": "Treat a robot's actions as just more text tokens, and a vision-language model can learn to act — carrying its web knowledge into the physical world.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2023-07-28"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_2dcf71#0",
+      "format": "flip",
+      "prompt": "Why is online RL a different question from selective fine-tuning under behavior cloning?",
+      "back_html": "\u003cp\u003eIn online RL the action distribution used for training keeps shifting through environment interaction, unlike a fixed demonstration set.\u003c/p\u003e"
+    },
+    {
+      "id": "card_2dcf71#1",
+      "format": "quiz",
+      "prompt": "Which single layer of pi-0.5 matched full transformer-block fine-tuning during online RL on LIBERO?",
+      "choices": [
+        {
+          "text": "An action-expert layer at higher relative depth",
+          "correct": true
+        },
+        {
+          "text": "The first layer of the vision encoder",
+          "correct": false
+        },
+        {
+          "text": "The token embedding layer",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eA deeper action-expert layer was enough; several other layers were also competitive.\u003c/p\u003e"
+    },
+    {
+      "id": "card_2dcf71#2",
+      "format": "quiz",
+      "prompt": "What happens in the frozen layers when only one layer is updated?",
+      "choices": [
+        {
+          "text": "Attention is redistributed downstream, changing the network's computation",
+          "correct": true
+        },
+        {
+          "text": "Nothing: their activations stay identical",
+          "correct": false
+        },
+        {
+          "text": "They collapse and must be re-initialized",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe authors find localized updates induce attention redistribution in downstream frozen layers, so the effect spreads beyond the edited layer.\u003c/p\u003e"
+    }
+  ]
+}

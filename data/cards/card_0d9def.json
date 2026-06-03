@@ -1,0 +1,124 @@
+{
+  "id": "card_0d9def",
+  "slug": "replayssm",
+  "type": "paper",
+  "title": "ReplaySSM: Cache SSM Inputs, Not State",
+  "hook": "SSM decoding wastes bandwidth rewriting its recurrent state every token. Keep a checkpoint plus recent inputs instead, and hybrid models decode up to 1.47x faster.",
+  "key_points": [
+    "Eager state management reads and writes the SSM state each step: heavy memory I/O with little compute.",
+    "ReplaySSM stores a periodic checkpoint plus a buffer of recent inputs, roughly halving dominant state memory traffic.",
+    "Speculative-decoding rollback becomes a buffer-pointer move instead of restoring saved states.",
+    "A low-precision checkpoint serves outputs while a high-precision one drives updates, so rounding error never compounds.",
+    "In vLLM: 1.20–1.47x faster decoding across four hybrid models; ~1.8x vLLM's speculative decoding on 120B-class models."
+  ],
+  "content_html": "\u003cp\u003eState-space layers like Mamba-2 and Gated DeltaNet promise constant-size memory, but in hybrid models the way that state is managed during decoding becomes the bottleneck. ReplaySSM, from a team including Tri Dao, rethinks it: rather than rewriting the recurrent state each token, unroll the recurrence and keep a checkpoint plus a short buffer of recent SSM inputs.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eSeparating output computation from checkpoint updates means the state is only written periodically, roughly halving the dominant state memory traffic. The same trick pays off twice more. Speculative decoding gets cheap rollback — rejected drafts are discarded by moving a buffer pointer — and verification can compute outputs without materializing intermediate states. And precision can be split: a low-precision checkpoint handles most output steps while a higher-precision one drives the recurrence, so quantization error doesn't accumulate.\u003c/p\u003e\n\u003cp\u003eImplemented in vLLM, the authors report 1.20–1.47x faster standard decoding at batch size 256 across four hybrid models, and about 1.8x the throughput of vLLM's speculative decoding on two 120B-class models, with lower output KL than a shared low-precision checkpoint. arXiv, October 2026.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Ze-Wei Liou",
+      "Harris Nover",
+      "Amey Naik",
+      "Andrii Skliar",
+      "Igor Shovkun",
+      "Ido Shahaf",
+      "Tri Dao"
+    ],
+    "url": "https://arxiv.org/abs/2610.13778",
+    "published_at": "2026-10-09",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "ssm-mamba",
+    "inference",
+    "papers-this-week"
+  ],
+  "tags": [
+    "efficiency",
+    "inference",
+    "architecture",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "deep",
+  "created_at": "2026-10-12",
+  "date": "2026-10-09",
+  "related": [
+    {
+      "id": "card_5dd64e",
+      "slug": "mamba",
+      "type": "paper",
+      "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+      "hook": "Make the state-space transitions depend on the input itself, add a hardware-aware scan, and you get a linear-time sequence model that matches Transformers on language - with no KV cache.",
+      "importance": 5,
+      "difficulty": "deep",
+      "date": "2023-12-01"
+    },
+    {
+      "id": "card_8c7d52",
+      "slug": "gated-delta-networks",
+      "type": "paper",
+      "title": "Feature Learning in Gated Delta Networks at Scale",
+      "hook": "muP lets you tune hyperparameters on a small model and transfer them to a huge one. This paper derives the equivalent rules for gated delta networks, so sub-quadratic models scale without re-tuning.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-06-02"
+    },
+    {
+      "id": "card_951958",
+      "slug": "speculative-decoding",
+      "type": "paper",
+      "title": "Speculative Decoding",
+      "hook": "Let a small, fast model guess the next few words, then have the big model check them all in one shot. Same output, fewer slow steps.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2022-11-30"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_f58fe4",
+      "slug": "what-are-state-space-models",
+      "type": "concept",
+      "title": "What Are State-Space Models?",
+      "hook": "A compact hidden state summarizes everything seen so far - update it with each new input and you get sequence modeling that scales linearly, not quadratically.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-06-03"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_0d9def#0",
+      "format": "flip",
+      "prompt": "Why is reading and writing the SSM state every decoding step a bottleneck?",
+      "back_html": "\u003cp\u003eIt's large memory I/O with low arithmetic intensity — the GPU spends its time moving state, not computing.\u003c/p\u003e"
+    },
+    {
+      "id": "card_0d9def#1",
+      "format": "quiz",
+      "prompt": "How does ReplaySSM make speculative-decoding rollback cheap?",
+      "choices": [
+        {
+          "text": "Rejected tokens are undone by moving a pointer in the buffer of recent inputs",
+          "correct": true
+        },
+        {
+          "text": "It saves a full copy of the state after every drafted token",
+          "correct": false
+        },
+        {
+          "text": "It recomputes the state from the start of the sequence",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eBecause state is represented as checkpoint + recent inputs, discarding drafted tokens just truncates the input buffer — no intermediate states to restore.\u003c/p\u003e"
+    },
+    {
+      "id": "card_0d9def#2",
+      "format": "flip",
+      "prompt": "Why use two checkpoints at different precisions?",
+      "back_html": "\u003cp\u003eThe low-precision copy serves output computation on most steps; the high-precision copy feeds recurrent updates, so low-precision rounding error never enters later states.\u003c/p\u003e"
+    }
+  ]
+}

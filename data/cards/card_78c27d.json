@@ -1,0 +1,143 @@
+{
+  "id": "card_78c27d",
+  "slug": "mopd-router-token-level-teacher-routing",
+  "type": "paper",
+  "title": "MOPD-Router: Pick the Teacher Per Token, Not Per Prompt",
+  "hook": "Multi-teacher distillation usually sends each prompt to one domain expert. MOPD-Router lets every teacher weigh in on every token — no domain labels needed.",
+  "key_points": [
+    "Standard multi-teacher on-policy distillation (MOPD) hard-routes each prompt to one domain-matched teacher for the whole rollout.",
+    "That needs prompt-level domain labels and ignores useful signal from the other teachers.",
+    "MOPD-Router routes supervision across the full teacher pool at every token, with no labels and no trained router.",
+    "A plug-in metric picks and weights teachers; ExpertAlign favors a teacher whose correction reflects its post-training specialty.",
+    "ExpertAlign beat confidence (Entropy) and teacher-student gap (Novelty) metrics in all four tested settings.",
+    "It beat standard label-based MOPD even when domain labels were available — without using them."
+  ],
+  "content_html": "\u003cp\u003eFolding several specialist models into one student is a common post-training move, and multi-teacher on-policy distillation (MOPD) is one way to do it: the student generates text, and a domain-matched teacher, say the math expert for a math prompt, supervises its tokens. The weak spot is the routing step. Every prompt needs a domain label, and whichever teachers weren't picked contribute nothing. MOPD-Router, from Tianze Xu and colleagues (arXiv, September 2026), moves the routing decision down to individual tokens.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eHow it works\u003c/h2\u003e\n\u003cp\u003eAt each token, MOPD-Router looks at the whole teacher pool and chooses and weights the teachers' on-policy distillation signals using a pluggable scoring metric. It needs no domain labels and no separately trained router. The authors propose ExpertAlign, which scores a teacher by whether its correction to the student at that token expresses the specialization it picked up during post-training. They compare it against two simpler metrics: teacher confidence (Entropy) and teacher-student discrepancy (Novelty).\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eThe authors tested unlabeled and domain-labeled training mixtures, each with a stronger teacher distilling into a weaker student and with teacher and student the same size. They report ExpertAlign did best overall in all four settings. On unlabeled data it gained about 12% over plain averaging of teachers. On labeled data it beat standard label-routed MOPD by about 8% while ignoring the labels. The broader idea: an expert's usefulness varies within a response, not just between prompts, so fine-grained routing can take in help from teachers outside the prompt's nominal domain. Code is on GitHub (TURLEing/MOPD-Router).\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Tianze Xu",
+      "Yanzhao Zheng",
+      "Zhentao Zhang",
+      "Yuanqiang Yu",
+      "Chao Ma",
+      "Jihuai Zhu",
+      "Lelun Wu",
+      "Lyumanshan Ye",
+      "Pengfei Liu",
+      "Baohua Dong",
+      "Hangcheng Zhu",
+      "Ruohui Huang",
+      "Gang Yu"
+    ],
+    "url": "https://arxiv.org/abs/2609.30837",
+    "published_at": "2026-09-25",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "distillation",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "reasoning",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-09-28",
+  "date": "2026-09-25",
+  "related": [
+    {
+      "id": "card_dc0a43",
+      "slug": "rlvr-domain-fusion-merge-mix-mopd",
+      "type": "paper",
+      "title": "Three Ways to Fuse Domain Experts, Compared",
+      "hook": "Merge task vectors, pool the RL data, or distil from multiple teachers? Average scores differ by 1.4 points — but on a single benchmark the gap hits 8.6.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-08-27"
+    },
+    {
+      "id": "card_2408d6",
+      "slug": "trust-region-on-policy-distillation",
+      "type": "paper",
+      "title": "Trust Region On-Policy Distillation",
+      "hook": "On-policy distillation breaks when teacher and student disagree too much. TrOPD only trusts the teacher where its supervision is reliable — and skips the rest.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-05-31"
+    },
+    {
+      "id": "card_c31cb7",
+      "slug": "knowledge-distillation",
+      "type": "paper",
+      "title": "Distilling the Knowledge in a Neural Network",
+      "hook": "A big model's softened probabilities say more than hard labels - they reveal how classes relate, so training a small model to mimic them transfers knowledge a one-hot target never could.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2015-03-09"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_c31cb7",
+      "slug": "knowledge-distillation",
+      "type": "paper",
+      "title": "Distilling the Knowledge in a Neural Network",
+      "hook": "A big model's softened probabilities say more than hard labels - they reveal how classes relate, so training a small model to mimic them transfers knowledge a one-hot target never could.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2015-03-09"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_78c27d#0",
+      "format": "flip",
+      "prompt": "What are the two drawbacks of routing each prompt to a single domain-matched teacher in MOPD?",
+      "back_html": "\u003cp\u003eIt depends on prompt-level domain labels, so unlabeled training mixtures are hard to use, and it throws away complementary signal the other teachers could provide.\u003c/p\u003e"
+    },
+    {
+      "id": "card_78c27d#1",
+      "format": "quiz",
+      "prompt": "How does MOPD-Router decide which teacher supervises the student?",
+      "choices": [
+        {
+          "text": "It scores and weights every teacher at each token using a pluggable metric",
+          "correct": true
+        },
+        {
+          "text": "It trains a separate classifier to route each prompt to a domain teacher",
+          "correct": false
+        },
+        {
+          "text": "It averages all teachers' distributions equally for the whole rollout",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eRouting happens per token over the full teacher pool, with no domain labels or trained router. Plain averaging (Mean aggregation) is the baseline it beats.\u003c/p\u003e"
+    },
+    {
+      "id": "card_78c27d#2",
+      "format": "quiz",
+      "prompt": "What does the ExpertAlign metric reward in a teacher?",
+      "choices": [
+        {
+          "text": "A correction to the student that reflects the specialty the teacher gained in post-training",
+          "correct": true
+        },
+        {
+          "text": "Low entropy, meaning the teacher is confident about the next token",
+          "correct": false
+        },
+        {
+          "text": "The largest disagreement between teacher and student",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eConfidence (Entropy) and teacher-student gap (Novelty) are the two reference metrics. ExpertAlign asks whether the correction expresses the teacher's specialization, and it did best overall.\u003c/p\u003e"
+    }
+  ]
+}

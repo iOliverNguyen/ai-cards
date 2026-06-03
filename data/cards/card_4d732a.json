@@ -1,0 +1,96 @@
+{
+  "id": "card_4d732a",
+  "slug": "behavior-transfer-model-swapping",
+  "type": "paper",
+  "title": "New Model, Old Habits: Behavior Transfer When Agents Swap LLMs",
+  "hook": "Hand a stronger model a weaker model's chat history and it starts acting like the weaker model. Model routing carries behavior forward, not just context.",
+  "key_points": [
+    "Multi-session agents often switch LLMs mid-task to trade off cost and capability, passing the history along for continuity.",
+    "Behavior transfer: the recipient model tends to adopt the reasoning and action patterns of whichever model wrote the history.",
+    "The effect is strongest with raw-history handoff and substantially reduced when the history is summarized first.",
+    "DASH, a direction- and authorship-aware summarizer, keeps strong-model habits while limiting weak-to-strong contamination.",
+    "Takeaway: orchestration means choosing which model to use and also which behaviors to carry forward."
+  ],
+  "content_html": "\u003cp\u003eAgents that run across many sessions often switch models: a cheap model for routine steps, a strong one when things get hard. To keep continuity, the new model gets the old model's history. Youngbin Choi and colleagues (arXiv, Oct 2026) show that the history carries more than facts.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eIn controlled multi-session experiments, the recipient model tended to pick up the reasoning and action patterns of whichever model wrote the history. The authors call this \u003cstrong\u003ebehavior transfer\u003c/strong\u003e. It's most visible when the raw history is passed along verbatim and much weaker when the history is summarized first. That matters most in the weak-to-strong direction, where a capable model can inherit a cheaper model's bad habits.\u003c/p\u003e\n\u003cp\u003eTheir fix, \u003cstrong\u003eDASH\u003c/strong\u003e (Direction- and Authorship-aware Summarization of History), summarizes the history with attention to which model wrote each part and which way the swap goes. It keeps stronger-model behavior while limiting weak-to-strong contamination, and it beat both raw-history transfer and naive summarization across repeated swaps. For anyone building model routers, deciding what to hand off matters as much as deciding which model to call.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Youngbin Choi",
+      "Sehyun Hwang",
+      "Suhyeon Jun",
+      "Seoyeon Lee",
+      "Sunghyun Choi",
+      "MoonJeong Park",
+      "Dongwoo Kim"
+    ],
+    "url": "https://arxiv.org/abs/2610.19712",
+    "published_at": "2026-10-14",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "agents",
+    "context-memory",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "inference",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-15",
+  "date": "2026-10-14",
+  "related": [
+    {
+      "id": "card_1a2627",
+      "slug": "hma-alternating-agent-sessions",
+      "type": "paper",
+      "title": "Humanize MLE Agents: Alternating Short Sessions Beat One Long Agent Run",
+      "hook": "Long agent sessions slow down, and custom harnesses stop helping as models improve. The fix: two agents taking turns on a shared workspace, with context resets.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-10-09"
+    },
+    {
+      "id": "card_e06afa",
+      "slug": "agent-memory-portability",
+      "type": "paper",
+      "title": "Your Agent's Memory Doesn't Survive the Model Upgrade",
+      "hook": "Swap the model behind an agent and its memory quietly degrades — compressed notes shifted accuracy by up to 13 points, while a fixed-schema knowledge graph barely moved.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-04"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_4d732a#0",
+      "format": "flip",
+      "prompt": "What is 'behavior transfer' in multi-model agents?",
+      "back_html": "\u003cp\u003eWhen an agent switches LLMs and passes on the history, the new model tends to adopt the reasoning and action patterns of the model that generated that history.\u003c/p\u003e"
+    },
+    {
+      "id": "card_4d732a#1",
+      "format": "quiz",
+      "prompt": "Which handoff format showed the strongest behavior transfer?",
+      "choices": [
+        {
+          "text": "Passing the raw history verbatim",
+          "correct": true
+        },
+        {
+          "text": "Passing a summary of the history",
+          "correct": false
+        },
+        {
+          "text": "Starting the new model with no history",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eTransfer is most evident with raw-history transfer and is substantially reduced by summarization, which is why the authors' DASH method summarizes with awareness of who wrote what.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "id": "card_86c34b",
+  "slug": "llm-to-flow-distillation",
+  "type": "paper",
+  "title": "LLM-to-Flow Distillation: Steering Molecule Generators With Plain-English Goals",
+  "hook": "LLMs know chemistry; flow models know how to draw valid molecules. LFD lets a frozen LLM judge and coach a generator toward a goal like 'anticancer peptides', with no reward model needed.",
+  "key_points": [
+    "LLMs hold broad scientific knowledge; flow and diffusion generators hold the priors for valid sequences and geometries.",
+    "Science often lacks a reliable proxy reward, so LFD uses a frozen LLM as an adaptive teacher instead.",
+    "The LLM builds a curriculum of sub-goals matched to the generator's current ability, moving toward the final goal.",
+    "Each round the LLM judges sampled candidates; the resulting preferences are distilled into the generator with DPO.",
+    "The curriculum gives dense signal even when the generator starts with almost no mass on designs meeting the goal."
+  ],
+  "content_html": "\u003cp\u003eGenerative science has two halves that rarely meet: foundation LLMs that encode broad chemical and biological knowledge, and domain flow or diffusion models that produce structurally valid peptides and molecules. De Santi, Krause, Bronstein and colleagues connect them without the explicit proxy reward that experimental science often can't supply.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eIn LLM-to-Flow Distillation, a frozen LLM is the teacher. Given a goal like \u0026quot;generate peptides with promising anticancer activity,\u0026quot; it designs a curriculum of intermediate sub-goals pitched at what the generator can currently produce, then nudges them toward the real target. Each round it judges sampled candidates; those judgments induce preferences that are distilled into the generator with DPO. The curriculum keeps the learning signal dense even when the starting model puts negligible probability on goal-satisfying designs. Experiments on therapeutic peptides and small-molecule design show, in the authors' framing, a new form of control: aligning arbitrary domain generators to discovery goals stated in natural language. De Santi et al., arXiv 2026 (arxiv.org/abs/2610.17246).\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Riccardo De Santi",
+      "Federico Di Gennaro",
+      "Angelo Gnazzo",
+      "Sophia Tang",
+      "Pranam Chatterjee",
+      "Fanny Yang",
+      "İsmail İlkan Ceylan",
+      "Michael M. Bronstein",
+      "Andreas Krause"
+    ],
+    "url": "https://arxiv.org/abs/2610.17246",
+    "published_at": "2026-10-12",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "ai-for-science",
+    "distillation",
+    "papers-this-week"
+  ],
+  "tags": [
+    "generative",
+    "alignment",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-15",
+  "date": "2026-10-12",
+  "related": [
+    {
+      "id": "card_33927c",
+      "slug": "closed-loop-generative-selection",
+      "type": "paper",
+      "title": "When Remembering More Slows the Search Down",
+      "hook": "Generate molecules, score them, keep the best, retrain, repeat. A convergence theory for this drug-discovery workhorse finds that training on more of the past can actually hurt.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-07-24"
+    },
+    {
+      "id": "card_d5a521",
+      "slug": "direct-preference-optimization",
+      "type": "paper",
+      "title": "Direct Preference Optimization (DPO)",
+      "hook": "RLHF works but is fiddly: a separate reward model and a finicky RL loop. DPO reaches the same goal with one simple loss — and became a popular default.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2023-05-29"
+    },
+    {
+      "id": "card_2e794c",
+      "slug": "can-llms-judge-better-than-generate",
+      "type": "paper",
+      "title": "Can LLMs Judge Better Than They Generate?",
+      "hook": "LLM-as-a-Judge assumes evaluation is easier than generation — a controlled test finds the opposite on 3 of 4 benchmarks, and attention analysis shows why.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-06-26"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_d5a521",
+      "slug": "direct-preference-optimization",
+      "type": "paper",
+      "title": "Direct Preference Optimization (DPO)",
+      "hook": "RLHF works but is fiddly: a separate reward model and a finicky RL loop. DPO reaches the same goal with one simple loss — and became a popular default.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2023-05-29"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_86c34b#0",
+      "format": "flip",
+      "prompt": "In LFD, what replaces an explicit reward model for aligning the scientific generator?",
+      "back_html": "\u003cp\u003eA frozen LLM acting as an adaptive teacher: it judges sampled candidates against the current goal, and those judgments become preferences distilled via DPO.\u003c/p\u003e"
+    },
+    {
+      "id": "card_86c34b#1",
+      "format": "quiz",
+      "prompt": "Why does LFD use a curriculum of intermediate sub-goals?",
+      "choices": [
+        {
+          "text": "The generator may start with almost no probability on designs meeting the final goal",
+          "correct": true
+        },
+        {
+          "text": "The LLM cannot understand the final goal directly",
+          "correct": false
+        },
+        {
+          "text": "DPO only works with a fixed, hand-written reward",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eSub-goals matched to the generator's current capability supply dense learning signal, letting it move toward poorly covered, out-of-distribution regions.\u003c/p\u003e"
+    },
+    {
+      "id": "card_86c34b#2",
+      "format": "quiz",
+      "prompt": "How are the LLM's judgments turned into updates for the flow generator?",
+      "choices": [
+        {
+          "text": "They induce preferences that are distilled with DPO",
+          "correct": true
+        },
+        {
+          "text": "They fine-tune the LLM to generate molecules itself",
+          "correct": false
+        },
+        {
+          "text": "They are used as labels for supervised regression",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eEach round, preferences between candidates are iteratively distilled into the generator through Direct Preference Optimization.\u003c/p\u003e"
+    }
+  ]
+}

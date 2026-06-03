@@ -1,0 +1,120 @@
+{
+  "id": "card_91f94c",
+  "slug": "minimax-sparse-attention-2",
+  "type": "paper",
+  "title": "MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale",
+  "hook": "Cutting attention FLOPs doesn't make a model faster on its own. MiniMax redesigned sparse attention around how GPUs actually spend time, and runs it in every layer of MiniMax-M4.",
+  "key_points": [
+    "Core lesson: realized speed depends on arithmetic intensity, softmax exp throughput and memory movement, not theoretical FLOPs.",
+    "Main branch: one shared KV head (MQA) with more, wider query heads, which raises arithmetic intensity and amortizes softmax cost.",
+    "Index branch scores KV blocks with a cheap max over low-precision multi-head logits to choose which blocks to attend to.",
+    "A 2-layer lookahead lets indexers use earlier hidden states, taking block selection off the critical path and allowing full KV offload.",
+    "Reported: 4x smaller per-token, per-layer KV cache than MiniMax-M3, and 4.48x / 8.00x the sparse-attention TFLOP/s of MSA in FP8 prefill / decode."
+  ],
+  "content_html": "\u003cp\u003eMiniMax's second-generation sparse attention starts from an uncomfortable fact: limiting how many tokens each query attends to cuts theoretical FLOPs, but end-to-end speedups only appear if the design respects what GPUs are good at. MSA2, described by Lai and colleagues at MiniMax, is co-designed with those hardware limits and is deployed in every attention layer of MiniMax-M4.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eIt has two branches. The \u003cstrong\u003emain branch\u003c/strong\u003e uses multi-query attention, one shared key/value head, but expands the number and size of query heads. That raises arithmetic intensity, spreads the cost of softmax exponentials over more work, and supports fine-grained block selection. The \u003cstrong\u003eindex branch\u003c/strong\u003e decides which KV blocks each query should look at, scoring them with just a max over multi-head logits computed in low precision, with keys compressed by learned softmax pooling. A two-layer lookahead feeds each indexer from earlier hidden states, so selection and KV loading run ahead of the layer that needs them.\u003c/p\u003e\n\u003cp\u003eThe team also built custom kernels for sparse attention, top-k selection and the KL loss, plus a context-parallel training system (MagiSparse). The authors report a 4x smaller KV cache per token per layer than MiniMax-M3 and several-fold higher sparse-attention throughput than the original MSA in FP8. The broader takeaway is useful well beyond MiniMax: efficient attention is a systems problem, not just an approximation problem.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Xunhao Lai",
+      "Vito Zhang",
+      "Yufeng Yang",
+      "et al."
+    ],
+    "url": "https://arxiv.org/abs/2612.07395",
+    "published_at": "2026-12-04",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "attention-mechanisms",
+    "inference",
+    "papers-this-week"
+  ],
+  "tags": [
+    "attention",
+    "efficiency",
+    "inference",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "deep",
+  "created_at": "2026-12-10",
+  "date": "2026-12-04",
+  "related": [
+    {
+      "id": "card_cf6cda",
+      "slug": "minimax-sparse-attention",
+      "type": "paper",
+      "title": "MiniMax Sparse Attention (MSA)",
+      "hook": "Quadratic attention chokes at a million tokens. MiniMax runs exact attention over only a Top-k of key-value blocks per query group — cutting per-token attention compute ~28x at 1M context.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-06-11"
+    },
+    {
+      "id": "card_5e9c4b",
+      "slug": "multi-query-attention",
+      "type": "paper",
+      "title": "Multi-Query Attention: Faster Decoding",
+      "hook": "Share one key/value head across all query heads - the KV cache shrinks by a factor of H and decoding gets dramatically faster with barely any quality cost.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2019-11-05"
+    },
+    {
+      "id": "card_20f66b",
+      "slug": "pisa-pyramid-block-sparse-attention",
+      "type": "paper",
+      "title": "PISA: Block-Sparse Attention Whose Selector Isn't Quadratic",
+      "hook": "Block-sparse attention skips most key blocks, but choosing which to keep still scores every query-block pair. PISA searches a key pyramid instead, bringing selection down to O(N log N).",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-25"
+    },
+    {
+      "id": "card_688904",
+      "slug": "kv-cache-and-batching",
+      "type": "concept",
+      "title": "The KV Cache \u0026 Continuous Batching",
+      "hook": "Generating one token reuses every prior key and value - that growing cache is why LLM inference is memory-bound, and continuous batching is how servers fight back.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-11-09"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_91f94c#0",
+      "format": "flip",
+      "prompt": "Why doesn't reducing attention FLOPs automatically speed up a model?",
+      "back_html": "\u003cp\u003eOn GPUs, real speed depends on arithmetic intensity, special-function (softmax exp) throughput and how compute, communication and memory access are scheduled. Fewer FLOPs can still leave the hardware idle.\u003c/p\u003e"
+    },
+    {
+      "id": "card_91f94c#1",
+      "format": "quiz",
+      "prompt": "How does MSA2's main branch raise arithmetic intensity?",
+      "choices": [
+        {
+          "text": "A single shared KV head (MQA) serving more, wider query heads",
+          "correct": true
+        },
+        {
+          "text": "Giving every query head its own separate KV cache",
+          "correct": false
+        },
+        {
+          "text": "Replacing softmax attention with a linear recurrence",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eSharing one KV across many larger query heads means each loaded key/value does more math, and softmax exp costs are amortized.\u003c/p\u003e"
+    },
+    {
+      "id": "card_91f94c#2",
+      "format": "flip",
+      "prompt": "What does the 2-layer lookahead in MSA2's indexer buy?",
+      "back_html": "\u003cp\u003eIndexers read earlier hidden states, so block scoring and KV loading happen ahead of time, off the critical path. That makes it possible to offload the whole KV cache during decoding.\u003c/p\u003e"
+    }
+  ]
+}

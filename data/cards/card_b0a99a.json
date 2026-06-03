@@ -1,0 +1,112 @@
+{
+  "id": "card_b0a99a",
+  "slug": "graphtok-gpu-tokenization",
+  "type": "paper",
+  "title": "GraphTok: Taking Tokenization off the CPU for Agentic LLM Serving",
+  "hook": "Prefix caching made prefill nearly free for agents — which exposed a surprise bottleneck: tokenizing the full context on the CPU, every single call.",
+  "key_points": [
+    "Agentic calls resend long, barely-changed contexts; with prefix caching, tokenization becomes the biggest slice of TTFT.",
+    "GraphTok runs the whole BPE pipeline on the GPU as one replayable CUDA graph, bit-exact with reference tokenizers.",
+    "Short inputs go to a CPU engine, where the GPU can't win; it plugs into unmodified vLLM and NVIDIA Dynamo.",
+    "In vLLM with a cached prefix, mean time-to-first-token drops 2.1–2.4x.",
+    "Biggest win is capacity: one frontend sustains 518 req/s of 121k-token traffic vs. 18.5 with the default tokenizer."
+  ],
+  "content_html": "\u003cp\u003eTokenization has long been treated as a negligible CPU step. Siavashi et al. show that for agentic workloads it has quietly become the largest part of time-to-first-token — and a cap on how many GPUs one frontend can feed.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eWhy it matters now\u003c/h2\u003e\n\u003cp\u003eAgents resend long contexts that barely change between calls. Prefix caching lets the server skip most of that prefill — but every request still has to be tokenized in full before the cache can even be consulted. Once prefill is nearly free, that tokenization dominates.\u003c/p\u003e\n\u003ch2\u003eThe fix\u003c/h2\u003e\n\u003cp\u003eGraphTok moves the entire encoding pipeline — pre-tokenization, BPE merging, token-ID assembly — onto the GPU as one replayable CUDA graph. It reproduces reference token IDs bit-for-bit on GPT-2, Llama 3, Qwen 2.5, DeepSeek-V3, and Gemma 3, hands short inputs to a CPU engine, and drops into unmodified vLLM and NVIDIA Dynamo. On Llama 3 it is 4.7–6.0x faster than the strongest CPU tokenizer the authors tested; in vLLM with a cached prefix it cuts mean TTFT by 2.1–2.4x. The headline number is throughput: one frontend handles the busiest-hour load of 56 GPUs within a 2 s P99 target.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Mohammad Siavashi",
+      "Pascal Schwinte",
+      "Ali Banaei",
+      "Gerald Q. Maguire",
+      "Marco Chiesa",
+      "Dejan Kostić"
+    ],
+    "url": "https://arxiv.org/abs/2610.13325",
+    "published_at": "2026-10-09",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "inference",
+    "tokenization",
+    "papers-this-week"
+  ],
+  "tags": [
+    "inference",
+    "efficiency",
+    "agent",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-12",
+  "date": "2026-10-09",
+  "related": [
+    {
+      "id": "card_688904",
+      "slug": "kv-cache-and-batching",
+      "type": "concept",
+      "title": "The KV Cache \u0026 Continuous Batching",
+      "hook": "Generating one token reuses every prior key and value - that growing cache is why LLM inference is memory-bound, and continuous batching is how servers fight back.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-11-09"
+    },
+    {
+      "id": "card_ef8b5f",
+      "slug": "paged-attention-vllm",
+      "type": "paper",
+      "title": "PagedAttention / vLLM: Efficient LLM Serving",
+      "hook": "LLM serving wastes huge amounts of GPU memory on the attention cache. PagedAttention borrows an OS trick — paging — to recover it and serve many more requests at once.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2023-09-12"
+    },
+    {
+      "id": "card_ec3cc2",
+      "slug": "tokenization-survey-modern-nlp",
+      "type": "resource",
+      "title": "Tokenization: A Survey for Modern NLP",
+      "hook": "Tokenization quietly shapes everything an LLM does. A 32-author survey maps the whole field, from BPE and evaluation to multilinguality, security and tokenizer-free alternatives.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-09-30"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_b0a99a#0",
+      "format": "quiz",
+      "prompt": "Why does tokenization become the TTFT bottleneck in agentic serving?",
+      "choices": [
+        {
+          "text": "Prefix caching skips most prefill, but the full context must still be tokenized before the cache is checked",
+          "correct": true
+        },
+        {
+          "text": "Agentic models use far larger vocabularies than chat models",
+          "correct": false
+        },
+        {
+          "text": "GPUs cannot run attention until tokenization finishes on every layer",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eAgents resend long, nearly identical contexts. Caching removes most prefill work, leaving full CPU tokenization as the largest remaining cost.\u003c/p\u003e"
+    },
+    {
+      "id": "card_b0a99a#1",
+      "format": "flip",
+      "prompt": "Why does GraphTok still route short inputs to a CPU engine?",
+      "back_html": "\u003cp\u003eFor short inputs the GPU can't win — launch and transfer overhead outweigh the speedup — so a CPU path handles them.\u003c/p\u003e"
+    },
+    {
+      "id": "card_b0a99a#2",
+      "format": "flip",
+      "prompt": "Where does GraphTok's largest gain show up?",
+      "back_html": "\u003cp\u003eCapacity: within a 2 s P99 target, one Dynamo frontend sustains 518 req/s of 121k-token traffic, versus 18.5 with the default tokenizer.\u003c/p\u003e"
+    }
+  ]
+}

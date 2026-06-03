@@ -1,0 +1,112 @@
+{
+  "id": "card_6de86f",
+  "slug": "greedy-decoding-precision-divergence",
+  "type": "paper",
+  "title": "Greedy Decoding Is Not Precision-Invariant",
+  "hook": "Same model, same prompt, same greedy decode, same GPU — but BF16 and FP16 give different text. One flipped token cascades into a different answer.",
+  "key_points": [
+    "Greedy decoding is usually treated as deterministic; it is not invariant to numerical precision.",
+    "Across six models (1.1B–7B, four families) and three benchmarks, 49–100% of prompts diverge between BF16 and FP16 on identical hardware.",
+    "A single token flip often cascades into trajectory-level divergence.",
+    "Accumulated error through 22 layers does not distinguish flipping from non-flipping steps.",
+    "What decides a flip is the top-two logit margin at the LM head relative to the directional perturbation between those two candidates.",
+    "Selective FP32 recomputation of the LM head, triggered only when the margin is small, buys +22–36 pp exact agreement on A10G at under 4% latency overhead in low-batch inference."
+  ],
+  "content_html": "\u003cp\u003e\u0026quot;Set temperature to zero\u0026quot; is the standard recipe for a reproducible LLM call. Du and colleagues show it doesn't survive a change of numerical precision: the same model, prompt, and decoding algorithm produce different outputs in BF16 versus FP16 on identical hardware. Across six models from four families (1.1B to 7B, with divergence additionally characterized at 12B) and three benchmarks, between 49% and 100% of prompts diverge, and a single flipped token routinely cascades into an entirely different trajectory.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eWhere the flip happens\u003c/h2\u003e\n\u003cp\u003eAn empirical error-propagation analysis rules out the intuitive culprit: 22 layers of accumulated body error do not distinguish steps that flip from steps that don't. What does is local — the top-two logit margin at the LM head, measured against the directional perturbation between those two candidates. When the margin is thin, precision noise decides the token.\u003c/p\u003e\n\u003cp\u003eThe analysis yields five testable predictions about interventions, including the uncomfortable one that applying \u003cem\u003emore\u003c/em\u003e FP32 compute over a broader scope makes agreement worse. All five matched experiment.\u003c/p\u003e\n\u003ch2\u003eThe partial fix\u003c/h2\u003e\n\u003cp\u003eRecomputing only the LM head in FP32, and only when the margin falls below a threshold, delivers +22–36 percentage points of exact agreement on A10G (+12–21 pp on L4 and A100) at under 4% latency overhead in low-batch single-stream inference. The authors are careful that this is partial: the benefit vanishes once body-originated error dominates, including at batch size 8 and above and under end-to-end FP8.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Gaoyuan Du",
+      "Anam Nawaz Khan",
+      "Rex Zhou",
+      "Xiaoyang Liu",
+      "Deepayan Chakrabarti",
+      "Fnu Suya",
+      "Xueping Li"
+    ],
+    "url": "https://arxiv.org/abs/2609.26621",
+    "published_at": "2026-09-22",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "inference",
+    "papers-this-week"
+  ],
+  "tags": [
+    "inference",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-09-24",
+  "date": "2026-09-22",
+  "related": [
+    {
+      "id": "card_c93c5c",
+      "slug": "lossless-speculative-decoding-precision",
+      "type": "paper",
+      "title": "How Lossless Is \"Lossless\" Speculative Decoding?",
+      "hook": "A reproduction of Orthrus finds its lossless guarantee holds exactly in FP32 and only 45% of the time in BF16 — while downstream benchmark scores stay flat either way.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-09-14"
+    },
+    {
+      "id": "card_72ef98",
+      "slug": "illusion-of-equivalency-quantization",
+      "type": "paper",
+      "title": "The Illusion of Equivalency: Why 'Same Accuracy' Doesn't Mean 'Same Model'",
+      "hook": "Two quantized models can score identically on accuracy while disagreeing on which individual examples they get right — a gap standard benchmarks are structurally blind to.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-07-09"
+    },
+    {
+      "id": "card_6b217b",
+      "slug": "reproducible-randomness",
+      "type": "paper",
+      "title": "Reproducible AI Requires Reproducible Randomness",
+      "hook": "You set the seed, so the run should replay — except PRNG implementations disagree across libraries, and PyTorch's Philox can't reproduce the reference algorithm at all.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-09-22"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_6de86f#0",
+      "format": "flip",
+      "prompt": "What predicts whether a decoding step flips between BF16 and FP16?",
+      "back_html": "\u003cp\u003eThe top-two logit margin at the LM head, relative to the directional perturbation between those two candidates — not the accumulated error through the body layers.\u003c/p\u003e"
+    },
+    {
+      "id": "card_6de86f#1",
+      "format": "quiz",
+      "prompt": "What is the counterintuitive prediction the paper makes and confirms about FP32?",
+      "choices": [
+        {
+          "text": "Applying FP32 over a broader scope makes cross-precision agreement worse",
+          "correct": true
+        },
+        {
+          "text": "FP32 everywhere guarantees identical outputs across precisions",
+          "correct": false
+        },
+        {
+          "text": "FP32 only helps at batch sizes above eight",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eBroader FP32 compute was one of five testable predictions from their error-propagation analysis, and the experiments matched: more FP32 scope reduced agreement.\u003c/p\u003e"
+    },
+    {
+      "id": "card_6de86f#2",
+      "format": "flip",
+      "prompt": "Where does the proposed mitigation stop working?",
+      "back_html": "\u003cp\u003eWhen body-originated error dominates — including at batch size 8 or above and under end-to-end FP8. It's a partial mitigation, not a determinism guarantee.\u003c/p\u003e"
+    }
+  ]
+}

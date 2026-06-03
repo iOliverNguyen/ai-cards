@@ -1,0 +1,111 @@
+{
+  "id": "card_a1d018",
+  "slug": "agent-consistency-gap",
+  "type": "blog",
+  "title": "Your Agent Aced the Task. Will It Do It Again?",
+  "hook": "An agent scoring 77.4% average accuracy succeeded on every one of five repeats for only 53.0% of tasks. The 24-point gap between mean and pass-k is what breaks in production.",
+  "key_points": [
+    "Average accuracy hides variance: Mean@5 of 77.4% against Pass^5 of just 53.0% — a 24.4-point consistency gap.",
+    "The Consistency Analyzer resamples each decision step of one recorded trajectory k=5 times to find \"flip-prone\" steps where the model is unstable.",
+    "Flagged steps are converted into reusable guidelines that inject stability cues at inference time.",
+    "Needs no ground truth and no full task replays — one extra model call per decision point.",
+    "Reported: Pass^5 rose 53.0% to 69.0%, Mean@5 77.4% to 81.0%; medium and hard tasks gained most (+22.9pp, +14.3pp).",
+    "Guidelines transferred to similar tasks (+13.0pp), suggesting reusable patterns rather than memorized trajectories."
+  ],
+  "content_html": "\u003cp\u003eBenchmarks report averages, and averages are generous to flaky systems. IBM Research makes the case with two numbers on the same agent: 77.4% Mean@5 accuracy, but Pass^5 — the fraction of tasks it solved on all five attempts — of only 53.0%. Nearly a quarter of the apparent capability is a task that sometimes works.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe proposed fix lives in the ALTK-Evolve framework and starts with a diagnostic called the Consistency Analyzer. Given a single recorded trajectory, it resamples each decision step through k=5 parallel completions and flags the \u0026quot;flip-prone\u0026quot; steps — the points where the model's choice isn't stable. Those flagged steps are then converted into reusable guidelines that inject stability cues at inference time. The economics matter here: this needs no ground truth and no full task replays, just one additional model call per decision point, which is why it's plausible to run where measuring true pass^k is not. Reported results have Pass^5 rising from 53.0% to 69.0% — roughly halving the gap — with Mean@5 also up from 77.4% to 81.0% and never decreasing, so there's no accuracy tradeoff to weigh. Medium and hard tasks benefited most (+22.9pp and +14.3pp). The most interesting number is the +13.0pp on similar-but-unseen tasks, which is what separates \u0026quot;learned a reusable pattern\u0026quot; from \u0026quot;memorized this trajectory.\u0026quot; IBM Research, September 2026; all figures are the authors' own.\u003c/p\u003e",
+  "source": {
+    "name": "Hugging Face Blog (IBM Research)",
+    "authors": [
+      "IBM Research"
+    ],
+    "url": "https://huggingface.co/blog/ibm-research/altk-evolve-consistency",
+    "published_at": "2026-09-15",
+    "license": "Hugging Face blog (link out)"
+  },
+  "topic_ids": [
+    "agents",
+    "evaluation"
+  ],
+  "tags": [
+    "agent",
+    "benchmark",
+    "alignment",
+    "tutorial"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-09-17",
+  "date": "2026-09-15",
+  "related": [
+    {
+      "id": "card_17d07c",
+      "slug": "predictive-validity-agent-evals",
+      "type": "paper",
+      "title": "Beyond Static Leaderboards for Agents",
+      "hook": "Topping an agent leaderboard doesn't mean it'll work when deployed: aggregate-score rankings don't transfer out-of-distribution. Rank by predictive validity instead.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-06-18"
+    },
+    {
+      "id": "card_99ec55",
+      "slug": "agent-skill-regression-tax",
+      "type": "paper",
+      "title": "The Regression Tax on Agent Skills",
+      "hook": "Handing an agent a procedural skill doesn't only add wins — it also breaks tasks it used to solve. The best skills win by regressing less, not by gaining more.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-24"
+    },
+    {
+      "id": "card_7f92e0",
+      "slug": "budget-dependent-rankings",
+      "type": "paper",
+      "title": "Who Thinks Best Depends on How Long You Let Them",
+      "hook": "Change the token budget and the leaderboard changes with it. Model rankings reversed on every benchmark tested — which means a single-budget eval is measuring the budget as much as the model.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-12"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_a1d018#0",
+      "format": "flip",
+      "prompt": "What is the \"consistency gap,\" and why doesn't average accuracy show it?",
+      "back_html": "\u003cp\u003eThe difference between Mean@k (average accuracy across runs) and Pass^k (tasks solved on \u003cem\u003eevery\u003c/em\u003e run) — here 77.4% vs 53.0%. Averaging lets a task that succeeds three times out of five look like partial credit rather than an unreliable task.\u003c/p\u003e"
+    },
+    {
+      "id": "card_a1d018#1",
+      "format": "quiz",
+      "prompt": "How does the Consistency Analyzer find unstable steps without replaying the whole task?",
+      "choices": [
+        {
+          "text": "It resamples each decision step of one recorded trajectory k=5 times and flags steps where the decision flips",
+          "correct": true
+        },
+        {
+          "text": "It compares the trajectory against a ground-truth reference solution",
+          "correct": false
+        },
+        {
+          "text": "It runs the full task 5 times and diffs the trajectories",
+          "correct": false
+        },
+        {
+          "text": "It trains a classifier on labelled failure transcripts",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eResampling per decision point costs one extra model call per step and needs no ground truth and no full replays — the cheapness is the point, since full pass^k measurement is what teams skip.\u003c/p\u003e"
+    },
+    {
+      "id": "card_a1d018#2",
+      "format": "flip",
+      "prompt": "What evidence suggests the generated guidelines capture reusable patterns rather than memorizing one trajectory?",
+      "back_html": "\u003cp\u003ePerformance on \u003cem\u003esimilar\u003c/em\u003e tasks improved by 13.0pp, not just on the task the trajectory came from.\u003c/p\u003e"
+    }
+  ]
+}

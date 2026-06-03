@@ -1,0 +1,109 @@
+{
+  "id": "card_1549ed",
+  "slug": "training-inference-mismatch-llm-rl",
+  "type": "paper",
+  "title": "Why 'On-Policy' LLM RL Is Quietly Off-Policy",
+  "hook": "The engine that samples rollouts and the trainer that computes gradients never quite agree. Splitting that mismatch into two sources explains when RL training stays stable.",
+  "key_points": [
+    "LLM RL samples with a fast inference engine and trains in a separate trainer, so the data is subtly off-policy.",
+    "The mismatch splits exactly into a numerical discrepancy (engine numerics) and a policy lag (stale async weights).",
+    "Numerical discrepancy stays roughly constant; centering the score at each prefix removes its leading bias.",
+    "Policy lag feeds back on itself: each biased update enlarges the next lag.",
+    "Importance weighting breaks that loop only while the ratio stays concentrated; on Qwen3-1.7B it failed when effective sample size fell below half."
+  ],
+  "content_html": "\u003cp\u003eOn-policy RL for language models assumes training responses come from the current policy. In practice, a fast inference engine generates the rollouts and a separate trainer computes gradients, and the two disagree. Yu Li, Yufa Zhou and Tian Lan dissect where that mismatch comes from and why a fix that works for one source can fail for another.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eBy evaluating the trainer at the sampler's weights, they split each sampled token's error exactly into a numerical discrepancy (the engine computes slightly different probabilities) and a policy lag (asynchronous sampling uses stale weights). The numerical part stays roughly constant through training, so centering the score at each prefix removes its leading bias.\u003c/p\u003e\n\u003cp\u003ePolicy lag behaves differently: the bias it leaves enters the next update, enlarging the next lag. Importance weighting holds that loop in check only while the ratio stays concentrated. On Qwen3-1.7B it broke down when the ratio's effective sample size dropped below one half. Their proposed discrepancy-lag correction centers the numerical part, clips the lag ratio and resynchronizes the sampler when that signal degrades.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Yu Li",
+      "Yufa Zhou",
+      "Tian Lan"
+    ],
+    "url": "https://arxiv.org/abs/2610.40945",
+    "published_at": "2026-10-29",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "rlhf",
+    "distributed-training",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "training",
+    "reasoning"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-11-02",
+  "date": "2026-10-29",
+  "related": [
+    {
+      "id": "card_2fdab0",
+      "slug": "entropy-scaled-trust-regions-async-rl",
+      "type": "paper",
+      "title": "Importance Ratios Mean Different Things at Different Entropies",
+      "hook": "Async RL clips stale tokens by how big their importance ratio is. But the ratio's natural scale tracks token entropy — so one threshold admits noise and censors real exploration at once.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-07-24"
+    },
+    {
+      "id": "card_40de42",
+      "slug": "ppo",
+      "type": "paper",
+      "title": "PPO: Proximal Policy Optimization",
+      "hook": "Reinforcement learning is notoriously unstable. PPO's fix is simple: never let a single update move the policy too far. That restraint made it the field's workhorse.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2017-07-20"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_40de42",
+      "slug": "ppo",
+      "type": "paper",
+      "title": "PPO: Proximal Policy Optimization",
+      "hook": "Reinforcement learning is notoriously unstable. PPO's fix is simple: never let a single update move the policy too far. That restraint made it the field's workhorse.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2017-07-20"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_1549ed#0",
+      "format": "flip",
+      "prompt": "What are the two sources of training-inference mismatch in LLM RL?",
+      "back_html": "\u003cp\u003eNumerical discrepancy from the inference engine's numerics, and policy lag from sampling with stale weights during asynchronous training.\u003c/p\u003e"
+    },
+    {
+      "id": "card_1549ed#1",
+      "format": "quiz",
+      "prompt": "Why is policy lag more dangerous than numerical discrepancy?",
+      "choices": [
+        {
+          "text": "Its bias enters the next update, which enlarges the next lag in a feedback loop",
+          "correct": true
+        },
+        {
+          "text": "It grows linearly with model size",
+          "correct": false
+        },
+        {
+          "text": "It cannot be measured at all during training",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe numerical discrepancy stays roughly constant, a fixed bias. Policy lag is produced by the trainer's own updates, so it can compound step after step.\u003c/p\u003e"
+    },
+    {
+      "id": "card_1549ed#2",
+      "format": "flip",
+      "prompt": "When does importance weighting stop protecting training from policy lag?",
+      "back_html": "\u003cp\u003eWhen the lag ratio stops being concentrated. On Qwen3-1.7B, it failed at the step where the ratio's effective sample size fell below one half.\u003c/p\u003e"
+    }
+  ]
+}

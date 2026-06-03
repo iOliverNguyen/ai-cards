@@ -1,0 +1,137 @@
+{
+  "id": "card_139984",
+  "slug": "privileged-opd-informed-teachers",
+  "type": "paper",
+  "title": "More Informed Teachers, Less Reliable Supervision: Privileged On-Policy Distillation",
+  "hook": "Give the teacher the gold answer and on-policy distillation should get better. Often it doesn't, because the teacher is grading the student's tokens, not its own.",
+  "key_points": [
+    "On-policy distillation (OPD) has a teacher score the student's own sampled response, token by token.",
+    "Privileged OPD also hands the teacher gold answers or evidence, expecting better supervision.",
+    "Across datasets and seeds, adding gold evidence doesn't reliably help; on HotpotQA it cut F1 by 2.05.",
+    "The informed teacher picks correct responses more often but can assign incompatible credit to the student's answer tokens.",
+    "Aligning the answer sequence OPD scores with SFT's closes 93.8-99.3% of their gradient-coherence gap."
+  ],
+  "content_html": "\u003cp\u003eOn-policy distillation (OPD) trains a student by sampling its own response and having a teacher score it. A popular twist is privileged OPD, where the teacher also sees the gold answer or supporting evidence, with the intuition that a better-informed grader gives better feedback. Shaoping Huang and colleagues find that intuition often fails.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eAcross three development sets and three seeds, adding gold evidence doesn't reliably improve OPD; on HotpotQA it lowers F1 by 2.05 points under matched conditions. The authors explain the reversal through reachability, projection, and compatibility. The privileged teacher prefers correct responses more often, but OPD updates the student's sampled tokens, and the credit it assigns to those answer tokens can clash with what the student actually wrote.\u003c/p\u003e\n\u003cp\u003eMatching the answer sequence that OPD scores with the one SFT trains on closes 93.8-99.3% of the layer-wise gradient-coherence gap between them on four datasets. Rescaling the reward alone doesn't fix things; answer-space projection or answer-aware selection helps only when it targets the bottleneck actually in play. Huang et al., arXiv, November 2026.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Shaoping Huang",
+      "Chenhui Hu",
+      "Zhuoran Jin",
+      "Jiachun Li",
+      "Chenhao Yuan",
+      "Tianyi Men",
+      "Shizhu He",
+      "Jun Zhao"
+    ],
+    "url": "https://arxiv.org/abs/2611.36826",
+    "published_at": "2026-11-27",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "distillation",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "reasoning",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-11-30",
+  "date": "2026-11-27",
+  "related": [
+    {
+      "id": "card_822dbf",
+      "slug": "geometry-of-on-policy-distillation",
+      "type": "paper",
+      "title": "On the Geometry of On-Policy Distillation",
+      "hook": "On-policy distillation isn't a midpoint between fine-tuning and RL — it carves its own narrow path through parameter space, locking into a low-dimensional subspace early in training.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-06-05"
+    },
+    {
+      "id": "card_d2f29c",
+      "slug": "opd-teacher-as-implicit-reward",
+      "type": "paper",
+      "title": "Gains and Collapse in On-Policy Distillation: A Reinforcement Learning Perspective",
+      "hook": "On-policy distillation can lift a student or send it into endless repetition. Read the teacher as a reward model and both outcomes make sense — the collapse is reward hacking.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-02"
+    },
+    {
+      "id": "card_230ab1",
+      "slug": "hindsight-privileged-rlvr",
+      "type": "paper",
+      "title": "Hindsight-Privileged RLVR: Single-Rollout Token Credit Without Group Sampling",
+      "hook": "GRPO goes silent when every attempt gets the same score. HP-RLVR gets token-level credit from a single rollout by letting the model re-read its own attempt in hindsight.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-10-14"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_c31cb7",
+      "slug": "knowledge-distillation",
+      "type": "paper",
+      "title": "Distilling the Knowledge in a Neural Network",
+      "hook": "A big model's softened probabilities say more than hard labels - they reveal how classes relate, so training a small model to mimic them transfers knowledge a one-hot target never could.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2015-03-09"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_139984#0",
+      "format": "flip",
+      "prompt": "In on-policy distillation, whose tokens get updated, and how does that differ from SFT?",
+      "back_html": "\u003cp\u003eThe student's own sampled tokens, scored by the teacher. SFT instead trains the student on the teacher's answer.\u003c/p\u003e"
+    },
+    {
+      "id": "card_139984#1",
+      "format": "quiz",
+      "prompt": "Why can a teacher given the gold answer produce worse OPD supervision?",
+      "choices": [
+        {
+          "text": "It can assign credit incompatible with the student's actual answer tokens",
+          "correct": true
+        },
+        {
+          "text": "Gold answers make the teacher pick wrong responses more often",
+          "correct": false
+        },
+        {
+          "text": "Privileged teachers refuse to score student outputs",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe informed teacher selects correct responses more often, but the credit it assigns may not fit the sequence the student actually produced.\u003c/p\u003e"
+    },
+    {
+      "id": "card_139984#2",
+      "format": "quiz",
+      "prompt": "According to the authors, what links teacher knowledge to what the student learns in OPD?",
+      "choices": [
+        {
+          "text": "The supervised sequence: which answer tokens are actually scored",
+          "correct": true
+        },
+        {
+          "text": "The scale of the reward alone",
+          "correct": false
+        },
+        {
+          "text": "The size of the teacher model",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eReward rescaling alone was insufficient; matching the scored answer sequence nearly closed the gap with SFT's gradients.\u003c/p\u003e"
+    }
+  ]
+}

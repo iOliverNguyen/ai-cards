@@ -1,0 +1,151 @@
+{
+  "id": "card_c0132f",
+  "slug": "navharness-lifelong-embodied-navigation",
+  "type": "paper",
+  "title": "NavHarness: Teaching a Navigation Agent to Remember the House",
+  "hook": "Frontier models can already navigate one task at a time. NavHarness asks what happens on the tenth task in the same house, and finds that how memory is handed between sessions matters most.",
+  "key_points": [
+    "Training-free harness: a multi-round agent session reads maps, past task records, and house knowledge while it navigates.",
+    "Memory is checked against fresh observations, and corrections are written back, since old maps can be stale or wrong.",
+    "Experience carries across fresh conversations via outcome verification and run-end summaries for later reuse.",
+    "On GOAT-Bench it beats context-only independent sessions by 18.6 s-SR points with GPT-6 Astra and 22.6 with Opus 5.",
+    "Structured recovery handovers beat summaries of the same length, so the shape of memory matters, not just its size.",
+    "With SLAM-estimated poses it reports state-of-the-art 83.7 s-SR on GOAT-Bench and 85.9 s-SR on IR2R-CE."
+  ],
+  "content_html": "\u003cp\u003eGive a frontier multimodal model a few simple tools and it can find the mug in a house it has never\nseen. The harder problem is the next task, and the one after that: a home robot should get better as\nit learns the house, but its map and earlier search records may be incomplete or contradict what it\nsees now. Xunyi Zhao, Qi Wu, and colleagues (arXiv, September 2026) build NavHarness, a training-free\nharness that makes memory processing part of the navigation loop itself.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eDuring each multi-round session the agent draws on maps, task records, and house knowledge, checks\nthem against observations, and writes corrections back. Experience survives into fresh conversations\nfor new tasks or recovery attempts, with outcome verification and run-end summaries deciding what is\nworth reusing. On GOAT-Bench this beats independent context-only sessions by 18.6 s-SR points with\nGPT-6 Astra and 22.6 with Opus 5, and the authors report state-of-the-art results using SLAM-estimated\nposes.\u003c/p\u003e\n\u003cp\u003eThe more transferable finding is about the form of memory. Structured recovery handovers beat\nlength-matched summaries, and in longer multi-house deployments consolidating experience helps more\nthan just keeping maps and records around. The authors argue that lifelong agents will improve as\nmuch through how successive sessions build on each other as through better single-task skill.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Xunyi Zhao",
+      "Jian Zhou",
+      "Sihao Lin",
+      "Gengze Zhou",
+      "Zerui Li",
+      "Xinyu Yan",
+      "Jiajun Liu",
+      "Anton van den Hengel",
+      "Qi Wu"
+    ],
+    "url": "https://arxiv.org/abs/2609.34276",
+    "published_at": "2026-09-28",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "robotics",
+    "agents",
+    "context-memory",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "multimodal",
+    "reasoning",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-01",
+  "date": "2026-09-28",
+  "related": [
+    {
+      "id": "card_c3b325",
+      "slug": "zetta-closed-loop-embodied-harness",
+      "type": "paper",
+      "title": "Zetta: A Closed-Loop Embodied Harness for Self-Evolving Physical Intelligence",
+      "hook": "Most robot agents reflect only after the episode ends — too late to save it. Zetta writes and revises its own runtime critics mid-rollout, while the base policy stays frozen.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-17"
+    },
+    {
+      "id": "card_6cb117",
+      "slug": "shaper-skill-harness-evolution",
+      "type": "paper",
+      "title": "SHAPER: Adapting Embodied Agents by Evolving Skills and Harness, Not Weights",
+      "hook": "When a robot agent fails in a new environment, the reflex is to fine-tune. SHAPER freezes the model and instead evolves the skills and harness wrapped around it — no data, no rewards, no training run.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-11"
+    },
+    {
+      "id": "card_faf0dd",
+      "slug": "abot-n1-visual-language-navigation",
+      "type": "paper",
+      "title": "ABot-N1: Toward a General Visual Language Navigation Model",
+      "hook": "Most navigation policies map pixels straight to actions and drift or guess blindly. ABot-N1 splits the job — reason slowly, point at a pixel, act fast — and posts new SOTA.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-11"
+    },
+    {
+      "id": "card_d1536d",
+      "slug": "gpt-6-astra-embodied-policies",
+      "type": "paper",
+      "title": "GPT-6 Astra as an Embodied Policy: Six Domains, One Gap",
+      "hook": "GPT-6 Astra can emit raw robot actions, not just plans. A six-domain stress test finds it makes good task decisions but still can't reliably control a body — and it's far too slow to try.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-09-29"
+    },
+    {
+      "id": "card_e06afa",
+      "slug": "agent-memory-portability",
+      "type": "paper",
+      "title": "Your Agent's Memory Doesn't Survive the Model Upgrade",
+      "hook": "Swap the model behind an agent and its memory quietly degrades — compressed notes shifted accuracy by up to 13 points, while a fixed-schema knowledge graph barely moved.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-04"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_c0132f#0",
+      "format": "quiz",
+      "prompt": "Why does NavHarness check its stored maps and task records against new observations instead of trusting them?",
+      "choices": [
+        {
+          "text": "Memory from earlier tasks can be incomplete or conflict with what the agent now sees",
+          "correct": true
+        },
+        {
+          "text": "The maps are generated by a separate model that is known to hallucinate",
+          "correct": false
+        },
+        {
+          "text": "Checking memory is needed to fine-tune the model's weights between tasks",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eIn lifelong navigation the evolving map and earlier search records may be stale or wrong, so the harness verifies them and records corrections.\u003c/p\u003e"
+    },
+    {
+      "id": "card_c0132f#1",
+      "format": "flip",
+      "prompt": "What did NavHarness find about carrying experience between sessions?",
+      "back_html": "\u003cp\u003eStructured recovery handovers outperform summaries of the same length: how memory is organized matters, not just how much is kept.\u003c/p\u003e"
+    },
+    {
+      "id": "card_c0132f#2",
+      "format": "quiz",
+      "prompt": "How does NavHarness improve an agent across successive tasks?",
+      "choices": [
+        {
+          "text": "By managing memory in a harness around a frontier model, with no training",
+          "correct": true
+        },
+        {
+          "text": "By fine-tuning the policy on each completed navigation episode",
+          "correct": false
+        },
+        {
+          "text": "By giving the model a longer context window that holds every past task",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eIt is training-free: gains come from how maps, records, and verified outcomes are processed and passed between reasoning sessions.\u003c/p\u003e"
+    }
+  ]
+}

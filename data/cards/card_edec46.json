@@ -1,0 +1,100 @@
+{
+  "id": "card_edec46",
+  "slug": "opengns-gradient-noise-scale",
+  "type": "dataset",
+  "title": "OpenGNS: The Gradient Noise Scale as a Temperature of Training",
+  "hook": "The gradient noise scale is the standard shortcut for picking a batch size. OpenGNS gives it its first open dataset, with a useful warning about its bias.",
+  "key_points": [
+    "The gradient noise scale (GNS) measures the signal-to-noise ratio of SGD gradients and approximates the critical batch size.",
+    "OpenGNS releases 400+ GNS trajectories across ResNets, GPTs and Diffusion Transformers from 11M to 1B parameters.",
+    "Models were trained under muP with dense batch-size and learning-rate sweeps.",
+    "GNS acts like a \"temperature of training\": stable across model sizes under muP at equal loss.",
+    "Bias: GNS tends to overestimate the critical batch size for classification and underestimate it for generative tasks."
+  ],
+  "content_html": "\u003cp\u003eThe gradient noise scale (GNS), introduced by McCandlish et al. (2018), measures how noisy SGD gradients are relative to their signal and approximates the critical batch size: the point past which larger batches buy little speedup. Frontier technical reports mention it, but no open measurements existed. Marcel Aach and colleagues (arXiv, November 2026) release OpenGNS to fill that gap.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe dataset holds more than 400 GNS trajectories across three domains: image classification with ResNets, language modeling with GPTs and image synthesis with Diffusion Transformers, from 11M to 1B parameters, all trained under Maximal Update Parameterization (muP) with dense batch-size and learning-rate sweeps. Two findings stand out. GNS behaves like a consistent \u0026quot;temperature of training\u0026quot;, staying stable across model sizes at equivalent loss. And its link to the critical batch size has task-dependent bias: it tends to overestimate it for classification and underestimate it for generative tasks, a direction that holds across common definitions of the critical batch size. The data is on Hugging Face.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Marcel Aach",
+      "Jiangtao Wang",
+      "Stefan Kesselheim",
+      "Andreas Lintermann"
+    ],
+    "url": "https://arxiv.org/abs/2611.24331",
+    "published_at": "2026-11-18",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "optimization",
+    "distributed-training",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "dataset",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-11-19",
+  "date": "2026-11-18",
+  "related": [
+    {
+      "id": "card_c6c0df",
+      "slug": "two-clocks-rlvr-batch-size",
+      "type": "paper",
+      "title": "Two Clocks: Why Bigger RLVR Batches Learn Slower but Fail on Schedule",
+      "hook": "Scaling the rollout batch with a square-root learning rate is supposed to keep RL progress per sample constant. It doesn't, and the reason gives you a simple batch schedule.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-10-13"
+    },
+    {
+      "id": "card_e41b8a",
+      "slug": "adam-optimizer",
+      "type": "paper",
+      "title": "Adam: The Default Optimizer",
+      "hook": "Adam gives every parameter its own adaptive step size by tracking the gradient's recent average and spread — and it mostly just works.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2014-12-22"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_edec46#0",
+      "format": "flip",
+      "prompt": "What does the gradient noise scale tell you about training?",
+      "back_html": "\u003cp\u003eIt measures the gradient signal-to-noise ratio in SGD and serves as an estimate of the critical batch size, beyond which bigger batches stop paying off.\u003c/p\u003e"
+    },
+    {
+      "id": "card_edec46#1",
+      "format": "quiz",
+      "prompt": "How does GNS behave across model sizes under muP, per OpenGNS?",
+      "choices": [
+        {
+          "text": "It stays stable at equivalent loss, like a temperature of training",
+          "correct": true
+        },
+        {
+          "text": "It grows linearly with parameter count",
+          "correct": false
+        },
+        {
+          "text": "It collapses to zero for models above 100M parameters",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eUnder muP, GNS at equal loss is consistent across sizes, so the authors describe it as a temperature of training.\u003c/p\u003e"
+    },
+    {
+      "id": "card_edec46#2",
+      "format": "flip",
+      "prompt": "Which direction is GNS biased as a critical-batch-size estimate?",
+      "back_html": "\u003cp\u003eIt tends to overestimate the critical batch size for classification and underestimate it for generative tasks.\u003c/p\u003e"
+    }
+  ]
+}

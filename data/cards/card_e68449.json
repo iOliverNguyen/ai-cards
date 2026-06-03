@@ -1,0 +1,112 @@
+{
+  "id": "card_e68449",
+  "slug": "pocketrl-rlvr-single-gpu",
+  "type": "paper",
+  "title": "PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090",
+  "hook": "RL with verifiable rewards is usually a multi-GPU memory hog. PocketRL squeezes 7B-model RLVR onto a single consumer GPU, for under five dollars.",
+  "key_points": [
+    "Memory, not compute, is the main cost bottleneck of RLVR post-training; PocketRL attacks it directly.",
+    "ActGRA projects each layer's gradient and optimizer state onto a small basis fitted to its input activations via QR.",
+    "That activation-fitted basis keeps far more of the gradient than the random projections used in prior work.",
+    "Weights stay in 16-bit plus half a byte per weight holding the rounding error, so tiny updates aren't lost.",
+    "Together they cut 7B training memory by 84%: a competitive 7B model in under 8 hours on one RTX 5090 for $4.71."
+  ],
+  "content_html": "\u003cp\u003eReinforcement learning with verifiable rewards (RLVR) is now the standard way to post-train reasoning models, but it eats memory, which makes it expensive both for frontier labs and for researchers who just want to run experiments. Stephen Chung and Wenyu Du's PocketRL is an open-source code base that trains a 7B model on a single RTX 5090, and a 27B model on four, without offloading to CPU.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eTwo ideas carry it. ActGRA compresses gradients and optimizer state by projecting them onto a low-dimensional basis fitted to each layer's input activations (via QR), rather than a random subspace; the authors show this keeps much more of the true gradient. Second, weights live in 16-bit with an extra half byte per weight that records the rounding error, so the small updates typical of RL aren't silently rounded away, and the same 16-bit weights double as the inference copy.\u003c/p\u003e\n\u003cp\u003eThe authors report an 84% memory reduction for 7B training, a competitive 7B model trained in under 8 hours for $4.71 (under 9% of the cost of comparable models), and more than 77% savings per step at 27B. Chung and Du, arXiv, November 2026.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Stephen Chung",
+      "Wenyu Du"
+    ],
+    "url": "https://arxiv.org/abs/2611.37942",
+    "published_at": "2026-11-27",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "rlhf",
+    "distributed-training",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "efficiency",
+    "open-source",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "deep",
+  "created_at": "2026-11-30",
+  "date": "2026-11-27",
+  "related": [
+    {
+      "id": "card_3e0124",
+      "slug": "group-relative-policy-optimization",
+      "type": "paper",
+      "title": "GRPO: Group Relative Policy Optimization",
+      "hook": "GRPO dropped the value network from PPO and scored each answer against a group of sampled siblings — the cheap RL recipe that made DeepSeek-R1's reasoning trainable.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2024-02-05"
+    },
+    {
+      "id": "card_a172ac",
+      "slug": "rounding-location-alignment-bf16-rl",
+      "type": "paper",
+      "title": "Where Rounding Happens Matters: Stabilizing BF16 RL for LLMs",
+      "hook": "Same weights, same BF16 tensors, yet RL training collapses — because the trainer and the inference engine round in different places. Align three spots and the collapse goes away.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-10-23"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_e68449#0",
+      "format": "flip",
+      "prompt": "What does ActGRA project each layer's gradient and optimizer state onto?",
+      "back_html": "\u003cp\u003eA small basis fitted to that layer's input activations by a QR factorisation, which retains far more of the gradient than a random projection.\u003c/p\u003e"
+    },
+    {
+      "id": "card_e68449#1",
+      "format": "quiz",
+      "prompt": "Why does PocketRL store half an extra byte per 16-bit weight?",
+      "choices": [
+        {
+          "text": "It carries the rounding error so small updates aren't lost",
+          "correct": true
+        },
+        {
+          "text": "It stores a per-weight learning rate",
+          "correct": false
+        },
+        {
+          "text": "It holds the KL penalty to the reference model",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003ePure 16-bit weights round away tiny RL updates; the extra half byte keeps the rounding error so they accumulate.\u003c/p\u003e"
+    },
+    {
+      "id": "card_e68449#2",
+      "format": "quiz",
+      "prompt": "Which resource does PocketRL identify as the key bottleneck making RLVR expensive?",
+      "choices": [
+        {
+          "text": "Memory use",
+          "correct": true
+        },
+        {
+          "text": "Reward-model accuracy",
+          "correct": false
+        },
+        {
+          "text": "Network bandwidth between nodes",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eHeavy memory use forces multi-GPU setups; cutting it 84% lets a 7B model train on one RTX 5090 without CPU offloading.\u003c/p\u003e"
+    }
+  ]
+}

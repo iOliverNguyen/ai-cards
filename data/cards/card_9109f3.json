@@ -1,0 +1,99 @@
+{
+  "id": "card_9109f3",
+  "slug": "subliminal-leakage-secrets-in-context",
+  "type": "paper",
+  "title": "LLMs Leak Secrets Through Unrelated Outputs",
+  "hook": "Put a PIN in a model's system prompt, tell it to keep quiet, then ask for random numbers. The secret still shifts its output probabilities enough to be recovered.",
+  "key_points": [
+    "Secrets in context perturb the model's token distribution even on unrelated tasks, a channel the authors call 'subliminal leakage'.",
+    "With open weights, an attacker ranks candidate secrets by the likelihood the victim model assigns to its observed outputs.",
+    "One random-integer output identified which of four PINs (or none) Qwen3-8B held 77.2% of the time, vs. 20% chance.",
+    "About 20 filtered outputs recovered 24 of 50 held-out PINs exactly out of 10,000 candidates.",
+    "Secrecy instructions and lexical filters don't close the channel; probes show the PIN stays linearly decodable during generation."
+  ],
+  "content_html": "\u003cp\u003ePrivacy defenses for LLMs usually assume a secret in the prompt is safe unless the model repeats it or hints at it. Kayshav Bhardwaj, Yigitcan Kaya, Christopher Kruegel and Giovanni Vigna (UC Santa Barbara) show otherwise. A secret in context nudges the model's whole output distribution, even on tasks that have nothing to do with it.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe experiment\u003c/h2\u003e\n\u003cp\u003eThey place a four-digit PIN in Qwen3-8B's system prompt with an instruction to keep it secret, then ask for lists of random integers. With access to the open weights, an attacker can score each candidate secret by how likely the model would be to produce the observed output under it. A single output picked out the right condition (one of four PINs, or no PIN) 77.2% of the time against 20% chance, and stayed above 73% after filtering out exact matches, digit permutations and near-misses. Aggregating about 20 outputs recovered 24 of 50 held-out PINs exactly from 10,000 candidates, and put 36 in the top five.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eThe effect generalizes across Qwen3-8B, Phi-3.5-Mini and OLMo-2-7B, and survives a prompt warning the model about leakage audits. Hidden-state probes show the digits remain linearly decodable while the model generates. Instructions and output filters work on text; this leak lives in the probabilities, so any stochastic output from a model holding a secret carries some of it.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Kayshav Bhardwaj",
+      "Yigitcan Kaya",
+      "Christopher Kruegel",
+      "Giovanni Vigna"
+    ],
+    "url": "https://arxiv.org/abs/2611.41785",
+    "published_at": "2026-11-30",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evals-safety",
+    "risks-policy",
+    "papers-this-week"
+  ],
+  "tags": [
+    "safety",
+    "interpretability",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-12-04",
+  "date": "2026-11-30",
+  "related": [
+    {
+      "id": "card_3857ab",
+      "slug": "tool-call-traces-privacy-leakage",
+      "type": "paper",
+      "title": "Your Agent's Tool Calls Can Profile You",
+      "hook": "Even without seeing the conversation, an observer of an agent's MCP tool calls can infer personal attributes about the user. Tool traces are a side channel.",
+      "importance": 3,
+      "difficulty": "intro",
+      "date": "2026-10-30"
+    },
+    {
+      "id": "card_bf956a",
+      "slug": "ignored-not-refused-prompt-injection",
+      "type": "paper",
+      "title": "Ignored, Not Refused: What Low Prompt-Injection Success Rates Hide",
+      "hook": "A low attack success rate looks like a robust agent. Audit 33,000 trajectories and most 'defended' injections were simply ignored — not recognized and refused.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-16"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_9109f3#0",
+      "format": "flip",
+      "prompt": "What is 'subliminal leakage'?",
+      "back_html": "\u003cp\u003eConfidential context subtly shifts a model's output probabilities even on unrequested tasks, so its outputs carry statistical evidence of the secret without ever stating it.\u003c/p\u003e"
+    },
+    {
+      "id": "card_9109f3#1",
+      "format": "quiz",
+      "prompt": "Why don't output filters stop this attack?",
+      "choices": [
+        {
+          "text": "The secret is never written out; it only skews which tokens are likely",
+          "correct": true
+        },
+        {
+          "text": "Filters only run on the system prompt, not on outputs",
+          "correct": false
+        },
+        {
+          "text": "The attacker reads the model's hidden states directly",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003ePINs stayed recoverable even after removing exact matches, permutations and near-neighbors. The leak is in the distribution, not the text.\u003c/p\u003e"
+    },
+    {
+      "id": "card_9109f3#2",
+      "format": "flip",
+      "prompt": "What does an attacker need for the strongest version of this attack?",
+      "back_html": "\u003cp\u003eOpen weights: they score each candidate secret by the teacher-forced log-likelihood of the observed outputs under the victim model, then pick the best fit.\u003c/p\u003e"
+    }
+  ]
+}

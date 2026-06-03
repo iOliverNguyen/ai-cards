@@ -1,0 +1,107 @@
+{
+  "id": "card_cb552b",
+  "slug": "hard-label-model-extraction",
+  "type": "paper",
+  "title": "Stealing a Network's Weights From Labels Alone",
+  "hook": "The hardest model-theft setting gives the attacker only the final label — 'dog', 'cat'. A new sign-recovery algorithm makes end-to-end extraction work in that setting.",
+  "key_points": [
+    "Cryptanalytic model extraction recovers a network's actual parameters using only oracle queries, and has been an active IACR topic.",
+    "The hard-label setting is the most restrictive: the attacker sees the predicted class, not confidence scores or logits.",
+    "Carlini et al. (Eurocrypt 2025) gave polynomial-time hard-label extraction of ReLU MLPs, but its sign-recovery step needed many queries and heavy compute.",
+    "This paper's sign recovery rests on a different principle and requires no dedicated queries at all.",
+    "With it, every step of hard-label extraction becomes implementable fully black-box.",
+    "Demonstrated end to end on MNIST and Fashion-MNIST ReLU MLPs (width 16, 4–6 hidden layers) with over 98% label agreement."
+  ],
+  "content_html": "\u003cp\u003eA trained network's parameters are an asset — someone paid for the data and the compute. Cryptanalytic model extraction asks how well that asset is protected when the model is exposed as a query API, and the answer has been getting steadily less comfortable. The field has largely studied settings where the API returns confidence scores. The hard-label setting is the realistic worst case for an attacker: you send an input, you get back \u0026quot;dog\u0026quot;, and that's it.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eWhere it stood\u003c/h2\u003e\n\u003cp\u003eAt Eurocrypt 2025, Carlini et al. showed polynomial-time hard-label extraction of ReLU-based MLPs — a result that sounds decisive until you try to run it. One step, sign recovery, consumed a large number of dedicated queries and substantial computation, and implementing it in a genuinely black-box setting stayed difficult. So no one had demonstrated the full pipeline end to end against a trained deep ReLU MLP.\u003c/p\u003e\n\u003ch2\u003eWhat changed\u003c/h2\u003e\n\u003cp\u003eIto, Miura and Todo propose a sign-recovery algorithm built on a completely different principle from the existing one. It needs no queries dedicated to sign recovery, and in their experiments it achieves higher sign-recovery accuracy than the prior method. That removes the blocking step: with it, every stage of hard-label extraction can be implemented black-box. Chaining the implementations together, they demonstrate end-to-end extraction of models trained on MNIST and Fashion-MNIST — width 16, four or six hidden layers — reaching over 98% label agreement with the target.\u003c/p\u003e\n\u003cp\u003eThese are small networks, not frontier models, and that caveat matters. But the trajectory is the point: the theoretical attack has become a working one, and the security argument for \u0026quot;it's fine, we only return labels\u0026quot; is weaker than it was.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Akira Ito",
+      "Takayuki Miura",
+      "Yosuke Todo"
+    ],
+    "url": "https://arxiv.org/abs/2609.21941",
+    "published_at": "2026-09-18",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "risks-policy",
+    "papers-this-week"
+  ],
+  "tags": [
+    "safety",
+    "paper",
+    "interpretability",
+    "benchmark"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-09-21",
+  "date": "2026-09-18",
+  "related": [
+    {
+      "id": "card_3d67cb",
+      "slug": "training-leaves-traces-model-lineage",
+      "type": "paper",
+      "title": "Training Leaves Traces: Reading a Model's Ancestry From Its Weights",
+      "hook": "Open weights get fine-tuned, quantized, pruned and merged with no paper trail. This work finds a data-free signature in the weights that says whether two checkpoints share an ancestor.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-08-14"
+    },
+    {
+      "id": "card_f22c85",
+      "slug": "watermark-evidence-forensic-readiness",
+      "type": "paper",
+      "title": "AI Watermark Evidence Fails Forensic Readiness",
+      "hook": "Laws like the EU AI Act and California's SB 942 assume watermark detection can hold up in court. Tested against forensic and legal admissibility standards, three leading methods collapse.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-17"
+    },
+    {
+      "id": "card_e3235e",
+      "slug": "adversarial-attacks-for-good",
+      "type": "paper",
+      "title": "Adversarial Attacks for Good: Turning Perturbations into Owner-Side Protection",
+      "hook": "The perturbations that fool vision models can be applied by the content's owner instead — to block recognition, poison scrapers, or break unauthorized edits. Five communities invented this separately.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-05"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_cb552b#0",
+      "format": "flip",
+      "prompt": "What makes the 'hard-label' setting the hardest one for model extraction?",
+      "back_html": "\u003cp\u003eThe attacker observes only the final predicted label — no logits, no confidence scores — so each query returns a single discrete bit of information about the decision boundary.\u003c/p\u003e"
+    },
+    {
+      "id": "card_cb552b#1",
+      "format": "quiz",
+      "prompt": "What was the practical bottleneck in the prior Eurocrypt 2025 hard-label attack?",
+      "choices": [
+        {
+          "text": "Sign recovery demanded a large number of queries and heavy computation, blocking a full black-box demonstration",
+          "correct": true
+        },
+        {
+          "text": "It only worked on networks using sigmoid activations",
+          "correct": false
+        },
+        {
+          "text": "It required white-box access to the first layer's weights",
+          "correct": false
+        },
+        {
+          "text": "It ran in exponential time in the network depth",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe attack was polynomial-time overall, but the sign-recovery step was expensive enough that an end-to-end black-box demonstration on a trained deep ReLU MLP remained out of reach.\u003c/p\u003e"
+    }
+  ]
+}

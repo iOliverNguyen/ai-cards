@@ -1,0 +1,144 @@
+{
+  "id": "card_c8b391",
+  "slug": "edge0-ssd-streaming-moe",
+  "type": "paper",
+  "title": "Edge0: Predict the Routing, Then Stream the Experts off an SSD",
+  "hook": "Offloading MoE experts to SSD fails because you learn which experts you need too late. Edge0 predicts next layer's routing a token ahead — and then just uses the prediction as the routing.",
+  "key_points": [
+    "MoE sparsity cuts compute per token, not the bytes of weights you must hold — a 35B-class model is 19.5GB even at 4-bit.",
+    "Naive SSD offloading can't hide reads: layer N+1's experts are chosen only after layer N computes.",
+    "Edge0's prerouter head predicts the next layer's routing one token ahead, so reads start early enough.",
+    "The prediction is consumed as the routing itself, so the staged expert set equals the routed set and no expert is dropped.",
+    "An unmerged recovery LoRA trained on the student path repays the quality lost to int4 plus routing replacement.",
+    "Reported: 35B MoE at 20 tok/s on one 24GB machine inside 3GiB peak active memory, near its fp16 teacher on five benchmarks."
+  ],
+  "content_html": "\u003cp\u003eMixture-of-experts models are supposed to be the friendly case for running big models on small\nmachines — only a few experts fire per token. The catch is that sparsity reduces the \u003cem\u003ecompute\u003c/em\u003e per\ntoken, not the bytes you have to keep around: a 35B-class MoE is 19.5GB even at 4 bits. Pushing the\nexperts onto an SSD looks like the obvious fix, and it doesn't work, for a subtle reason.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe ordering problem\u003c/h2\u003e\n\u003cp\u003eTo hide an SSD read behind computation you have to start the read early. But in a standard MoE you\nonly know which experts layer N+1 needs \u003cem\u003eafter\u003c/em\u003e layer N has produced its output. The information\narrives exactly when you need the bytes, not before, so there is no window to prefetch into.\u003c/p\u003e\n\u003ch2\u003eWhat Edge0 does\u003c/h2\u003e\n\u003cp\u003eLin et al. present \u003cstrong\u003eEdge0\u003c/strong\u003e, a streaming MoE inference engine built around a \u003cem\u003eprerouter\u003c/em\u003e: a\nper-layer head that predicts the next layer's routing one token ahead. The move that distinguishes\nit from a prefetch predictor is that the prediction is then \u003cem\u003econsumed as the routing\u003c/em\u003e — the staged\nexpert set is by construction the routed set, so nothing can be predicted wrong and dropped. That\nshifts the cost from correctness to quality, which the authors repay with an unmerged recovery\nLoRA trained on the student path, covering both int4 quantization and the routing replacement.\u003c/p\u003e\n\u003cp\u003eThe reported result: a 35B MoE served at 20 tok/s on a single 24GB machine within 3GiB of peak\nactive memory, within a few points of its fp16 teacher averaged across five public benchmarks,\nwith an 8B tier on the same framework. Framework, checkpoints and adapters are stated to be open\nsource. Paper on \u003ca href=\"https://arxiv.org/abs/2609.18063\"\u003earXiv\u003c/a\u003e.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Yu Lin",
+      "Yiming Wang",
+      "Runyuan Cai",
+      "Hanze Liu",
+      "Xiaodong Zeng"
+    ],
+    "url": "https://arxiv.org/abs/2609.18063",
+    "published_at": "2026-09-16",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "moe",
+    "inference",
+    "papers-this-week"
+  ],
+  "tags": [
+    "efficiency",
+    "inference",
+    "architecture",
+    "open-source",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "deep",
+  "created_at": "2026-09-17",
+  "date": "2026-09-16",
+  "related": [
+    {
+      "id": "card_e83622",
+      "slug": "seqmoe-predictive-expert-offloading",
+      "type": "paper",
+      "title": "Offloading MoE Experts Without Paying for It",
+      "hook": "Only a few experts fire per token, so most weights could live off-GPU — if you could predict which ones you'll need. SeqMoE treats that as a sequence modeling problem.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-11"
+    },
+    {
+      "id": "card_01016a",
+      "slug": "freetoken-edge-native-moe-serving",
+      "type": "paper",
+      "title": "FreeToken: Serving Frontier MoE Models on the Machine You Own",
+      "hook": "Instead of treating a laptop as a tiny datacenter GPU, FreeToken treats the whole machine as one elastic inference platform — and runs a 753B model on a single workstation card.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-17"
+    },
+    {
+      "id": "card_4fc64b",
+      "slug": "what-is-mixture-of-experts",
+      "type": "concept",
+      "title": "What Is a Mixture of Experts?",
+      "hook": "Instead of running every input through one big network, route each token to a few specialist sub-networks - total capacity grows without proportional compute.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2017-01-23"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_4fc64b",
+      "slug": "what-is-mixture-of-experts",
+      "type": "concept",
+      "title": "What Is a Mixture of Experts?",
+      "hook": "Instead of running every input through one big network, route each token to a few specialist sub-networks - total capacity grows without proportional compute.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2017-01-23"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_c8b391#0",
+      "format": "flip",
+      "prompt": "Why doesn't MoE sparsity by itself make local serving cheap?",
+      "back_html": "\u003cp\u003eSparsity shrinks the compute per token, not the bytes that must be held. A 35B-class model is still 19.5GB at 4-bit, so memory, not math, is the wall.\u003c/p\u003e"
+    },
+    {
+      "id": "card_c8b391#1",
+      "format": "quiz",
+      "prompt": "Why does naive SSD offloading of MoE experts fail to hide its reads behind compute?",
+      "choices": [
+        {
+          "text": "Layer N+1's experts are only chosen after layer N produces its output, so the reads can't start early enough",
+          "correct": true
+        },
+        {
+          "text": "SSD bandwidth is lower than the arithmetic throughput of a consumer GPU",
+          "correct": false
+        },
+        {
+          "text": "Expert weights must be dequantized on the CPU before they can be transferred",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe blocker is ordering, not raw bandwidth: routing is known too late, so there is no window in which to prefetch.\u003c/p\u003e"
+    },
+    {
+      "id": "card_c8b391#2",
+      "format": "quiz",
+      "prompt": "What makes Edge0's prerouter different from a prefetch predictor that guesses which experts to stage?",
+      "choices": [
+        {
+          "text": "Its prediction is used as the routing itself, so the staged set and the routed set can never disagree",
+          "correct": true
+        },
+        {
+          "text": "It predicts several layers ahead instead of one",
+          "correct": false
+        },
+        {
+          "text": "It runs on the CPU while the GPU computes the current layer",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eA mere prefetcher can mispredict and leave experts missing. By making the prediction the routing decision, Edge0 removes the mismatch — and pays for it with a recovery LoRA instead.\u003c/p\u003e"
+    },
+    {
+      "id": "card_c8b391#3",
+      "format": "flip",
+      "prompt": "What is the recovery LoRA for?",
+      "back_html": "\u003cp\u003eIt is trained on the student path, unmerged, to pay back the quality lost to two approximations at once: int4 quantization and replacing the true router with the prerouter.\u003c/p\u003e"
+    }
+  ]
+}

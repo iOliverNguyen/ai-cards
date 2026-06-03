@@ -1,0 +1,123 @@
+{
+  "id": "card_ab3257",
+  "slug": "harnesstax-coding-agent-harness-cost",
+  "type": "paper",
+  "title": "HarnessTax: How Much Does the Harness Matter for Coding Agents?",
+  "hook": "Swap the harness around a coding model and success barely moves, but the bill can double. The difference is mostly context the harness re-sends on every call.",
+  "key_points": [
+    "Eight models in three production harnesses (Claude Code, Codex, Pi) on SWE-bench Lite and several Terminal-Bench versions.",
+    "For a fixed model, harness choice rarely changes success rate significantly but changes cost a lot: the 'harness tax'.",
+    "Example: Claude Code cost 2.1x as much as Pi with Claude Fable 5 on Terminal-Bench 4.0, with no detectable success gap.",
+    "Pi, with only four tools, sat on the cost-success Pareto frontier on every benchmark.",
+    "Extra cost comes from system prompts, tool definitions (even unused ones) and accumulated context re-sent each call.",
+    "Turning on subagents in Codex raised cost 3.0x on Terminal-Bench 2.0 without improving success."
+  ],
+  "content_html": "\u003cp\u003eEvery coding agent is a model wrapped in a harness: the system prompt, tools, context management and orchestration around it. Pan, Yang, Arabzadeh, Chiang, Stoica and Zaharia ran the first systematic comparison of production harnesses, evaluating eight models inside Claude Code, Codex and Pi across SWE-bench Lite and Terminal-Bench variants, then changing harness components one at a time.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe headline finding is lopsided. Holding the model fixed, success rates across harnesses rarely differed in a statistically detectable way, but cost did. Claude Code, for instance, cost about twice as much as Pi with the same model on Terminal-Bench 4.0. The minimalist Pi, with four tools, landed on the cost-success Pareto frontier on every benchmark, and models often did fine outside their own provider's harness, sometimes more cheaply.\u003c/p\u003e\n\u003cp\u003eMost of the overhead is plain repetition: the system prompt, tool definitions and accumulated context are re-sent with every model call, including definitions for tools that never get used. Where success did differ, part of the gap came from system-level features such as handling large image inputs. The practical lesson for anyone building agents is to measure what each harness feature costs, because many add tokens faster than they add solved tasks.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Melissa Z. Pan",
+      "Shuo Yang",
+      "Negar Arabzadeh",
+      "Wei-Lin Chiang",
+      "Ion Stoica",
+      "Matei Zaharia"
+    ],
+    "url": "https://arxiv.org/abs/2612.05657",
+    "published_at": "2026-12-03",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "ai-for-code",
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "benchmark",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-12-10",
+  "date": "2026-12-03",
+  "related": [
+    {
+      "id": "card_1eb624",
+      "slug": "model-vs-scaffold-coding-agents-irt",
+      "type": "paper",
+      "title": "Model or Scaffold? Splitting Credit in Coding Agents",
+      "hook": "A leaderboard gives each coding agent one score. Fitting a statistical model separates the two parts, and the language model carries most of the ability.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-11-30"
+    },
+    {
+      "id": "card_467da1",
+      "slug": "coding-agents-have-converged",
+      "type": "paper",
+      "title": "Coding Agents Have Converged: The SWE-bench Leaderboard Can't Order Its Top Entries",
+      "hook": "The top two SWE-bench Verified entries each resolve 396 of 500 instances. An audit of 254 submissions finds the leaderboard's small gaps don't support reading it as a ranking at all.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-15"
+    },
+    {
+      "id": "card_433abe",
+      "slug": "cache-engineering-for-agents",
+      "type": "paper",
+      "title": "Cache Engineering: Let Agents Edit Their KV Cache Instead of Their Context",
+      "hook": "Summarizing an agent's history forces costly re-prefilling. Cache engineering lets the agent drop or reposition cached entries directly — better scores, 27.7% lower cost.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-10-20"
+    },
+    {
+      "id": "card_aea630",
+      "slug": "handoff-tax-agent-model-switching",
+      "type": "paper",
+      "title": "The Handoff Tax: Swapping Models Mid-Run in Coding Agents",
+      "hook": "Escalating a struggling coding agent to a stronger model recovers less than half the quality gap while costing a premium. Downshifting, oddly, is the good deal.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-25"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_ab3257#0",
+      "format": "flip",
+      "prompt": "What is the 'harness tax' in coding agents?",
+      "back_html": "\u003cp\u003eFor a fixed model, switching harnesses barely changes success rate but substantially changes cost. The extra spend a heavier harness adds without improving results is the tax.\u003c/p\u003e"
+    },
+    {
+      "id": "card_ab3257#1",
+      "format": "quiz",
+      "prompt": "According to HarnessTax, where does most of a harness's extra cost come from?",
+      "choices": [
+        {
+          "text": "System prompt, tool definitions and accumulated context re-sent on every model call",
+          "correct": true
+        },
+        {
+          "text": "Running the test suite after each edit",
+          "correct": false
+        },
+        {
+          "text": "Retrying failed tool calls with a larger model",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eEvery call re-sends the harness's prompt and tool definitions, including tools the model never uses, plus the growing context.\u003c/p\u003e"
+    },
+    {
+      "id": "card_ab3257#2",
+      "format": "flip",
+      "prompt": "What happened when the study enabled subagents in Codex on Terminal-Bench 2.0?",
+      "back_html": "\u003cp\u003eCost rose about 3x with no improvement in success rate, an example of a harness feature that adds spend without adding capability.\u003c/p\u003e"
+    }
+  ]
+}

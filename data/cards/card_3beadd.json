@@ -1,0 +1,137 @@
+{
+  "id": "card_3beadd",
+  "slug": "ride-rl-direction-extrapolation",
+  "type": "paper",
+  "title": "The Teacher Is a Direction, Not a Destination (RIDE)",
+  "hook": "To let a distilled student beat its RL-trained teacher, RIDE pushes the student past the teacher along the direction RL moved its hidden states, working in representation space instead of logits.",
+  "key_points": [
+    "RL shifts a model's internal representations away from its base checkpoint, and that shift's direction can be measured at every layer.",
+    "RIDE takes the residual between the teacher and its pre-RL checkpoint and regresses the student toward targets beyond the teacher along it.",
+    "Extrapolating in output space is noisy: the LM head damps hidden-state changes unevenly, and noisy log-prob ratios get amplified.",
+    "The objective equals a linear directional reward plus a quadratic penalty centered on the teacher, so it moves along the RL direction while staying close to the teacher.",
+    "Across four base/RL-teacher pairs, RIDE approaches or exceeds the teacher on every pair; output-space extrapolation hurts when the teacher is close to its base."
+  ],
+  "content_html": "\u003cp\u003eOn-policy distillation trains a student to match a teacher's next-token distributions on the student's own generations. Some generalized variants try to push the student \u003cem\u003epast\u003c/em\u003e the teacher by extrapolating an implicit reward in output space. Hao Li and colleagues argue that this is the wrong place to extrapolate. Their alternative, RIDE (RL-Induced Direction Extrapolation), treats the RL-trained teacher as a direction to keep moving in rather than a target to copy.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe authors observe that RL training shifts a model's internal representations relative to its base checkpoint, and that the shift is measurable at every layer. RIDE computes the residual between the teacher and its pre-RL checkpoint at every layer and token position. It then regresses the student's hidden states toward targets placed beyond the teacher along that residual. Conditioned on a sampled trajectory, this is equivalent to maximizing a linear directional reward under a quadratic penalty centered at the teacher, which makes the trade-off explicit: move along the RL direction, but don't stray too far.\u003c/p\u003e\n\u003cp\u003eThe paper argues that output-space extrapolation struggles because the language-model head attenuates hidden-state changes anisotropically, and because the sampled-token log-probability ratios it relies on inject noise that extrapolation amplifies. Across four base/RL-teacher pairs spanning different scales, architectures, and pre-training lineages, the authors report that RIDE approaches or exceeds the RL teacher on every pair. They also report that it consistently beats output-space extrapolation, which degrades the student whenever the teacher sits close to its base. Code: github.com/xixixixixxxx/RIDE. Source: arXiv, arxiv.org/abs/2609.36484.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Hao Li",
+      "MeiJia Chen",
+      "Weijie Ren",
+      "Donghan Li",
+      "Zijun Tian",
+      "Jingchun Huang",
+      "Naibo Wang"
+    ],
+    "url": "https://arxiv.org/abs/2609.36484",
+    "published_at": "2026-09-29",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "distillation",
+    "rlhf",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "reasoning",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-01",
+  "date": "2026-09-29",
+  "related": [
+    {
+      "id": "card_ee028a",
+      "slug": "on-policy-delta-distillation",
+      "type": "paper",
+      "title": "On-Policy Delta Distillation",
+      "hook": "Instead of copying a teacher's raw outputs, this method distills only the *change* reasoning-tuning made — a sharper signal that beats standard on-policy distillation across math, science, and code.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-07-16"
+    },
+    {
+      "id": "card_822dbf",
+      "slug": "geometry-of-on-policy-distillation",
+      "type": "paper",
+      "title": "On the Geometry of On-Policy Distillation",
+      "hook": "On-policy distillation isn't a midpoint between fine-tuning and RL — it carves its own narrow path through parameter space, locking into a low-dimensional subspace early in training.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-06-05"
+    },
+    {
+      "id": "card_2408d6",
+      "slug": "trust-region-on-policy-distillation",
+      "type": "paper",
+      "title": "Trust Region On-Policy Distillation",
+      "hook": "On-policy distillation breaks when teacher and student disagree too much. TrOPD only trusts the teacher where its supervision is reliable — and skips the rest.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-05-31"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_c31cb7",
+      "slug": "knowledge-distillation",
+      "type": "paper",
+      "title": "Distilling the Knowledge in a Neural Network",
+      "hook": "A big model's softened probabilities say more than hard labels - they reveal how classes relate, so training a small model to mimic them transfers knowledge a one-hot target never could.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2015-03-09"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_3beadd#0",
+      "format": "flip",
+      "prompt": "What residual does RIDE extrapolate along, and where?",
+      "back_html": "\u003cp\u003eThe difference between the RL-trained teacher's hidden states and those of its pre-RL checkpoint. RIDE computes it at every layer and token position, in representation space rather than over output logits.\u003c/p\u003e"
+    },
+    {
+      "id": "card_3beadd#1",
+      "format": "quiz",
+      "prompt": "Why does extrapolating in output space tend to make distillation unstable?",
+      "choices": [
+        {
+          "text": "The LM head damps hidden-state changes unevenly, and noisy sampled-token log-prob ratios get amplified",
+          "correct": true
+        },
+        {
+          "text": "Output-space extrapolation requires a separate reward model that drifts during training",
+          "correct": false
+        },
+        {
+          "text": "Logits cannot be computed on the student's own trajectories",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eMuch of the teacher's hidden-state change reaches the logits with little weight, so the usable signal is weak. Extrapolation then amplifies the noise in the log-prob ratios.\u003c/p\u003e"
+    },
+    {
+      "id": "card_3beadd#2",
+      "format": "quiz",
+      "prompt": "What keeps RIDE's student from drifting arbitrarily far along the RL direction?",
+      "choices": [
+        {
+          "text": "A quadratic penalty centered on the teacher's representations",
+          "correct": true
+        },
+        {
+          "text": "A KL penalty toward the original base checkpoint",
+          "correct": false
+        },
+        {
+          "text": "Hard clipping of the student's logits",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eFor a sampled trajectory, the regression equals a linear directional reward plus a quadratic penalty around the teacher. That moves the student past the teacher while limiting how far it strays.\u003c/p\u003e"
+    }
+  ]
+}

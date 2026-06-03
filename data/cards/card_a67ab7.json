@@ -1,0 +1,115 @@
+{
+  "id": "card_a67ab7",
+  "slug": "bench-the-weights",
+  "type": "paper",
+  "title": "Bench the Weights: Can AI Agents Debug Neural Networks?",
+  "hook": "Someone hid a few bugs in a network's weights. Can a coding agent find and fix them without gradients? The best one recovers 80% of the lost performance.",
+  "key_points": [
+    "42 public pretrained networks (up to 230M params, 7 domains), each with 2-3 hidden bugs touching at most 3% of weights.",
+    "Solver agents get 25 minutes, 50 CPU forward passes, no gradients, and no hint anything was changed.",
+    "Score = share of lost performance recovered on a hidden test split.",
+    "Best of 19 frontier agents recovers 80% on average; most recover only 10-38%.",
+    "Agents usually find the bugs but often undo correct edits that don't yet raise the score."
+  ],
+  "content_html": "\u003cp\u003eCoding agents are starting to work directly on neural network weights rather than on the code that trains them. Robin Faro and colleagues turn that into a debugging test. Bench the Weights takes 42 public pretrained networks from seven domains, up to 230 million parameters, and has a bug-injection agent plant two or three targeted, exactly reversible bugs touching at most 3% of the weights.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eA solver agent gets the tampered network, 25 minutes, 50 CPU forward passes, no gradients, and no warning that anything is wrong. It is scored on how much of the lost performance it recovers on a hidden test split. Across 19 frontier models in their providers' own harnesses, the best (GPT-6.2 Astra in Codex) recovers 80% on average and solves 30 to 31 problems at 75%+ recovery; most models land between 10% and 38%.\u003c/p\u003e\n\u003cp\u003eThe trajectories are telling: agents usually find the bugs, but often revert correct edits because the score hasn't moved yet. More time helps a lot, with Gemini 4 Neon rising from 25% to 83% at two hours, and the authors note fast gains across releases. Faro et al., arXiv, November 2026.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Robin Faro",
+      "Antonio Lopardo",
+      "Andrea Miele",
+      "Aurelien Lucchi",
+      "Ilija Bogunovic"
+    ],
+    "url": "https://arxiv.org/abs/2611.37936",
+    "published_at": "2026-11-27",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "interpretability",
+    "ai-for-code",
+    "papers-this-week"
+  ],
+  "tags": [
+    "benchmark",
+    "agent",
+    "interpretability",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-30",
+  "date": "2026-11-27",
+  "related": [
+    {
+      "id": "card_a837fe",
+      "slug": "weightbench",
+      "type": "paper",
+      "title": "WeightBench: Testing LLMs as Weight-Space Programmers",
+      "hook": "Frontier models can read small networks' weights and write working control policies without running them. Patching a language model's weights is still out of reach.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-11-13"
+    },
+    {
+      "id": "card_f55e41",
+      "slug": "weight-space-programming",
+      "type": "blog",
+      "title": "Weight-Space Programming: LLMs That Read and Write Network Weights",
+      "hook": "Hand a frontier LLM the raw weights of a small network and it can tell you what the network does, and even write a working one from scratch. A first clinical audit shows the limits.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-11-02"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_a67ab7#0",
+      "format": "flip",
+      "prompt": "What is 'weight-space programming'?",
+      "back_html": "\u003cp\u003eReading a network's weights and editing them directly, without gradients, as an agent would edit code.\u003c/p\u003e"
+    },
+    {
+      "id": "card_a67ab7#1",
+      "format": "quiz",
+      "prompt": "What common failure did trajectory analysis reveal in agents debugging weights?",
+      "choices": [
+        {
+          "text": "They located bugs but undid correct edits that didn't yet improve the score",
+          "correct": true
+        },
+        {
+          "text": "They never located the injected bugs",
+          "correct": false
+        },
+        {
+          "text": "They ran out of forward passes on every problem",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eFinding the bug was usually not the problem; giving up on a correct but not-yet-rewarded fix was.\u003c/p\u003e"
+    },
+    {
+      "id": "card_a67ab7#2",
+      "format": "quiz",
+      "prompt": "How did performance change when an agent got more time?",
+      "choices": [
+        {
+          "text": "It improved substantially, e.g. 25% to 83% recovery at two hours",
+          "correct": true
+        },
+        {
+          "text": "It stayed flat because forward passes were the limit",
+          "correct": false
+        },
+        {
+          "text": "It got worse as agents over-edited",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eGemini 4 Neon went from 25% to 83% recovery with two hours, and scores have climbed quickly across model releases.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "id": "card_224653",
+  "slug": "muon-adamw-finetuning-reversal",
+  "type": "paper",
+  "title": "More Pretraining Data Flips the Muon vs. AdamW Fine-Tuning Result",
+  "hook": "Muon reaches a lower pretraining loss faster than AdamW. But with a large enough pretraining data budget, AdamW models come out ahead after fine-tuning.",
+  "key_points": [
+    "Muon beats AdamW on pretraining loss, but past a large enough data budget AdamW wins after fine-tuning.",
+    "The bigger the model, the lower the token-per-parameter ratio at which AdamW pulls ahead.",
+    "The authors explain it with the margin-to-spread ratio: the correct logit's lead over wrong ones, relative to how spread out the wrong ones are.",
+    "Muon has the larger margin-to-spread ratio at small data budgets and AdamW at large ones, matching the fine-tuning trend.",
+    "A proof in a linear associative memory shows gradient descent's ratio gaining on Muon's as data grows."
+  ],
+  "content_html": "\u003cp\u003eMuon has become a popular optimizer for pretraining LLMs because it reaches a given pretraining loss faster than AdamW. Li et al. (arXiv, November 2026) ask whether that advantage holds up once you fine-tune. Past a certain point, it doesn't.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe reversal\u003c/h2\u003e\n\u003cp\u003eBeyond a large enough pretraining data budget, \u003cstrong\u003eAdamW-pretrained models outperform Muon-pretrained ones after fine-tuning\u003c/strong\u003e. Model size matters too. As models get bigger, AdamW overtakes Muon at progressively smaller token-per-parameter ratios.\u003c/p\u003e\n\u003ch2\u003eThe explanation\u003c/h2\u003e\n\u003cp\u003eThe authors treat fine-tuning as a perturbation of the model's outputs and introduce the \u003cstrong\u003emargin-to-spread ratio\u003c/strong\u003e: how far the correct logit sits above the wrong ones, relative to how widely the wrong logits are spread. A high ratio means the right answer survives the perturbation. In language models, Muon has the larger ratio at small data budgets and AdamW at large ones, which mirrors the fine-tuning result. In a linear associative memory, they prove that after one update gradient descent's ratio gains on Muon's as the data budget grows, and simulations suggest the trend persists with longer training.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eOptimizers are usually compared on pretraining loss, but most models get fine-tuned. A lower pretraining loss doesn't guarantee a better model after fine-tuning, and the result can depend on data scale.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Catherine Li",
+      "Jingchu Gai",
+      "Andrej Risteski",
+      "Jacob Mitchell Springer",
+      "Aditi Raghunathan"
+    ],
+    "url": "https://arxiv.org/abs/2611.03633",
+    "published_at": "2026-11-02",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "optimization",
+    "finetuning",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-11-05",
+  "date": "2026-11-02",
+  "related": [
+    {
+      "id": "card_8e09e5",
+      "slug": "muon-saddle-to-saddle-dynamics",
+      "type": "paper",
+      "title": "Why Muon Skips Gradient Descent's Slow Start",
+      "hook": "Small-init gradient descent crawls through a 'saddle-to-saddle' bottleneck — Muon skips it, learning every mode at once and staying stable past where gradient descent blows up.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-06-29"
+    },
+    {
+      "id": "card_3c7407",
+      "slug": "dion3-orthogonal-updates",
+      "type": "paper",
+      "title": "Dion3: Making Muon's Orthogonalization Cheap",
+      "hook": "Muon trains faster than AdamW but pays for it in a cubic-time orthogonalization step. Dion3 attacks that overhead at every layer of the stack — up to 6x faster optimizer steps at matching loss.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-08-12"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_224653#0",
+      "format": "quiz",
+      "prompt": "Under which condition did AdamW-pretrained models beat Muon-pretrained ones after fine-tuning?",
+      "choices": [
+        {
+          "text": "When the pretraining data budget was large enough",
+          "correct": true
+        },
+        {
+          "text": "When the pretraining data budget was very small",
+          "correct": false
+        },
+        {
+          "text": "Only for small models, regardless of data budget",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eBeyond a sufficiently large pretraining data budget, AdamW wins after fine-tuning. Larger models cross over at lower token-per-parameter ratios.\u003c/p\u003e"
+    },
+    {
+      "id": "card_224653#1",
+      "format": "flip",
+      "prompt": "What does the margin-to-spread ratio measure?",
+      "back_html": "\u003cp\u003eHow far the correct logit sits above the wrong ones, relative to how widely the wrong logits are spread. A larger ratio means the right answer is more robust to the perturbation fine-tuning applies.\u003c/p\u003e"
+    },
+    {
+      "id": "card_224653#2",
+      "format": "flip",
+      "prompt": "What's the practical lesson for choosing a pretraining optimizer?",
+      "back_html": "\u003cp\u003eA lower pretraining loss doesn't guarantee a better model after fine-tuning. The ranking between Muon and AdamW can flip depending on data budget and model size.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "id": "card_f5f344",
+  "slug": "edithero-long-horizon-3d-editing",
+  "type": "paper",
+  "title": "EditHero: Code-Writing Agents vs. Regenerators on Long Chains of 3D Edits",
+  "hook": "Real 3D assets are built through dozens of revisions, not one edit. EditHero tests that — and finds LLM agents editing via code preserve what they should, while generative editors drift.",
+  "key_points": [
+    "First benchmark for long-horizon, part-level 3D editing: sequences of language instructions with target images for geometry and texture.",
+    "A deterministic assembly engine produces the exact target after every edit; every sequence is hand-reviewed.",
+    "Non-agentic editors work top down, regenerating the object and inferring what to keep — they often miss the edit and disturb other regions.",
+    "LLM/VLM agents work bottom up, writing code that inspects the mesh and rewrites only the requested parts.",
+    "Agents follow instructions more closely and preserve unedited parts better, but each edit takes minutes."
+  ],
+  "content_html": "\u003cp\u003e3D editing methods are usually judged on one edit at a time, but real assets evolve through long series of revisions, each of which must change exactly what was asked and nothing else. EditHero, from Ruihan Yu, Zhixiang Wang, and colleagues, is a benchmark built for that setting: part-level edit sequences with natural-language instructions and target images for both geometry and texture.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eA deterministic assembly engine generates the exact target after every step, and the authors hand-review each sequence. They use it to compare two opposite philosophies. Non-agentic methods work top down, regenerating the object from a learned 3D representation and inferring what to keep; they often miss the requested change and disturb regions that should stay fixed. LLM/VLM agents work bottom up, writing code that inspects the mesh and rewrites only what the instruction targets. Most agents follow instructions more closely, and all of them preserve unedited parts better — at the cost of minutes per edit.\u003c/p\u003e\n\u003cp\u003eThe broader lesson echoes other agent work: operating on an explicit, editable representation through code gives precise, local control that end-to-end regeneration struggles to match. The authors plan to release the engine and edit sequences. arXiv, October 2026.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Ruihan Yu",
+      "Yu-Ju Tsai",
+      "Muyao Niu",
+      "Runyi Li",
+      "Lian Fu",
+      "Hanqing Liu",
+      "Zheng-Hui Huang",
+      "Yonghao Yu",
+      "Sho Kuno",
+      "Ming-Hsuan Yang",
+      "Kaipeng Zhang",
+      "Zhixiang Wang"
+    ],
+    "url": "https://arxiv.org/abs/2610.02298",
+    "published_at": "2026-10-01",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "agents",
+    "evaluation",
+    "papers-this-week"
+  ],
+  "tags": [
+    "benchmark",
+    "agent",
+    "generative",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-05",
+  "date": "2026-10-01",
+  "related": [
+    {
+      "id": "card_bf6459",
+      "slug": "code-as-worlds-executable-world-representations",
+      "type": "paper",
+      "title": "Writing the Physical World Down as Runnable Code",
+      "hook": "A VLM can describe a falling object without holding any model of what governs the fall. Code-as-World makes the model emit executable code as its world representation — then runs it to check itself.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-27"
+    },
+    {
+      "id": "card_a93179",
+      "slug": "trellis-cpp",
+      "type": "news",
+      "title": "Trellis.cpp Reaches Reference Quality for Open Image-to-3D",
+      "hook": "A GGML-style CPU/non-CUDA port of TRELLIS.2 now produces 3D assets on par with the original reference implementation — no NVIDIA GPU required.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-17"
+    },
+    {
+      "id": "card_06ddb8",
+      "slug": "octllm-octree-3d-language",
+      "type": "paper",
+      "title": "OctLLM: Teaching an LLM 3D Shapes as Octree Tokens, Without Touching Its Language Weights",
+      "hook": "OctLLM feeds geometry to a multimodal LLM as explicit octree occupancy tokens and learns 3D in separate branches — so the model gains shapes without losing its language skills.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-10-01"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_f5f344#0",
+      "format": "flip",
+      "prompt": "Why does EditHero test sequences of edits rather than single edits?",
+      "back_html": "\u003cp\u003eReal assets are built through long chains of revisions, and each edit must make the requested change while leaving everything else untouched — errors and drift compound across a sequence.\u003c/p\u003e"
+    },
+    {
+      "id": "card_f5f344#1",
+      "format": "quiz",
+      "prompt": "Why do LLM agents preserve unedited parts of a 3D object better than generative editors on EditHero?",
+      "choices": [
+        {
+          "text": "They edit through code that inspects the mesh and rewrites only the required parts",
+          "correct": true
+        },
+        {
+          "text": "They regenerate the whole object from a stronger learned 3D representation",
+          "correct": false
+        },
+        {
+          "text": "They are fine-tuned on the benchmark's assembly engine outputs",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eAgents work bottom up via code, so untouched parts are never regenerated. Non-agentic methods regenerate top down and must infer what to keep, which often disturbs fixed regions.\u003c/p\u003e"
+    },
+    {
+      "id": "card_f5f344#2",
+      "format": "flip",
+      "prompt": "What is the main cost of the agentic, code-editing approach on EditHero?",
+      "back_html": "\u003cp\u003eSpeed: agents follow instructions and preserve parts better, but each of their edits takes minutes.\u003c/p\u003e"
+    }
+  ]
+}

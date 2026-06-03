@@ -1,0 +1,128 @@
+{
+  "id": "card_173432",
+  "slug": "personalized-test-time-scaling",
+  "type": "paper",
+  "title": "From Pareto to Preference: Personalized Test-Time Scaling via Amortized Agentic Policy Discovery",
+  "hook": "There is no single best way to spend extra inference compute: users want different mixes of accuracy, speed and cost. PersonTTS searches for a reasoning controller that fits each one.",
+  "key_points": [
+    "Most test-time scaling work trades accuracy against one resource at a time, either cost or latency.",
+    "Real users state accuracy, latency and cost limits together, and different limits favor different test-time controllers.",
+    "Personalized TTS reframes the goal as finding an executable controller that meets all of one user's requirements at once.",
+    "PersonTTS uses an agent to search for controllers and reuses past searches for new users instead of starting from scratch.",
+    "On AIME and HMMT math problems, the authors report better joint requirement satisfaction than strong TTS baselines for unseen user profiles."
+  ],
+  "content_html": "\u003cp\u003eTest-time scaling buys better reasoning by spending more inference compute: more samples, longer chains, smarter aggregation. Most efficiency work optimizes accuracy against one resource at a time and pushes either the accuracy–cost or the accuracy–latency frontier. In this arXiv paper (October 2026), Xinglin Wang and colleagues argue that real users don't work that way. They state accuracy, latency and cost requirements together, and the best controller depends on that mix.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eFrom frontier to fit\u003c/h2\u003e\n\u003cp\u003eThe authors call the problem \u003cem\u003ePersonalized Test-Time Scaling\u003c/em\u003e: given one user's profile of requirements, find an executable controller, meaning a concrete policy for how to spend inference compute, that maximizes the rate at which all of those requirements are met together. A point on a Pareto frontier can still be the wrong choice for a user with a tight latency budget.\u003c/p\u003e\n\u003ch2\u003eAmortized search\u003c/h2\u003e\n\u003cp\u003eFinding a good controller for each new profile from scratch is expensive, so their framework, PersonTTS, uses an agent to search and reuses earlier work in two ways. It initializes from controllers found for users with similar requirements, and it adds procedural guidance distilled from earlier searches. Every candidate is still evaluated on the new user's profile. On AIME and HMMT competition math, the authors report that PersonTTS clearly beats strong TTS baselines on joint requirement satisfaction for unseen profiles and held-out problems. With the same evaluation budget, reusing experience across users improved policy quality and cut the discovery agent's time and cost.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Xinglin Wang",
+      "Zishen Liu",
+      "Tong Zheng",
+      "Shaoxiong Feng",
+      "Peiwen Yuan",
+      "Yiwei Li",
+      "Jiayi Shi",
+      "Yueqi Zhang",
+      "Chuyi Tan",
+      "Ji Zhang",
+      "Boyuan Pan",
+      "Kan Li"
+    ],
+    "url": "https://arxiv.org/abs/2610.09684",
+    "published_at": "2026-10-07",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "prompting",
+    "papers-this-week"
+  ],
+  "tags": [
+    "reasoning",
+    "efficiency",
+    "agent",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-08",
+  "date": "2026-10-07",
+  "related": [
+    {
+      "id": "card_1f00c3",
+      "slug": "test-time-compute-scaling",
+      "type": "paper",
+      "title": "Scaling LLM Test-Time Compute",
+      "hook": "A new scaling axis: instead of a bigger model, let a model think longer at inference — often a better use of compute, and the principle behind o1 and R1.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2024-08-06"
+    },
+    {
+      "id": "card_9f80ef",
+      "slug": "modal-ceiling-test-time-scaling",
+      "type": "paper",
+      "title": "When More Sampling Hurts: The Modal Ceiling and Correlation Ceiling of Test-Time Scaling",
+      "hook": "Sample a reasoning model dozens of times and coverage keeps climbing — but picking the right answer from the pile plateaus fast, and extra samples past that point can backfire.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-06-27"
+    },
+    {
+      "id": "card_f184ec",
+      "slug": "learning-when-to-think",
+      "type": "paper",
+      "title": "Learning When to Think: Adaptive Test-Time Compute",
+      "hook": "Let the model pick its own thinking budget with its very first token. On MATH500 that cut response length 41% while accuracy barely moved.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-20"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_1f00c3",
+      "slug": "test-time-compute-scaling",
+      "type": "paper",
+      "title": "Scaling LLM Test-Time Compute",
+      "hook": "A new scaling axis: instead of a bigger model, let a model think longer at inference — often a better use of compute, and the principle behind o1 and R1.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2024-08-06"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_173432#0",
+      "format": "flip",
+      "prompt": "Why isn't one Pareto-optimal test-time scaling method enough for every user?",
+      "back_html": "\u003cp\u003eUsers set accuracy, latency and cost requirements jointly, and different combinations favor different controllers. A method that is best on accuracy vs. cost can miss a user's latency limit.\u003c/p\u003e"
+    },
+    {
+      "id": "card_173432#1",
+      "format": "quiz",
+      "prompt": "What does Personalized Test-Time Scaling optimize?",
+      "choices": [
+        {
+          "text": "The rate at which a controller meets all of a specific user's requirements at once",
+          "correct": true
+        },
+        {
+          "text": "Accuracy alone, with as much inference compute as needed",
+          "correct": false
+        },
+        {
+          "text": "The accuracy-cost Pareto frontier, averaged over all users",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe paper turns the goal into finding a controller that maximizes joint satisfaction of one user's accuracy, latency and cost requirements, instead of pushing one frontier.\u003c/p\u003e"
+    },
+    {
+      "id": "card_173432#2",
+      "format": "flip",
+      "prompt": "How does PersonTTS avoid paying the full search cost for every new user profile?",
+      "back_html": "\u003cp\u003eIt amortizes: it starts from controllers found for users with similar requirements and adds guidance distilled from earlier searches. Every candidate is still evaluated against the new profile.\u003c/p\u003e"
+    }
+  ]
+}

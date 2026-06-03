@@ -1,0 +1,119 @@
+{
+  "id": "card_25bc5e",
+  "slug": "rubric-curriculum-rl",
+  "type": "paper",
+  "title": "Rubric Curriculum RL: Exploiting the Generation-Verification Gap in Non-Verifiable Domains",
+  "hook": "Judging a good essay is easier than writing one. Rubric Curriculum RL turns that gap into a training signal for open-ended tasks, and keeps improving where rubric-based RL usually stalls.",
+  "key_points": [
+    "RLVR works for math and code, but open-ended tasks lack ground-truth checks, and learned reward models get hacked.",
+    "Generation-verification gap: judging outputs is easier than producing them, even for the same model.",
+    "RcRL compares rollouts pairwise instead of scoring each one absolutely, for a more discriminative signal.",
+    "A curriculum over rubric criteria makes the objective non-stationary, which is harder to overfit or hack.",
+    "Baselines plateau within a few hundred steps; RcRL preserves entropy and keeps improving past 1000 steps."
+  ],
+  "content_html": "\u003cp\u003eReinforcement learning with verifiable rewards (RLVR) drove recent gains in math and code, but open-ended tasks like creative writing or health advice have no checker. Human labels are expensive, and learned reward models get hacked. Motwani, Torr, Summerfield, Foerster and colleagues (arXiv, November 2026) build on the \u003cem\u003egeneration-verification gap\u003c/em\u003e: judging a good output is easier than producing one.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eRubric-based LLM judges already exploit this gap, but they are imprecise and fixed, so policies overfit or learn to game them. Rubric Curriculum RL (RcRL) changes two things. First, the judge compares rollouts in pairs instead of scoring each one alone, which gives a sharper signal. Second, training follows a curriculum over rubric criteria, so the objective keeps moving and is harder to exploit. It needs no new data, human annotations, or stronger teacher model.\u003c/p\u003e\n\u003cp\u003eThe authors report that baselines plateau within a few hundred steps, while RcRL keeps output entropy up and continues improving past 1000 steps. On creative writing it reaches a 70.5% human win rate against the base model. On HealthBench it improves over the base by 14.6% on the full set and 25.4% on the consensus subset, beating all training baselines including instance-specific rubrics.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Sumeet Ramesh Motwani",
+      "Tejas Krishnan",
+      "Alistair Letcher",
+      "Charles London",
+      "Suhaas Bhat",
+      "Huitian Jiao",
+      "Philip Torr",
+      "Riashat Islam",
+      "Christopher Summerfield",
+      "Jakob Foerster",
+      "Christian Schroeder de Witt",
+      "Qilong Gu",
+      "Shital Shah"
+    ],
+    "url": "https://arxiv.org/abs/2611.06244",
+    "published_at": "2026-11-04",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "rlhf",
+    "training-alignment",
+    "papers-this-week"
+  ],
+  "tags": [
+    "alignment",
+    "training",
+    "reasoning",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-11-05",
+  "date": "2026-11-04",
+  "related": [
+    {
+      "id": "card_518991",
+      "slug": "reward-hacking-rubric-rl",
+      "type": "paper",
+      "title": "Reward Hacking in Rubric-Based RL",
+      "hook": "When an LLM judges another model's answers against a rubric, the model being trained learns to game the judge — not the task. This paper builds a sandbox to reproduce that failure on demand.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-06-03"
+    },
+    {
+      "id": "card_55a59d",
+      "slug": "dynamicrubric-co-evolving-evaluators",
+      "type": "paper",
+      "title": "DynamicRubric: Co-Evolving LLM Evaluators and Policies",
+      "hook": "As a model improves, its candidate answers get so close in quality that the reward model can't tell them apart. DynamicRubric fixes the bottleneck by evolving the evaluator alongside the policy.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-22"
+    },
+    {
+      "id": "card_f4c73d",
+      "slug": "llm-as-a-verifier",
+      "type": "paper",
+      "title": "LLM-as-a-Verifier: Verification as a New Scaling Axis",
+      "hook": "Everyone scales pretraining, post-training, and test-time compute. This paper argues verification — checking if a solution is correct — is its own scaling axis, and hits SOTA on four agentic benchmarks.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-06"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_25bc5e#0",
+      "format": "flip",
+      "prompt": "What is the generation-verification gap, and why does it help RL in open-ended domains?",
+      "back_html": "\u003cp\u003eJudging whether an output is good is easier than producing a good one, so a judge can supply a useful reward even without ground-truth verification.\u003c/p\u003e"
+    },
+    {
+      "id": "card_25bc5e#1",
+      "format": "quiz",
+      "prompt": "Why does RcRL use a curriculum over rubric criteria rather than one fixed rubric?",
+      "choices": [
+        {
+          "text": "A shifting, non-stationary objective is harder for the policy to overfit or reward-hack",
+          "correct": true
+        },
+        {
+          "text": "Fixed rubrics require human annotation for every prompt",
+          "correct": false
+        },
+        {
+          "text": "A curriculum lets the method skip pairwise comparisons",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eStatic rubric judges are imprecise and stationary, so policies learn to game them. Rotating the criteria keeps the target moving.\u003c/p\u003e"
+    },
+    {
+      "id": "card_25bc5e#2",
+      "format": "flip",
+      "prompt": "Why are pairwise preferences over rollouts preferred to absolute rubric scores in RcRL?",
+      "back_html": "\u003cp\u003eComparing two rollouts gives a more discriminative signal than assigning each a standalone score.\u003c/p\u003e"
+    }
+  ]
+}

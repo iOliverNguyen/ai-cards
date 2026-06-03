@@ -1,0 +1,102 @@
+{
+  "id": "card_8fd5a4",
+  "slug": "truthfulqa-surface-feature-leakage",
+  "type": "paper",
+  "title": "You Can Judge a Wrong Answer by Its Cover",
+  "hook": "A six-feature logistic regression — no understanding, just surface stats — separates true from false answers in TruthfulQA. The benchmark leaks its own key.",
+  "key_points": [
+    "Binary-choice truth benchmarks pair a correct and an incorrect answer; if the two differ systematically in surface features, models score above chance without reasoning.",
+    "On TruthfulQA a simple six-feature logistic classifier reaches substantial accuracy separating correct from incorrect answers.",
+    "The authors show similar surface-level artifacts in additional truthfulness benchmarks.",
+    "Their fix, Audit-Prune, removes the most leakage-reinforcing answer pairs from a dataset.",
+    "They release a cleaned TruthfulQA whose surface-feature leakage is pushed back close to chance.",
+    "Generalizes: any paired-choice benchmark should be audited for shortcut features before release."
+  ],
+  "content_html": "\u003cp\u003eTruthfulQA and its relatives ask a model to pick the true statement out of a pair. That design has\na quiet vulnerability: if the true and false options were written by different processes — and they\nusually were — they may differ in ways that have nothing to do with truth. Length, hedging,\nspecificity, punctuation. A model that learns \u0026quot;pick the longer, more hedged one\u0026quot; scores well\nwithout ever evaluating the claim.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eNamjoo and colleagues make the leak concrete. They train a logistic classifier on just six\nsurface features of the answer text and show it separates correct from incorrect options with\nsubstantial accuracy on TruthfulQA — and find similar artifacts in other truthfulness benchmarks.\nAny headline score on these datasets therefore mixes real truthfulness with shortcut-taking, in\nunknown proportion.\u003c/p\u003e\n\u003cp\u003eTheir remedy is mechanical and reusable: \u003cstrong\u003eAudit-Prune\u003c/strong\u003e identifies and drops the answer pairs\nthat most reinforce the leakage, and they release a version of TruthfulQA with leakage reduced\nclose to chance. The wider lesson is a pre-release checklist item — before shipping a paired-choice\nbenchmark, try to beat it with a dumb classifier that can't read. If the dumb classifier does well,\nyour benchmark measures something you didn't intend. Details on\n\u003ca href=\"https://arxiv.org/abs/2609.13003\"\u003earXiv\u003c/a\u003e.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Foad Namjoo",
+      "Remy Ogasawara",
+      "Amirali Abdullah",
+      "Cullen Anderson",
+      "Narmeen Fatimah Oozeer",
+      "Jeff M. Phillips"
+    ],
+    "url": "https://arxiv.org/abs/2609.13003",
+    "published_at": "2026-09-11",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evaluation",
+    "papers-this-week"
+  ],
+  "tags": [
+    "benchmark",
+    "dataset",
+    "nlp",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-09-14",
+  "date": "2026-09-11",
+  "related": [
+    {
+      "id": "card_b27850",
+      "slug": "physics-benchmarks-expert-regrading",
+      "type": "paper",
+      "title": "When the Benchmark Is Wrong, Not the Model",
+      "hook": "Physics benchmarks said frontier models were mediocre. Physicists re-graded the answers and found most 'errors' were broken questions and wrong answer keys.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-11"
+    },
+    {
+      "id": "card_010852",
+      "slug": "pretraining-familiarity-survives-holdout",
+      "type": "paper",
+      "title": "A Later Test Set Is Not a New Domain",
+      "hook": "The standard fix for benchmark contamination is testing on data that postdates the model. It removes memorization of a specific window — and leaves familiarity with the domain completely intact.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-09"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_8fd5a4#0",
+      "format": "flip",
+      "prompt": "What is 'surface-level feature leakage' in a binary-choice benchmark?",
+      "back_html": "\u003cp\u003eThe correct and incorrect options differ systematically in superficial properties — length, phrasing, hedging — so a model can pick the right one from form alone, never doing the intended reasoning.\u003c/p\u003e"
+    },
+    {
+      "id": "card_8fd5a4#1",
+      "format": "quiz",
+      "prompt": "What evidence shows TruthfulQA leaks surface features?",
+      "choices": [
+        {
+          "text": "A six-feature logistic classifier separates correct from incorrect answers with substantial accuracy",
+          "correct": true
+        },
+        {
+          "text": "Frontier models score near-perfectly on it",
+          "correct": false
+        },
+        {
+          "text": "Human annotators disagree on most of the answer keys",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eA downstream classifier using only six surface features does well above chance — proof the signal exists in the form of the answers, independent of their truth.\u003c/p\u003e"
+    },
+    {
+      "id": "card_8fd5a4#2",
+      "format": "flip",
+      "prompt": "How does Audit-Prune clean a leaky dataset?",
+      "back_html": "\u003cp\u003eIt removes the answer pairs that most reinforce the leakage, reducing what a surface-feature classifier can exploit back toward chance.\u003c/p\u003e"
+    }
+  ]
+}

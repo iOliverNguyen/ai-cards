@@ -1,0 +1,137 @@
+{
+  "id": "card_c86b1a",
+  "slug": "sharpening-tax-post-training",
+  "type": "paper",
+  "title": "Sharpening Tax in Post-Training",
+  "hook": "RL post-training makes agents more reliable on one try — but base models given enough attempts often solve more tasks. This paper puts a number on that lost coverage.",
+  "key_points": [
+    "Pretrained (base) LLMs with a light inference harness can act as capable agents, despite much lower pass@1.",
+    "Given enough test-time samples, base models often beat their post-trained versions on pass@K — they cover more tasks.",
+    "Post-training pushes tasks to two extremes, always solved or never solved: more consistency, less coverage.",
+    "'Sharpening Tax' measures the lost test-time scalability; it is common across 42 base/post-trained cases and cheap to estimate.",
+    "PTGS adapts sampling temperature per prompt by estimated difficulty during RL, paying a smaller tax than a fixed temperature."
+  ],
+  "content_html": "\u003cp\u003eA popular hypothesis says RL post-training doesn't teach LLMs new things — it \u003cem\u003esharpens\u003c/em\u003e what the base model already does, raising single-shot accuracy while shrinking the range of problems repeated sampling can solve. That had been seen on math and code. Changdae Oh, Sharon Li and colleagues ask whether it also holds for multi-turn agentic tasks, where you might expect post-training to add genuinely new skills.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eWhat they found\u003c/h2\u003e\n\u003cp\u003eSurprisingly, base models wrapped in a light inference harness already work as agents. Their pass@1 is far lower, but with enough test-time budget they often beat their post-trained counterparts on pass@K. The mechanism: post-training drives tasks toward two poles — always solved or never solved — trading coverage for consistency. The authors propose the \u003cstrong\u003eSharpening Tax\u003c/strong\u003e to quantify the lost test-time scalability. Across 14 base/post-trained pairs from four model families on three agentic benchmarks, the tax shows up in most settings and can be estimated from a few rollouts.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eIf you plan to spend test-time compute on many attempts, the \u0026quot;better\u0026quot; post-trained model may not be the better choice. The authors also offer a fix on the training side: posterior-tempered group sampling (PTGS), which sets temperature per prompt by estimated difficulty and pays a smaller tax than a fixed-temperature baseline while still improving single-shot accuracy.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Changdae Oh",
+      "Qi Zeng",
+      "Qi Qi",
+      "Andrey Zhmoginov",
+      "Deren Lei",
+      "Yun He",
+      "Hoang Phan",
+      "Hangoo Kang",
+      "Azalia Mirhoseini",
+      "Sharon Li"
+    ],
+    "url": "https://arxiv.org/abs/2610.01509",
+    "published_at": "2026-10-01",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "rlhf",
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "agent",
+    "reasoning",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-10-05",
+  "date": "2026-10-01",
+  "related": [
+    {
+      "id": "card_3e0124",
+      "slug": "group-relative-policy-optimization",
+      "type": "paper",
+      "title": "GRPO: Group Relative Policy Optimization",
+      "hook": "GRPO dropped the value network from PPO and scored each answer against a group of sampled siblings — the cheap RL recipe that made DeepSeek-R1's reasoning trainable.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2024-02-05"
+    },
+    {
+      "id": "card_6845d0",
+      "slug": "power-sampling-coverage-mismatch",
+      "type": "paper",
+      "title": "More Correct Mass, Worse Answers: Where Power Sampling Breaks",
+      "hook": "Sharpening a model's distribution can push more probability onto correct reasoning paths and still make the final answer worse — by up to 18.5 points. The culprit is coverage, not correctness.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-08-14"
+    },
+    {
+      "id": "card_1f00c3",
+      "slug": "test-time-compute-scaling",
+      "type": "paper",
+      "title": "Scaling LLM Test-Time Compute",
+      "hook": "A new scaling axis: instead of a bigger model, let a model think longer at inference — often a better use of compute, and the principle behind o1 and R1.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2024-08-06"
+    },
+    {
+      "id": "card_e09498",
+      "slug": "weak-model-prefix-exploration-rlvr",
+      "type": "paper",
+      "title": "Use a Weak Model to Stop Your Strong One Getting Stuck",
+      "hook": "RLVR collapses a model's entropy until it only knows one way to think. Feeding it half-finished reasoning from a smaller, worse model breaks the rut — no reward engineering required.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-08-27"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_3e0124",
+      "slug": "group-relative-policy-optimization",
+      "type": "paper",
+      "title": "GRPO: Group Relative Policy Optimization",
+      "hook": "GRPO dropped the value network from PPO and scored each answer against a group of sampled siblings — the cheap RL recipe that made DeepSeek-R1's reasoning trainable.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2024-02-05"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_c86b1a#0",
+      "format": "flip",
+      "prompt": "What trade-off does the 'sharpening' hypothesis say RL post-training makes?",
+      "back_html": "\u003cp\u003eIt improves single-shot accuracy (pass@1) by sharpening behaviors the base model already has — at the cost of solution coverage (pass@K) under repeated sampling.\u003c/p\u003e"
+    },
+    {
+      "id": "card_c86b1a#1",
+      "format": "quiz",
+      "prompt": "Why does post-training lose coverage, according to the paper's analysis?",
+      "choices": [
+        {
+          "text": "It pushes tasks toward always-solved or never-solved, so extra samples rarely crack new tasks",
+          "correct": true
+        },
+        {
+          "text": "It erases the base model's tool-calling ability entirely",
+          "correct": false
+        },
+        {
+          "text": "It makes outputs longer, so fewer samples fit in the budget",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003ePost-training polarizes tasks: consistent wins on some, consistent failures on others. That boosts sampling efficiency but shrinks what repeated sampling can reach.\u003c/p\u003e"
+    },
+    {
+      "id": "card_c86b1a#2",
+      "format": "flip",
+      "prompt": "How does PTGS reduce the sharpening tax during RL training?",
+      "back_html": "\u003cp\u003eIt's a Bayesian sampler that adapts the sampling temperature per prompt to its estimated difficulty, instead of using one fixed temperature — solving more tasks under repeated sampling while also improving pass@1.\u003c/p\u003e"
+    }
+  ]
+}

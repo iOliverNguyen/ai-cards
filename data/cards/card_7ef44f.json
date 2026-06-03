@@ -1,0 +1,136 @@
+{
+  "id": "card_7ef44f",
+  "slug": "diffusion-acceleration-residual-gates",
+  "type": "paper",
+  "title": "Diffusion Training Speedups May Come From Residual Gates, Not Better Features",
+  "hook": "Tricks like REPA are said to speed up diffusion transformer training by shaping features. This paper finds they quietly reorganize the AdaLN-Zero residual gates, which may do much of the work.",
+  "key_points": [
+    "REPA and dispersive regularization substantially reorganize the AdaLN-Zero gate α that controls updates into the residual stream.",
+    "Accelerated models are markedly more sensitive to perturbing α, and their gate geometry mirrors semantic class relationships.",
+    "A new metric, normalized participation ratio (nPR), measures how broadly channels participate in the gates.",
+    "Across REPA teachers, projectors and objectives, broader gate participation tracks better generation quality.",
+    "A teacher-free radial objective (feature-norm regularization) widens participation and beats dispersive loss on FID with SiT-B/2."
+  ],
+  "content_html": "\u003cp\u003eMethods like REPA (aligning a diffusion transformer's features to a pretrained encoder) and dispersive regularization make diffusion transformers train much faster. The usual story is that they add supervision or impose better feature structure. Junha Park, Dongyoon Han and colleagues (arXiv, October 2026) point to a different mechanism: these methods reshape the AdaLN-Zero residual gates that decide how much each conditioned update flows into the residual stream.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe evidence\u003c/h2\u003e\n\u003cp\u003eAccelerated models turn out to be much more sensitive when their gate α is perturbed, and the geometry of those gates reflects semantic relationships between classes. To quantify how gates are organized across channels, the authors introduce a normalized participation ratio (nPR). Across different REPA teachers, projector designs and radial-objective targets, broader participation consistently accompanies better generation quality. The authors frame this as acceleration arising \u0026quot;at least in part\u0026quot; from the gating pathway, not as a replacement for the feature-based explanation.\u003c/p\u003e\n\u003ch2\u003eA simpler accelerator\u003c/h2\u003e\n\u003cp\u003eActing on that link, they propose a teacher-free radial objective that encourages broader gate participation through feature-norm regularization, with no pairwise feature comparisons. On ImageNet 256x256 with SiT-B/2 it improves FID over dispersive loss while raising mean gate participation, which supports residual-gate organization as a measurable axis of training acceleration.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Junha Park",
+      "Jaemyung Yu",
+      "Jaehui Hwang",
+      "Jong-Seok Lee",
+      "Dongyoon Han"
+    ],
+    "url": "https://arxiv.org/abs/2610.40914",
+    "published_at": "2026-10-29",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "diffusion",
+    "training-intuition",
+    "papers-this-week"
+  ],
+  "tags": [
+    "generative",
+    "training",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-11-02",
+  "date": "2026-10-29",
+  "related": [
+    {
+      "id": "card_8cd568",
+      "slug": "dit-long-skip-connections-features",
+      "type": "paper",
+      "title": "Why DiT Features Are Weak Without Long Skip Connections",
+      "hook": "Diffusion Transformers generate better images than U-Nets but give worse features. The missing piece: long skip connections that keep noise out of the backbone.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-10-09"
+    },
+    {
+      "id": "card_098766",
+      "slug": "210m-dit-single-gpu",
+      "type": "blog",
+      "title": "Training a 210M Text-to-Image DiT on One GPU",
+      "hook": "3.5 days, one RTX PRO 6000, 4.2M images at 256². The samples aren't the point — the measurements from inside the model are.",
+      "importance": 2,
+      "difficulty": "deep",
+      "date": "2026-09-11"
+    },
+    {
+      "id": "card_753297",
+      "slug": "looped-diffusion-transformer",
+      "type": "paper",
+      "title": "Looped Diffusion Transformer: Reuse the Same Blocks, Dial Depth at Sampling Time",
+      "hook": "Don't grow the image DiT; loop a shared block group inside each denoising step. The authors report a 260M looped model beating one 6.5x larger with 4.9x less compute.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-12"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_2b95b6",
+      "slug": "denoising-diffusion-probabilistic-models",
+      "type": "paper",
+      "title": "Denoising Diffusion Probabilistic Models (DDPM)",
+      "hook": "Wreck an image into pure static one tiny step at a time, then train a network to undo it. Run the undo from random noise and you get a brand-new image.",
+      "importance": 5,
+      "difficulty": "deep",
+      "date": "2020-06-19"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_7ef44f#0",
+      "format": "flip",
+      "prompt": "What internal change do REPA-style accelerators cause in diffusion transformers, according to this paper?",
+      "back_html": "\u003cp\u003eThey substantially reorganize the AdaLN-Zero residual gate α, which controls how conditioned updates enter the residual stream. The authors argue this reshaping explains acceleration at least in part.\u003c/p\u003e"
+    },
+    {
+      "id": "card_7ef44f#1",
+      "format": "quiz",
+      "prompt": "What did the authors find about gate participation (nPR) and generation quality?",
+      "choices": [
+        {
+          "text": "Broader participation of channels in the gates accompanies better generation quality",
+          "correct": true
+        },
+        {
+          "text": "Concentrating the gates in a few channels gives the best quality",
+          "correct": false
+        },
+        {
+          "text": "Gate participation has no relation to quality once a teacher is used",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eAcross REPA teachers, projector architectures and radial objectives, broader gate participation went with better generation quality.\u003c/p\u003e"
+    },
+    {
+      "id": "card_7ef44f#2",
+      "format": "quiz",
+      "prompt": "How does the paper's proposed objective differ from REPA and dispersive loss?",
+      "choices": [
+        {
+          "text": "It needs no teacher and no pairwise feature comparisons, just feature-norm regularization",
+          "correct": true
+        },
+        {
+          "text": "It aligns features to a larger pretrained vision encoder",
+          "correct": false
+        },
+        {
+          "text": "It adds a contrastive loss between all pairs of samples in a batch",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe radial objective promotes broader gate participation by regularizing feature norms, without a teacher or pairwise comparisons, and improves FID over dispersive loss.\u003c/p\u003e"
+    }
+  ]
+}

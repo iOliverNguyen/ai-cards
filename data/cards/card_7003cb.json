@@ -1,0 +1,129 @@
+{
+  "id": "card_7003cb",
+  "slug": "gagar-groupwise-grading-code-rl",
+  "type": "paper",
+  "title": "GAGAR: Groupwise Agentic Grading for Code-Agent RL",
+  "hook": "Passing the tests isn't the same as a good patch. GAGAR has an agent grader rank the passing solutions so RL stops rewarding sprawling, off-scope changes.",
+  "key_points": [
+    "With binary test rewards, GRPO gives every passing trajectory in a group the same advantage.",
+    "That offers no signal favoring clean, targeted fixes over ones with unnecessary or out-of-scope changes.",
+    "GAGAR puts a group's trajectories in a shared workspace where an SFT-trained agentic grader ranks the passing ones.",
+    "Lower-ranked passes are downweighted, then advantages rescaled so their total is preserved.",
+    "On MiMo-V2.6 Flash (310B) and Pro (1.02T), it improved code-agent performance and training stability."
+  ],
+  "content_html": "\u003cp\u003eReinforcement learning for coding agents usually rewards one thing: did the tests pass? Under Group Relative Policy Optimization, that means every passing trajectory in a rollout group gets the same advantage, whether it's a tidy three-line fix or a sprawling patch that touches files it shouldn't. Jinhao Dong and colleagues propose GAGAR to add the missing quality signal.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eWorking on groups that contain both passing and failing attempts, GAGAR drops all of a group's trajectories into a shared workspace where an SFT-trained agentic grader inspects them together and ranks the passing ones. Lower-ranked passes are downweighted, then all passing advantages are rescaled to restore their original sum — credit moves toward better implementations without shrinking the reward for passing. On pre-RL checkpoints of MiMo-V2.6-Flash (310B) and MiMo-V2.6-Pro (1.02T total parameters), controlled experiments showed better code-agent performance, less trajectory-length growth, and more stable training.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Jinhao Dong",
+      "Liang Zhao",
+      "Zihao Yue",
+      "Wenhan Ma",
+      "Linghao Zhang",
+      "Lei Li",
+      "Shicheng Li",
+      "Yifan Song",
+      "Bowen Ye",
+      "Fuli Luo"
+    ],
+    "url": "https://arxiv.org/abs/2609.32577",
+    "published_at": "2026-09-26",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "ai-for-code",
+    "rlhf",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "training",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-01",
+  "date": "2026-09-26",
+  "related": [
+    {
+      "id": "card_a2a595",
+      "slug": "verification-horizon-coding-rewards",
+      "type": "paper",
+      "title": "The Verification Horizon: No Silver Bullet for Coding Agent Rewards",
+      "hook": "Checking a solution used to be easier than writing one. For coding agents that's flipped — and this paper argues no fixed reward works forever: verification must co-evolve with the model.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-06-24"
+    },
+    {
+      "id": "card_19d697",
+      "slug": "spurious-advantage-grpo",
+      "type": "paper",
+      "title": "GRPO Rewards Lucky Guesses",
+      "hook": "GRPO's advantage estimator can't tell reasoning from guessing — a rollout that stumbles onto the right answer gets the same high magnitude, quietly training the policy to gamble.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-03"
+    },
+    {
+      "id": "card_3e4a5d",
+      "slug": "swe-bench",
+      "type": "paper",
+      "title": "SWE-bench: Can Language Models Resolve Real GitHub Issues?",
+      "hook": "Test a coding agent on real GitHub issues with real test suites - not toy problems - and the bar turns out to be much harder than HumanEval suggested.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2023-10-10"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_7003cb#0",
+      "format": "flip",
+      "prompt": "What signal does GRPO miss when code-agent rewards are binary test passes?",
+      "back_html": "\u003cp\u003eQuality among passing solutions — all passes get identical advantages, so clean targeted patches aren't preferred over sprawling ones.\u003c/p\u003e"
+    },
+    {
+      "id": "card_7003cb#1",
+      "format": "quiz",
+      "prompt": "Why does GAGAR rescale advantages after downweighting lower-ranked passes?",
+      "choices": [
+        {
+          "text": "To keep the passing trajectories' total credit unchanged while shifting it toward better ones",
+          "correct": true
+        },
+        {
+          "text": "To give failing trajectories positive reward",
+          "correct": false
+        },
+        {
+          "text": "To normalize rewards across different repositories",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe sum-preserving step keeps the quality-based relative weights while not shrinking the overall reward for passing.\u003c/p\u003e"
+    },
+    {
+      "id": "card_7003cb#2",
+      "format": "quiz",
+      "prompt": "Besides better performance, what training effect did the code-only experiments report?",
+      "choices": [
+        {
+          "text": "Reduced trajectory-length growth and more stable training",
+          "correct": true
+        },
+        {
+          "text": "Faster tokenization",
+          "correct": false
+        },
+        {
+          "text": "Elimination of the need for tests",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eGAGAR combines test-based verification with groupwise grading rather than replacing tests.\u003c/p\u003e"
+    }
+  ]
+}

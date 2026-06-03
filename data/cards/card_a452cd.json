@@ -1,0 +1,129 @@
+{
+  "id": "card_a452cd",
+  "slug": "language-drift-rlvr",
+  "type": "paper",
+  "title": "On Language Drift During RLVR Post-Training",
+  "hook": "Why do reasoning models' chains of thought drift into strange, half-readable language? This paper pins it on RL with verifiable rewards — and argues you can't stop it for free.",
+  "key_points": [
+    "Language drift: reasoning models' chains of thought (CoTs) increasingly show unusual, non-standard, seemingly nonsensical language.",
+    "The authors prove RLVR optimization pressure permits unbounded language drift; supervised fine-tuning does not.",
+    "Empirically, drift arises during RLVR on novel tasks — where the target behavior can't be drawn out of the base model.",
+    "They prove drift can't be constrained without also constraining expected reward.",
+    "Implication: at the frontier, improving CoT monitorability during RLVR may cost performance."
+  ],
+  "content_html": "\u003cp\u003eReasoning models trained with reinforcement learning from verifiable rewards (RLVR) have grown impressively capable — and their chains of thought have grown stranger, with unusual and seemingly nonsensical language. That matters because readable CoTs are one of the main ways people hope to monitor what models are doing. Michael Sullivan and Alexander Koller set out to explain where the drift comes from.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eWhat they found\u003c/h2\u003e\n\u003cp\u003eOn the theory side, they prove that RLVR's optimization pressure allows language drift to grow without bound, while supervised fine-tuning does not. Empirically, they show drift appears specifically when RLVR trains on \u003cem\u003enovel\u003c/em\u003e reasoning tasks — cases where the desired behavior can't just be elicited from what the base model already does. Their second result is the sobering one: they prove it isn't possible to constrain language drift without also constraining expected reward.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eIf the result holds, CoT monitorability and frontier performance are in tension during RLVR: you can keep chains of thought legible, but it will cost you some reward. That reframes CoT monitoring from a free safety property into a trade-off labs have to choose deliberately.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Michael Sullivan",
+      "Alexander Koller"
+    ],
+    "url": "https://arxiv.org/abs/2610.02015",
+    "published_at": "2026-10-01",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evals-safety",
+    "rlhf",
+    "papers-this-week"
+  ],
+  "tags": [
+    "safety",
+    "reasoning",
+    "training",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "deep",
+  "created_at": "2026-10-05",
+  "date": "2026-10-01",
+  "related": [
+    {
+      "id": "card_830c22",
+      "slug": "hidden-cot-frontier-models",
+      "type": "paper",
+      "title": "Capable yet Parsimonious: Reading Frontier Models' Hidden Reasoning",
+      "hook": "Register a custom tool through a normal API and frontier models externalize their intermediate reasoning — enough to compare how different models actually structure a thought.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-22"
+    },
+    {
+      "id": "card_b9cb00",
+      "slug": "plan-injection-cot-monitoring",
+      "type": "paper",
+      "title": "Plan Injection: Corrupt Plans, Clean Traces",
+      "hook": "Plant a harmful-but-benign-sounding plan in an actor model's context and it will paraphrase the plan as its own reasoning — producing a clean trace for the monitor while doing the adversarial thing.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-09-14"
+    },
+    {
+      "id": "card_7d42a1",
+      "slug": "chain-of-thought",
+      "type": "paper",
+      "title": "Chain-of-Thought Prompting",
+      "hook": "Ask a big model to 'think step by step' and its math and logic scores jump. Reasoning was there all along — you just had to ask it to show its work.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2022-01-28"
+    },
+    {
+      "id": "card_3e0124",
+      "slug": "group-relative-policy-optimization",
+      "type": "paper",
+      "title": "GRPO: Group Relative Policy Optimization",
+      "hook": "GRPO dropped the value network from PPO and scored each answer against a group of sampled siblings — the cheap RL recipe that made DeepSeek-R1's reasoning trainable.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2024-02-05"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_7d42a1",
+      "slug": "chain-of-thought",
+      "type": "paper",
+      "title": "Chain-of-Thought Prompting",
+      "hook": "Ask a big model to 'think step by step' and its math and logic scores jump. Reasoning was there all along — you just had to ask it to show its work.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2022-01-28"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_a452cd#0",
+      "format": "quiz",
+      "prompt": "According to the paper, which training method permits unbounded language drift in chains of thought?",
+      "choices": [
+        {
+          "text": "RL with verifiable rewards (RLVR)",
+          "correct": true
+        },
+        {
+          "text": "Supervised fine-tuning (SFT)",
+          "correct": false
+        },
+        {
+          "text": "Pretraining on web text",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe authors prove RLVR's optimization pressure allows unbounded drift, while SFT does not — the reward only checks the final answer, not how readable the CoT is.\u003c/p\u003e"
+    },
+    {
+      "id": "card_a452cd#1",
+      "format": "flip",
+      "prompt": "When does language drift arise empirically during RLVR?",
+      "back_html": "\u003cp\u003eOn novel reasoning tasks — when the target behavior cannot simply be drawn out of the base model and must be newly learned.\u003c/p\u003e"
+    },
+    {
+      "id": "card_a452cd#2",
+      "format": "flip",
+      "prompt": "Why is this result bad news for chain-of-thought monitoring?",
+      "back_html": "\u003cp\u003eThe authors prove you can't constrain language drift without also constraining expected reward — so keeping CoTs readable for monitors likely costs performance during frontier RLVR.\u003c/p\u003e"
+    }
+  ]
+}

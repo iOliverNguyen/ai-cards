@@ -1,0 +1,110 @@
+{
+  "id": "card_01204f",
+  "slug": "timeout-cascades-coding-agents",
+  "type": "paper",
+  "title": "Timeout Cascades: Try the Small Coding Model First",
+  "hook": "Small open models now solve most easy and medium coding tasks. Run them first, escalate to a big model only on failure, and save up to a third of GPU-hours.",
+  "key_points": [
+    "Across 36 open-weight models since 2024 on a SWE benchmark, small models are closing the accuracy gap with large ones.",
+    "The remaining gap is concentrated on hard tasks; small models do well on easy and medium ones.",
+    "Cascade: try a small model first, escalate to a large one only when it fails or times out.",
+    "Up to 33% fewer total GPU-hours on SWE-bench Verified (16.4% across all tasks) with no accuracy loss.",
+    "The simple cascade nearly matches an oracle router that knows in advance which model each task needs."
+  ],
+  "content_html": "\u003cp\u003eCoding agents burn a lot of GPU time. Boxi Zhou and colleagues (arXiv, November 2026) ask whether smaller, cheaper models can cut that cost. Evaluating 36 open-weight models released since 2024 on a software-engineering benchmark, they find recent small models closing in on large ones, with the remaining gap concentrated on hard tasks.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThat shape suggests a cascade: run a small model first and escalate to a large model only when the small one fails or times out. On SWE-bench Verified the authors report up to a 33% reduction in total GPU-hours (16.4% across all tasks) with no loss of accuracy. The surprise is how little a smarter router would add: the cascade nearly matches an oracle-style router that knows in advance which model each task needs. The lesson carries beyond coding: when a cheap model's failures cluster on a recognizable hard tail, try-then-escalate can beat complex learned routing.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Boxi Zhou",
+      "German Sviridov",
+      "Dmitrii Ustiugov",
+      "Haris Javaid"
+    ],
+    "url": "https://arxiv.org/abs/2611.24324",
+    "published_at": "2026-11-18",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "ai-for-code",
+    "inference",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "efficiency",
+    "inference",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-19",
+  "date": "2026-11-18",
+  "related": [
+    {
+      "id": "card_969cdf",
+      "slug": "model-routing-systems-optimization",
+      "type": "blog",
+      "title": "Model Routing Is Simple. Until It Isn't.",
+      "hook": "Picking the 'right' model per query looks like classification. IBM Research argues it's really a systems-optimization problem — and treating it as less costs money and speed.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-15"
+    },
+    {
+      "id": "card_faf5cb",
+      "slug": "trace-router-task-level-routing",
+      "type": "paper",
+      "title": "Route the Task, Not the Call",
+      "hook": "Agent quality only reveals itself at the end of a long workflow — so a router deciding per LLM call can never tell which decision earned the reward. Decide once, at admission.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-24"
+    },
+    {
+      "id": "card_3e4a5d",
+      "slug": "swe-bench",
+      "type": "paper",
+      "title": "SWE-bench: Can Language Models Resolve Real GitHub Issues?",
+      "hook": "Test a coding agent on real GitHub issues with real test suites - not toy problems - and the bar turns out to be much harder than HumanEval suggested.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2023-10-10"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_01204f#0",
+      "format": "flip",
+      "prompt": "Why does a small-first cascade save compute on coding agents without hurting accuracy?",
+      "back_html": "\u003cp\u003eThe small-vs-large gap is concentrated on hard tasks; small models handle most easy and medium tasks, so only the hard ones need escalation.\u003c/p\u003e"
+    },
+    {
+      "id": "card_01204f#1",
+      "format": "quiz",
+      "prompt": "How did the simple timeout cascade compare to an oracle-style task router?",
+      "choices": [
+        {
+          "text": "It nearly matched it",
+          "correct": true
+        },
+        {
+          "text": "It cost about twice as much",
+          "correct": false
+        },
+        {
+          "text": "It beat it by escalating every task",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe authors find the cascade nearly matches an oracle router, so a learned router adds little for this setting.\u003c/p\u003e"
+    },
+    {
+      "id": "card_01204f#2",
+      "format": "flip",
+      "prompt": "What practical advantage does a cascade have over a learned task router?",
+      "back_html": "\u003cp\u003eIt needs no router to train or maintain: just run the small model and escalate on failure, with minimal engineering complexity.\u003c/p\u003e"
+    }
+  ]
+}

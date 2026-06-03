@@ -1,0 +1,125 @@
+{
+  "id": "card_c5b9fb",
+  "slug": "just-in-time-memory-agents",
+  "type": "paper",
+  "title": "Just-in-Time Memory: Curate Agent Memory When You Read It, Not When You Write It",
+  "hook": "Most agent memory decides what to keep before it knows the next task. JitMem stores raw trajectories and summarizes them only once the new task is in hand.",
+  "key_points": [
+    "Write-time memory distills each finished task into a fixed reflection, workflow or skill, discarding detail before the future query is known.",
+    "JitMem keeps raw trajectories and defers curation to read time, when a curator sees both the retrieved traces and the new task.",
+    "The curator writes a compact, task-adaptive payload, so it can be trained directly on immediate task success.",
+    "That sidesteps the long-horizon credit-assignment problem of learning what to store for some unknown future query.",
+    "Beats the strongest baseline by 16.2, 16.3 and 3.9 success-rate points on ALFWorld, WebShop and tau^2-bench.",
+    "Even an untrained curator is competitive with or better than baselines, so read-time curation itself drives much of the gain."
+  ],
+  "content_html": "\u003cp\u003eAgent memory systems usually compress each finished task into something reusable (a reflection, a workflow, a skill) and later fetch it by similarity. Zhou et al. (arXiv, September 2026) argue this commits too early. Just-in-Time Memory (JitMem) keeps the raw trajectories and builds a tailored summary only when a new task shows up.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eHow it works\u003c/h2\u003e\n\u003cp\u003eAt read time, JitMem retrieves relevant past traces and hands them, together with the current task, to a memory curator. The curator produces a compact payload aimed at the immediate need instead of a one-size-fits-all summary. Because that payload gets used right away, the curator can be trained on whether the current task succeeds. A write-time curator has no such signal, since the value of a storage decision may only show up many tasks later.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eThe authors report consistent gains over no-memory agents and over both heuristic and learned write-time methods on ALFWorld, WebShop and tau^2-bench, with the biggest margins on the first two. Even an untrained curator is competitive, which points to the architecture, not only the training, as the key. The idea carries over to agent design in general: store cheaply and losslessly, and spend compute on summarizing when you know what the summary is for.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Yefan Zhou",
+      "Yang Li",
+      "Zeyu Leo Liu",
+      "Semih Yavuz",
+      "Shafiq Joty"
+    ],
+    "url": "https://arxiv.org/abs/2609.27334",
+    "published_at": "2026-09-23",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "context-memory",
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "rag",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-09-24",
+  "date": "2026-09-23",
+  "related": [
+    {
+      "id": "card_5ba78b",
+      "slug": "agent-memory-dosing",
+      "type": "blog",
+      "title": "Agent Memory Is a Dose, Not a Switch",
+      "hook": "IBM Research tested how much extracted guideline memory to give an agent. The right amount depends on the model: strong ones absorb everything, weaker ones do better with curated retrieval.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-18"
+    },
+    {
+      "id": "card_0612bf",
+      "slug": "automem-memory-as-cognitive-skill",
+      "type": "paper",
+      "title": "AutoMem: Automated Learning of Memory as a Cognitive Skill",
+      "hook": "AutoMem treats knowing what to remember and when to retrieve it — metamemory — as a trainable skill, and tuning memory alone roughly doubles to quadruples performance on long-horizon games.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-01"
+    },
+    {
+      "id": "card_cdd111",
+      "slug": "funes-agent-memory",
+      "type": "blog",
+      "title": "Funes: Give Your Coding Agents a Memory You Own",
+      "hook": "Your agent's reasoning from last Tuesday vanishes when the session ends. Funes indexes past sessions locally so an agent can recall its own prior decisions instead of being re-briefed.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-09-03"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_c5b9fb#0",
+      "format": "flip",
+      "prompt": "What is the core problem with write-time memory curation for agents?",
+      "back_html": "\u003cp\u003eIt must decide what is worth remembering before the future query is known, irreversibly discarding information and producing one generic summary that has to serve many possible tasks.\u003c/p\u003e"
+    },
+    {
+      "id": "card_c5b9fb#1",
+      "format": "quiz",
+      "prompt": "Why is JitMem's curator easier to train than a learned write-time curator?",
+      "choices": [
+        {
+          "text": "Its payload is used on the same task, so it can be trained on immediate task success",
+          "correct": true
+        },
+        {
+          "text": "It needs no training data because it only uses similarity retrieval",
+          "correct": false
+        },
+        {
+          "text": "It groups related tasks together so delayed rewards become dense",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eA write-time storage decision only pays off when some later relevant query arrives. JitMem's payload is consumed right away, so the reward signal comes immediately and needs no artificial task grouping.\u003c/p\u003e"
+    },
+    {
+      "id": "card_c5b9fb#2",
+      "format": "quiz",
+      "prompt": "What does the untrained-curator result suggest?",
+      "choices": [
+        {
+          "text": "Task-adaptive read-time curation itself is a major source of the gain",
+          "correct": true
+        },
+        {
+          "text": "Training the curator brings no benefit",
+          "correct": false
+        },
+        {
+          "text": "Keeping raw trajectories matters more than having a curator at all",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eAn untrained curator already matches or beats the baselines, and training adds more on top. So both the read-time design and training contribute.\u003c/p\u003e"
+    }
+  ]
+}

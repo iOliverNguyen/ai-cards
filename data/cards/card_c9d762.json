@@ -1,0 +1,108 @@
+{
+  "id": "card_c9d762",
+  "slug": "inference-settings-shape-results",
+  "type": "paper",
+  "title": "Inference for Reasoning Models: Your Settings Are Part of the Result",
+  "hook": "Change only the maximum response length and a model's math score moves from 0.08% to 93.18%. A free book on why inference settings belong in every reported number.",
+  "key_points": [
+    "Same weights, different inference settings: scores, answers and serving cost can all change a lot.",
+    "In one of the book's experiments, max response length alone swung math accuracy from 0.08% to 93.18%.",
+    "Evaluation knobs that matter: generation limits, answer extraction, scoring method and quantization.",
+    "Outputs can differ across batches, attention backends and caching even with sampling disabled.",
+    "Ends with practical guidance: record inference runs, check evals, estimate capacity, compare systems fairly."
+  ],
+  "content_html": "\u003cp\u003eRunning a language model involves more than its trained weights. In this book-length arXiv release, Luv Verma shows that the same model can get very different benchmark scores, give different answers, or cost more to serve depending on how it's run. The most striking example: changing only the maximum response length moved accuracy on a math benchmark from 0.08% to 93.18%.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe book starts with evaluation: generation limits, answer extraction, scoring methods and quantization. Then it covers why outputs can shift across batches, attention backends and caching even with sampling turned off. Later chapters cover serving performance (batching, memory capacity, latency, throughput, cost) and what controls like structured outputs, tool calls, reasoning budgets and long-context benchmarks do and don't establish.\u003c/p\u003e\n\u003cp\u003eThe takeaway for anyone reading leaderboards: an accuracy number without its inference settings is half a result. The book closes with practical guidance on recording runs, auditing evals, estimating capacity and comparing systems fairly. It's written for researchers and engineers who want their numbers to be reproducible.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Luv Verma"
+    ],
+    "url": "https://arxiv.org/abs/2611.10845",
+    "published_at": "2026-11-07",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "inference",
+    "evaluation",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "inference",
+    "benchmark",
+    "reasoning",
+    "tutorial"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-12",
+  "date": "2026-11-07",
+  "related": [
+    {
+      "id": "card_6b217b",
+      "slug": "reproducible-randomness",
+      "type": "paper",
+      "title": "Reproducible AI Requires Reproducible Randomness",
+      "hook": "You set the seed, so the run should replay — except PRNG implementations disagree across libraries, and PyTorch's Philox can't reproduce the reference algorithm at all.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-09-22"
+    },
+    {
+      "id": "card_233637",
+      "slug": "local-llm-inference-guide",
+      "type": "resource",
+      "title": "Local LLM Inference Optimization: The Complete Guide",
+      "hook": "A year of llama.cpp experiments, distilled: how to actually fit a model in your VRAM, tune the KV cache, and stop hitting out-of-memory walls.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-06-21"
+    },
+    {
+      "id": "card_7a5cbe",
+      "slug": "gpu-utilization-llm-inference-hopper",
+      "type": "paper",
+      "title": "Your GPU Says 90% Utilized. It Is Mostly Multiplying Zeros.",
+      "hook": "SM utilization collapses several mechanisms into one number. On Hopper, small-batch decode fills a sliver of each 64-row matrix fragment — and the counter still reads busy.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-09-11"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_c9d762#0",
+      "format": "flip",
+      "prompt": "Why can a reasoning model's benchmark score depend so heavily on max response length?",
+      "back_html": "\u003cp\u003eIf the limit cuts off the reasoning before the final answer, the answer is never produced or extracted. In the book's example, length alone moved math accuracy from 0.08% to 93.18%.\u003c/p\u003e"
+    },
+    {
+      "id": "card_c9d762#1",
+      "format": "quiz",
+      "prompt": "With sampling disabled (greedy decoding), can the same model still give different outputs?",
+      "choices": [
+        {
+          "text": "Yes, because batching, attention backends and caching can change the results",
+          "correct": true
+        },
+        {
+          "text": "No, greedy decoding is always fully deterministic",
+          "correct": false
+        },
+        {
+          "text": "Only if the model weights are updated between runs",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe book covers why outputs shift across batches, attention backends and caching even without sampling. \u0026quot;Deterministic\u0026quot; settings aren't a guarantee.\u003c/p\u003e"
+    },
+    {
+      "id": "card_c9d762#2",
+      "format": "flip",
+      "prompt": "What does the book suggest so inference results can be trusted and compared?",
+      "back_html": "\u003cp\u003eRecord the full inference setup with each run, check how evaluations extract and score answers, and compare systems under matched settings.\u003c/p\u003e"
+    }
+  ]
+}

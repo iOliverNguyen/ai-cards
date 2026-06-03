@@ -1,0 +1,140 @@
+{
+  "id": "card_522704",
+  "slug": "flash-dllm",
+  "type": "paper",
+  "title": "Flash-dLLM: Making Diffusion LLMs Fast to Serve",
+  "hook": "Diffusion LLMs promise non-autoregressive generation but serve slowly. Flash-dLLM finds the bottleneck is GPU memory I/O, not compute — and fuses the KV cache around it.",
+  "key_points": [
+    "Diffusion LLMs (dLLMs) generate non-autoregressively but deploy poorly for lack of effective KV caching and scalable parallel decoding.",
+    "Prior work studied caching and parallel decoding separately, missing the I/O bottleneck that appears when both are applied together.",
+    "Flash-dLLM identifies GPU memory I/O as dominant and attacks it with an I/O-aware fused KV-cache kernel that cuts redundant memory movement.",
+    "On top of that cache it runs a draft-and-verify decoding strategy where the dLLM is both drafter and verifier — no auxiliary model.",
+    "Training-free: it's an inference framework, not a retrained model.",
+    "Reports 5.1x and 11.0x speedups over the prior strongest baseline Elastic-Cache on GSM8K and HumanEval."
+  ],
+  "content_html": "\u003cp\u003eDiffusion LLMs generate text without going strictly left to right, which in principle should make them fast. In practice they serve badly, because the two standard accelerators — KV caching and parallel decoding — were developed for autoregressive models and haven't been made to work well together here.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe diagnosis\u003c/h2\u003e\n\u003cp\u003eNguyen-Tri and colleagues argue the reason is that prior work studied the two in isolation. Apply cache reuse and parallel token verification at the same time and GPU memory I/O, not arithmetic, becomes the dominant cost. Flash-dLLM addresses that directly with an I/O-aware fused KV-cache kernel that cuts redundant memory movement.\u003c/p\u003e\n\u003ch2\u003eThe decoding strategy\u003c/h2\u003e\n\u003cp\u003eOn top of the optimized cache sits a KV-cache-driven draft-and-verify loop in which the dLLM serves as its own drafter and verifier — no auxiliary draft model to train, serve, or keep in sync. The whole framework is training-free, which matters for adoption: it's a serving change, not a new checkpoint. Reported speedups over Elastic-Cache, the prior strongest baseline, are 5.1x on GSM8K and 11.0x on HumanEval, with better scaling to longer sequences and larger batches.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Quan Nguyen-Tri",
+      "Mukul Ranjan",
+      "Zhiqiang Shen"
+    ],
+    "url": "https://arxiv.org/abs/2609.26796",
+    "published_at": "2026-09-22",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "inference",
+    "papers-this-week"
+  ],
+  "tags": [
+    "inference",
+    "efficiency",
+    "generative",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "deep",
+  "created_at": "2026-09-24",
+  "date": "2026-09-22",
+  "related": [
+    {
+      "id": "card_951958",
+      "slug": "speculative-decoding",
+      "type": "paper",
+      "title": "Speculative Decoding",
+      "hook": "Let a small, fast model guess the next few words, then have the big model check them all in one shot. Same output, fewer slow steps.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2022-11-30"
+    },
+    {
+      "id": "card_688904",
+      "slug": "kv-cache-and-batching",
+      "type": "concept",
+      "title": "The KV Cache \u0026 Continuous Batching",
+      "hook": "Generating one token reuses every prior key and value - that growing cache is why LLM inference is memory-bound, and continuous batching is how servers fight back.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-11-09"
+    },
+    {
+      "id": "card_8cbdb3",
+      "slug": "spork-self-speculative-forking",
+      "type": "paper",
+      "title": "SPORK: Self-Speculative Forking to Accelerate Agentic LLM Inference",
+      "hook": "An agent's tool-call loop idles the GPU 16-37% of the time waiting on results. SPORK has the model predict its own next tool call early enough to start it before reasoning even finishes.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-03"
+    },
+    {
+      "id": "card_cca610",
+      "slug": "diff-diffusion-edit-paths",
+      "type": "paper",
+      "title": "Diff Diffusion: Denoising Edits, Not Whole Files",
+      "hook": "IDE edit prediction usually changes a few tokens, yet models regenerate the whole snippet. Diff Diffusion makes each denoising step an edit operation, so compute goes only where code changes.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-13"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_688904",
+      "slug": "kv-cache-and-batching",
+      "type": "concept",
+      "title": "The KV Cache \u0026 Continuous Batching",
+      "hook": "Generating one token reuses every prior key and value - that growing cache is why LLM inference is memory-bound, and continuous batching is how servers fight back.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-11-09"
+    },
+    {
+      "id": "card_951958",
+      "slug": "speculative-decoding",
+      "type": "paper",
+      "title": "Speculative Decoding",
+      "hook": "Let a small, fast model guess the next few words, then have the big model check them all in one shot. Same output, fewer slow steps.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2022-11-30"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_522704#0",
+      "format": "flip",
+      "prompt": "What bottleneck does Flash-dLLM identify in KV-cache-enabled diffusion LLM inference?",
+      "back_html": "\u003cp\u003eGPU memory I/O — redundant memory movement dominates once cache reuse and parallel token verification are applied together.\u003c/p\u003e"
+    },
+    {
+      "id": "card_522704#1",
+      "format": "quiz",
+      "prompt": "Where does Flash-dLLM's draft model come from?",
+      "choices": [
+        {
+          "text": "The dLLM itself acts as both drafter and verifier — no auxiliary model",
+          "correct": true
+        },
+        {
+          "text": "A separately trained small autoregressive model",
+          "correct": false
+        },
+        {
+          "text": "A quantized copy of the same model held in a second GPU",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eSelf-speculation avoids shipping and serving a second model, which is what makes the approach training-free.\u003c/p\u003e"
+    },
+    {
+      "id": "card_522704#2",
+      "format": "flip",
+      "prompt": "Why did earlier work miss this bottleneck?",
+      "back_html": "\u003cp\u003eIt studied KV caching and parallel decoding in isolation; the I/O cost only becomes dominant when cache reuse and parallel verification are combined.\u003c/p\u003e"
+    }
+  ]
+}

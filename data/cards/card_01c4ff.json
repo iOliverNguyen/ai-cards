@@ -1,0 +1,114 @@
+{
+  "id": "card_01c4ff",
+  "slug": "actobs-observation-supervision",
+  "type": "paper",
+  "title": "ActObs: Train Agents on What Happens, Not Just What They Do",
+  "hook": "Standard agent SFT puts loss only on action tokens. Also predicting the environment's replies — tokens already sitting in the trajectory — changes how the policy explores under RL.",
+  "key_points": [
+    "Agent fine-tuning normally applies loss only to agent-authored actions, using environment observations as context but never as targets.",
+    "ActObs also supervises the observation tokens already present in each trajectory — no new data, parameters, tokens, or forward passes.",
+    "The two recipes look similar after SFT and diverge after GRPO: on Qwen3-4B, ActObs wins pass@k at every sampling budget on Terminal-Bench 2.0.",
+    "On Qwen3-8B it trades some pass@1 reliability for higher pass@k (+3.4 pp at pass@16) and solves more distinct tasks.",
+    "Analysis: under action-only SFT a large observation gradient goes unused and environment prediction degrades below the base model."
+  ],
+  "content_html": "\u003cp\u003eAn agent trajectory records two interleaved things: what the agent did, and what the environment said back. Standard supervised fine-tuning puts loss only on the first, treating observations as context to condition on. Zhang and colleagues ask whether that convention produces the best starting point for the reinforcement learning that follows.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eTheir method, ActObs, simply also supervises the observation tokens. The tokens are already in the trajectory, so this adds no data, no parameters, no sequence length, and no forward passes — only a different masking of the loss. Deployed agents never generate observations, of course; the point is that learning to predict them forces the policy to model the consequences of its own actions.\u003c/p\u003e\n\u003cp\u003eThe payoff arrives after RL rather than after SFT, where the two recipes look alike. Following GRPO on Qwen3-4B, ActObs beats its action-only counterpart at pass@k for every sampling budget evaluated on Terminal-Bench 2.0, and it transfers to cross-domain code editing on aider-polyglot (+4.2 pp at pass@1 at 4B) on tasks unseen during both SFT and RL. On Qwen3-8B the trade is sharper: some pass@1 reliability given up for +3.4 pp at pass@16 and more distinct tasks solved.\u003c/p\u003e\n\u003cp\u003eThe diagnosis is the interesting part. Under action-only training, action and observation gradients quickly become orthogonal, a large observation gradient is left unexploited, and the model's ability to predict its environment degrades below the base model. Joint supervision prevents that one-sided specialisation, leaving a policy that keeps more entropy during RL while drifting less far from its initialisation.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Juzheng Zhang",
+      "Disha Makhija",
+      "Manoj Ghuhan Arivazhagan",
+      "Vinayshekhar Bannihatti Kumar",
+      "Rashmi Gangadharaiah"
+    ],
+    "url": "https://arxiv.org/abs/2609.20715",
+    "published_at": "2026-09-17",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "training",
+    "reasoning",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-09-21",
+  "date": "2026-09-17",
+  "related": [
+    {
+      "id": "card_314a82",
+      "slug": "t1-terminal-agent-rl",
+      "type": "paper",
+      "title": "T1: Training a Terminal Agent with RL over 300+ Tool Calls",
+      "hook": "A 122B mixture-of-experts model trained by reinforcement learning to drive a real shell in a cloud sandbox — rewarded by running each task's own verifier.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-10"
+    },
+    {
+      "id": "card_488a94",
+      "slug": "long-horizon-terminal-bench",
+      "type": "paper",
+      "title": "Long-Horizon-Terminal-Bench: Testing the Limits of Agents on Long-Horizon Terminal Tasks",
+      "hook": "46 terminal tasks that take hours, not minutes — and today's best agent still only nails 15% of them, with the average model managing barely 4%.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-09"
+    },
+    {
+      "id": "card_48a3f2",
+      "slug": "tua-bench-terminal-agents",
+      "type": "paper",
+      "title": "TUA-Bench: Benchmarking General-Purpose Terminal Agents",
+      "hook": "120 real terminal tasks — from email triage to PhD-level scientific workflows — show even Claude Opus 4.8 tops out around 66%, far from reliable general computer use.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-06-26"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_01c4ff#0",
+      "format": "flip",
+      "prompt": "What does ActObs change about agent supervised fine-tuning?",
+      "back_html": "\u003cp\u003eIt applies the loss to environment observation tokens as well as agent action tokens. Those observations are already in the trajectory, so it costs no extra data, parameters, sequence tokens, or forward passes.\u003c/p\u003e"
+    },
+    {
+      "id": "card_01c4ff#1",
+      "format": "quiz",
+      "prompt": "Deployed agents never generate observations. Why train on them anyway?",
+      "choices": [
+        {
+          "text": "Predicting observations forces the policy to model the consequences of its actions",
+          "correct": true
+        },
+        {
+          "text": "It lets the agent skip calling the environment at inference time",
+          "correct": false
+        },
+        {
+          "text": "It compresses the trajectory so more steps fit in context",
+          "correct": false
+        },
+        {
+          "text": "It replaces the reward model during RL",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe target is never used at deployment — the point is the representation it builds. The paper shows action-only SFT actually degrades environment prediction below the base model.\u003c/p\u003e"
+    },
+    {
+      "id": "card_01c4ff#2",
+      "format": "flip",
+      "prompt": "When does the difference between ActObs and action-only SFT show up?",
+      "back_html": "\u003cp\u003eNot after SFT — the two perform similarly there. It appears after GRPO: ActObs retains more entropy, moves the policy less, and reaches higher pass@k, including on cross-domain tasks unseen during training.\u003c/p\u003e"
+    }
+  ]
+}

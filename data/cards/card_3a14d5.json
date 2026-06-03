@@ -1,0 +1,139 @@
+{
+  "id": "card_3a14d5",
+  "slug": "notebank-linear-attention-replay",
+  "type": "paper",
+  "title": "NoteBank: Sparse Episodic Memory Lets Linear-Attention Models Recall at a Million Tokens",
+  "hook": "Linear-attention models were thought capped by their fixed state. NoteBank archives text and replays it on demand, lifting 1M-token retrieval from 1.7% to 70.3% without retraining.",
+  "key_points": [
+    "Prevailing view: a linear-attention model's long-context ability is capped by its fixed-size state.",
+    "NoteBank separates storage from computation: it archives selected text before future queries are known.",
+    "Writing, addressing and reading all reuse the backbone's own features and forward pass. No external retriever or embedder.",
+    "Gated DeltaNet's mean accuracy on six RULER retrieval tasks at 1M tokens rises from 1.7% to 70.3%.",
+    "Costs ≤0.025% extra FLOPs; stored context is about 1/2,600 of a full Transformer KV cache."
+  ],
+  "content_html": "\u003cp\u003eLinear-attention models such as Gated DeltaNet are efficient because they compress history into a fixed-size state. That same state has to support ongoing computation and also remember everything, which is why they struggle with long-context retrieval. Nanbo et al. (with Jürgen Schmidhuber) argue the cap isn't fundamental.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eTheir NoteBank is a sparse episodic memory that archives selected text before any future query is known. It uses the backbone's own features to write and address entries, and reads retrieved evidence by \u003cem\u003ereplaying\u003c/em\u003e it through the model's normal forward pass. There is no external embedder, separately trained retriever, or extra reader network, and no retraining.\u003c/p\u003e\n\u003cp\u003eAt one million tokens, it raises Gated DeltaNet's mean accuracy across six RULER retrieval tasks from 1.7% to 70.3%, with no significant degradation from 4K to 1M. The overhead is at most 0.025% of analytical FLOPs, and the stored context is about 1/2,600 the size of a Transformer's full KV cache. Gains carry over to Mamba-2-8B and Qwen3.5-9B on LongBench and MemoryAgentBench. The broader point is that sparse storage plus replay can extend recurrent models without giving up their efficiency.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Li Nanbo",
+      "Firas Laakom",
+      "Yilan Zhang",
+      "Piotr Piękos",
+      "Yimeng Chen",
+      "Liangyu Wang",
+      "Yifan Xu",
+      "Mateusz Ostaszewski",
+      "Dandan Guo",
+      "Wenyi Wang",
+      "Yanning Dai",
+      "Yuhui Wang",
+      "Jürgen Schmidhuber"
+    ],
+    "url": "https://arxiv.org/abs/2610.15715",
+    "published_at": "2026-10-11",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "ssm-mamba",
+    "context-memory",
+    "papers-this-week"
+  ],
+  "tags": [
+    "architecture",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-10-19",
+  "date": "2026-10-11",
+  "related": [
+    {
+      "id": "card_8c7d52",
+      "slug": "gated-delta-networks",
+      "type": "paper",
+      "title": "Feature Learning in Gated Delta Networks at Scale",
+      "hook": "muP lets you tune hyperparameters on a small model and transfer them to a huge one. This paper derives the equivalent rules for gated delta networks, so sub-quadratic models scale without re-tuning.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-06-02"
+    },
+    {
+      "id": "card_b4f816",
+      "slug": "mamba-retrieval-relevance-arrives-late",
+      "type": "paper",
+      "title": "Beyond State Capacity: Why Retrieval Breaks in Mamba",
+      "hook": "Mamba's retrieval gap isn't only a too-small memory. Its selection gates can solve the task, but they act before the model has worked out which tokens are relevant.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-10-14"
+    },
+    {
+      "id": "card_7ab593",
+      "slug": "sliding-window-beats-linear-attention",
+      "type": "paper",
+      "title": "Sliding Window Beats Linear Attention",
+      "hook": "The cheap baseline nobody bothered to run wins: sliding-window attention with sinks matches or beats retrofitted linear-attention models, and needs no post-training at all.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-28"
+    },
+    {
+      "id": "card_0d9def",
+      "slug": "replayssm",
+      "type": "paper",
+      "title": "ReplaySSM: Cache SSM Inputs, Not State",
+      "hook": "SSM decoding wastes bandwidth rewriting its recurrent state every token. Keep a checkpoint plus recent inputs instead, and hybrid models decode up to 1.47x faster.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-10-09"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_f58fe4",
+      "slug": "what-are-state-space-models",
+      "type": "concept",
+      "title": "What Are State-Space Models?",
+      "hook": "A compact hidden state summarizes everything seen so far - update it with each new input and you get sequence modeling that scales linearly, not quadratically.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-06-03"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_3a14d5#0",
+      "format": "flip",
+      "prompt": "What assumption about linear-attention models does NoteBank challenge?",
+      "back_html": "\u003cp\u003eThat the fixed-size recurrent state's memory capacity limits long-context ability. NoteBank shows recurrent computation doesn't have to carry all long-term storage.\u003c/p\u003e"
+    },
+    {
+      "id": "card_3a14d5#1",
+      "format": "quiz",
+      "prompt": "How does NoteBank read retrieved evidence back into the model?",
+      "choices": [
+        {
+          "text": "It replays the archived text through the backbone's own forward computation",
+          "correct": true
+        },
+        {
+          "text": "It uses a separately trained neural reader module",
+          "correct": false
+        },
+        {
+          "text": "It calls an external embedding model and retriever",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eNoteBank is training-free and plug-and-play. It uses the backbone's native features to write and address notes, and its native forward pass to read them via replay.\u003c/p\u003e"
+    },
+    {
+      "id": "card_3a14d5#2",
+      "format": "flip",
+      "prompt": "How much does NoteBank cost compared with a Transformer's KV cache?",
+      "back_html": "\u003cp\u003eAt most 0.025% extra analytical FLOPs, with persistent context storage about 1/2,600 of a full multi-head-attention KV cache at matched size.\u003c/p\u003e"
+    }
+  ]
+}

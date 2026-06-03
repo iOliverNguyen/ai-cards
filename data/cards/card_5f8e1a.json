@@ -1,0 +1,126 @@
+{
+  "id": "card_5f8e1a",
+  "slug": "autoresearch-harness-context-skills",
+  "type": "paper",
+  "title": "Demystifying the Autoresearch Harness: Context and Skills",
+  "hook": "Research agents remember past attempts and keep lessons, but which way of doing each actually helps? Keep attempts as separate records, not a rolling summary, and delete lessons that never get used.",
+  "key_points": [
+    "Ablates harness choices for self-evolving research agents one at a time against a simple recency-truncation baseline.",
+    "Context: keeping individually accessible records of past attempts beats a rolling summary; context folding won in all six settings.",
+    "Context folding improved on the baseline by up to 19.2%.",
+    "Skills: discarding lessons that stay unused beats consolidating them or promoting them to standing rules, on average.",
+    "MLEvolver combines folding + skill deletion and outperforms AIDE and OpenEvolve on MLE-Bench Lite and KernelBench at equal budget."
+  ],
+  "content_html": "\u003cp\u003eAutoresearch agents design, run, and refine experiments over many attempts, so their harness has to decide two things: what to remember from earlier tries, and how to store the lessons learned. Tam et al. (arXiv, November 2026) take those two questions apart one choice at a time, instead of shipping yet another bundle of tricks.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe setup\u003c/h2\u003e\n\u003cp\u003eThe authors test harness variants inside one shared agent framework, each against a simple baseline that just keeps the most recent context. They run on MLE-Bench (ML engineering tasks) and KernelBench (writing fast GPU kernels) with three models: gpt-oss-120b, gpt-6-luna, and gpt-6-sol.\u003c/p\u003e\n\u003ch2\u003eWhat they found\u003c/h2\u003e\n\u003cul\u003e\n\u003cli\u003e\u003cstrong\u003eContext management.\u003c/strong\u003e Keeping past attempts as individually accessible records works better than squashing them into a rolling summary. \u003cstrong\u003eContext folding\u003c/strong\u003e was best in all six settings, improving on the baseline by up to 19.2%.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eSkill management.\u003c/strong\u003e Pruning lessons the agent never uses was, on average, better than merging them or turning them into standing rules. A tidy, small skill library beat a growing rulebook.\u003c/li\u003e\n\u003c/ul\u003e\n\u003cp\u003eCombining the two winners gives \u003cstrong\u003eMLEvolver\u003c/strong\u003e, which the authors report at a 72.7% medal rate on MLE-Bench Lite and a 94% fast_1 score on KernelBench Level 3, well ahead of AIDE and OpenEvolve under the same inference budget.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eThis lines up with other recent work: forgetting can help discovery agents, and summaries throw away detail that matters later. If you build long-running agents, store attempts so they can be looked up individually, and prune your skill notes rather than letting them pile up. These are results on two benchmarks; treat them as strong defaults, not laws.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Kelvin Kiu-Wai Tam",
+      "Newt Hue-Nam K. Nguyen",
+      "Tianshi Zheng",
+      "Yunxiang Mo",
+      "Weihan Li",
+      "Zhongwei Xie",
+      "Chiu Yeung Tang",
+      "Jui-Yu Ho",
+      "Yangqiu Song",
+      "Ginny Y. Wong",
+      "Simon See"
+    ],
+    "url": "https://arxiv.org/abs/2611.28244",
+    "published_at": "2026-11-20",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "agents",
+    "context-memory",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "benchmark",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-26",
+  "date": "2026-11-20",
+  "related": [
+    {
+      "id": "card_b16db3",
+      "slug": "scaling-discovery-requires-forgetting",
+      "type": "paper",
+      "title": "Scaling Discovery Requires Forgetting",
+      "hook": "Research agents plateau because they get anchored to their own history. Periodically wiping their memory and restarting from the best result pushes the same budget further.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-10-14"
+    },
+    {
+      "id": "card_301a91",
+      "slug": "minimal-harness-mle-agents",
+      "type": "paper",
+      "title": "Strong Models Don't Need Elaborate Harnesses for ML Engineering",
+      "hook": "Multi-agent orchestrators, retrieval subagents, hand-built pipelines — on ML-engineering benchmarks, none of it beat a single coding agent with read, write, and bash, given the same model and time.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-09-30"
+    },
+    {
+      "id": "card_5e917c",
+      "slug": "autoresearch-failure-taxonomy",
+      "type": "paper",
+      "title": "How Agents Fail at Autonomous Research: The Missing Metacognitive Loop",
+      "hook": "800 agent trajectories across 100 real frontier-science tasks converge on one deficit: agents don't check what they wrote against what they found.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-14"
+    },
+    {
+      "id": "card_70e99c",
+      "slug": "you-dont-need-long-context",
+      "type": "paper",
+      "title": "You Don't Need Long Context",
+      "hook": "Late tokens can cost up to 7x more than early ones. This paper shows frontier models lose little to no accuracy if you just keep compacting the context short.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-11-03"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_5f8e1a#0",
+      "format": "flip",
+      "prompt": "For a long-running research agent, why might separate records of past attempts beat a rolling summary?",
+      "back_html": "\u003cp\u003eA rolling summary blends attempts together and loses detail. Keeping each attempt as its own retrievable record lets the agent go back to specifics; context folding, which does this, won in all six settings tested.\u003c/p\u003e"
+    },
+    {
+      "id": "card_5f8e1a#1",
+      "format": "quiz",
+      "prompt": "Which skill-management policy worked best on average for self-evolving research agents?",
+      "choices": [
+        {
+          "text": "Deleting lessons that persistently go unused",
+          "correct": true
+        },
+        {
+          "text": "Consolidating lessons into fewer, merged entries",
+          "correct": false
+        },
+        {
+          "text": "Promoting lessons to standing rules the agent always follows",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eSelectively discarding unused lessons beat both consolidation and promotion to standing rules, on average across the study's settings.\u003c/p\u003e"
+    },
+    {
+      "id": "card_5f8e1a#2",
+      "format": "flip",
+      "prompt": "What makes this study's harness conclusions more trustworthy than a typical new-agent paper?",
+      "back_html": "\u003cp\u003eIt changes one design choice at a time inside a shared agent framework and compares each to the same recency-truncation baseline, so gains can be pinned to a specific component.\u003c/p\u003e"
+    }
+  ]
+}

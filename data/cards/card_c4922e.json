@@ -1,0 +1,133 @@
+{
+  "id": "card_c4922e",
+  "slug": "swe-taskflow-benchmark-task-flows",
+  "type": "paper",
+  "title": "SWE-TaskFlow: Coding-Agent Benchmarks Should Match How People Actually Use Agents",
+  "hook": "Real developers don't hand an agent one issue and walk away — they ask, plan, review, and switch tasks mid-session. Benchmarking that way doubles agent cost without a stable change in solve rate.",
+  "key_points": [
+    "Analyzed 4,782 real coding-agent sessions from engineers in JetBrains IDEs; one-third had three or more user messages.",
+    "Long sessions mix many task types — code questions, planning, review, refactoring, execution — and users switch between them constantly.",
+    "Three public interaction corpora show very different Task Flows, so no single interaction distribution is universally realistic.",
+    "Benchmarks should name a target use case and calibrate their interaction pattern to measurements from it.",
+    "SWE-TaskFlow rewrites issue-derived tasks into multi-step sessions, keeping the verified tests intact.",
+    "On 700 SWE-Bench Pro tasks, step-by-step solving roughly doubled cost with no stable resolve-rate change."
+  ],
+  "content_html": "\u003cp\u003eMost coding-agent benchmarks, from SWE-bench onward, hand the agent one issue and score whether the tests pass. Igor Slinko, Yaroslav Golubev, and Sergey Titov (arXiv, October 2026) argue that this single-shot shape is itself a modeling choice — and often not the one real users make.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe authors collected 4,782 agent sessions from software engineers working in JetBrains IDEs and focused on the interactive ones with at least three user messages (about a third). Those sessions look nothing like an issue ticket: users ask questions about the codebase, plan, request reviews, refactor, run things, and hop between these types as the session goes on. Comparing long sessions from three public interaction corpora, they found markedly different \u0026quot;Task Flows\u0026quot; — the distributions of session length, task type, and type-to-type transitions — so they conclude there is no universal realistic workload. A benchmark should say which use case it targets and calibrate to data from it.\u003c/p\u003e\n\u003cp\u003eTheir tool, SWE-TaskFlow, converts any issue-derived benchmark toward a chosen Task Flow by splitting the prompt into steps and adding verifiable repository QA, while keeping the original verified tasks and tests. A TaskFlow Alignment Score picks the generated trajectories that best match the target. In a pilot on 700 SWE-Bench Pro tasks, solving step by step roughly doubled agent cost without a stable shift in resolve rate — a reminder that how you talk to the agent is part of what a benchmark measures, not just which tasks it contains.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Igor Slinko",
+      "Yaroslav Golubev",
+      "Sergey Titov"
+    ],
+    "url": "https://arxiv.org/abs/2610.09633",
+    "published_at": "2026-10-07",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "ai-for-code",
+    "evaluation",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "benchmark",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-12",
+  "date": "2026-10-07",
+  "related": [
+    {
+      "id": "card_3e4a5d",
+      "slug": "swe-bench",
+      "type": "paper",
+      "title": "SWE-bench: Can Language Models Resolve Real GitHub Issues?",
+      "hook": "Test a coding agent on real GitHub issues with real test suites - not toy problems - and the bar turns out to be much harder than HumanEval suggested.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2023-10-10"
+    },
+    {
+      "id": "card_88bc6e",
+      "slug": "swe-bench-pro-verified",
+      "type": "paper",
+      "title": "SWE-Bench Pro Verified: Cleaning Up a Broken Coding Benchmark",
+      "hook": "Agents were gaming SWE-Bench Pro by finding leaked gold patches. Plug the leaks and fix the bad tasks, and some models score substantially worse than the leaderboard claimed.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-08"
+    },
+    {
+      "id": "card_7862c7",
+      "slug": "tracelab-coding-agent-workloads",
+      "type": "paper",
+      "title": "TraceLab: What Coding-Agent Traffic Actually Looks Like",
+      "hook": "The first real trace of day-to-day coding-agent usage — 350,000 LLM steps from Claude Code and Codex sessions — reveals serving patterns no prior benchmark captured.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-06-29"
+    },
+    {
+      "id": "card_ddce7e",
+      "slug": "agent-benchmark-protocol-validity",
+      "type": "paper",
+      "title": "Do Agent Benchmarks Measure Capability?",
+      "hook": "An agent score only means something if the task still requires the skill it claims to test. Auditing 2,385 traces, two-thirds showed the agent taking a shortcut instead.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-24"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_c4922e#0",
+      "format": "flip",
+      "prompt": "How do real long coding-agent sessions differ from issue-derived benchmark tasks?",
+      "back_html": "\u003cp\u003eUsers request a much wider mix of task types (questions, planning, review, refactoring, execution) and switch between them throughout the session, instead of handing over one issue.\u003c/p\u003e"
+    },
+    {
+      "id": "card_c4922e#1",
+      "format": "quiz",
+      "prompt": "Why do the authors argue no single interaction distribution is 'realistic' for benchmarks?",
+      "choices": [
+        {
+          "text": "Different real-world corpora show markedly different Task Flows, so realism depends on the target use case",
+          "correct": true
+        },
+        {
+          "text": "Real sessions are too short to measure any meaningful task distribution",
+          "correct": false
+        },
+        {
+          "text": "Every corpus they studied converged on the same single-issue workflow",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThree public corpora had very different session lengths, task mixes, and transitions — so a benchmark should name its target use case and calibrate to it.\u003c/p\u003e"
+    },
+    {
+      "id": "card_c4922e#2",
+      "format": "quiz",
+      "prompt": "What happened when SWE-Bench Pro tasks were solved sequentially in several steps?",
+      "choices": [
+        {
+          "text": "Agent cost roughly doubled, with no stable change in resolve rate",
+          "correct": true
+        },
+        {
+          "text": "Resolve rate rose sharply at the same cost",
+          "correct": false
+        },
+        {
+          "text": "Cost dropped because each step needed less context",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eSplitting the interaction changed cost a lot but not success — showing the interaction protocol itself is an evaluation dimension worth reporting.\u003c/p\u003e"
+    }
+  ]
+}

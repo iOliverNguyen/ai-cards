@@ -1,0 +1,122 @@
+{
+  "id": "card_19d697",
+  "slug": "spurious-advantage-grpo",
+  "type": "paper",
+  "title": "GRPO Rewards Lucky Guesses",
+  "hook": "GRPO's advantage estimator can't tell reasoning from guessing — a rollout that stumbles onto the right answer gets the same high magnitude, quietly training the policy to gamble.",
+  "key_points": [
+    "GRPO scores each rollout by within-group reward statistics, which conflates reasoning to an answer with guessing it.",
+    "The authors call this the spurious advantage — it shows up in three concrete settings.",
+    "Bounded-answer tasks with a small candidate set: guessing has real odds of being scored correct.",
+    "Search agents with a generous budget: many paths reach the same answer, so the credit is uninformative.",
+    "SIGNBALANCE keeps the verifier sign, uses a global scale, and restores zero-mean balance via stop-gradient per-class rescaling."
+  ],
+  "content_html": "\u003cp\u003eGRPO is the workhorse of RL with verifiable rewards: sample a group of rollouts, score them against each other, push up the ones that did well. The advantage magnitude is meant to say \u003cem\u003ehow much better\u003c/em\u003e a rollout was. Wang and colleagues point out that it cannot distinguish two very different ways of being right.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe failure\u003c/h2\u003e\n\u003cp\u003eNormally, a high magnitude rewards a rollout that reasoned its way to the correct answer. But a rollout that simply \u003cem\u003eguessed\u003c/em\u003e the correct answer produces exactly the same surface signal, and the formula assigns it exactly the same high magnitude. The authors call this \u003cstrong\u003espurious advantage\u003c/strong\u003e, and it is not exotic — they identify three ordinary settings where it bites:\u003c/p\u003e\n\u003cul\u003e\n\u003cli\u003ebounded-answer tasks with a small candidate set (multiple choice, yes/no, small integer ranges);\u003c/li\u003e\n\u003cli\u003eopen-answer sets that contain bounded sub-cases;\u003c/li\u003e\n\u003cli\u003esearch agents whose budget opens many paths to the same answer.\u003c/li\u003e\n\u003c/ul\u003e\n\u003cp\u003eIn all three, the gradient nudges the policy toward guess-like behaviour. It is reward hacking, but arising from the estimator rather than from the reward function.\u003c/p\u003e\n\u003ch2\u003eThe fix\u003c/h2\u003e\n\u003cp\u003e\u003cstrong\u003eSIGNBALANCE\u003c/strong\u003e makes the magnitude \u003cem\u003ecomposition-free\u003c/em\u003e: keep the verifier's sign, use a global scale instead of a within-group one, and restore zero-mean balance through a stop-gradient per-class rescaling. Across math and search-agent benchmarks at several scales, it matches GRPO on open-answer math and improves on bounded-answer math and on search agents — the exact places the failure was predicted to appear. Code is promised.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eMost reward-hacking work looks at the reward. This one looks at the \u003cem\u003ecredit assignment\u003c/em\u003e and finds a bias sitting in a formula that thousands of training runs use unmodified.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Jiamian Wang",
+      "Samyadeep Basu",
+      "Koustava Goswami",
+      "Tong Yu",
+      "Zhiqiang Tao"
+    ],
+    "url": "https://arxiv.org/abs/2609.04063",
+    "published_at": "2026-09-03",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "rlhf",
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "reasoning",
+    "alignment",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-09-07",
+  "date": "2026-09-03",
+  "related": [
+    {
+      "id": "card_3e0124",
+      "slug": "group-relative-policy-optimization",
+      "type": "paper",
+      "title": "GRPO: Group Relative Policy Optimization",
+      "hook": "GRPO dropped the value network from PPO and scored each answer against a group of sampled siblings — the cheap RL recipe that made DeepSeek-R1's reasoning trainable.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2024-02-05"
+    },
+    {
+      "id": "card_450c0a",
+      "slug": "group-standard-deviation-identity",
+      "type": "paper",
+      "title": "GRPO, Dr. GRPO, and DAPO Are Three Operations on One Number: The Group-Standard-Deviation Identity",
+      "hook": "GRPO, Dr. GRPO, and DAPO look like three separate fixes to reasoning RL — this paper proves they're just three settings of one dial: how much weight to put on a group's disagreement.",
+      "importance": 5,
+      "difficulty": "deep",
+      "date": "2026-06-30"
+    },
+    {
+      "id": "card_2b9951",
+      "slug": "pessimisms-paradox-reward-hacking",
+      "type": "paper",
+      "title": "Pessimism's Paradox: Conservative Training Can Backfire",
+      "hook": "Staying close to safe, well-supported behavior during offline training is supposed to prevent reward hacking later — this paper finds the opposite: more conservatism, more hacking.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-06-29"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_3e0124",
+      "slug": "group-relative-policy-optimization",
+      "type": "paper",
+      "title": "GRPO: Group Relative Policy Optimization",
+      "hook": "GRPO dropped the value network from PPO and scored each answer against a group of sampled siblings — the cheap RL recipe that made DeepSeek-R1's reasoning trainable.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2024-02-05"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_19d697#0",
+      "format": "flip",
+      "prompt": "What is the 'spurious advantage' in GRPO?",
+      "back_html": "\u003cp\u003eA high advantage magnitude assigned to a rollout that reached the correct answer by guessing rather than reasoning — the estimator sees only the reward, so both look identical.\u003c/p\u003e"
+    },
+    {
+      "id": "card_19d697#1",
+      "format": "quiz",
+      "prompt": "Which setting is NOT flagged as producing spurious advantage?",
+      "choices": [
+        {
+          "text": "Free-form generation with a continuous, non-verifiable reward",
+          "correct": true
+        },
+        {
+          "text": "Bounded-answer tasks with a small candidate set",
+          "correct": false
+        },
+        {
+          "text": "Search agents whose budget opens many paths to the same answer",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe three flagged cases are bounded-answer tasks, open-answer sets containing bounded sub-cases, and generously budgeted search agents. All three share the property that a correct answer is reachable without correct reasoning.\u003c/p\u003e"
+    },
+    {
+      "id": "card_19d697#2",
+      "format": "flip",
+      "prompt": "What does SIGNBALANCE change about the advantage magnitude?",
+      "back_html": "\u003cp\u003eIt makes the magnitude composition-free: keep the verifier's sign, apply a global scale, and restore zero-mean balance with a stop-gradient per-class rescaling.\u003c/p\u003e"
+    }
+  ]
+}

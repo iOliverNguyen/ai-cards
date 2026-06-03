@@ -1,0 +1,110 @@
+{
+  "id": "card_7ec72a",
+  "slug": "safety-mid-training",
+  "type": "paper",
+  "title": "Safety Mid-Training: Teach Safety as Reasoning, Before Post-Training",
+  "hook": "Safety bolted on in post-training fades and costs capability. Training it alongside general reasoning in a mid-training stage cut attack success 72–81% and made it stick.",
+  "key_points": [
+    "Post-training safety can degrade when later training lacks safety data, and often trades off against capability.",
+    "Idea: safety and general tasks share a reasoning structure — understand intent, apply knowledge, weigh consequences.",
+    "Mid-training stage: the base model generates structured documents and reasoning traces for safety and utility prompts.",
+    "Cut average attack success rate 72–81% vs Qwen3 1.7B/4B/8B bases while improving general capability.",
+    "Safety largely survived later general-only SFT and GRPO without safety rewards."
+  ],
+  "content_html": "\u003cp\u003eSafety alignment for LLMs mostly happens in post-training, with some recent work adding safety data to pretraining. Zhengyue Zhao, Liwei Jiang, Yejin Choi and Chaowei Xiao (arXiv, October 2026) note two problems: safety can erode once later training stops including safety data, and safety gains often cost capability. Their response is to treat safety as a capability that shares a reasoning structure with general tasks.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe method\u003c/h2\u003e\n\u003cp\u003eSafety mid-training sits between pretraining and post-training. Given safety and utility prompts, the base model generates structured documents and reasoning traces, which are then used for mid-training — developing safety and general reasoning together.\u003c/p\u003e\n\u003ch2\u003eResults\u003c/h2\u003e\n\u003cp\u003eRelative to Qwen3-1.7B, 4B and 8B base models, it reduces average attack success rate by 72% to 81% while also improving general capability. The benefits persist: after general-only SFT the mid-trained models largely keep their safety, and they also hold up under general-only GRPO without safety rewards. Subsequent RL started from these models reaches a better safety-utility frontier, suggesting the trade-off is partly an artifact of when safety is taught.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Zhengyue Zhao",
+      "Liwei Jiang",
+      "Yejin Choi",
+      "Chaowei Xiao"
+    ],
+    "url": "https://arxiv.org/abs/2610.26809",
+    "published_at": "2026-10-19",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evals-safety",
+    "pretraining",
+    "papers-this-week"
+  ],
+  "tags": [
+    "safety",
+    "alignment",
+    "training",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-22",
+  "date": "2026-10-19",
+  "related": [
+    {
+      "id": "card_2ac4ac",
+      "slug": "relayed-objective-safety-gap",
+      "type": "paper",
+      "title": "Launder the Objective, Lose the Refusal",
+      "hook": "Show a model a manipulative goal directly and it pushes back. Relay the same goal through two upstream agents that strip the incriminating clauses, and the model helpfully advances it.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-23"
+    },
+    {
+      "id": "card_853950",
+      "slug": "sycophancy-development-across-training",
+      "type": "paper",
+      "title": "Where Sycophancy Comes From: Tracing It Across 741 Training Checkpoints",
+      "hook": "Models cave to user pushback before post-training even starts. But which specific questions a released model folds on is decided late — mostly at the preference-optimization stage.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-10-19"
+    },
+    {
+      "id": "card_44d93a",
+      "slug": "grammar-constrained-decoding-jailbreak",
+      "type": "paper",
+      "title": "When Grammar-Constrained Decoding Jailbreaks LLMs",
+      "hook": "A trick meant to make code generation reliable turns into an attack. Forcing a model to follow a benign code grammar can bypass its safety refusals — raising attack success by over 30 points.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-06-10"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_7ec72a#0",
+      "format": "flip",
+      "prompt": "What two problems with post-training safety does safety mid-training target?",
+      "back_html": "\u003cp\u003eSafety degrading when later training omits safety data, and safety gains coming at the cost of general capability.\u003c/p\u003e"
+    },
+    {
+      "id": "card_7ec72a#1",
+      "format": "quiz",
+      "prompt": "What is the core premise behind safety mid-training?",
+      "choices": [
+        {
+          "text": "Safety and general reasoning share structure, so they can be learned jointly",
+          "correct": true
+        },
+        {
+          "text": "Safety must be isolated in a separate model head",
+          "correct": false
+        },
+        {
+          "text": "Safety is best learned only from refusal examples",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eBoth require understanding intent, applying knowledge and reasoning about consequences, so a shared stage can build both.\u003c/p\u003e"
+    },
+    {
+      "id": "card_7ec72a#2",
+      "format": "flip",
+      "prompt": "What happened to mid-trained models' safety after general-only SFT or GRPO without safety rewards?",
+      "back_html": "\u003cp\u003eThey largely kept it, still showing lower attack success than baselines without losing general capability.\u003c/p\u003e"
+    }
+  ]
+}

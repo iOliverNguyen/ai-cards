@@ -1,0 +1,114 @@
+{
+  "id": "card_c65c77",
+  "slug": "phonon-tts",
+  "type": "news",
+  "title": "Phonon TTS: Open On-Device Speech in About 30M Parameters",
+  "hook": "A text-to-speech model of about 65 MB that runs on phones, laptops, and browser tabs. Gradium reports first audio in tens of milliseconds and top-three intelligibility in every language it tested.",
+  "key_points": [
+    "Gradium's first open release. The English model has about 31M parameters (roughly 65 MB) plus an audio tokenizer of about 10M.",
+    "It generates audio latents autoregressively using flow matching, and an audio codec serves as the tokenizer.",
+    "On the Open TTS Leaderboard it ranks first for intelligibility in German and Spanish, and top three in all five languages tested.",
+    "Reported p95 time-to-first-audio on CPU is 28 ms, compared with 165 ms for its predecessor, Pocket TTS.",
+    "Phonon 31m (English) is Apache 2.0. The five-language 40m model has a non-commercial license.",
+    "Runtime backends cover CPU, GPU (CUDA, Vulkan, Metal, WebGPU), and NPUs (Core ML, Snapdragon). It also ships in Transformers v5.21."
+  ],
+  "content_html": "\u003cp\u003eGradium's \u003cstrong\u003ePhonon\u003c/strong\u003e is an open text-to-speech family built to run where the user is: on a phone, a laptop, a single-board computer, or a browser tab. The models are about 65–75 MB. The team reports intelligibility close to models up to 100 times larger and first audio in tens of milliseconds on CPU.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eHow it works\u003c/h2\u003e\n\u003cp\u003ePhonon descends from Pocket TTS. It generates audio latents autoregressively with \u003cstrong\u003eflow matching\u003c/strong\u003e, and an audio codec acts as the tokenizer. A voice is stored as a tensor of speaker latents rather than as a raw recording. The models include more than 100 precomputed voices in English, French, German, Spanish, and Portuguese, and custom voices can be made by cloning or voice design. The authors say training was numerically unstable at first and took several fixes before quality held up across all five languages.\u003c/p\u003e\n\u003ch2\u003eThe claims\u003c/h2\u003e\n\u003cp\u003eOn Hugging Face's Open TTS Leaderboard, the authors report that Phonon ranks first for word error rate in German and Spanish and places in the top three in every language they evaluated. They describe speed as its biggest strength. In their chart, p95 time-to-first-audio on CPU is 28 ms for Phonon 31m and 165 ms for Pocket TTS.\u003c/p\u003e\n\u003ch2\u003eRunning it\u003c/h2\u003e\n\u003cp\u003eThe \u003ccode\u003eptts\u003c/code\u003e runtime supports CPU (x86, Arm, WebAssembly), GPU (CUDA, Vulkan, Metal, WebGPU), and NPU (Core ML, Snapdragon) backends. Phonon is also part of Transformers v5.21, where it is implemented in about 200 lines and supports batched GPU throughput. Licensing is split: the English 31m model is Apache 2.0, and the multilingual 40m model is non-commercial. From Olesia Krizhevich, Laurent Mazare, Eric Bezzam, and Eustache Le Bihan on the Hugging Face blog, November 2026.\u003c/p\u003e",
+  "source": {
+    "name": "Hugging Face Blog",
+    "authors": [
+      "Olesia Krizhevich",
+      "Laurent Mazare",
+      "Eric Bezzam",
+      "Eustache Le Bihan"
+    ],
+    "url": "https://huggingface.co/blog/phonon-tts",
+    "published_at": "2026-11-05",
+    "license": "Hugging Face blog (link-out)"
+  },
+  "topic_ids": [
+    "video-audio",
+    "lab-updates"
+  ],
+  "tags": [
+    "speech",
+    "efficiency",
+    "open-source",
+    "news"
+  ],
+  "importance": 3,
+  "difficulty": "intro",
+  "created_at": "2026-11-05",
+  "date": "2026-11-05",
+  "related": [
+    {
+      "id": "card_df814b",
+      "slug": "inflect-v2-tiny-tts",
+      "type": "news",
+      "title": "A Complete Text-to-Speech Stack in 16 MB",
+      "hook": "Text in, 24 kHz speech out — no external vocoder, no hosted API. Inflect v2's smaller model is 3.96M parameters total, counting every stage of the pipeline.",
+      "importance": 3,
+      "difficulty": "intro",
+      "date": "2026-07-25"
+    },
+    {
+      "id": "card_721de6",
+      "slug": "gemini-3-8-text-to-speech",
+      "type": "news",
+      "title": "Gemini 3.8 Text-to-Speech",
+      "hook": "Google DeepMind brings text-to-speech into the Gemini 3.8 generation, extending the family beyond its live and flash variants into speech synthesis.",
+      "importance": 2,
+      "difficulty": "intro",
+      "date": "2026-09-23"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_c65c77#0",
+      "format": "flip",
+      "prompt": "Why does Phonon's time-to-first-audio matter more for on-device speech than total generation speed?",
+      "back_html": "\u003cp\u003eIn streaming speech, the listener notices the wait before the first sound. Phonon reports 28 ms at p95 on CPU, compared with 165 ms for Pocket TTS.\u003c/p\u003e"
+    },
+    {
+      "id": "card_c65c77#1",
+      "format": "quiz",
+      "prompt": "How does Phonon represent a voice?",
+      "choices": [
+        {
+          "text": "As a precomputed tensor of speaker latents",
+          "correct": true
+        },
+        {
+          "text": "As a raw reference recording that is replayed at inference time",
+          "correct": false
+        },
+        {
+          "text": "As a separate fine-tuned model checkpoint for each speaker",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eA voice is a tensor of speaker latents. The 100+ built-in voices ship precomputed, and custom voices come from cloning or voice design.\u003c/p\u003e"
+    },
+    {
+      "id": "card_c65c77#2",
+      "format": "quiz",
+      "prompt": "Which Phonon model can be used commercially without a paid license?",
+      "choices": [
+        {
+          "text": "Phonon 31m, the English model under Apache 2.0",
+          "correct": true
+        },
+        {
+          "text": "Phonon 40m, the five-language model",
+          "correct": false
+        },
+        {
+          "text": "All Phonon models, because the release is fully open",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eOnly the English 31m model is Apache 2.0. The multilingual 40m model is non-commercial, and paid commercial use is priced by number of users.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "id": "card_d8acfa",
+  "slug": "broken-on-arrival-quantized-models",
+  "type": "paper",
+  "title": "Broken on Arrival: Some Official Low-Bit Model Downloads Don't Work",
+  "hook": "An audit of 305 official Ollama code-model tags found seven that barely solve anything. The files weren't corrupted. The quantization recipe was the problem.",
+  "key_points": [
+    "None of the registries examined documented functional testing of their quantized GGUF files.",
+    "7 of 305 official Ollama code-capable tags (2.3%) solved at most 6 of 164 HumanEval+ tasks.",
+    "All failures were low-bit quants of models with at most 4B parameters.",
+    "Rebuilt files matched the registry tensor-for-tensor: reproducible, yet non-functional.",
+    "Adding an importance matrix (calibration) took Qwen2.5-Coder-3B builds from 0 to 76-113 solved tasks."
+  ],
+  "content_html": "\u003cp\u003eWhen you \u003ccode\u003eollama pull\u003c/code\u003e a small model, you assume it works. Aditi Patodiya tested that assumption on all 305 eligible code-capable GGUF tags in the official Ollama library plus 22 popular Hugging Face community files. A quick 15-task coding screen flagged suspects, which were then rerun on all 164 HumanEval+ problems. Seven official tags (2.3%) solved six or fewer.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eEvery failure was a low-bit quantization of a model with 4B parameters or fewer. Rebuilding five suspects from the original weights produced files identical tensor-for-tensor to the registry's, so nothing was corrupted. The recipe itself broke them: adding an importance matrix (calibration data that guides which weights keep precision) lifted three Qwen2.5-Coder-3B builds from zero to 76-113 solved tasks. The same uncalibrated recipe left the 1.5B model working, so you can't predict failure from the recipe alone.\u003c/p\u003e\n\u003cp\u003eThe author releases a \u003ccode\u003equantcheck\u003c/code\u003e tool and argues registries should run a cheap functional screen before publishing low-bit tags. None of 66 sampled tags that passed the screen turned out to be broken.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Aditi Patodiya"
+    ],
+    "url": "https://arxiv.org/abs/2609.05881",
+    "published_at": "2026-10-25",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "quantization",
+    "inference",
+    "papers-this-week"
+  ],
+  "tags": [
+    "efficiency",
+    "open-source",
+    "paper",
+    "benchmark"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-02",
+  "date": "2026-10-25",
+  "related": [
+    {
+      "id": "card_72ef98",
+      "slug": "illusion-of-equivalency-quantization",
+      "type": "paper",
+      "title": "The Illusion of Equivalency: Why 'Same Accuracy' Doesn't Mean 'Same Model'",
+      "hook": "Two quantized models can score identically on accuracy while disagreeing on which individual examples they get right — a gap standard benchmarks are structurally blind to.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-07-09"
+    },
+    {
+      "id": "card_689d78",
+      "slug": "transformers-runs-llama-cpp-quants",
+      "type": "news",
+      "title": "Transformers Now Runs llama.cpp Quants",
+      "hook": "The two halves of the local-model world stop being separate: Hugging Face Transformers can now load the quantized formats llama.cpp popularized.",
+      "importance": 3,
+      "difficulty": "intro",
+      "date": "2026-09-22"
+    },
+    {
+      "id": "card_d01b1d",
+      "slug": "gptq",
+      "type": "paper",
+      "title": "GPTQ: Accurate Post-Training Quantization",
+      "hook": "Already trained a giant LLM? GPTQ squeezes its weights down to 3–4 bits afterward — no retraining — with surprisingly little quality loss.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2022-10-31"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_d8acfa#0",
+      "format": "quiz",
+      "prompt": "Why were the broken quantized Ollama files non-functional?",
+      "choices": [
+        {
+          "text": "The low-bit quantization recipe destroyed capability, even though the files were built correctly",
+          "correct": true
+        },
+        {
+          "text": "The files were corrupted during upload to the registry",
+          "correct": false
+        },
+        {
+          "text": "The original model weights were already broken",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eRebuilds from the original weights matched the registry files tensor for tensor. Adding an importance matrix restored function, so the recipe was the culprit.\u003c/p\u003e"
+    },
+    {
+      "id": "card_d8acfa#1",
+      "format": "flip",
+      "prompt": "What fixed the zero-score Qwen2.5-Coder-3B quantizations?",
+      "back_html": "\u003cp\u003eCalibrating with an importance matrix, keeping weights, toolchain and tensor mix fixed. Solved tasks went from 0 to 76-113 of 164.\u003c/p\u003e"
+    },
+    {
+      "id": "card_d8acfa#2",
+      "format": "flip",
+      "prompt": "What practical step does the paper recommend for model registries?",
+      "back_html": "\u003cp\u003eScreen low-bit tags with a quick functional test before publishing, then calibrate or withhold the ones that fail.\u003c/p\u003e"
+    }
+  ]
+}

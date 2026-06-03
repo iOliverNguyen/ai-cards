@@ -1,0 +1,110 @@
+{
+  "id": "card_9d31c5",
+  "slug": "elastic-transformers-retraining-free",
+  "type": "paper",
+  "title": "Your Transformer Is Secretly Elastic",
+  "hook": "Instead of picking S, B, or L, rank every neuron and attention head once — and one pretrained transformer can shrink on the fly to whatever compute budget you have.",
+  "key_points": [
+    "Model families ship in a few fixed sizes, forcing a hard choice under changing hardware and query load.",
+    "The method ranks every individual MLP neuron and attention head on one common scale, rather than one weight per block.",
+    "Ranking is learned by minimizing loss under soft pruning across many sparsity targets at once — no retraining or weight correction.",
+    "Across 27 vision and text encoders (22M–8B params), quality degrades smoothly up to 60% sparsity.",
+    "Pruning DINOv3 ViT-H+/16 to 50% sparsity cost only 0.8% ImageNet linear-probe accuracy; elastic models build in minutes."
+  ],
+  "content_html": "\u003cp\u003eTransformer families come in a few fixed sizes — small, base, large — so you commit to one based on hardware and latency, even though real query load swings up and down. This paper turns a single pretrained transformer into an elastic one that can shrink on the fly across a continuum of compute budgets, without retraining.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe key move is ranking at a finer grain: instead of one importance score per MLP block or attention head group, the method ranks every individual MLP neuron and attention head jointly on one scale. The ranking comes from a differentiable relaxation — minimizing the model's loss under soft pruning across many sparsity targets at once — so any budget is just \u0026quot;drop units in rank order.\u0026quot; Across 27 vision and text transformer encoders from 22M to 8B parameters, quality degrades smoothly up to 60% sparsity and beats one-shot baselines under deep pruning. Pruning DINOv3 ViT-H+/16 to 50% removes 427M parameters for a 0.8% drop in ImageNet linear-probe accuracy, and a 60%-sparse ViT-B/16 runs up to 1.8x faster on an A100. Building an elastic model takes minutes. Walter Simoncini, Cees Snoek, and colleagues, arXiv, October 2026.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Walter Simoncini",
+      "Dheeraj Varghese",
+      "Gertjan J. Burghouts",
+      "Cees G. M. Snoek"
+    ],
+    "url": "https://arxiv.org/abs/2610.20588",
+    "published_at": "2026-10-14",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "inference",
+    "transformers",
+    "papers-this-week"
+  ],
+  "tags": [
+    "efficiency",
+    "inference",
+    "architecture",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-15",
+  "date": "2026-10-14",
+  "related": [
+    {
+      "id": "card_1f4a84",
+      "slug": "whisper-encoder-layer-pruning",
+      "type": "paper",
+      "title": "Six Layers Less: Pruning Whisper's Encoder, Not Just Its Decoder",
+      "hook": "Whisper speedups so far came from gutting the decoder. This paper drops six encoder layers instead — and because the result is just a shallower model, it needs no custom inference code.",
+      "importance": 2,
+      "difficulty": "core",
+      "date": "2026-09-23"
+    },
+    {
+      "id": "card_98f501",
+      "slug": "hope-higher-order-expert-pruning",
+      "type": "paper",
+      "title": "Experts Cooperate — So Prune Them Together",
+      "hook": "Every MoE pruning method scores experts one at a time, assuming their contributions just add up. They don't. Keeping the interaction terms is worth up to +6.1% on agentic coding.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-16"
+    },
+    {
+      "id": "card_0eb81a",
+      "slug": "lottery-ticket-hypothesis",
+      "type": "paper",
+      "title": "The Lottery Ticket Hypothesis",
+      "hook": "You can prune over 90% of a trained network and keep its accuracy. The catch: a tiny 'winning ticket' subnetwork was hiding inside the dense one from the start.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2018-03-09"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_9d31c5#0",
+      "format": "flip",
+      "prompt": "What problem does an 'elastic' transformer solve?",
+      "back_html": "\u003cp\u003eFixed model sizes force you to commit to one compute budget. An elastic model adapts on the fly across a continuum of budgets as hardware and load change.\u003c/p\u003e"
+    },
+    {
+      "id": "card_9d31c5#1",
+      "format": "quiz",
+      "prompt": "What's different about how this method ranks what to prune?",
+      "choices": [
+        {
+          "text": "It ranks every individual MLP neuron and attention head jointly on a common scale",
+          "correct": true
+        },
+        {
+          "text": "It assigns one importance weight per whole MLP block or attention layer",
+          "correct": false
+        },
+        {
+          "text": "It retrains the model at each target size and keeps the best weights",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003ePrior work scored whole blocks or heads; this ranks individual units jointly, learned via soft pruning across many sparsity targets at once, with no retraining.\u003c/p\u003e"
+    },
+    {
+      "id": "card_9d31c5#2",
+      "format": "flip",
+      "prompt": "Why can one ranking serve many sparsity levels?",
+      "back_html": "\u003cp\u003eIt's optimized by minimizing the model's loss under soft pruning across many sparsity targets simultaneously — so you just drop units in rank order for any budget.\u003c/p\u003e"
+    }
+  ]
+}

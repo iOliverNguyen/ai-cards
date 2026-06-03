@@ -1,0 +1,119 @@
+{
+  "id": "card_a60ce2",
+  "slug": "in-context-learning-circuit",
+  "type": "paper",
+  "title": "A Circuit for In-Context Learning",
+  "hook": "How does a model learn a brand-new label mapping inside one forward pass? It builds a gated key-value lookup over the label tokens. This paper traces it end to end.",
+  "key_points": [
+    "With arbitrary labels, few-shot classification is a gated associative lookup built from a few head types.",
+    "Middle-layer heads write each demonstration's class into the following label token, turning it into a key-value entry.",
+    "At the query, upper-layer heads match the query's class to the stored keys and copy out the matching label.",
+    "An early-layer \"has any label repeated?\" signal gates the readout; separate heads suppress the most recent label.",
+    "The same circuit appears in three 3-4B models, from 0.6B to 8B in one family, survives instruction tuning, and grows in a model trained from scratch."
+  ],
+  "content_html": "\u003cp\u003eIn-context learning (ICL) lets a model perform a task from prompt demonstrations with no weight updates. Prior work found candidate components but not how they fit together. Gao and Gao (arXiv, November 2026) give a full causal account for few-shot sentence classification with \u003cem\u003earbitrary\u003c/em\u003e labels, where the model can't have memorized the mapping.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe mechanism\u003c/h2\u003e\n\u003cp\u003eThe model builds a \u003cstrong\u003ekey-value memory over the label tokens\u003c/strong\u003e. Each label token's residual stream encodes the label's identity, and middle-layer attention heads write into it the class of the preceding demonstration as a key. At the query, upper-layer heads match the query's class against the stored keys and copy out the matching label. An early-layer signal that encodes whether any label has repeated \u003cstrong\u003egates\u003c/strong\u003e this readout. Without it, the reader heads attend to the start of the prompt and no label is favored. A separate set of heads suppresses the most recently seen label.\u003c/p\u003e\n\u003ch2\u003eHow solid is it\u003c/h2\u003e\n\u003cp\u003eEach step is established causally with activation patching, head ablations compared against random-head baselines, and steering with the model's own signals. A simple softmax model of the readout, with two constants per head, fit on one prompt distribution predicts behavior on another. The named heads alone reproduce the behavior. The circuit is conserved across three 3-4B models, appears from 0.6B to 8B in one family, survives instruction tuning, and also emerges in a transformer trained from scratch. It extends to semantic concepts and to labels with meaning.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003e\u0026quot;The prompt is the program\u0026quot; now has a concrete mechanism behind it, at least in this setting: a gated lookup built from a few component types you can identify.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Andrew Gao",
+      "William Gao"
+    ],
+    "url": "https://arxiv.org/abs/2611.05344",
+    "published_at": "2026-11-03",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "interpretability",
+    "prompting",
+    "papers-this-week"
+  ],
+  "tags": [
+    "interpretability",
+    "attention",
+    "nlp",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "deep",
+  "created_at": "2026-11-05",
+  "date": "2026-11-03",
+  "related": [
+    {
+      "id": "card_13953d",
+      "slug": "in-context-learning",
+      "type": "concept",
+      "title": "In-Context Learning",
+      "hook": "Paste a few examples into a prompt and a large language model performs the task - no gradient updates, no fine-tuning, the prompt is the program.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-12-31"
+    },
+    {
+      "id": "card_346b15",
+      "slug": "circuits-zoom-in",
+      "type": "resource",
+      "title": "Zoom In: An Introduction to Circuits",
+      "hook": "What if neural networks aren't black boxes but circuits you can read? This piece argues their features and weights form algorithms we can reverse-engineer.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2020-03-10"
+    },
+    {
+      "id": "card_115e38",
+      "slug": "belief-state-geometry-in-context",
+      "type": "paper",
+      "title": "LLMs Develop Belief State Geometry In-Context",
+      "hook": "Prompt an LLM with data from a hidden Markov model and its residual stream linearly encodes the exact Bayesian posterior over hidden states — built on the fly, from context alone.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-09-15"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_13953d",
+      "slug": "in-context-learning",
+      "type": "concept",
+      "title": "In-Context Learning",
+      "hook": "Paste a few examples into a prompt and a large language model performs the task - no gradient updates, no fine-tuning, the prompt is the program.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-12-31"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_a60ce2#0",
+      "format": "flip",
+      "prompt": "Why do arbitrary labels make few-shot classification a clean test of in-context learning?",
+      "back_html": "\u003cp\u003eThe model can't have memorized a mapping to labels chosen at random, so it has to learn the mapping from the demonstrations within a single forward pass.\u003c/p\u003e"
+    },
+    {
+      "id": "card_a60ce2#1",
+      "format": "quiz",
+      "prompt": "In the circuit, what plays the role of the \"key\" stored at each label token?",
+      "choices": [
+        {
+          "text": "The class of the demonstration just before that label, written in by middle-layer heads",
+          "correct": true
+        },
+        {
+          "text": "The label's position in the prompt, added by positional embeddings",
+          "correct": false
+        },
+        {
+          "text": "The query's class, copied back from the end of the prompt",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eEach label token's residual stream already encodes the label's identity (the value). Middle-layer heads write the preceding demonstration's class into it as the key.\u003c/p\u003e"
+    },
+    {
+      "id": "card_a60ce2#2",
+      "format": "flip",
+      "prompt": "What happens when the early-layer gate signal (whether any label repeated) is absent?",
+      "back_html": "\u003cp\u003eThe upper-layer reader heads attend to the start of the prompt instead of the labels, so no label is favored.\u003c/p\u003e"
+    }
+  ]
+}

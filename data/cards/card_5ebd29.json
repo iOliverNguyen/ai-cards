@@ -1,0 +1,111 @@
+{
+  "id": "card_5ebd29",
+  "slug": "dice-draw-informed-speculative-decoding",
+  "type": "paper",
+  "title": "Speculative Decoding Is Less Speculative Than You Think (DICE)",
+  "hook": "Speculative decoding guesses what the big model will say, but half of the uncertainty is just dice rolls. DICE rolls those dice in advance, so the drafter only has to guess the model, not the sampler.",
+  "key_points": [
+    "A draft's usefulness depends on two unknowns: the target model's predictions and the random draws used when sampling.",
+    "Knowing the predictions needs a target forward pass, but the sampling randomness can be fixed before drafting even starts.",
+    "DICE pre-samples the verification randomness and shares it between drafting and verification.",
+    "Knowing the draws, it spends drafting compute on the branches most likely to be accepted in this specific run, including async prefetching.",
+    "No drafter retraining and no change to the target's sampling distribution; the authors report speedups up to 24.6pp over strong baselines."
+  ],
+  "content_html": "\u003cp\u003eSpeculative decoding speeds up LLMs by letting a cheap drafter propose continuations that the big model verifies in one pass. How much it helps depends on how well the drafter anticipates the path the target will actually take. Guanning Zeng and Andrea Zanette (November 2026) point out that this path has two sources of uncertainty, and only one of them really needs the target model.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eFix the dice first\u003c/h2\u003e\n\u003cp\u003eWhich token gets sampled depends on the target's probabilities \u003cem\u003eand\u003c/em\u003e on a random draw. The probabilities need an expensive forward pass, but the random draw doesn't: it can be chosen before drafting begins. DICE (Draw-Informed Candidate Selection) does exactly that, pre-sampling the verification randomness and syncing it between drafter and verifier. Combined with the drafter's existing predictions, these known draws tell DICE which branches of the draft tree are most likely to be accepted in \u003cem\u003ethis\u003c/em\u003e sampling run, so it spends its budget there. The same idea guides asynchronous prefetching of the next round's drafts.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eDICE needs no extra drafter training and leaves the target's sampling distribution unchanged, so outputs are as faithful as ordinary sampling. The authors report state-of-the-art throughput across settings, with speedups up to 24.6 percentage points over strong baselines. The broader lesson: in speculative decoding, some of the \u0026quot;speculation\u0026quot; was never about the model at all.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Guanning Zeng",
+      "Andrea Zanette"
+    ],
+    "url": "https://arxiv.org/abs/2611.27891",
+    "published_at": "2026-11-20",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "inference",
+    "papers-this-week"
+  ],
+  "tags": [
+    "inference",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-11-23",
+  "date": "2026-11-20",
+  "related": [
+    {
+      "id": "card_951958",
+      "slug": "speculative-decoding",
+      "type": "paper",
+      "title": "Speculative Decoding",
+      "hook": "Let a small, fast model guess the next few words, then have the big model check them all in one shot. Same output, fewer slow steps.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2022-11-30"
+    },
+    {
+      "id": "card_1bff26",
+      "slug": "jetspec-speculative-decoding",
+      "type": "paper",
+      "title": "JetSpec: Breaking the Scaling Ceiling of Speculative Decoding",
+      "hook": "Speculative decoding stalls when bigger draft trees stop paying off. JetSpec trains a causal parallel draft head that drafts in one pass yet stays branch-consistent — hitting up to 9.64x speedup.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-06-25"
+    },
+    {
+      "id": "card_ad2c60",
+      "slug": "dspark-speculative-decoding",
+      "type": "paper",
+      "title": "DSpark: The Speculative Decoder Behind DeepSeek's Production Serving",
+      "hook": "Parallel drafters draft fast, but verifying all of it wastes capacity on likely rejects. DSpark schedules verification by confidence — and cut DeepSeek-V4's per-user latency 60-85% in production.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-07-06"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_951958",
+      "slug": "speculative-decoding",
+      "type": "paper",
+      "title": "Speculative Decoding",
+      "hook": "Let a small, fast model guess the next few words, then have the big model check them all in one shot. Same output, fewer slow steps.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2022-11-30"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_5ebd29#0",
+      "format": "flip",
+      "prompt": "What two sources of uncertainty decide whether a speculative draft gets accepted?",
+      "back_html": "\u003cp\u003eThe target model's predictions (unknown until its forward pass) and the randomness of sampling (which can be fixed in advance).\u003c/p\u003e"
+    },
+    {
+      "id": "card_5ebd29#1",
+      "format": "quiz",
+      "prompt": "What does DICE do differently from standard speculative decoding?",
+      "choices": [
+        {
+          "text": "Pre-samples the verification randomness and uses those known draws to pick which candidate continuations to draft",
+          "correct": true
+        },
+        {
+          "text": "Retrains the drafter to imitate the target model more closely",
+          "correct": false
+        },
+        {
+          "text": "Switches to greedy decoding so drafts are deterministic",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eFixing the random draws ahead of time removes one source of uncertainty, so drafting compute goes to continuations likely to be used in this run, with no drafter retraining or change to the sampling distribution.\u003c/p\u003e"
+    }
+  ]
+}

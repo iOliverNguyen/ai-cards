@@ -1,0 +1,91 @@
+{
+  "id": "card_c3b32f",
+  "slug": "instruction-tax-factual-recall",
+  "type": "paper",
+  "title": "The Instruction Tax: Base Models Can Recall More Facts Than Their Chat Versions",
+  "hook": "For pulling facts out of a model, the instruction-tuned version scored 0.57 while its base model, prompted as plain text completion, scored 0.68.",
+  "key_points": [
+    "Task (LM-KBC 2026): list every object for a subject-relation pair using a model of up to 32B parameters, with no retrieval or finetuning.",
+    "Instruction-tuned model via chat interface: 0.5681. Base model via few-shot text completion: 0.6836.",
+    "Authors attribute the drop to the instruction-tuned weights, not the prompting method — the 'instruction tax'.",
+    "Recipe: few-shot prompt the base model, sample 64–256 outputs, keep only answers that repeat.",
+    "Placed at 0.6836 on the shared-task leaderboard, more than double the 0.2964 baseline."
+  ],
+  "content_html": "\u003cp\u003eChristophe Khalil and Aya Mourad (arXiv, October 2026) describe their entry to the AKBC LM-KBC 2026 Shared Task: generate every correct object for a subject-relation pair using a language model of up to 32B parameters, with no retrieval or finetuning. They scored 0.6836 on the official leaderboard, more than double the 0.2964 baseline — and the most interesting part is why.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eBase beats chat\u003c/h2\u003e\n\u003cp\u003eThe instruction-tuned version of their model reached 0.5681 through its chat interface, while the base model hit 0.6836 when prompted as plain text completion. The authors conclude that instruction tuning decreases factual recall, an effect they call the \u003cem\u003einstruction tax\u003c/em\u003e, and attribute it to the model's weights rather than the prompting method.\u003c/p\u003e\n\u003ch2\u003eThe recipe\u003c/h2\u003e\n\u003cp\u003eIt's simple: prompt the base model with a few training examples, generate 64–256 outputs, and keep only the answers that repeat. Two relation-specific tricks are added on top — one to raise recall when the answer set is large, and one that checks whether a person is still alive before predicting a place of death. This is one shared-task result on one family of models, so treat the tax as a strong hint rather than a general law: for knowledge extraction, try the base model.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Christophe Khalil",
+      "Aya Mourad"
+    ],
+    "url": "https://arxiv.org/abs/2610.28407",
+    "published_at": "2026-10-20",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "finetuning",
+    "prompting",
+    "papers-this-week"
+  ],
+  "tags": [
+    "nlp",
+    "training",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "intro",
+  "created_at": "2026-10-22",
+  "date": "2026-10-20",
+  "related": [
+    {
+      "id": "card_9887c8",
+      "slug": "flan-instruction-tuning",
+      "type": "paper",
+      "title": "FLAN: Instruction Tuning",
+      "hook": "Teach a model to follow many tasks phrased as plain instructions, and it learns to follow instructions for tasks it never saw — zero-shot.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2021-09-03"
+    },
+    {
+      "id": "card_2dc482",
+      "slug": "base-model-reasoning-token-cues",
+      "type": "paper",
+      "title": "Base Models Can Reason By Taking a Cue From Training Data",
+      "hook": "Start a base model's answer with 'Okay' and it suddenly reasons like its RL-trained sibling. Much of what RL 'teaches' may just be which opening words to pick.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-10-05"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_c3b32f#0",
+      "format": "flip",
+      "prompt": "What is the 'instruction tax' on factual recall?",
+      "back_html": "\u003cp\u003eThe finding that instruction tuning reduced a model's factual recall: the base model with text-completion prompting beat its instruction-tuned version (0.6836 vs 0.5681).\u003c/p\u003e"
+    },
+    {
+      "id": "card_c3b32f#1",
+      "format": "quiz",
+      "prompt": "How did the winning recipe filter the base model's outputs?",
+      "choices": [
+        {
+          "text": "Sample 64–256 outputs and keep only answers that appear repeatedly",
+          "correct": true
+        },
+        {
+          "text": "Retrieve documents and verify each answer against them",
+          "correct": false
+        },
+        {
+          "text": "Fine-tune a classifier to score every candidate",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eRepetition across many samples acts as a cheap confidence filter — no retrieval or finetuning was allowed.\u003c/p\u003e"
+    }
+  ]
+}

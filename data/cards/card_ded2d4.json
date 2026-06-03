@@ -1,0 +1,110 @@
+{
+  "id": "card_ded2d4",
+  "slug": "tau-emotion-bench",
+  "type": "paper",
+  "title": "τ-Emotion-Bench: Agents Break When Users Get Upset",
+  "hook": "Agent benchmarks assume calm, cooperative users. Make the simulated user frustrated or anxious — same task, same goal — and frontier tool-calling agents become noticeably less reliable.",
+  "key_points": [
+    "Ten-domain benchmark: tool-calling tasks where the simulated user's emotion varies but the task objective stays fixed.",
+    "Frontier agents show large gaps between average task success and consistent completion across runs.",
+    "Tracer pipeline generates grounded, policy-valid tasks and trajectories via an agent-user-environment harness.",
+    "Dissatisfied simulated users can quit, filtering out trajectories that lean too much on the user.",
+    "Tracer data improves Qwen3 models and transfers to τ-Bench and τ-Trait and to unseen domains."
+  ],
+  "content_html": "\u003cp\u003eMost tool-calling agent benchmarks quietly assume the user is patient and behaves consistently. Real users aren't: they get frustrated, anxious, or curt. Singh and colleagues (October 2026) built τ-Emotion-Bench to test what happens when the simulated user's emotional state changes while the task itself stays the same.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eWhat they built\u003c/h2\u003e\n\u003cp\u003eThe benchmark spans ten domains of long-horizon tool-calling tasks with emotion-conditioned simulated users. To scale it, they introduce Tracer, a data-generation pipeline that constructs grounded, policy-valid tasks and collects trajectories by running an agent, a user simulator, and an environment together. One design choice stands out: a dissatisfied user can end the conversation. That turns user patience into a training signal, filtering out trajectories where the agent leans on the user instead of using its tools.\u003c/p\u003e\n\u003ch2\u003eWhat they found\u003c/h2\u003e\n\u003cp\u003eWith two different user simulators, frontier agents remain unreliable, with substantial gaps between average success and consistently completing a task. Fine-tuning Qwen3 models on Tracer data improves them across scales, generalizes to unseen domains, and transfers to τ-Bench and τ-Trait. Higher success tracked a better balance between executing tools and asking only the follow-up questions that are truly needed.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eAgent reliability isn't only about tool accuracy; it's also about handling the human on the other end. If your evaluation only has cooperative users, it is likely overstating how the agent will behave in production.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Rishitosh Kumar Singh",
+      "Amir Saeidi",
+      "Shamanthak Hegde",
+      "Shrinidhi Kumbhar",
+      "Chitta Baral"
+    ],
+    "url": "https://arxiv.org/abs/2610.19560",
+    "published_at": "2026-10-14",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "agents",
+    "evaluation",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "benchmark",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-15",
+  "date": "2026-10-14",
+  "related": [
+    {
+      "id": "card_a1d018",
+      "slug": "agent-consistency-gap",
+      "type": "blog",
+      "title": "Your Agent Aced the Task. Will It Do It Again?",
+      "hook": "An agent scoring 77.4% average accuracy succeeded on every one of five repeats for only 53.0% of tasks. The 24-point gap between mean and pass-k is what breaks in production.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-15"
+    },
+    {
+      "id": "card_043751",
+      "slug": "llms-lost-in-evolving-intent",
+      "type": "paper",
+      "title": "LLMs Get Lost When Intent Keeps Moving",
+      "hook": "Real users don't state what they want up front — they reveal, revise, and redirect it mid-conversation. Rewrite existing benchmarks that way and scores drop across every model family.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-22"
+    },
+    {
+      "id": "card_2490f6",
+      "slug": "tau-tau-bench-agent-construction",
+      "type": "paper",
+      "title": "τ^τ-Bench: Making Agent Construction the Benchmark",
+      "hook": "Instead of scoring an agent, score the agent that builds the agent — and the best configuration delivers a working customer-service bot in only 23.9% of runs.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-04"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_ded2d4#0",
+      "format": "flip",
+      "prompt": "What does τ-Emotion-Bench vary, and what does it hold fixed?",
+      "back_html": "\u003cp\u003eIt varies the simulated user's emotional behavior while keeping the underlying task objective the same, isolating interaction robustness from task difficulty.\u003c/p\u003e"
+    },
+    {
+      "id": "card_ded2d4#1",
+      "format": "quiz",
+      "prompt": "How does the Tracer harness filter out weak training trajectories?",
+      "choices": [
+        {
+          "text": "Dissatisfied simulated users can end inefficient conversations",
+          "correct": true
+        },
+        {
+          "text": "A reward model scores each tool call for correctness",
+          "correct": false
+        },
+        {
+          "text": "Trajectories longer than a fixed turn limit are dropped",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eLetting the user walk away gives an interaction-aware signal that removes trajectories with excessive user dependence and favors effective tool use.\u003c/p\u003e"
+    },
+    {
+      "id": "card_ded2d4#2",
+      "format": "flip",
+      "prompt": "What behavior did higher task success correlate with?",
+      "back_html": "\u003cp\u003eA better balance between executing tools and asking the user only the follow-ups that are actually necessary.\u003c/p\u003e"
+    }
+  ]
+}

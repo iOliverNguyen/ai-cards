@@ -1,0 +1,106 @@
+{
+  "id": "card_c957a0",
+  "slug": "dpdm-shared-conditional-predictor",
+  "type": "paper",
+  "title": "DPDM: Letting Agents Learn From Experience With a Frozen Tabular Predictor",
+  "hook": "Instead of stuffing past outcomes into a prompt, DPDM hands them to a pretrained conditional predictor. Agents improve as history grows — without updating any weights.",
+  "key_points": [
+    "Recasts agent decisions — tool judgments, candidate preferences, reasoning checks — as conditional prediction from evidence.",
+    "An LLM encodes current and past records; a separate pretrained predictor (LimiX-2) predicts the task's target.",
+    "Neither model is fine-tuned: deployment history instantiates problem-specific predictions in-context.",
+    "One frozen predictor served five task categories across 50 benchmarks, beating few-shot prompting on mean accuracy.",
+    "Gains were largest on tool-use judgment benchmarks, and accuracy kept improving as history grew."
+  ],
+  "content_html": "\u003cp\u003eAgents often need empirical relationships that a task description can't settle — which tool call will work here, which candidate is better — and that only past outcomes reveal. Mo et al. (Nov 2026) propose Decoupled Predictive Decision Making (DPDM): frame every such decision as conditional prediction, and give it to a shared pretrained predictor rather than to the LLM's prompt.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eA language model (Qwen3.5-27B in the main results) turns current and historical records into representations; a general-purpose conditional predictor, the tabular foundation model LimiX-2, predicts task-defined targets from that evidence; a decision rule maps predictions to choices. Neither model is updated at deployment — history alone instantiates the problem-specific predictor.\u003c/p\u003e\n\u003cp\u003eOne frozen predictor handled all five task categories across 50 benchmarks, lifting mean accuracy from about 79% with few-shot prompting to about 85% under each method's evaluated history budget (82% with identical histories). The largest gains were on tool-use judgment tasks in ToolPRMBench. The authors' framing: learning from experience becomes a separate, independently improvable foundation-model capability.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Lang Mo",
+      "Xingxuan Zhang",
+      "Qi Wang",
+      "Mingchao Hao",
+      "Hao Yuan",
+      "Chunjing Gan",
+      "Wang Lu",
+      "Peng Cui"
+    ],
+    "url": "https://arxiv.org/abs/2611.02075",
+    "published_at": "2026-11-01",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "reasoning",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-09",
+  "date": "2026-11-01",
+  "related": [
+    {
+      "id": "card_b9fac2",
+      "slug": "learning-on-the-job-frozen-weight-agents",
+      "type": "paper",
+      "title": "Agents That Learn on the Job Without Weight Updates",
+      "hook": "An agent that cracks a hard request today starts from zero tomorrow. Distil each episode into a retrievable rule and a frozen model gets 2.6x better — no fine-tuning.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-24"
+    },
+    {
+      "id": "card_15ce4a",
+      "slug": "tabpfn-3-5",
+      "type": "news",
+      "title": "TabPFN-3.5: Tabular Foundation Models Keep Winning",
+      "hook": "Gradient boosting owned tabular data for a decade. Prior Labs says TabPFN-3.5 now tops both TabArena and BeyondArena — and scales to a million rows and 20k features.",
+      "importance": 3,
+      "difficulty": "intro",
+      "date": "2026-09-15"
+    },
+    {
+      "id": "card_88ed6b",
+      "slug": "test-time-memory-evolution",
+      "type": "paper",
+      "title": "Test-Time Memory Evolution: Learn During Discovery Without Touching the Weights",
+      "hook": "Updating model weights during a search for new math results works, but it's expensive. Updating an external memory of distilled lessons instead won on all five tasks at a fraction of the compute.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-23"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_c957a0#0",
+      "format": "flip",
+      "prompt": "What two capabilities does DPDM split an agent's decision-making into?",
+      "back_html": "\u003cp\u003eSemantic knowledge from language pretraining (an LLM encodes the records) and empirical inference from structured-data pretraining (a conditional predictor maps evidence to a target).\u003c/p\u003e"
+    },
+    {
+      "id": "card_c957a0#1",
+      "format": "quiz",
+      "prompt": "How does a DPDM agent get better with deployment experience?",
+      "choices": [
+        {
+          "text": "Past records are fed as evidence to a frozen predictor, which conditions on them",
+          "correct": true
+        },
+        {
+          "text": "The LLM is fine-tuned online after every episode",
+          "correct": false
+        },
+        {
+          "text": "Past outcomes are summarized into a longer few-shot prompt",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eNeither model's weights change. History becomes evidence for the pretrained predictor, so accuracy improves as more history accumulates.\u003c/p\u003e"
+    }
+  ]
+}

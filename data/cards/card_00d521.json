@@ -1,0 +1,130 @@
+{
+  "id": "card_00d521",
+  "slug": "building-agentic-evaluations",
+  "type": "blog",
+  "title": "How to Build and Maintain an Agentic Evaluation",
+  "hook": "An agent eval is only as trustworthy as its verifier. Hugging Face's playbook: try to break your grader before you trust any score it produces.",
+  "key_points": [
+    "Start from a narrow, testable claim, split into checkable skills, with tolerances set by domain experts.",
+    "Reuse an existing task, runner and harness, and run the reference solution first: if it fails, the task is broken.",
+    "Stress the verifier: a reference solution should pass, while a do-nothing agent and a shortcut should both fail.",
+    "Read traces, not just scores. Most failures in their example came from stopping early or missing packages.",
+    "Report pass@k when retries are fine and pass^k when consistency matters, with task-clustered standard errors.",
+    "Harness choice alone moved Terminal-Bench accuracy by up to 29.9 points in one cited audit, so pin and report it."
+  ],
+  "content_html": "\u003cp\u003eAvijit Ghosh, Ben Burtenshaw and Irene Solaiman at Hugging Face (Nov 2026) lay out a hands-on method for building agent benchmarks that hold up. Their argument is that agentic evals fail quietly. Harness choice, broken tasks and gameable verifiers can move scores more than the models do. The post cites an audit in which Terminal-Bench accuracy shifted by up to 29.9 points from the harness alone, and notes that Terminal-Bench 2.1 had to fix 28 of its 89 tasks after user reports.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe worked example adapts Terminal-Bench's Raman-spectrum fitting task (run on Harbor with the Terminus-2 harness) into a small physics-lab set built from synthetic data with known parameters. The validation step paid off. A shortcut agent that skipped the actual fit still matched the expected answer on all eight tasks, so the authors added per-peak checks. On the finished set, gpt-oss-120b passed 7/8 tasks at pass@3 but only 1/8 at pass^3. Three other models passed every rollout, which the authors treat as a sign the dev set is too small to rank them.\u003c/p\u003e\n\u003cp\u003eThe authors also argue, as an opinion piece, for opening every part of an eval (task, environment, harness, traces, verifier, results and corrections) so others can audit and fix it. They release their tasks and runs on the Hub. Their checklist: say what is measured and where it stops, show the do-nothing baseline, report uncertainty, document known flaws, and plan refreshes against contamination.\u003c/p\u003e",
+  "source": {
+    "name": "Hugging Face Blog",
+    "authors": [
+      "Avijit Ghosh",
+      "Ben Burtenshaw",
+      "Irene Solaiman"
+    ],
+    "url": "https://huggingface.co/blog/agentic-evals",
+    "published_at": "2026-11-23",
+    "license": "Hugging Face Blog"
+  },
+  "topic_ids": [
+    "evaluation",
+    "agents",
+    "lab-updates"
+  ],
+  "tags": [
+    "benchmark",
+    "agent",
+    "tutorial",
+    "open-source"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-11-23",
+  "date": "2026-11-23",
+  "related": [
+    {
+      "id": "card_f829c1",
+      "slug": "terminal-bench-maintenance-debt",
+      "type": "paper",
+      "title": "Benchmarks Rot: Terminal-Bench and Benchmark Maintenance Debt",
+      "hook": "Even a carefully red-teamed agent benchmark decays. An audit of Terminal-Bench 2.0 found problems in about 30% of tasks — and fixing them moved accuracy by over 10 points.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-11-05"
+    },
+    {
+      "id": "card_ddce7e",
+      "slug": "agent-benchmark-protocol-validity",
+      "type": "paper",
+      "title": "Do Agent Benchmarks Measure Capability?",
+      "hook": "An agent score only means something if the task still requires the skill it claims to test. Auditing 2,385 traces, two-thirds showed the agent taking a shortcut instead.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-24"
+    },
+    {
+      "id": "card_17d07c",
+      "slug": "predictive-validity-agent-evals",
+      "type": "paper",
+      "title": "Beyond Static Leaderboards for Agents",
+      "hook": "Topping an agent leaderboard doesn't mean it'll work when deployed: aggregate-score rankings don't transfer out-of-distribution. Rank by predictive validity instead.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-06-18"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_00d521#0",
+      "format": "quiz",
+      "prompt": "Before trusting an agentic eval's scores, which check does the HF playbook insist on?",
+      "choices": [
+        {
+          "text": "Confirm the reference solution passes while a do-nothing agent and a shortcut fail",
+          "correct": true
+        },
+        {
+          "text": "Confirm the strongest available model gets a near-perfect score",
+          "correct": false
+        },
+        {
+          "text": "Confirm scores match the model's results on MMLU",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe verifier is the measurement. If a shortcut or an empty agent can pass, the score says nothing about the skill being tested.\u003c/p\u003e"
+    },
+    {
+      "id": "card_00d521#1",
+      "format": "flip",
+      "prompt": "When should you report pass@k versus pass^k?",
+      "back_html": "\u003cp\u003epass@k (any of k tries succeeds) fits settings where retries are acceptable. pass^k (all k tries succeed) fits settings where consistency matters. In the HF example the two were 7/8 and 1/8.\u003c/p\u003e"
+    },
+    {
+      "id": "card_00d521#2",
+      "format": "flip",
+      "prompt": "Why read agent traces instead of just the final score?",
+      "back_html": "\u003cp\u003eTraces show \u003cem\u003ewhy\u003c/em\u003e runs fail. In the HF example most failures were stopping early or missing packages, which are harness or environment issues and not gaps in domain skill.\u003c/p\u003e"
+    },
+    {
+      "id": "card_00d521#3",
+      "format": "quiz",
+      "prompt": "In the authors' own test, three models passed all 24 rollouts. What does that tell you?",
+      "choices": [
+        {
+          "text": "The small dev set is saturated and can't rank those models",
+          "correct": true
+        },
+        {
+          "text": "Those three models have mastered Raman spectroscopy",
+          "correct": false
+        },
+        {
+          "text": "The verifier must be broken",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eA ceiling score means the eval has stopped separating models. The authors call this a limit of the dev set, and saturation is a normal stage in an eval's life.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "id": "card_e6f4a2",
+  "slug": "benign-loss-landscapes-worst-case-hardness",
+  "type": "paper",
+  "title": "Bad Local Minima Aren't the Problem. Saddles Are.",
+  "hook": "A model class where every minimum-norm local minimum is global — and which still contains targets gradient descent provably cannot learn in polynomial time.",
+  "key_points": [
+    "Deep nets can express targets that are cheap to evaluate but not learnable by gradient descent in polynomial time; real tasks are learned anyway.",
+    "Existing surrogate models can't pose that puzzle: deep linear nets have no hard targets, kernel and infinite-width limits can't evaluate them efficiently.",
+    "The authors study tree tensor networks (TTNs), which generalize deep linear networks and Tucker decompositions.",
+    "TTNs embed arbitrary read-once Boolean formulas, so they contain polynomial-size targets gradient descent cannot learn in polynomial time.",
+    "Yet their loss landscapes are conditionally benign: for every realizable target, each minimum-norm local minimum is global.",
+    "Difficulty instead comes from high-order degenerate saddle points caused by rank-deficiency, illustrated on the parity function."
+  ],
+  "content_html": "\u003cp\u003eThere is a long-standing folk explanation for why deep learning works: the loss landscape is\nmostly benign, so gradient descent rarely gets stuck in a bad local minimum. Furman and colleagues\nshow that this explanation, even where it is \u003cem\u003etrue\u003c/em\u003e, cannot be the whole story — because a benign\nlandscape and computational hardness can coexist in the same model class.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eTheir vehicle is \u003cstrong\u003etree tensor networks\u003c/strong\u003e, which generalize deep linear networks and Tucker\ndecompositions. TTNs are rich enough to embed arbitrary read-once Boolean formulas, which means\nthey contain polynomial-size targets that gradient descent cannot learn in polynomial time — the\nsame hardness mechanism that applies to neural networks. That's the property the usual surrogate\nmodels lack: deep linear networks have no hard targets to begin with, and kernel methods and\ninfinite-width limits can't evaluate such targets efficiently.\u003c/p\u003e\n\u003cp\u003eThen comes the twist. The authors prove TTN loss landscapes are \u003cem\u003econditionally benign\u003c/em\u003e for every\nrealizable target: every local minimum that is minimum-norm is global. So bad local minima are\ndemonstrably not what separates easy problems from hard ones here. What does the separating,\nthey argue, is high-order \u003cstrong\u003edegenerate saddle points\u003c/strong\u003e, which arise from rank-deficiency — explored\nthrough a case study of the parity function. It reframes the question of learning difficulty from\nlandscape topology toward landscape geometry. Paper on\n\u003ca href=\"https://arxiv.org/abs/2609.13057\"\u003earXiv\u003c/a\u003e.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Zach Furman",
+      "Stephan Wäldchen",
+      "Yangda Bei",
+      "Liam Hodgkinson"
+    ],
+    "url": "https://arxiv.org/abs/2609.13057",
+    "published_at": "2026-09-11",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "optimization",
+    "generalization",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "foundational",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-09-14",
+  "date": "2026-09-11",
+  "related": [
+    {
+      "id": "card_8e09e5",
+      "slug": "muon-saddle-to-saddle-dynamics",
+      "type": "paper",
+      "title": "Why Muon Skips Gradient Descent's Slow Start",
+      "hook": "Small-init gradient descent crawls through a 'saddle-to-saddle' bottleneck — Muon skips it, learning every mode at once and staying stable past where gradient descent blows up.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-06-29"
+    },
+    {
+      "id": "card_bbc68f",
+      "slug": "grokking",
+      "type": "paper",
+      "title": "Grokking: Generalization Long After Overfitting",
+      "hook": "A network memorizes the training set and seems done. Keep training anyway, and much later it can suddenly snap into real generalization — an effect called grokking.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2022-01-06"
+    },
+    {
+      "id": "card_0eb81a",
+      "slug": "lottery-ticket-hypothesis",
+      "type": "paper",
+      "title": "The Lottery Ticket Hypothesis",
+      "hook": "You can prune over 90% of a trained network and keep its accuracy. The catch: a tiny 'winning ticket' subnetwork was hiding inside the dense one from the start.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2018-03-09"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_e6f4a2#0",
+      "format": "flip",
+      "prompt": "What puzzle motivates this paper?",
+      "back_html": "\u003cp\u003eNeural nets are expressive enough to contain targets that gradient descent provably can't learn in polynomial time, yet they learn real tasks fine. What structure in real targets makes the difference?\u003c/p\u003e"
+    },
+    {
+      "id": "card_e6f4a2#1",
+      "format": "quiz",
+      "prompt": "In tree tensor networks, what does the paper identify as the source of learning difficulty?",
+      "choices": [
+        {
+          "text": "High-order degenerate saddle points caused by rank-deficiency",
+          "correct": true
+        },
+        {
+          "text": "Bad local minima that trap gradient descent away from the global optimum",
+          "correct": false
+        },
+        {
+          "text": "Numerical instability in the backward pass",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe landscape is conditionally benign — every minimum-norm local minimum is global — so bad local minima cannot be the obstacle. Degenerate saddles are.\u003c/p\u003e"
+    },
+    {
+      "id": "card_e6f4a2#2",
+      "format": "flip",
+      "prompt": "Why couldn't deep linear networks or kernel methods answer this question?",
+      "back_html": "\u003cp\u003eDeep linear networks contain no hard-to-learn targets at all, and kernel methods and infinite-width limits cannot evaluate such targets efficiently. Neither can host the puzzle.\u003c/p\u003e"
+    }
+  ]
+}

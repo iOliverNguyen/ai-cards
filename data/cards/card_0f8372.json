@@ -1,0 +1,132 @@
+{
+  "id": "card_0f8372",
+  "slug": "metis-1-6-think-twice",
+  "type": "paper",
+  "title": "Think Twice: The Metis-1.6 Technical Report",
+  "hook": "One researcher trained two small looped language models from scratch, then wrote mostly about what broke. The most useful finding: a length reward that ended up punishing correct answers.",
+  "key_points": [
+    "Two models, Praxis (2.94B, 0.46B active) and Logos (10.23B, 1.18B active), each trained on about 1.02T tokens.",
+    "A hybrid Mamba-2 plus attention mixture-of-experts stack runs twice per token, so every token gets a second pass.",
+    "Logos lands mid-pack overall but sits on the Pareto frontier for training data and active parameters, and is strong at math.",
+    "Failures reported: the configured optimizer never ran, and a 1.77B-parameter n-gram memory learned to switch itself off.",
+    "Under group-mean normalization, a length reward flipped sign and penalized long correct solutions once group pass rate topped 2/3."
+  ],
+  "content_html": "\u003cp\u003eMetis is a one-person bet that better data, training methods and architecture can stand in for parameter count. In the Metis-1.6 report (arXiv, October 2026), Giulianno Vollmer trains two models from scratch that run a hybrid Mamba-2 and attention mixture-of-experts stack twice per token. Logos, the larger one, averages within a point of Qwen3-4B across 40 benchmarks. It does so on roughly a twelfth of the training data its comparators disclose, and it ranks second of 30 models in math. It is weak at code, instruction following and long context.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe author says the most valuable part of the report is the post-mortem. The optimizer they configured never ran, so attention trained with AdamW for all of pretraining. A 1.77B-parameter n-gram memory learned to switch itself off. Five fine-tuning choices each cost capability.\u003c/p\u003e\n\u003cp\u003eThe most transferable lesson is about RL reward design. Group-relative methods like GRPO score each answer against the mean of its group. A length reward added under that normalization punished correct solutions for being long once a group's pass rate passed 2/3. The author proves this sign inversion and fixes it with a one-line clamp. If you are mixing shaping terms into a group-normalized reward, it is worth checking that their sign holds across pass rates. The report ends with the ablations behind Mixture of Recursive Experts (MoRE), the looped architecture planned for Metis-1.7.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Giulianno Vollmer"
+    ],
+    "url": "https://arxiv.org/abs/2610.37903",
+    "published_at": "2026-10-27",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "language-models",
+    "rlhf",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "architecture",
+    "efficiency",
+    "training"
+  ],
+  "importance": 2,
+  "difficulty": "deep",
+  "created_at": "2026-11-02",
+  "date": "2026-10-27",
+  "related": [
+    {
+      "id": "card_4ef1fa",
+      "slug": "looped-transformers-hidden-reasoning",
+      "type": "blog",
+      "title": "Looped Transformers and the Hidden-Reasoning Worry",
+      "hook": "Reusing the same transformer blocks buys depth without buying parameters. Raschka walks through the designs — and argues shorter reasoning traces are competence, not concealment.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-09"
+    },
+    {
+      "id": "card_fb5f91",
+      "slug": "looped-moe-scaling-laws",
+      "type": "paper",
+      "title": "Loop Scaling Laws: Recurrence and Sparsity, Modeled Together",
+      "hook": "Looping adds depth without parameters; MoE adds parameters without compute. The first scaling law to model both says they stack — a looped MoE matched one about twice its size on reasoning.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-30"
+    },
+    {
+      "id": "card_3e0124",
+      "slug": "group-relative-policy-optimization",
+      "type": "paper",
+      "title": "GRPO: Group Relative Policy Optimization",
+      "hook": "GRPO dropped the value network from PPO and scored each answer against a group of sampled siblings — the cheap RL recipe that made DeepSeek-R1's reasoning trainable.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2024-02-05"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_3e0124",
+      "slug": "group-relative-policy-optimization",
+      "type": "paper",
+      "title": "GRPO: Group Relative Policy Optimization",
+      "hook": "GRPO dropped the value network from PPO and scored each answer against a group of sampled siblings — the cheap RL recipe that made DeepSeek-R1's reasoning trainable.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2024-02-05"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_0f8372#0",
+      "format": "flip",
+      "prompt": "What does running the Metis layer stack 'twice for every token' buy the model?",
+      "back_html": "\u003cp\u003eEach token gets a second look through the same weights. That adds computational depth without adding a new set of parameters.\u003c/p\u003e"
+    },
+    {
+      "id": "card_0f8372#1",
+      "format": "quiz",
+      "prompt": "What went wrong with Metis-1.6's length reward under group-mean normalization?",
+      "choices": [
+        {
+          "text": "Once a group's pass rate passed 2/3, it penalized correct solutions for being long",
+          "correct": true
+        },
+        {
+          "text": "It rewarded wrong answers as long as they were short",
+          "correct": false
+        },
+        {
+          "text": "It had no effect because normalization cancelled it out entirely",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe author shows that the reward's sign inverts past that pass rate, so being long counted against correct answers. A one-line clamp fixes it.\u003c/p\u003e"
+    },
+    {
+      "id": "card_0f8372#2",
+      "format": "quiz",
+      "prompt": "On what basis does the report place Logos on a Pareto frontier despite middling benchmark averages?",
+      "choices": [
+        {
+          "text": "Its score relative to training data used and active parameters per token",
+          "correct": true
+        },
+        {
+          "text": "Its rank on code and instruction-following benchmarks",
+          "correct": false
+        },
+        {
+          "text": "Its context length compared with frontier models",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eLogos uses about a twelfth of the median disclosed training data of its comparators and fewer active parameters than any model that beats it. It is weak at code and instruction following.\u003c/p\u003e"
+    }
+  ]
+}

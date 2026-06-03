@@ -1,0 +1,123 @@
+{
+  "id": "card_7a698d",
+  "slug": "gatewatch-boolean-sae-probes",
+  "type": "paper",
+  "title": "GateWatch: Monitoring LLMs With a Handful of Logic Gates",
+  "hook": "A safety probe you can read in one line: a few binarized SAE features joined by AND/OR gates gets within about a point of a 16K-feature probe.",
+  "key_points": [
+    "GateWatch writes its whole decision rule as explicit Boolean logic over a few binarized sparse autoencoder (SAE) features.",
+    "Across 24 tasks on Gemma-2-9B: 80.49% mean accuracy with ~3.8 features and ~3.5 gates per probe.",
+    "That is 1.17 points below full 16K-feature SAE probes, matching or beating them on 10 tasks.",
+    "Probe memory drops by 99.98%, since only the selected SAE features are computed.",
+    "In vLLM, 1,000 concurrent GateWatch classifiers keep 97-98% of baseline throughput and 99.8% of KV-cache capacity."
+  ],
+  "content_html": "\u003cp\u003eActivation probes are a cheap way to watch an LLM for unsafe behavior, but they force a choice between interpretability and overhead. Firas Spanioli and Yaniv David (arXiv, November 2026) propose GateWatch, a probe whose entire rule is a tiny Boolean circuit over sparse autoencoder (SAE) features.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eInstead of a weighted sum over thousands of SAE features, GateWatch binarizes a handful of them and combines them with logic gates under a fixed gate budget; the authors explore three ways to build these circuits. Across 24 tasks on Gemma-2-9B, probes averaging about 3.8 features and 3.5 gates reached 80.49% mean accuracy, 1.17 points below full 16K-feature SAE probes, and matched or beat them on 10 tasks while cutting probe memory by 99.98%.\u003c/p\u003e\n\u003cp\u003eThe serving side matters as much as the accuracy. GateWatchServe computes only the selected features, streams their binary values across layers during inference, and evaluates many circuits through compact lookup tables. Inside vLLM, 1,000 concurrent multi-layer probes kept 97-98% of baseline throughput. That makes always-on, human-auditable monitoring look practical at scale.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Firas Spanioli",
+      "Yaniv David"
+    ],
+    "url": "https://arxiv.org/abs/2611.24619",
+    "published_at": "2026-11-18",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "interpretability",
+    "evals-safety",
+    "papers-this-week"
+  ],
+  "tags": [
+    "interpretability",
+    "safety",
+    "inference",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-11-19",
+  "date": "2026-11-18",
+  "related": [
+    {
+      "id": "card_6e175b",
+      "slug": "internal-state-probes-misalignment-monitoring",
+      "type": "paper",
+      "title": "Internal-State Probes Read the Situation, Not the Action",
+      "hook": "Probes that seem to detect an LLM's harmful intent before it acts mostly just detect the prompt's topic — three careful tests find they don't predict future misbehavior.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-06-29"
+    },
+    {
+      "id": "card_8ba67b",
+      "slug": "activation-probes-few-positives",
+      "type": "paper",
+      "title": "Activation Probes Work With Only a Handful of Bad Examples",
+      "hook": "Rare misbehavior means few examples to learn from. Probes trained on 1-10 positives plus thousands of negatives still work, and get better on bigger models.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-29"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_704af4",
+      "slug": "scaling-evaluating-sparse-autoencoders",
+      "type": "paper",
+      "title": "Scaling and Evaluating Sparse Autoencoders",
+      "hook": "Tuning the sparsity penalty on an autoencoder is fiddly. Use a top-k constraint instead and you can dial sparsity directly — and scale SAEs to GPT-4.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2024-06-06"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_7a698d#0",
+      "format": "flip",
+      "prompt": "What trade-off between existing activation probes does GateWatch try to resolve?",
+      "back_html": "\u003cp\u003eRaw-activation probes are cheap but uninterpretable; SAE probes use interpretable features but rely on additive classifiers over large encoders. GateWatch keeps interpretable features with tiny Boolean rules and little overhead.\u003c/p\u003e"
+    },
+    {
+      "id": "card_7a698d#1",
+      "format": "quiz",
+      "prompt": "How does a GateWatch probe make its decision?",
+      "choices": [
+        {
+          "text": "An explicit Boolean circuit over a few binarized SAE features",
+          "correct": true
+        },
+        {
+          "text": "A linear classifier over all 16K SAE features",
+          "correct": false
+        },
+        {
+          "text": "A small LLM judge reading the model's output",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eEach probe averages about 3.8 binarized SAE features and 3.5 logic gates, so the full rule is readable.\u003c/p\u003e"
+    },
+    {
+      "id": "card_7a698d#2",
+      "format": "quiz",
+      "prompt": "Why can GateWatch run many probes in production with little cost?",
+      "choices": [
+        {
+          "text": "It computes only the selected SAE features and evaluates circuits via lookup tables",
+          "correct": true
+        },
+        {
+          "text": "It runs probes on a separate smaller model",
+          "correct": false
+        },
+        {
+          "text": "It only checks the final output token",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eGateWatchServe skips the full SAE encoder and streams the few needed binary features. In vLLM, 1,000 concurrent probes kept 97-98% of baseline throughput.\u003c/p\u003e"
+    }
+  ]
+}

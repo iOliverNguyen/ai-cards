@@ -1,0 +1,110 @@
+{
+  "id": "card_5c7e81",
+  "slug": "bicat-bimanual-action-tokenization",
+  "type": "paper",
+  "title": "BiCAT: Bimanual Coordination Action Tokenization",
+  "hook": "Two robot arms share the same moves but play different roles. BiCAT builds both facts into the action tokenizer, so the policy no longer has to learn coordination implicitly.",
+  "key_points": [
+    "In autoregressive VLA models the action tokenizer is the interface between policy and robot, so its structure shapes what is easy to learn.",
+    "Most tokenizers concatenate both arms into one vector: shared motion patterns aren't reused, and cross-arm dependencies stay tangled inside each token.",
+    "BiCAT shares one motion representation across arms, and conditions each arm's tokens on its partner via symmetric cross-arm attention and a joint decoder.",
+    "The policy predicts each arm's tokens in parallel: left arm first, then right arm conditioned on it.",
+    "On ten RoboTwin 2.0 sim tasks it beats the strongest of eight baseline tokenizers by 17.6 points mean success, with the biggest gains on tightly coordinated tasks."
+  ],
+  "content_html": "\u003cp\u003eAutoregressive vision-language-action (VLA) models control a robot by predicting discrete action tokens, so the tokenizer decides what the policy actually has to learn. Xuanwei Liu, Jiafei Duan and colleagues point out a mismatch for two-armed robots. The arms use the same set of movements but coordinate through complementary roles. Standard tokenizers encode both arms as one concatenated vector, which captures neither of those facts.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eBiCAT (Bimanual Coordination Action Tokenization) builds both into the representation. One motion representation is shared across the two arms. Each arm's tokens are conditioned on its partner through symmetric cross-arm attention and a joint decoder. At inference, the policy predicts each arm's tokens in parallel: it generates the left arm first, then the right arm conditioned on it.\u003c/p\u003e\n\u003cp\u003eThe authors evaluate on ten RoboTwin 2.0 simulation tasks and six real-world tasks across three embodiments. They report the highest success of the compared tokenizers. In simulation, mean success is 17.6 percentage points above the strongest of eight baselines, the gains are largest where the arms must coordinate closely, and an action chunk takes 40.5 ms. Their takeaway is that the tokenizer is a natural place to model bimanual coordination. The idea pairs with ActionPiece, which also argues that tokenizer design is a lever for robot policies.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Xuanwei Liu",
+      "Guipu Cao",
+      "Zhongyi Luo",
+      "Jiafei Duan"
+    ],
+    "url": "https://arxiv.org/abs/2611.23499",
+    "published_at": "2026-11-17",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "robotics",
+    "tokenization",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "agent",
+    "multimodal"
+  ],
+  "importance": 2,
+  "difficulty": "core",
+  "created_at": "2026-11-19",
+  "date": "2026-11-17",
+  "related": [
+    {
+      "id": "card_72c4a7",
+      "slug": "actionpiece-action-tokenization",
+      "type": "paper",
+      "title": "ActionPiece: Rethinking Action Tokenization for Autoregressive VLA Models",
+      "hook": "Robot action tokenizers are graded on per-action reconstruction error — but a tokenizer can score well while quietly flattening the small adjustments that make a motion correct.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-09-16"
+    },
+    {
+      "id": "card_0dc810",
+      "slug": "pi-zero",
+      "type": "paper",
+      "title": "π0: A Vision-Language-Action Model",
+      "hook": "π0 is a generalist robot policy: it takes camera images, joint angles, and a plain-language instruction, and outputs smooth action sequences — folding laundry, bussing tables, bagging groceries.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2024-10-31"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_72c4a7",
+      "slug": "actionpiece-action-tokenization",
+      "type": "paper",
+      "title": "ActionPiece: Rethinking Action Tokenization for Autoregressive VLA Models",
+      "hook": "Robot action tokenizers are graded on per-action reconstruction error — but a tokenizer can score well while quietly flattening the small adjustments that make a motion correct.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-09-16"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_5c7e81#0",
+      "format": "flip",
+      "prompt": "What two weaknesses come from tokenizing both arms as one concatenated action vector?",
+      "back_html": "\u003cp\u003eMotion patterns common to both arms aren't shared across them, and cross-arm dependencies stay entangled inside each token. The policy has to learn both implicitly.\u003c/p\u003e"
+    },
+    {
+      "id": "card_5c7e81#1",
+      "format": "quiz",
+      "prompt": "How does BiCAT capture coordination between the two arms?",
+      "choices": [
+        {
+          "text": "A shared motion representation, with each arm's tokens conditioned on its partner via cross-arm attention and a joint decoder",
+          "correct": true
+        },
+        {
+          "text": "Separate, fully independent tokenizers for each arm, merged only at execution time",
+          "correct": false
+        },
+        {
+          "text": "A larger concatenated action vector with more codewords per token",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eBiCAT models both what the arms share (one motion representation) and how they depend on each other (symmetric cross-arm attention plus a joint decoder).\u003c/p\u003e"
+    },
+    {
+      "id": "card_5c7e81#2",
+      "format": "flip",
+      "prompt": "In what order does a BiCAT policy generate action tokens?",
+      "back_html": "\u003cp\u003eAll of an arm's tokens are predicted in parallel: the left arm first, then the right arm conditioned on the left.\u003c/p\u003e"
+    }
+  ]
+}

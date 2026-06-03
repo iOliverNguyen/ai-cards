@@ -1,0 +1,134 @@
+{
+  "id": "card_f829c1",
+  "slug": "terminal-bench-maintenance-debt",
+  "type": "paper",
+  "title": "Benchmarks Rot: Terminal-Bench and Benchmark Maintenance Debt",
+  "hook": "Even a carefully red-teamed agent benchmark decays. An audit of Terminal-Bench 2.0 found problems in about 30% of tasks — and fixing them moved accuracy by over 10 points.",
+  "key_points": [
+    "Benchmark maintenance debt: as models improve and infrastructure changes, scores drift away from the capability they claim to measure.",
+    "Stronger models find valid solutions that old verifiers reject; infra changes silently break task assumptions.",
+    "A continuous-validation workflow combines community reports, agent traces, automated oracle checks, and human-gated repairs.",
+    "Applied to Terminal-Bench 2.0 it flagged ~30% of tasks; the fixes ship as Terminal-Bench 2.1.",
+    "Repairs raised accuracy 10+ points and moved models up to three ranks, though overall ranking stayed highly correlated.",
+    "Time limits are part of the measurement: longer wall-clock closed a 20-point harness gap on one model."
+  ],
+  "content_html": "\u003cp\u003eBuchanan, Zhou, Linderman and Ré (Stanford, Nov 2026) argue that agent benchmarks are software and need maintenance like software. Even benchmarks that are carefully validated at release go stale: improving models find valid solutions the verifiers reject, and changes in evaluation infrastructure break assumptions baked into tasks and tests. They call the accumulated gap \u003cem\u003ebenchmark maintenance debt\u003c/em\u003e.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eTheir continuous-validation workflow pulls together community bug reports, task artifacts, agent traces, automated oracle checks, and human-gated repairs. Run on Terminal-Bench 2.0, which had already been through extensive human and LM-assisted review and red-teaming, it found issues in roughly 30% of the benchmark. The repairs, released as Terminal-Bench 2.1, raised accuracy by over 10 percentage points and moved leaderboard positions by up to three ranks, even as the overall ordering stayed highly correlated (Spearman ρ ≈ 0.96).\u003c/p\u003e\n\u003cp\u003eThe second lesson is about budgets. A fixed wall-clock limit materially changes agent results: extending it closed a 20-point harness gap on one model and shrank a 30-point gap to 5 on another. The takeaway: time and resource limits are part of what a benchmark measures, and they need validating alongside the tasks.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "E. Kelly Buchanan",
+      "Crystal Zhou",
+      "Scott W. Linderman",
+      "Christopher Ré"
+    ],
+    "url": "https://arxiv.org/abs/2611.08417",
+    "published_at": "2026-11-05",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evaluation",
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "benchmark",
+    "agent",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-11-09",
+  "date": "2026-11-05",
+  "related": [
+    {
+      "id": "card_488a94",
+      "slug": "long-horizon-terminal-bench",
+      "type": "paper",
+      "title": "Long-Horizon-Terminal-Bench: Testing the Limits of Agents on Long-Horizon Terminal Tasks",
+      "hook": "46 terminal tasks that take hours, not minutes — and today's best agent still only nails 15% of them, with the average model managing barely 4%.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-09"
+    },
+    {
+      "id": "card_e9167e",
+      "slug": "swe-bench-pro-audit",
+      "type": "blog",
+      "title": "Separating Signal from Noise in Coding Evaluations",
+      "hook": "OpenAI told the field to switch to SWE-Bench Pro after finding SWE-bench Verified contaminated. Now its own audit says ~30% of SWE-Bench Pro's tasks are broken too.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-08"
+    },
+    {
+      "id": "card_7f92e0",
+      "slug": "budget-dependent-rankings",
+      "type": "paper",
+      "title": "Who Thinks Best Depends on How Long You Let Them",
+      "hook": "Change the token budget and the leaderboard changes with it. Model rankings reversed on every benchmark tested — which means a single-budget eval is measuring the budget as much as the model.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-12"
+    },
+    {
+      "id": "card_ddce7e",
+      "slug": "agent-benchmark-protocol-validity",
+      "type": "paper",
+      "title": "Do Agent Benchmarks Measure Capability?",
+      "hook": "An agent score only means something if the task still requires the skill it claims to test. Auditing 2,385 traces, two-thirds showed the agent taking a shortcut instead.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-24"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_f829c1#0",
+      "format": "flip",
+      "prompt": "What is 'benchmark maintenance debt'?",
+      "back_html": "\u003cp\u003eThe growing gap between a benchmark's scores and the capability it is meant to measure, as models outgrow its verifiers and evaluation infrastructure drifts under its tasks.\u003c/p\u003e"
+    },
+    {
+      "id": "card_f829c1#1",
+      "format": "quiz",
+      "prompt": "Why can a stronger model score *worse* on an unmaintained benchmark?",
+      "choices": [
+        {
+          "text": "It finds valid solutions that the original verifier wasn't written to accept",
+          "correct": true
+        },
+        {
+          "text": "Stronger models overfit to the benchmark's training split",
+          "correct": false
+        },
+        {
+          "text": "Benchmarks penalise longer reasoning traces by design",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eVerifiers encode the solutions their authors anticipated. Novel but correct answers get rejected, so the score understates capability.\u003c/p\u003e"
+    },
+    {
+      "id": "card_f829c1#2",
+      "format": "quiz",
+      "prompt": "What does the Terminal-Bench audit imply about agent time limits?",
+      "choices": [
+        {
+          "text": "Resource budgets are part of the measurement spec and must be validated like tasks",
+          "correct": true
+        },
+        {
+          "text": "Time limits don't matter once tasks are repaired",
+          "correct": false
+        },
+        {
+          "text": "Shorter limits always produce more reliable rankings",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eExtending the wall-clock limit closed a 20-point harness gap on one model — the budget can change the conclusion, not just the score.\u003c/p\u003e"
+    }
+  ]
+}

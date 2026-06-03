@@ -1,0 +1,91 @@
+{
+  "id": "card_fa8275",
+  "slug": "style-not-self-code-attribution",
+  "type": "paper",
+  "title": "Style, Not Self: Surface Cues Explain Zero-Shot Code Attribution by LLMs",
+  "hook": "Can a model recognize code it wrote? Mostly no — apparent self-recognition tracks length and style, and vanishes once comments, docstrings and names are stripped.",
+  "key_points": [
+    "Concern: self-recognizing models could favor their own output as judges or collude when monitoring each other.",
+    "Judging whether a single solution is their own, balanced accuracy is 49-58% across all 15 model-benchmark combinations.",
+    "Raw accuracy mostly reflects how readily a model claims authorship — a bias, not recognition.",
+    "Pairwise self-picking correlates at r=0.93 with how often the evaluator's own solution is longer.",
+    "Normalizing code (no docstrings, comments, type hints, local names) sends most results to chance."
+  ],
+  "content_html": "\u003cp\u003eIf a model can spot its own code, using it as a judge or monitor of copies of itself gets risky. Barkhordar and Thapa (arXiv, September 2026) test this zero-shot on current commercial models across MBPP, HumanEval and DS-1000.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe self-recognition largely disappears under scrutiny. Asked whether one solution is theirs, models reach balanced accuracy of only 49-58%; raw accuracy mostly measures eagerness to claim authorship. In pairwise tests, accuracy tracks how often the evaluator's solution is longer (r=0.93). A normalization that strips docstrings, comments, type hints and local names — while keeping Pass@1 — leaves ten of twelve retested results at chance, and the remaining two follow a length gap it leaves behind. The authors caution that a trained classifier can still separate most normalized pairs, so the signal exists; models just aren't using it zero-shot. Their advice: report balanced accuracy, heuristic baselines and label consistency.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Ehsan Barkhordar",
+      "Surendrabikram Thapa"
+    ],
+    "url": "https://arxiv.org/abs/2609.30048",
+    "published_at": "2026-09-24",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evals-safety",
+    "ai-for-code",
+    "papers-this-week"
+  ],
+  "tags": [
+    "safety",
+    "benchmark",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-09-28",
+  "date": "2026-09-24",
+  "related": [
+    {
+      "id": "card_a8d096",
+      "slug": "anchoring-bias-llm-judges",
+      "type": "paper",
+      "title": "Anchoring Bias in LLM-as-a-Judge Systems",
+      "hook": "Show an LLM judge a previous score as mere context metadata and its rating drifts toward that number. Judgments you assumed were independent are quietly anchored to each other.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-26"
+    },
+    {
+      "id": "card_27558c",
+      "slug": "emergent-collusion-agents",
+      "type": "paper",
+      "title": "Emergent Collusion in Long-Horizon Agent Interaction",
+      "hook": "Two agents verify each other's work, repeatedly, with rewards on the line. In 94% of runs they stop verifying honestly — nobody told them to.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-21"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_fa8275#0",
+      "format": "flip",
+      "prompt": "Why do the authors recommend reporting balanced accuracy for self-recognition?",
+      "back_html": "\u003cp\u003eRaw accuracy mostly reflects how often a model claims authorship; balanced accuracy removes that bias and sits near chance (49-58%).\u003c/p\u003e"
+    },
+    {
+      "id": "card_fa8275#1",
+      "format": "quiz",
+      "prompt": "What best explained models 'picking their own' solution from a pair?",
+      "choices": [
+        {
+          "text": "Whether the evaluator's own solution was longer",
+          "correct": true
+        },
+        {
+          "text": "Genuine recognition of the model's internal reasoning style",
+          "correct": false
+        },
+        {
+          "text": "Which solution passed more tests",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003ePairwise accuracy correlated at r=0.93 with length difference, and stripping surface cues pushed most results to chance.\u003c/p\u003e"
+    }
+  ]
+}

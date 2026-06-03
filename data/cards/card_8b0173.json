@@ -1,0 +1,115 @@
+{
+  "id": "card_8b0173",
+  "slug": "parser-parallel-reading",
+  "type": "paper",
+  "title": "PARSER: Decoupling Reading From Reasoning in Long-Context Agents",
+  "hook": "Sequential memory agents read a long document chunk by chunk, so latency grows with length and answers depend on where the evidence happens to sit. PARSER splits the two jobs apart.",
+  "key_points": [
+    "Sequential memory agents couple document traversal to reasoning depth — one pass, one compact memory state.",
+    "That coupling makes them sensitive to evidence placement and ties latency linearly to document length.",
+    "PARSER gives each chunk a lightweight subagent; the whole document is read in parallel.",
+    "A lead agent reasons in scatter–gather rounds: broadcast a query, aggregate returned evidence, formulate a deeper follow-up.",
+    "Reading breadth and reasoning depth become separate dials instead of one shared pass."
+  ],
+  "content_html": "\u003cp\u003eThe default recipe for long-document agents is sequential: walk the chunks in order, keep a compact memory state, and hope the important part wasn't at the end. Kun Li and colleagues at CUHK point out two costs of that design. Answers become sensitive to \u003cem\u003ewhere\u003c/em\u003e evidence happens to be placed, and inference latency grows linearly with the document, because reading and reasoning share one pass.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003ePARSER decouples them. A bank of lightweight subagents each takes a single chunk and reads it in parallel, so the whole document is covered in one shot. A lead agent then does the thinking, in iterative scatter–gather rounds: broadcast a query to every subagent, aggregate the evidence that comes back, and use it to formulate a deeper follow-up query. Reasoning depth is now the number of rounds, not the number of chunks.\u003c/p\u003e\n\u003cp\u003eThe conceptual move is worth keeping even if you never use the system: breadth of reading and depth of reasoning are different resources, and architectures that spend them on the same axis inherit the worst of both. Li and colleagues, arXiv 2026.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Kun Li",
+      "Zexuan Qiu",
+      "Tianhua Zhang",
+      "Irwin King",
+      "Helen Meng"
+    ],
+    "url": "https://arxiv.org/abs/2609.06702",
+    "published_at": "2026-09-06",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "context-memory",
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "efficiency",
+    "paper",
+    "rag"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-09-14",
+  "date": "2026-09-06",
+  "related": [
+    {
+      "id": "card_ce3099",
+      "slug": "compactionrl-context-compaction",
+      "type": "paper",
+      "title": "CompactionRL: Reinforcement Learning with Context Compaction for Long-Horizon Agents",
+      "hook": "Long-running coding agents eventually run out of context before finishing the job. CompactionRL trains them to summarize their own history mid-task, as part of the RL objective itself.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-06"
+    },
+    {
+      "id": "card_e80acb",
+      "slug": "wildtrace-long-context-benchmark-gap",
+      "type": "paper",
+      "title": "WILDTRACE: Benchmarking Natural Evidence Trails in Long-Context Reasoning",
+      "hook": "Most long-context tests plant a fake 'needle' in a haystack. Real evidence doesn't look like that — passing needle tests may not mean a model can truly reason over a document.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-10"
+    },
+    {
+      "id": "card_8d25b8",
+      "slug": "information-abundance-paradox",
+      "type": "paper",
+      "title": "The Information Abundance Paradox: Long Context Can Undermine What a Model Knows",
+      "hook": "If the answer is always in the context window, the model stops bothering to learn it. Past an intermediate context length, more training context makes a model weaker without its crutch.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-12"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_8b0173#0",
+      "format": "quiz",
+      "prompt": "What problem does coupling traversal to reasoning cause in sequential memory agents?",
+      "choices": [
+        {
+          "text": "Sensitivity to where evidence sits in the document, and latency that scales linearly with length",
+          "correct": true
+        },
+        {
+          "text": "Exponential memory growth in the number of chunks",
+          "correct": false
+        },
+        {
+          "text": "Inability to use tools during reading",
+          "correct": false
+        },
+        {
+          "text": "Loss of the model's pretrained knowledge",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eReading once, in order, into a compact state means late evidence is seen late and long documents take proportionally longer.\u003c/p\u003e"
+    },
+    {
+      "id": "card_8b0173#1",
+      "format": "flip",
+      "prompt": "How does PARSER's lead agent work?",
+      "back_html": "\u003cp\u003eIn scatter–gather rounds: it broadcasts a query to all chunk subagents, aggregates the evidence they return, then formulates a deeper follow-up query conditioned on what's been found.\u003c/p\u003e"
+    },
+    {
+      "id": "card_8b0173#2",
+      "format": "flip",
+      "prompt": "What is the role of PARSER's subagents?",
+      "back_html": "\u003cp\u003eEach is lightweight and bound to a single chunk, so the entire document is read in parallel rather than traversed in sequence.\u003c/p\u003e"
+    }
+  ]
+}

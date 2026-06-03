@@ -1,0 +1,120 @@
+{
+  "id": "card_215542",
+  "slug": "lgpo-importance-ratio-unnecessary",
+  "type": "paper",
+  "title": "GRPO Without the Importance Ratio: The Trust Region Is What Keeps RL Stable",
+  "hook": "GRPO computes old-policy likelihoods just to form an importance ratio. Drop the ratio and training stays stable; drop the trust region and it collapses.",
+  "key_points": [
+    "GRPO-style RL spends extra compute on old-policy likelihoods to form importance sampling ratios.",
+    "LGPO replaces ratio clipping with likelihood-based gating, a soft trust region needing no old-policy pass.",
+    "Ablations: removing the importance correction doesn't hurt stability; removing the trust region can cause collapse.",
+    "In fully on-policy training the ratio is always 1, so ratio-based clipping never activates.",
+    "Matches GRPO's stability and peak score where GRPO works, with ~18% less training time."
+  ],
+  "content_html": "\u003cp\u003eRL post-training methods such as GRPO borrow PPO's importance sampling ratio, which means computing likelihoods under both the old and current policy. Zhang et al. (11 November 2026) ask whether that ratio actually does the work, or whether the trust region it enforces is what matters.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eTheir method, Likelihood-Gated Policy Optimization (LGPO), enforces a soft trust region by gating updates on the current policy's likelihood, so it never needs old-policy likelihoods. The ablations separate the two roles: removing the importance correction leaves training stable, while removing the trust region can make it collapse. They also identify a blind spot in standard clipping: in fully on-policy training the ratio stays at exactly 1, so the clip never triggers.\u003c/p\u003e\n\u003cp\u003eIn standard settings where GRPO is stable, LGPO matches its stability and peak performance while cutting training time by about 18% versus an implementation that recomputes old-policy likelihoods. In fully on-policy training, where GRPO fails, LGPO stays stable.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Shuibai Zhang",
+      "Junhyuck Kim",
+      "Gyeongman Kim",
+      "Jaewoong Cho"
+    ],
+    "url": "https://arxiv.org/abs/2611.15404",
+    "published_at": "2026-11-11",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "rlhf",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "alignment",
+    "training",
+    "efficiency"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-11-16",
+  "date": "2026-11-11",
+  "related": [
+    {
+      "id": "card_3e0124",
+      "slug": "group-relative-policy-optimization",
+      "type": "paper",
+      "title": "GRPO: Group Relative Policy Optimization",
+      "hook": "GRPO dropped the value network from PPO and scored each answer against a group of sampled siblings — the cheap RL recipe that made DeepSeek-R1's reasoning trainable.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2024-02-05"
+    },
+    {
+      "id": "card_40de42",
+      "slug": "ppo",
+      "type": "paper",
+      "title": "PPO: Proximal Policy Optimization",
+      "hook": "Reinforcement learning is notoriously unstable. PPO's fix is simple: never let a single update move the policy too far. That restraint made it the field's workhorse.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2017-07-20"
+    },
+    {
+      "id": "card_2fdab0",
+      "slug": "entropy-scaled-trust-regions-async-rl",
+      "type": "paper",
+      "title": "Importance Ratios Mean Different Things at Different Entropies",
+      "hook": "Async RL clips stale tokens by how big their importance ratio is. But the ratio's natural scale tracks token entropy — so one threshold admits noise and censors real exploration at once.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-07-24"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_3e0124",
+      "slug": "group-relative-policy-optimization",
+      "type": "paper",
+      "title": "GRPO: Group Relative Policy Optimization",
+      "hook": "GRPO dropped the value network from PPO and scored each answer against a group of sampled siblings — the cheap RL recipe that made DeepSeek-R1's reasoning trainable.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2024-02-05"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_215542#0",
+      "format": "flip",
+      "prompt": "Why does ratio-based clipping fail in fully on-policy RL training?",
+      "back_html": "\u003cp\u003eData always comes from the current policy, so the importance ratio stays at 1 and the clipping constraint never activates. There is effectively no trust region.\u003c/p\u003e"
+    },
+    {
+      "id": "card_215542#1",
+      "format": "quiz",
+      "prompt": "Which component did the ablations show is essential for stable LLM RL?",
+      "choices": [
+        {
+          "text": "A trust-region mechanism limiting how far the policy moves",
+          "correct": true
+        },
+        {
+          "text": "The importance sampling correction term",
+          "correct": false
+        },
+        {
+          "text": "Recomputing old-policy likelihoods every step",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eRemoving the importance correction did not harm stability, but removing the trust region could cause collapse. LGPO keeps the trust region via likelihood gating.\u003c/p\u003e"
+    },
+    {
+      "id": "card_215542#2",
+      "format": "flip",
+      "prompt": "Where does LGPO's ~18% training-time saving come from?",
+      "back_html": "\u003cp\u003eIt enforces the trust region with likelihood-based gating, so it skips the extra pass that computes old-policy likelihoods.\u003c/p\u003e"
+    }
+  ]
+}

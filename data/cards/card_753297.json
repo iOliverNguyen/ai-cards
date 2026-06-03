@@ -1,0 +1,118 @@
+{
+  "id": "card_753297",
+  "slug": "looped-diffusion-transformer",
+  "type": "paper",
+  "title": "Looped Diffusion Transformer: Reuse the Same Blocks, Dial Depth at Sampling Time",
+  "hook": "Don't grow the image DiT; loop a shared block group inside each denoising step. The authors report a 260M looped model beating one 6.5x larger with 4.9x less compute.",
+  "key_points": [
+    "A shared group of transformer blocks runs several times inside each denoising step, replacing extra layers.",
+    "Naive looping doesn't reliably help; deep supervision on every loop and self-modulating attention fix it.",
+    "Loop depth can be changed at sampling time, so compute becomes a dial rather than a fixed cost.",
+    "Claimed: a 260M looped model beats a 6.5x larger model on several benchmarks with 4.9x less inference compute.",
+    "At a fixed inference budget, more loop depth reportedly helps more than more denoising steps."
+  ],
+  "content_html": "\u003cp\u003eThe Looped Diffusion Transformer (arXiv 2609.40305, shared on r/MachineLearning) asks whether a text-to-image DiT has to grow to get better. Instead of adding layers, it runs a shared group of transformer blocks several times inside every denoising step. Effective depth goes up while the parameter count stays put.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe authors report that naive looping doesn't reliably help. They make it work with deep supervision on every loop and a self-modulating attention mechanism. Because the loops are shared, loop depth can be changed at sampling time, turning inference compute into a dial.\u003c/p\u003e\n\u003cp\u003eTheir headline claims: a 260M looped model beats a model 6.5x larger on several benchmarks while using 4.9x less inference compute. At a fixed inference budget, extra loop depth helps more than extra denoising steps. The B/16 code and weights are released under MIT. These are the authors' reported results, summarized from the post.\u003c/p\u003e",
+  "source": {
+    "name": "Reddit r/MachineLearning",
+    "authors": [
+      "/u/Fit-Ant2238"
+    ],
+    "url": "https://reddit.com/r/MachineLearning/comments/1x49d61/looped_diffusion_transformer_the_same_blocks_run",
+    "published_at": "2026-10-12",
+    "license": "Reddit post (link-out)"
+  },
+  "topic_ids": [
+    "diffusion",
+    "text-to-image",
+    "papers-this-week"
+  ],
+  "tags": [
+    "generative",
+    "architecture",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-19",
+  "date": "2026-10-12",
+  "related": [
+    {
+      "id": "card_7e3221",
+      "slug": "latent-diffusion-models",
+      "type": "paper",
+      "title": "High-Resolution Image Synthesis with Latent Diffusion (Stable Diffusion)",
+      "hook": "Running diffusion on raw pixels is brutally expensive. Do it in a compressed latent space instead, and high-res text-to-image becomes cheap enough to run on a consumer GPU.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2021-12-20"
+    },
+    {
+      "id": "card_fb5f91",
+      "slug": "looped-moe-scaling-laws",
+      "type": "paper",
+      "title": "Loop Scaling Laws: Recurrence and Sparsity, Modeled Together",
+      "hook": "Looping adds depth without parameters; MoE adds parameters without compute. The first scaling law to model both says they stack — a looped MoE matched one about twice its size on reasoning.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-30"
+    },
+    {
+      "id": "card_f2bc7b",
+      "slug": "latentloop-asymmetric-looped-moe",
+      "type": "paper",
+      "title": "LatentLoop: Not Every Pass Through a Looped Model Needs Full Resolution",
+      "hook": "In a looped model the first pass through a shared block matters less than the second. LatentLoop compresses that first pass and spends the savings on a wider model, lowering loss at matched compute.",
+      "importance": 2,
+      "difficulty": "deep",
+      "date": "2026-10-14"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_2b95b6",
+      "slug": "denoising-diffusion-probabilistic-models",
+      "type": "paper",
+      "title": "Denoising Diffusion Probabilistic Models (DDPM)",
+      "hook": "Wreck an image into pure static one tiny step at a time, then train a network to undo it. Run the undo from random noise and you get a brand-new image.",
+      "importance": 5,
+      "difficulty": "deep",
+      "date": "2020-06-19"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_753297#0",
+      "format": "flip",
+      "prompt": "What does 'looping' mean in the Looped Diffusion Transformer?",
+      "back_html": "\u003cp\u003eA shared group of transformer blocks runs several times inside each denoising step, adding effective depth without adding parameters.\u003c/p\u003e"
+    },
+    {
+      "id": "card_753297#1",
+      "format": "quiz",
+      "prompt": "According to the authors, at a fixed inference budget, what helps image quality more?",
+      "choices": [
+        {
+          "text": "More loop depth per denoising step",
+          "correct": true
+        },
+        {
+          "text": "More denoising steps with a single pass each",
+          "correct": false
+        },
+        {
+          "text": "A larger classifier-free guidance scale",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eTheir headline claim: with compute held fixed, spending it on extra loops beats spending it on extra denoising steps.\u003c/p\u003e"
+    },
+    {
+      "id": "card_753297#2",
+      "format": "flip",
+      "prompt": "Why didn't naive looping work, and what fixed it?",
+      "back_html": "\u003cp\u003eSimply repeating blocks didn't reliably improve results. The authors added deep supervision on every loop plus self-modulating attention.\u003c/p\u003e"
+    }
+  ]
+}

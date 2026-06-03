@@ -1,0 +1,111 @@
+{
+  "id": "card_b8a89d",
+  "slug": "branch-steering-attacks-computer-use-agents",
+  "type": "paper",
+  "title": "Securing Computer-Use Agents Against Branch Steering Attacks",
+  "hook": "The Dual-LLM defense fixes an agent's plan before it reads untrusted data. But GUI plans must branch on what the page shows — and attackers can steer which branch runs.",
+  "key_points": [
+    "Dual-LLM: a trusted planner fixes the execution path; a quarantined model handles untrusted content without control.",
+    "Computer-use agents can't fully pre-plan — plans must branch on anticipated page content, covering every case.",
+    "Branch steering: crafted page data pushes the agent down a hazardous but pre-approved branch, no injected instructions needed.",
+    "On the authors' STEER-Bench (101 tasks, 9 domains), attacks succeed 94.4% vs standard and 89.5% vs vanilla Dual-LLM agents.",
+    "COBRA adds ahead-of-time capability limits on each branch's parameters and destinations: 0% attack success, 97% benign utility."
+  ],
+  "content_html": "\u003cp\u003eThe Dual-LLM pattern is the main architecture-level defense against prompt injection with real guarantees: a privileged planner fixes the execution path before any untrusted input is touched, and a quarantined model processes that input without the power to change the plan. Zingrillo, Foerster, Shumailov, Zhao and Mullins show where that breaks for computer-use agents (CUAs) — and how to patch it.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eA GUI agent can't plan blind. Its plan has to branch on what the page will show (is there a cookie banner? which search result is cheapest?), covering every case it might meet. That opens a new attack: instead of injecting instructions, an adversary crafts page content that coerces the agent down a hazardous branch the planner already approved. On the authors' STEER-Bench (101 tasks across 9 domains), these branch steering attacks succeed against both standard CUAs (94.4%) and vanilla Dual-LLM CUAs (89.5%).\u003c/p\u003e\n\u003cp\u003eTheir fix, COBRA, keeps the trusted branching plan but attaches ahead-of-time capability constraints to each branch — strict bounds on the parameters and destinations it may act on. On STEER-Bench it drops attack success to 0% while retaining 97% of benign utility. The lesson generalizes: controlling \u003cem\u003ewhich code path\u003c/em\u003e runs isn't enough when untrusted data chooses among the paths; you also have to bound what each path is allowed to do.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Giulio Zingrillo",
+      "Hanna Foerster",
+      "Ilia Shumailov",
+      "Yiren Zhao",
+      "Robert Mullins"
+    ],
+    "url": "https://arxiv.org/abs/2610.03089",
+    "published_at": "2026-10-02",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evals-safety",
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "safety",
+    "agent",
+    "benchmark",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-05",
+  "date": "2026-10-02",
+  "related": [
+    {
+      "id": "card_adc58b",
+      "slug": "untrusted-content-masking-web-agents",
+      "type": "paper",
+      "title": "Untrusted Content Masking: A Trust Boundary for Web Agents",
+      "hook": "Provable prompt-injection defenses rely on never letting an agent read untrusted content directly. Web agents break that just by looking at the page — this restores it via the page's own structure.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-06"
+    },
+    {
+      "id": "card_6114ae",
+      "slug": "bounded-agents-delegation-security",
+      "type": "paper",
+      "title": "Bounded Agents: Delegation Security for Multi-Agent AI Systems",
+      "hook": "Prompt injection only matters if the agent had the authority to obey. Treat it as an authorization-architecture bug and enforce the limits outside the model.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-16"
+    },
+    {
+      "id": "card_5eb077",
+      "slug": "secopd-token-level-injection-defense",
+      "type": "paper",
+      "title": "SecOPD: Token-Level Feedback Against Prompt Injection",
+      "hook": "Defensive fine-tuning keeps failing because DPO and GRPO grade a whole answer at once. Score each token instead and adaptive-injection success drops from 94% to 9%.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2026-08-21"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_b8a89d#0",
+      "format": "flip",
+      "prompt": "What is a branch steering attack?",
+      "back_html": "\u003cp\u003eUntrusted data crafted to make an agent pick a hazardous branch that was already approved in its plan. It needs no explicit injected instructions — it just exploits the plan's data-dependent branching.\u003c/p\u003e"
+    },
+    {
+      "id": "card_b8a89d#1",
+      "format": "quiz",
+      "prompt": "Why do Dual-LLM guarantees weaken for computer-use agents?",
+      "choices": [
+        {
+          "text": "Their plans must branch on runtime page content, so control flow becomes data-dependent",
+          "correct": true
+        },
+        {
+          "text": "The quarantined model is given tool access by default",
+          "correct": false
+        },
+        {
+          "text": "GUI screenshots can't be passed to a language model",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eDual-LLM assumes a data-independent plan. GUI interaction is dynamic, so plans branch on what pages show — and attackers control what pages show.\u003c/p\u003e"
+    },
+    {
+      "id": "card_b8a89d#2",
+      "format": "flip",
+      "prompt": "How does COBRA block branch steering while keeping branching plans?",
+      "back_html": "\u003cp\u003eIt pairs trusted branching plans with ahead-of-time capability constraints that strictly bound the parameters and destinations each branch may use, so even a steered branch can't do harm.\u003c/p\u003e"
+    }
+  ]
+}

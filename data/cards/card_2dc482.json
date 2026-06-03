@@ -1,0 +1,122 @@
+{
+  "id": "card_2dc482",
+  "slug": "base-model-reasoning-token-cues",
+  "type": "paper",
+  "title": "Base Models Can Reason By Taking a Cue From Training Data",
+  "hook": "Start a base model's answer with 'Okay' and it suddenly reasons like its RL-trained sibling. Much of what RL 'teaches' may just be which opening words to pick.",
+  "key_points": [
+    "Fixing the first tokens of a reply, e.g. '.\\n\\nOkay', lifts Olmo-3-7B on MATH-500 from 42% to 78% pass@1 with no training.",
+    "RL makes these cue tokens more likely; forcing the cue on the base model recovers much of RL's gain.",
+    "Cues work because of training data: the hidden state they induce correlates with specific document types.",
+    "Editing data turned an arbitrary word ('chicken') into a reasoning cue, and 'Think duck duck goose' into 'Think step by step'.",
+    "Different cues also trigger different refusal vs. compliance behavior, which makes this a safety lever too."
+  ],
+  "content_html": "\u003cp\u003eWang, Dravid, Shao, Farhat, Min and Efros (arXiv, October 2026) show that the first few tokens of a base model's reply act as a switch for reasoning. Pin the reply to start with a cue like \u0026quot;.\\n\\nOkay\u0026quot; and Olmo-3-7B's MATH-500 accuracy jumps from 42% to 78%. \u0026quot;Alright,\u0026quot; lifts Qwen3-14B from 72% to 87%. That puts these base models close to their RL-trained versions.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eWhy it works\u003c/h2\u003e\n\u003cp\u003eThe authors trace the effect back to pretraining data. A cue sets up a hidden state that resembles particular kinds of documents, and the model continues in the style of those documents. They show the link is causal. Editing the training data could turn an arbitrary word like \u0026quot;chicken\u0026quot; into a working reasoning cue or strip an existing cue of its power. A similar edit made \u0026quot;Think duck duck goose\u0026quot; work as well as \u0026quot;Think step by step\u0026quot;.\u003c/p\u003e\n\u003ch2\u003eWhat it means for RL\u003c/h2\u003e\n\u003cp\u003eRL training raises the probability of exactly these cue tokens, and forcing the cues on the base model recovers much of RL's improvement. The authors also find that different cues produce different refusal and compliance behavior, matching different kinds of training data. That ties a model's safety behavior to the same mechanism.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Sophie L. Wang",
+      "Amil Dravid",
+      "Rulin Shao",
+      "Kevin Farhat",
+      "Sewon Min",
+      "Alexei A. Efros"
+    ],
+    "url": "https://arxiv.org/abs/2610.06851",
+    "published_at": "2026-10-05",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "prompting",
+    "rlhf",
+    "papers-this-week"
+  ],
+  "tags": [
+    "reasoning",
+    "training",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-10-08",
+  "date": "2026-10-05",
+  "related": [
+    {
+      "id": "card_b693b7",
+      "slug": "zero-shot-cot",
+      "type": "paper",
+      "title": "Large Language Models Are Zero-Shot Reasoners",
+      "hook": "Appending 'Let's think step by step' to a prompt unlocks multi-step reasoning with zero examples - chain-of-thought without the example-writing overhead.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-05-24"
+    },
+    {
+      "id": "card_3e0124",
+      "slug": "group-relative-policy-optimization",
+      "type": "paper",
+      "title": "GRPO: Group Relative Policy Optimization",
+      "hook": "GRPO dropped the value network from PPO and scored each answer against a group of sampled siblings — the cheap RL recipe that made DeepSeek-R1's reasoning trainable.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2024-02-05"
+    },
+    {
+      "id": "card_1f00c3",
+      "slug": "test-time-compute-scaling",
+      "type": "paper",
+      "title": "Scaling LLM Test-Time Compute",
+      "hook": "A new scaling axis: instead of a bigger model, let a model think longer at inference — often a better use of compute, and the principle behind o1 and R1.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2024-08-06"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_b693b7",
+      "slug": "zero-shot-cot",
+      "type": "paper",
+      "title": "Large Language Models Are Zero-Shot Reasoners",
+      "hook": "Appending 'Let's think step by step' to a prompt unlocks multi-step reasoning with zero examples - chain-of-thought without the example-writing overhead.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-05-24"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_2dc482#0",
+      "format": "flip",
+      "prompt": "What simple intervention made base models competitive with their RL-trained counterparts on math and code?",
+      "back_html": "\u003cp\u003eFixing the starting tokens of the response to a 'cue' such as '.\\n\\nOkay' or 'Alright,'. On Olmo-3-7B that alone took MATH-500 from 42% to 78%.\u003c/p\u003e"
+    },
+    {
+      "id": "card_2dc482#1",
+      "format": "quiz",
+      "prompt": "According to the paper, where does a token cue's reasoning effect come from?",
+      "choices": [
+        {
+          "text": "Associations in the pretraining data between the cue and the documents that follow it",
+          "correct": true
+        },
+        {
+          "text": "A special reasoning module that RL adds to the network",
+          "correct": false
+        },
+        {
+          "text": "The cue lengthening the output, which gives the model more compute",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eCausal data edits could create or remove a cue's effect (even turning 'chicken' into a cue), and cue-induced hidden states line up with particular document types.\u003c/p\u003e"
+    },
+    {
+      "id": "card_2dc482#2",
+      "format": "flip",
+      "prompt": "How does this work reframe part of what RL does for reasoning models?",
+      "back_html": "\u003cp\u003eRL makes the effective cue tokens more likely. Forcing those cues on the base model recovers much of RL's gain, so part of that gain is choosing how to start the answer.\u003c/p\u003e"
+    }
+  ]
+}

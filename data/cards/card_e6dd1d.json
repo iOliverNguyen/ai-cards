@@ -1,0 +1,116 @@
+{
+  "id": "card_e6dd1d",
+  "slug": "falcon-streaming-av-target-speaker-extraction",
+  "type": "paper",
+  "title": "Falcon and RealSSA: Picking One Voice Out of a Real Crowd, in Real Time",
+  "hook": "Lip-guided speech extraction usually gets tested on two clean speakers. RealSSA adds real-world crowds and noise, and Falcon handles them causally at a fraction of the usual compute.",
+  "key_points": [
+    "Audio-visual target speaker extraction (AVTSE) uses the target's face video to isolate their voice from a mixture.",
+    "Standard benchmarks fix the mix at two speakers and ignore far-field crowds, reverberation, and sudden noise.",
+    "RealSSA adds sim scenes with 1–5 near-field and 10–15 far-field interferers, plus a held-out real-recorded test set.",
+    "Falcon is causal and does multi-scale time-frequency separation in one encoder-decoder pass, not repeated small passes.",
+    "A speaker contrastive loss in encoder space cuts near-field leakage at zero inference cost.",
+    "Versus causal AV-TFGridNet: 91.9% fewer parameters, 20.2x less compute, 11.1x lower GPU latency."
+  ],
+  "content_html": "\u003cp\u003eTarget speaker extraction is the \u0026quot;cocktail party\u0026quot; problem with a hint: given a video of the person you care about, pull their voice out of everything else. For calls, hearing aids, or AR glasses it also has to stream with low latency on small hardware. Sang et al. (arXiv, October 2026) argue the field has been under-tested and over-weight, and they address each problem separately.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eOn testing, standard benchmarks mix exactly two speakers in clean conditions. Their new RealSSA benchmark adds controllable simulated scenes with one to five near-field interfering speakers, optional far-field crowds of 10–15 more, and a held-out set of real recordings. On weight, they note that strong causal models are too heavy for edge devices, and lightweight ones claw back quality by calling a small separator over and over. Falcon instead does multi-scale time-frequency separation in a single encoder-decoder pass. It is trained with a speaker contrastive loss in encoder space that reduces near-field leakage, costs nothing at inference, and per the authors transfers to other backbones.\u003c/p\u003e\n\u003cp\u003eThe authors report state-of-the-art extraction quality on RealSSA-Sim and three standard two-speaker mixes (LRS2, LRS3, VoxCeleb2). Against the causal AV-TFGridNet baseline, they report 91.9% fewer parameters, 20.2x less computation, and 11.1x lower GPU latency. Code and demos are linked from the paper.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Wendi Sang",
+      "Kai Li",
+      "Yifan Li",
+      "Jianqiang Huang",
+      "Xiaolin Hu"
+    ],
+    "url": "https://arxiv.org/abs/2610.32749",
+    "published_at": "2026-10-23",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "video-audio",
+    "papers-this-week"
+  ],
+  "tags": [
+    "speech",
+    "multimodal",
+    "efficiency",
+    "benchmark",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-29",
+  "date": "2026-10-23",
+  "related": [
+    {
+      "id": "card_3c9052",
+      "slug": "multimodal-speaker-verification-anonymization",
+      "type": "paper",
+      "title": "Anonymized Speech Still Leaks Who You Are — If You Keep Talking",
+      "hook": "Voice anonymization disguises how you sound. Stack five anonymized utterances and add what you actually said, and a verifier picks you out anyway.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-22"
+    },
+    {
+      "id": "card_acfd05",
+      "slug": "vibevoice-asr-streaming",
+      "type": "paper",
+      "title": "VibeVoice-ASR-Streaming: Who Said What, While They're Still Saying It",
+      "hook": "Unified speech-recognition-plus-diarization models beat running the two separately — but only offline. This one emits speaker-attributed transcripts as the audio arrives.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-09-02"
+    },
+    {
+      "id": "card_8a4426",
+      "slug": "whisper",
+      "type": "paper",
+      "title": "Whisper: Robust Speech Recognition at Scale",
+      "hook": "Train a plain encoder-decoder transformer on 680,000 hours of weakly-labeled multilingual audio and you get near-human transcription robustness without task-specific fine-tuning.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-12-06"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_e6dd1d#0",
+      "format": "flip",
+      "prompt": "What does the target's video add in audio-visual target speaker extraction?",
+      "back_html": "\u003cp\u003eIt identifies whose voice to keep. The model uses the target's face to isolate that speaker's speech from a mixture of other voices and noise.\u003c/p\u003e"
+    },
+    {
+      "id": "card_e6dd1d#1",
+      "format": "quiz",
+      "prompt": "How do the authors say lightweight streaming extractors usually lose their efficiency gains?",
+      "choices": [
+        {
+          "text": "They invoke a small separator repeatedly, which offsets the savings",
+          "correct": true
+        },
+        {
+          "text": "They need a large non-causal teacher at inference time",
+          "correct": false
+        },
+        {
+          "text": "They process the video stream at full frame rate",
+          "correct": false
+        },
+        {
+          "text": "They rerun separation for every possible speaker in the mixture",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eSmall models win back capacity by calling the separator many times. Falcon does multi-scale time-frequency separation in a single encoder-decoder pass instead.\u003c/p\u003e"
+    },
+    {
+      "id": "card_e6dd1d#2",
+      "format": "flip",
+      "prompt": "Why does Falcon's speaker contrastive loss reduce leakage without slowing inference?",
+      "back_html": "\u003cp\u003eIt only applies during training, in the encoder's representation space, to push the target away from near-field interferers. Inference runs the same network with no added cost.\u003c/p\u003e"
+    }
+  ]
+}

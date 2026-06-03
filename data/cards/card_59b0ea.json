@@ -1,0 +1,118 @@
+{
+  "id": "card_59b0ea",
+  "slug": "test-time-compute-allocation-priors",
+  "type": "paper",
+  "title": "Give Up to Get More: Priors, Not Policies, Govern Test-Time Compute Allocation",
+  "hook": "Spending extra attempts on the hardest problems feels right but is often wrong. The payoff peaks at medium difficulty, and knowing which problems are solvable matters more than the allocation rule.",
+  "key_points": [
+    "With a shared budget of repeated attempts, many methods give the hardest inputs the most tries.",
+    "One more attempt is worth most at intermediate difficulty, so the best static allocation is an inverted U.",
+    "Difficulty-proportional rules capture at most 13% of the oracle gain on hard workloads, even given true pass rates.",
+    "With a verifier and a prior from a related model's past runs, Thompson Sampling raised hardest-workload solves from 14% to 27%.",
+    "Without a good prior, no tested policy beat simple round-robin."
+  ],
+  "content_html": "\u003cp\u003eWhen many problems share a fixed budget of repeated LLM attempts, a common rule is to give the harder ones more. Jinhyung Bae (arXiv, November 2026) shows this works on benchmarks the model mostly solves but fails on hard workloads. There, the best published difficulty-proportional rule captures at most 13% of the oracle gain, even when it knows the true pass rates.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe reason is simple. Another attempt helps most on problems of intermediate difficulty. Easy problems are already solved, and problems that are hopeless at the current budget rarely flip. So the best static allocation has an inverted-U shape and deliberately gives up on the hardest inputs. A survey of 221 allocation papers found at least 13 that do the opposite. They looked fine only because they were tested at easy settings.\u003c/p\u003e\n\u003cp\u003eUsing this insight requires knowing which inputs are solvable, so the information matters more than the policy. With a verifier and a prior drawn from a related model's past runs, Thompson Sampling raised the solved share on the hardest workload from 14% to 27%. Without such a prior, no tested policy beat round-robin. The gain also requires a verifier whose false acceptances are rare compared with the pass rate. The paper ends with a practical decision guide.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Jinhyung Bae"
+    ],
+    "url": "https://arxiv.org/abs/2611.06372",
+    "published_at": "2026-11-04",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "inference",
+    "prompting",
+    "papers-this-week"
+  ],
+  "tags": [
+    "inference",
+    "reasoning",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-05",
+  "date": "2026-11-04",
+  "related": [
+    {
+      "id": "card_1f00c3",
+      "slug": "test-time-compute-scaling",
+      "type": "paper",
+      "title": "Scaling LLM Test-Time Compute",
+      "hook": "A new scaling axis: instead of a bigger model, let a model think longer at inference — often a better use of compute, and the principle behind o1 and R1.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2024-08-06"
+    },
+    {
+      "id": "card_f4c73d",
+      "slug": "llm-as-a-verifier",
+      "type": "paper",
+      "title": "LLM-as-a-Verifier: Verification as a New Scaling Axis",
+      "hook": "Everyone scales pretraining, post-training, and test-time compute. This paper argues verification — checking if a solution is correct — is its own scaling axis, and hits SOTA on four agentic benchmarks.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-06"
+    },
+    {
+      "id": "card_b457fa",
+      "slug": "interaction-scaling-third-axis-test-time-compute",
+      "type": "paper",
+      "title": "Interaction Scaling: Grounding the Third Axis of Test-Time Compute",
+      "hook": "Reasoning longer and sampling more both mine the same frozen weights — they can't tell a model anything new. Let it poke a real tool instead, and a coding loop hits 100% pass rate with zero variance.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-13"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_1f00c3",
+      "slug": "test-time-compute-scaling",
+      "type": "paper",
+      "title": "Scaling LLM Test-Time Compute",
+      "hook": "A new scaling axis: instead of a bigger model, let a model think longer at inference — often a better use of compute, and the principle behind o1 and R1.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2024-08-06"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_59b0ea#0",
+      "format": "quiz",
+      "prompt": "Under a shared attempt budget, where is one extra LLM attempt worth the most?",
+      "choices": [
+        {
+          "text": "On inputs of intermediate difficulty",
+          "correct": true
+        },
+        {
+          "text": "On the hardest inputs",
+          "correct": false
+        },
+        {
+          "text": "On the easiest inputs",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eEasy inputs are already solved and the hardest are hopeless at the current budget, so the marginal value peaks in the middle, giving an inverted-U allocation.\u003c/p\u003e"
+    },
+    {
+      "id": "card_59b0ea#1",
+      "format": "flip",
+      "prompt": "According to the paper, what actually drives gains in test-time compute allocation: the policy or the information?",
+      "back_html": "\u003cp\u003eThe information. A good prior on which inputs are solvable (plus a reliable verifier) drives the gain; without one, no tested policy beat round-robin.\u003c/p\u003e"
+    },
+    {
+      "id": "card_59b0ea#2",
+      "format": "flip",
+      "prompt": "What two ingredients let Thompson Sampling nearly double solves on the hardest workload?",
+      "back_html": "\u003cp\u003eA verifier with rare false acceptances, and a prior built from a related model's past runs on the same inputs.\u003c/p\u003e"
+    }
+  ]
+}

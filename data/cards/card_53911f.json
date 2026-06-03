@@ -1,0 +1,113 @@
+{
+  "id": "card_53911f",
+  "slug": "lfm2-5-24b-a2b",
+  "type": "news",
+  "title": "LFM2.5-24B-A2B: Liquid AI's 24B Agent Model That Runs on a Laptop",
+  "hook": "24B parameters, only 2B active per token: Liquid AI's open-weight reasoning model is built to run tool-using agents locally, and it trades knowledge depth for speed on purpose.",
+  "key_points": [
+    "MoE with 24B total, 2B active params: 40 layers, 64 experts per block, top-4 routing, hybrid gated short-convs plus GQA.",
+    "Context grows to 131K tokens from 32K; vocabulary doubled to 128K; it always reasons before answering.",
+    "Liquid reports 184 tokens/s on an Apple M5 Max and over 21K output tokens/s at high concurrency on one B300.",
+    "Post-trained with agentic RL inside harnesses like OpenCode; beats Qwen3.6-35B-A3B on several tool-use and IFEval scores.",
+    "Trails that model on knowledge and coding (GPQA, SWE-Bench Verified); Liquid suggests pairing it with retrieval.",
+    "Open weights on Hugging Face with day-one llama.cpp, MLX, vLLM, SGLang and ONNX support."
+  ],
+  "content_html": "\u003cp\u003eLiquid AI (Hugging Face blog, 13 October 2026) released \u003cstrong\u003eLFM2.5-24B-A2B\u003c/strong\u003e, an open-weight mixture-of-experts model aimed at running private, tool-using agents on local hardware. It has 24B total parameters but activates only 2B per token: 40 layers, 64 experts per MoE block with top-4 routing, and Liquid's hybrid design of gated short convolutions plus grouped-query attention.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eCompared with its predecessor, context grows from 32K to 131K tokens and the vocabulary doubles to 128K. It's reasoning-only, always producing a chain of thought first. Post-training used agentic RL inside harnesses such as OpenClaw, Hermes Agent, Pi and OpenCode. Liquid reports 184 tokens/s on an Apple M5 Max, 114 on a Ryzen AI Max+ 395, and over 21K output tokens/s at high concurrency on a single B300.\u003c/p\u003e\n\u003cp\u003eAgainst Qwen3.6-35B-A3B, Liquid's numbers show wins on tool use (e.g. AutomationBench 27.69 vs 8.72) and instruction following (IFEval 96.75 vs 93.06). It loses on knowledge and coding (GPQA Diamond 74.42 vs 83.69, SWE-Bench Verified 51.00 vs 66.20). That's the deliberate trade of a small-active-parameter model: fast and good at acting, lighter on stored knowledge, so pair it with retrieval. All benchmarks are Liquid's own.\u003c/p\u003e",
+  "source": {
+    "name": "Hugging Face Blog (Liquid AI)",
+    "authors": [
+      "Liquid AI"
+    ],
+    "url": "https://huggingface.co/blog/LiquidAI/lfm25-24b-a2b",
+    "published_at": "2026-10-13",
+    "license": "Hugging Face blog (link-out)"
+  },
+  "topic_ids": [
+    "moe",
+    "releases",
+    "inference"
+  ],
+  "tags": [
+    "open-source",
+    "efficiency",
+    "agent",
+    "news"
+  ],
+  "importance": 3,
+  "difficulty": "intro",
+  "created_at": "2026-10-15",
+  "date": "2026-10-13",
+  "related": [
+    {
+      "id": "card_280bf6",
+      "slug": "lfm2-5-vl-dspark",
+      "type": "blog",
+      "title": "LFM2.5-VL-DSpark: Speculative Decoding Comes to a Small Vision-Language Model",
+      "hook": "Liquid AI bolted a 280M-parameter DSpark drafter onto its 3B VLM and got up to 3.13x faster decoding on a laptop — with output identical to the target model.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-09-24"
+    },
+    {
+      "id": "card_f56fb1",
+      "slug": "quantization-aware-distillation-lfm25",
+      "type": "blog",
+      "title": "Quantization-Aware Distillation: Train the 4-bit Model, Don't Squash It",
+      "hook": "Liquid AI distilled BF16 teachers straight into Q4_0 students and recovered 97% of the accuracy that post-training quantization was throwing away.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-19"
+    },
+    {
+      "id": "card_4fc64b",
+      "slug": "what-is-mixture-of-experts",
+      "type": "concept",
+      "title": "What Is a Mixture of Experts?",
+      "hook": "Instead of running every input through one big network, route each token to a few specialist sub-networks - total capacity grows without proportional compute.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2017-01-23"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_4fc64b",
+      "slug": "what-is-mixture-of-experts",
+      "type": "concept",
+      "title": "What Is a Mixture of Experts?",
+      "hook": "Instead of running every input through one big network, route each token to a few specialist sub-networks - total capacity grows without proportional compute.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2017-01-23"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_53911f#0",
+      "format": "flip",
+      "prompt": "What does '24B-A2B' mean in LFM2.5-24B-A2B, and why does it matter on-device?",
+      "back_html": "\u003cp\u003e24B total parameters, but only about 2B active per token via MoE routing. Compute per token stays small, so a laptop-class chip can generate quickly even though the model stores much more knowledge.\u003c/p\u003e"
+    },
+    {
+      "id": "card_53911f#1",
+      "format": "quiz",
+      "prompt": "Where does LFM2.5-24B-A2B trail the larger Qwen3.6-35B-A3B, per Liquid's own numbers?",
+      "choices": [
+        {
+          "text": "Knowledge-heavy and coding benchmarks like GPQA Diamond and SWE-Bench Verified",
+          "correct": true
+        },
+        {
+          "text": "Instruction-following benchmarks like IFEval",
+          "correct": false
+        },
+        {
+          "text": "Tool-use benchmarks like AutomationBench",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eIt leads on several tool-use and instruction-following scores but trails on knowledge and coding. Liquid recommends pairing it with retrieval or web search.\u003c/p\u003e"
+    }
+  ]
+}

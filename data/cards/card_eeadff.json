@@ -1,0 +1,128 @@
+{
+  "id": "card_eeadff",
+  "slug": "not-all-test-time-compute-is-evidence",
+  "type": "paper",
+  "title": "Not All Test-Time Compute Is Evidence: Correlated Errors in Reasoning Models",
+  "hook": "Sampling the same reasoning model again and again feels like gathering more evidence. It isn't: its mistakes are correlated, so more compute from one model is not more independent votes.",
+  "key_points": [
+    "Test-time scaling quietly assumes extra samples from one model are independent evidence — the paper shows that assumption fails.",
+    "Errors correlate across repeated samples, across reasoning depth, and in the model's own self-evaluation.",
+    "DIA flags a question as unstable when an intermediate-stage answer disagrees with the final one.",
+    "Only then does it ask a small panel of different models to solve the question blind, and aggregates their answers.",
+    "Beats full chain-of-thought in 12 of 14 settings while triggering on only ~17% of questions.",
+    "Ablations: both independent solving and model heterogeneity are needed — the diversity is the point."
+  ],
+  "content_html": "\u003cp\u003eMajority voting, self-consistency, and self-verification all spend more compute on the same model and treat the extra outputs as fresh evidence. Ming Shen and Tianjun Yao (arXiv, October 2026) test that assumption inside single reasoning models and find it breaks: the model's errors are correlated across repeated samples, across how deep it reasons, and even in how it grades its own work. More compute from the same model is not more evidence.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eGetting independence back\u003c/h2\u003e\n\u003cp\u003eTheir fix, DIA (Disagreement-triggered Independent Arbitration), spends extra compute only where it is likely to help. If the model's answer partway through its reasoning disagrees with its final answer, that question is flagged as unstable. A small panel of \u003cem\u003edifferent\u003c/em\u003e models then solves it from scratch — without seeing either candidate — and their answers are aggregated directly.\u003c/p\u003e\n\u003ch2\u003eResults\u003c/h2\u003e\n\u003cp\u003eAcross seven benchmarks and two base models, the authors report DIA beats full chain-of-thought in 12 of 14 settings, activating on only about 17% of questions and using up to 47.2% fewer tokens than a multi-agent baseline. Ablations show both ingredients matter: the panel must solve independently, and its members must be heterogeneous. The transferable lesson: when buying reliability with compute, buy \u003cem\u003ediversity\u003c/em\u003e, not just volume.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Ming Shen",
+      "Tianjun Yao"
+    ],
+    "url": "https://arxiv.org/abs/2610.23213",
+    "published_at": "2026-10-16",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "prompting",
+    "papers-this-week"
+  ],
+  "tags": [
+    "reasoning",
+    "inference",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-19",
+  "date": "2026-10-16",
+  "related": [
+    {
+      "id": "card_812537",
+      "slug": "self-consistency",
+      "type": "paper",
+      "title": "Self-Consistency Improves Chain-of-Thought Reasoning",
+      "hook": "Sample the model many times, let each run reason its own way, then take the majority answer - diverse reasoning paths vote out individual errors.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2022-03-21"
+    },
+    {
+      "id": "card_9f80ef",
+      "slug": "modal-ceiling-test-time-scaling",
+      "type": "paper",
+      "title": "When More Sampling Hurts: The Modal Ceiling and Correlation Ceiling of Test-Time Scaling",
+      "hook": "Sample a reasoning model dozens of times and coverage keeps climbing — but picking the right answer from the pile plateaus fast, and extra samples past that point can backfire.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-06-27"
+    },
+    {
+      "id": "card_87bf7d",
+      "slug": "homogenization-multi-agent-systems",
+      "type": "paper",
+      "title": "Homogenization: When Multi-Agent Systems Converge on the Same Mistakes",
+      "hook": "Agents that talk to each other tend to converge on the same answer. That hides correlated errors, and the obvious fixes (more sampling randomness, mixing models) don't stop it.",
+      "importance": 3,
+      "difficulty": "intro",
+      "date": "2026-10-07"
+    },
+    {
+      "id": "card_77f1e7",
+      "slug": "think-more-or-read-more-token-budget",
+      "type": "paper",
+      "title": "Think More or Read More? A Token-Budget Theory of Multi-Agent Debate",
+      "hook": "In a fixed context window, every token an agent spends reading its peers is a token it can't spend thinking. Under that accounting, plain self-consistency usually beats debate.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-16"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_1f00c3",
+      "slug": "test-time-compute-scaling",
+      "type": "paper",
+      "title": "Scaling LLM Test-Time Compute",
+      "hook": "A new scaling axis: instead of a bigger model, let a model think longer at inference — often a better use of compute, and the principle behind o1 and R1.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2024-08-06"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_eeadff#0",
+      "format": "flip",
+      "prompt": "Why doesn't sampling one reasoning model more times give you proportionally more evidence?",
+      "back_html": "\u003cp\u003eIts errors are correlated — across repeated samples, across reasoning depth, and in its self-evaluation — so extra samples tend to repeat the same mistakes rather than act as independent votes.\u003c/p\u003e"
+    },
+    {
+      "id": "card_eeadff#1",
+      "format": "quiz",
+      "prompt": "What triggers DIA's arbitration step?",
+      "choices": [
+        {
+          "text": "Disagreement between an intermediate-stage and the final-stage prediction",
+          "correct": true
+        },
+        {
+          "text": "A low confidence score in the model's self-evaluation",
+          "correct": false
+        },
+        {
+          "text": "Every question, before the model answers",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eDIA treats intermediate-vs-final disagreement as a per-question sign of unstable reasoning, and only then calls a panel of other models — which is why it activates on only about 17% of examples.\u003c/p\u003e"
+    },
+    {
+      "id": "card_eeadff#2",
+      "format": "flip",
+      "prompt": "Why must DIA's panel models solve the question without seeing the original candidates?",
+      "back_html": "\u003cp\u003eShowing them the candidates would re-couple their answers to the original model's (possibly wrong) reasoning. Ablations show independent solving and solver heterogeneity are both needed for the gains.\u003c/p\u003e"
+    }
+  ]
+}

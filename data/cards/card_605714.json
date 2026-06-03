@@ -1,0 +1,113 @@
+{
+  "id": "card_605714",
+  "slug": "iwibench-intra-weight-injection",
+  "type": "paper",
+  "title": "IWIBench: Can One LLM Rewrite Another's Behavior by Editing Its Weights?",
+  "hook": "Frontier models can now patch a smaller model's raw weights, with no gradients, to change how it behaves. A new benchmark finds the skill is real, recent, and very uneven.",
+  "key_points": [
+    "Intra-weight injection: an editor model changes a target model's behavior by writing its weights directly, with no gradient descent.",
+    "IWIBench gives an editor four read/write tools and a fixed rollout budget to hit one of ten text-editing goals on a ~4B target.",
+    "A validator applies each patch in a clean environment and checks the goal is met while other capabilities are preserved.",
+    "A few frontier models lead by a wide margin; the authors say the ability is recent, since older siblings show little of it.",
+    "Alias acquisition and recoding were most tractable; structured-response edits resisted every attempt."
+  ],
+  "content_html": "\u003cp\u003eCan a language model reach into another model's weights and rewrite how it behaves, without any training run? Chris von Csefalvay and colleagues (arXiv, November 2026) call this \u003cem\u003eintra-weight injection\u003c/em\u003e and introduce IWIBench to measure it: a large editor model gets four tools for reading and writing a smaller target's weights (typically Gemma 3 4B IT), bounded tensor access, and a fixed budget of rollouts, and must achieve one of ten classical text-editing goals — from changing word associations to enforcing an output format or updating a fact — while leaving the rest of the model intact.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eWhat they found\u003c/h2\u003e\n\u003cp\u003eCapabilities diverge sharply across both models and tasks. A small number of frontier models, most notably Astra and GPT-6.1 Sol, perform far ahead of the rest. The authors note that an earlier sibling (GPT-5.6 Sol) shows little of the ability, and argue it was likely acquired through recent training. By task, alias acquisition and recoding proved most amenable, answer-length control yielded only one successful solution, and structured response resisted every attempt. Success on one task family predicted success on others poorly.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eGradient-free weight editing turns \u0026quot;a model that can read weights\u0026quot; (see weight-space programming) into \u0026quot;a model that can change another model's behavior.\u0026quot; The authors frame it as an emerging but already potent technique — useful for targeted model surgery, and worth watching from a safety angle, since behavior changes no longer require a training pipeline.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Chris von Csefalvay",
+      "Pranav Doma",
+      "Achyuthan Unni Krishnan",
+      "Tamás Földi"
+    ],
+    "url": "https://arxiv.org/abs/2611.08647",
+    "published_at": "2026-11-05",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evals-safety",
+    "interpretability",
+    "papers-this-week"
+  ],
+  "tags": [
+    "benchmark",
+    "interpretability",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-09",
+  "date": "2026-11-05",
+  "related": [
+    {
+      "id": "card_f55e41",
+      "slug": "weight-space-programming",
+      "type": "blog",
+      "title": "Weight-Space Programming: LLMs That Read and Write Network Weights",
+      "hook": "Hand a frontier LLM the raw weights of a small network and it can tell you what the network does, and even write a working one from scratch. A first clinical audit shows the limits.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-11-02"
+    },
+    {
+      "id": "card_3e2b09",
+      "slug": "hypernetwork-knowledge-injection",
+      "type": "paper",
+      "title": "Scaling Laws for Hypernetwork-Based Knowledge Injection",
+      "hook": "Instead of fine-tuning to memorize facts, train a hypernetwork to generate a LoRA adapter that injects them — and it follows clean scaling laws with steeper out-of-distribution gains.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-07-21"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_605714#0",
+      "format": "flip",
+      "prompt": "What is intra-weight injection, and how does it differ from fine-tuning?",
+      "back_html": "\u003cp\u003eOne model changes another's behavior by editing its weights directly through tools, with no gradients. Fine-tuning instead updates weights by gradient descent on training data.\u003c/p\u003e"
+    },
+    {
+      "id": "card_605714#1",
+      "format": "quiz",
+      "prompt": "How does IWIBench decide whether an editor's weight patch succeeded?",
+      "choices": [
+        {
+          "text": "A validator applies it in a clean environment and compares against the unmodified target",
+          "correct": true
+        },
+        {
+          "text": "The editor model self-reports whether its patch worked",
+          "correct": false
+        },
+        {
+          "text": "Human raters judge the edited model's outputs on open-ended chat",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eEach patch is applied independently and the edited model is compared to the original, checking both the target objective and that other capabilities survive.\u003c/p\u003e"
+    },
+    {
+      "id": "card_605714#2",
+      "format": "quiz",
+      "prompt": "What did the authors find about success across task families?",
+      "choices": [
+        {
+          "text": "Success on one family correlated poorly with success on others",
+          "correct": true
+        },
+        {
+          "text": "Models that solved one family reliably solved all of them",
+          "correct": false
+        },
+        {
+          "text": "Every task family was solved by at least the top models",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe frontier is early and uneven: alias acquisition and recoding were most amenable, while structured response resisted every attempt.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "id": "card_bdb222",
+  "slug": "cited-but-unused-rag-provenance",
+  "type": "paper",
+  "title": "Cited but Unused: RAG Citations That Point to the Wrong Source of Truth",
+  "hook": "A RAG answer can cite a retrieved passage while actually coming from the model's memory. Standard NLI checks can't tell the difference: they perform at chance.",
+  "key_points": [
+    "Test: swap a fact in the retrieved passage for a false one and re-ask; an unchanged answer came from memory.",
+    "Across models, 1.2% to 15.7% of citable claims come from parametric memory, not the context.",
+    "Within a model family the memory-sourced rate rises with model size.",
+    "NLI-based citation verification is indistinguishable from chance at detecting this.",
+    "Cause: a model answering from memory picks a citation that agrees with its answer."
+  ],
+  "content_html": "\u003cp\u003eRetrieval-augmented generation attaches citations so readers can check where a claim came from. Abbas, Zia and Windridge (12 November 2026) show those citations often misstate provenance in a way normal verification can't see: the claim really comes from the model's parametric memory, and the citation is picked afterward because it happens to agree.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eTo measure this, they swap a fact in the retrieved passages for a false variant and re-query. If the answer stays the same, the model wasn't reading the context. Across five sizes of one model family and a second family, 1.2% to 15.7% of citable claims were memory-sourced, and the rate grows with model size within a family. NLI verification, the standard check, scores no better than chance, even when restricted to the cited passage.\u003c/p\u003e\n\u003cp\u003eOut of ten attribution methods, the best signal compared the model's output distribution with and without context. The authors are candid that this detector is still not accurate enough to act on. It captures what the model knew rather than what it used, and separating the two remains open.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Tanzeel Abbas",
+      "Tehseen Zia",
+      "David Windridge"
+    ],
+    "url": "https://arxiv.org/abs/2611.17161",
+    "published_at": "2026-11-12",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "rag",
+    "evals-safety",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "rag",
+    "nlp"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-16",
+  "date": "2026-11-12",
+  "related": [
+    {
+      "id": "card_02ad74",
+      "slug": "retrieval-augmented-generation",
+      "type": "paper",
+      "title": "Retrieval-Augmented Generation (RAG)",
+      "hook": "Why force a model to memorize everything? RAG lets it look things up — fetch relevant documents, then answer from that evidence instead of frozen weights alone.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2020-05-22"
+    },
+    {
+      "id": "card_92ec6c",
+      "slug": "deceptive-grounding-rag-entity-attribution",
+      "type": "paper",
+      "title": "Deceptive Grounding: When RAG Cites the Right Text, Wrong Entity",
+      "hook": "A RAG system can pass every faithfulness, hallucination, and citation check while quietly citing the wrong entity's evidence — real text, real citation, wrong subject.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-10"
+    },
+    {
+      "id": "card_7fa8c5",
+      "slug": "learning-a-fact-vs-retrieving-it",
+      "type": "paper",
+      "title": "Learning a Fact Is Not Learning How to Retrieve It",
+      "hook": "A model that completes \"The capital of X is\" may still fail on \"The capital of X:\". Knowing a fact and knowing how to retrieve it are learned separately — and retrieval can come first.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-02"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_02ad74",
+      "slug": "retrieval-augmented-generation",
+      "type": "paper",
+      "title": "Retrieval-Augmented Generation (RAG)",
+      "hook": "Why force a model to memorize everything? RAG lets it look things up — fetch relevant documents, then answer from that evidence instead of frozen weights alone.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2020-05-22"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_bdb222#0",
+      "format": "flip",
+      "prompt": "How do the authors detect that a cited RAG claim really came from parametric memory?",
+      "back_html": "\u003cp\u003eCounterfactual substitution: replace the fact in the retrieved passage with a false variant and re-query. If the answer doesn't change, the model didn't use the context.\u003c/p\u003e"
+    },
+    {
+      "id": "card_bdb222#1",
+      "format": "quiz",
+      "prompt": "Why does NLI verification fail to catch memory-sourced claims?",
+      "choices": [
+        {
+          "text": "The model picks a citation that agrees with its memorized answer, so the citation still entails the claim",
+          "correct": true
+        },
+        {
+          "text": "NLI models can't process passages longer than a sentence",
+          "correct": false
+        },
+        {
+          "text": "Memory-sourced claims are always factually wrong, which confuses NLI",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe cited passage does support the claim, so entailment checks pass. They just can't tell whether the model used that passage.\u003c/p\u003e"
+    },
+    {
+      "id": "card_bdb222#2",
+      "format": "flip",
+      "prompt": "What signal best separated memory from context use, and is it enough?",
+      "back_html": "\u003cp\u003eContrasting the model's output distribution with vs. without context. It still isn't accurate enough to act on, because it measures what the model knew, not what it used.\u003c/p\u003e"
+    }
+  ]
+}

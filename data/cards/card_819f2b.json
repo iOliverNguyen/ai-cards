@@ -1,0 +1,109 @@
+{
+  "id": "card_819f2b",
+  "slug": "training-multi-agent-swarms",
+  "type": "blog",
+  "title": "Swarms, Flocks, Gangs: Training a Multi-Agent Team with RL",
+  "hook": "Four copies of a 0.6B model, each holding one private number, learn to talk their way to a sorted list. RL with a shared team reward took success from 6.6% to 82.3% while cutting tokens.",
+  "key_points": [
+    "Toy task: four agents share one Qwen3-0.6B policy, each holds a private integer; the team must output the full sorted list.",
+    "Agents talk through message, read_messages, and check_notifications tools, each in its own context.",
+    "One team reward (success, minus a penalty for token use) is group-normalized, and every agent gets the team's advantage.",
+    "Training success rose from 6.6% to 82.3% while generated tokens per attempt fell about 37%.",
+    "Trained single attempt beat untrained best-of-8 (82.3% vs 37.5%) at roughly a twelfth of the tokens.",
+    "Reproducible with TRL in about five hours on two H200s; the authors call it roughly $50."
+  ],
+  "content_html": "\u003cp\u003eMulti-agent systems are popular, but it's hard to tell whether the agents actually cooperate or just burn more compute. Ben Burtenshaw and Kashif Rasul (Hugging Face blog, November 2026) open a series on this with a small, reproducible experiment: train a team of agents end to end with RL and watch them learn to communicate.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe setup\u003c/h2\u003e\n\u003cp\u003eFour agents share one Qwen3-0.6B policy but run in separate contexts. Each gets one private integer from 1 to 99, and the team succeeds when at least one agent submits the full, correctly sorted list. That forces them to swap information through message tools. The reward is team success minus a penalty that grows with tokens used. Eight attempts per problem are normalized as a group, GRPO-style, and every agent on a team gets the same advantage.\u003c/p\u003e\n\u003ch2\u003eWhat happened\u003c/h2\u003e\n\u003cp\u003eTraining success climbed from 6.6% to 82.3%. Agents broadcast more (from about 2.4 to 5.7 broadcasts per team) while total generated tokens fell about 37%. A trained single attempt beat an untrained best-of-8 (82.3% vs 37.5%) at about 8k tokens instead of about 103k. On a small held-out set of 32 problems, a checkpoint solved 26.\u003c/p\u003e\n\u003ch2\u003eCaveats\u003c/h2\u003e\n\u003cp\u003eThe authors are upfront: the task doesn't yet require something no single agent could do, the learned protocol is still messy, and the held-out set is small. The code lives in TRL's examples, and they estimate the walkthrough at about five hours on two H200s.\u003c/p\u003e",
+  "source": {
+    "name": "Hugging Face Blog",
+    "authors": [
+      "Ben Burtenshaw",
+      "Kashif Rasul"
+    ],
+    "url": "https://huggingface.co/blog/training-swarms",
+    "published_at": "2026-11-26",
+    "license": "Blog post (link out); code in TRL examples"
+  },
+  "topic_ids": [
+    "agents",
+    "rlhf",
+    "lab-updates"
+  ],
+  "tags": [
+    "agent",
+    "training",
+    "tutorial",
+    "open-source"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-26",
+  "date": "2026-11-26",
+  "related": [
+    {
+      "id": "card_b715b2",
+      "slug": "multi-agent-vs-matched-baselines",
+      "type": "paper",
+      "title": "More Agents, More Samples, or More Thinking?",
+      "hook": "Many multi-agent wins come from comparing against a single greedy pass. Match the baseline on samples or compute, and the average gain turns slightly negative.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-11-13"
+    },
+    {
+      "id": "card_38b400",
+      "slug": "multi-agent-scaling-task-structure",
+      "type": "paper",
+      "title": "Multi-agent Scaling Across Disjunctive and Compensatory Tasks",
+      "hook": "Adding more LLM agents to a team rarely helps the way you'd hope — voting just recovers the model's usual answer, and averaging keeps its shared bias.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-25"
+    },
+    {
+      "id": "card_19d697",
+      "slug": "spurious-advantage-grpo",
+      "type": "paper",
+      "title": "GRPO Rewards Lucky Guesses",
+      "hook": "GRPO's advantage estimator can't tell reasoning from guessing — a rollout that stumbles onto the right answer gets the same high magnitude, quietly training the policy to gamble.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-03"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_819f2b#0",
+      "format": "flip",
+      "prompt": "How is credit assigned among agents in the Hugging Face multi-agent training recipe?",
+      "back_html": "\u003cp\u003eEach team attempt gets one reward, normalized across 8 attempts at the same problem, and every agent on the team receives that same team advantage.\u003c/p\u003e"
+    },
+    {
+      "id": "card_819f2b#1",
+      "format": "quiz",
+      "prompt": "Why does the team reward include a token-use penalty?",
+      "choices": [
+        {
+          "text": "To check that communication helps rather than just spending more compute",
+          "correct": true
+        },
+        {
+          "text": "To stop agents from ever sending messages",
+          "correct": false
+        },
+        {
+          "text": "To make the 0.6B model fit in GPU memory",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe post asks whether communication helps or \u0026quot;are we just spending more compute?\u0026quot; Penalizing tokens rewards efficient coordination; trained teams used about 37% fewer tokens.\u003c/p\u003e"
+    },
+    {
+      "id": "card_819f2b#2",
+      "format": "flip",
+      "prompt": "What caveat does the post itself give about its toy sorting task?",
+      "back_html": "\u003cp\u003eIt doesn't yet test a task no single agent could solve, and the learned protocol hasn't converged to the cleanest communication pattern.\u003c/p\u003e"
+    }
+  ]
+}

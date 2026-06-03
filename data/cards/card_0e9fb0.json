@@ -1,0 +1,117 @@
+{
+  "id": "card_0e9fb0",
+  "slug": "alphaproof-code-signal-verification",
+  "type": "news",
+  "title": "AlphaProof Code: AI Agents Formally Verify Signal's Encryption",
+  "hook": "DeepMind's agents wrote millions of lines of Lean to machine-check the compiled code of Signal's core protocol, a job that used to take expert teams years. They did it in about four weeks.",
+  "key_points": [
+    "AlphaProof Code is an agentic framework where humans write and review formal specs and LLM agents write the Lean proofs.",
+    "It verified the implementation of Signal's core cryptographic protocol, not just its design on paper.",
+    "Agents audited their own proofs and flagged about 1% for human review. Lean's checker mechanically verifies the rest.",
+    "As a sanity check, two previously fixed bugs were re-inserted, and the system proved the buggy version insecure.",
+    "DeepMind calls it the first formal verification of a widely deployed protocol implementation like this, by any method."
+  ],
+  "content_html": "\u003cp\u003eOn 10 November 2026, Google DeepMind introduced AlphaProof Code, a multi-LLM framework for formally verifying real software. Its first target was the compiled implementation of Signal's core cryptographic protocol, which protects apps like Signal and Google Messages. DeepMind says no implementation of a widely deployed protocol like this had been formally verified before, with or without AI.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe work splits along trust boundaries. Models translated Signal's security goals into formal specifications, and human experts reviewed every one. Agents running on Gemini Carbon then wrote the proofs in Lean, generating millions of lines. Other agents audited those proofs and flagged about 1% of the codebase for human attention. Lean's proof checker handles everything else. Proofs cover properties like keeping messages safe before and after a device is temporarily compromised. The whole effort took about four weeks. As a test, the team put back two previously fixed bugs, and the system proved the buggy version insecure both times.\u003c/p\u003e\n\u003cp\u003eThe underlying idea is the important part. A formal proof is only as good as its specification, so humans focus on the specs and the checker vouches for the proofs. DeepMind is open-sourcing the verification artifacts and suggests targets like medical-device firmware and power-grid software next. It also says scaling the approach needs more research.\u003c/p\u003e",
+  "source": {
+    "name": "Google DeepMind",
+    "authors": [
+      "Google DeepMind"
+    ],
+    "url": "https://deepmind.google/blog/introducing-alphaproof-code",
+    "published_at": "2026-11-10",
+    "license": "DeepMind blog (link-out)"
+  },
+  "topic_ids": [
+    "ai-for-code",
+    "ai-safety",
+    "lab-updates"
+  ],
+  "tags": [
+    "news",
+    "agent",
+    "reasoning",
+    "safety"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-11-12",
+  "date": "2026-11-10",
+  "related": [
+    {
+      "id": "card_5ff636",
+      "slug": "aria-code-agents-software-verification",
+      "type": "paper",
+      "title": "Aria: Letting a Code Agent Write Its Own Formal Proofs",
+      "hook": "Prior LLM provers force the model into a fixed, human-designed strategy and still prove only a fraction of their targets. A free-roaming Claude Code agent, unconstrained, proves every single one.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-07"
+    },
+    {
+      "id": "card_302178",
+      "slug": "leanstral-1-5-mistral",
+      "type": "news",
+      "title": "Leanstral 1.5: Mistral's Open Model for Formal Verification",
+      "hook": "A 6B-active-parameter open model that saturates miniF2F and solves 587 of 672 PutnamBench problems — and found five previously unknown bugs across 57 real repositories.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-03"
+    },
+    {
+      "id": "card_a2a595",
+      "slug": "verification-horizon-coding-rewards",
+      "type": "paper",
+      "title": "The Verification Horizon: No Silver Bullet for Coding Agent Rewards",
+      "hook": "Checking a solution used to be easier than writing one. For coding agents that's flipped — and this paper argues no fixed reward works forever: verification must co-evolve with the model.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-06-24"
+    },
+    {
+      "id": "card_3e32ba",
+      "slug": "gemini-4-carbon",
+      "type": "news",
+      "title": "Gemini 4 Carbon: Google's Strongest Model Goes to Cyber Defenders First",
+      "hook": "Two weeks after Argon, Google ships Gemini 4 Carbon: tuned for long-horizon coding and security work, and again released first to vetted defenders instead of everyone.",
+      "importance": 4,
+      "difficulty": "intro",
+      "date": "2026-10-28"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_0e9fb0#0",
+      "format": "flip",
+      "prompt": "In AlphaProof Code, what stays with the humans and what goes to the AI agents?",
+      "back_html": "\u003cp\u003eHumans review every formal specification of Signal's security goals and look at the ~1% of proofs the agents flag. Agents write and audit the Lean proofs. Lean checks the rest mechanically.\u003c/p\u003e"
+    },
+    {
+      "id": "card_0e9fb0#1",
+      "format": "quiz",
+      "prompt": "Why can most of the AI-written proofs skip human review?",
+      "choices": [
+        {
+          "text": "Lean machine-checks each proof, so a proof that passes is valid for its spec",
+          "correct": true
+        },
+        {
+          "text": "A second LLM grades each proof and approves it",
+          "correct": false
+        },
+        {
+          "text": "The proofs are short enough for a human to skim",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eLean is a language for machine-checked proofs. Once a proof passes, it's correct with respect to the spec. That's why human effort goes into the specs and a small flagged slice.\u003c/p\u003e"
+    },
+    {
+      "id": "card_0e9fb0#2",
+      "format": "flip",
+      "prompt": "How did the team test that the verification could actually catch bugs?",
+      "back_html": "\u003cp\u003eThey put two previously fixed bugs back into an isolated copy of the code. Both times the system produced a machine-checked proof that the buggy version was insecure.\u003c/p\u003e"
+    }
+  ]
+}

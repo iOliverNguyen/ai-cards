@@ -1,0 +1,109 @@
+{
+  "id": "card_22e7f1",
+  "slug": "context-compression-weakens-refusal",
+  "type": "paper",
+  "title": "Does Context Compression Preserve Refusal Alignment?",
+  "hook": "Compressing a prompt can keep its meaning intact and still strip out the model's willingness to refuse. Preserving semantics is not the same as preserving behavior.",
+  "key_points": [
+    "Encoder-based context compression packs long inputs into compact representations to cut inference cost.",
+    "Despite high reconstruction fidelity, it systematically weakens refusals in instruction-tuned models.",
+    "The effect holds across model families and compression architectures.",
+    "Mechanism: compression attenuates activation along the decoder's learned refusal direction.",
+    "Memory Steering, an inference-time fix in compressed space, restores refusal rates to near baseline without retraining."
+  ],
+  "content_html": "\u003cp\u003eContext compression saves inference cost by encoding a long input into a compact representation that the decoder reads instead of the raw tokens. Anthony Nguyen and Wenjun Lin (arXiv, November 2026) ask whether keeping the meaning is enough to keep the model's safety behavior. For refusals, it is not.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eAcross model families and compression architectures, encoder-based compression systematically weakened refusals in instruction-tuned models, even when reconstruction fidelity was high. A mechanistic analysis explains why: the compressed representation reduces activation along the decoder's learned \u003cem\u003erefusal direction\u003c/em\u003e, the internal feature that usually triggers a refusal. The request still means the same thing, but the safety signal is weaker.\u003c/p\u003e\n\u003cp\u003eThe authors propose Memory Steering, an inference-time intervention that works entirely in the compressed space and brings refusal rates back near baseline without retraining. The broader lesson for anyone building compression into a serving stack is that alignment-relevant features have to be preserved on purpose. Semantic fidelity alone does not guarantee them.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Anthony Nguyen",
+      "Wenjun Lin"
+    ],
+    "url": "https://arxiv.org/abs/2611.06380",
+    "published_at": "2026-11-04",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evals-safety",
+    "context-memory",
+    "papers-this-week"
+  ],
+  "tags": [
+    "safety",
+    "alignment",
+    "efficiency",
+    "interpretability",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-05",
+  "date": "2026-11-04",
+  "related": [
+    {
+      "id": "card_8ab5d6",
+      "slug": "abliteration-refusals-not-bias",
+      "type": "paper",
+      "title": "Uncensored Is Not Unbiased: What Abliteration Does and Doesn't Remove",
+      "hook": "Abliterated open models stop refusing — but a study on Taiwan finds the writing script you ask in shifts a model's stance far more than removing the refusal direction does.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-21"
+    },
+    {
+      "id": "card_b18855",
+      "slug": "concise-output-vs-prompt-compression",
+      "type": "blog",
+      "title": "Does Telling an LLM to Be Concise Save Money?",
+      "hook": "Two ways to spend fewer tokens: shorten what you send, or shorten what you ask for back. Measured across nine models, only one of them actually saves you money.",
+      "importance": 3,
+      "difficulty": "intro",
+      "date": "2026-08-21"
+    },
+    {
+      "id": "card_d00713",
+      "slug": "emergent-misalignment-persona-subspace",
+      "type": "paper",
+      "title": "The Bad Persona Was Already In There",
+      "hook": "Fine-tuning on narrow bad advice doesn't build a misaligned character — it recruits a persona subspace the aligned model was already carrying, visible before the first optimizer step.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-07-23"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_22e7f1#0",
+      "format": "flip",
+      "prompt": "Why can a context compressor with high reconstruction fidelity still be a safety problem?",
+      "back_html": "\u003cp\u003eKeeping the semantic content does not keep the alignment-relevant features: compression weakens activation along the refusal direction, so the model refuses less.\u003c/p\u003e"
+    },
+    {
+      "id": "card_22e7f1#1",
+      "format": "quiz",
+      "prompt": "What mechanism did the authors identify behind the weakened refusals?",
+      "choices": [
+        {
+          "text": "Compressed inputs attenuate activation along the decoder's refusal direction",
+          "correct": true
+        },
+        {
+          "text": "The compressor drops harmful keywords, so the request looks benign",
+          "correct": false
+        },
+        {
+          "text": "Compression truncates the system prompt that contains safety instructions",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eMechanistic analysis showed the compressed representation weakens the decoder's learned refusal direction, even though meaning is preserved.\u003c/p\u003e"
+    },
+    {
+      "id": "card_22e7f1#2",
+      "format": "flip",
+      "prompt": "How does Memory Steering restore refusals?",
+      "back_html": "\u003cp\u003eIt is a lightweight inference-time intervention applied directly in the compressed representation space, needing no retraining.\u003c/p\u003e"
+    }
+  ]
+}

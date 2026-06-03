@@ -1,0 +1,113 @@
+{
+  "id": "card_4f43b7",
+  "slug": "skill2real-agentic-sim-to-real",
+  "type": "paper",
+  "title": "Skill2Real: LLM Agents Learn Robot Skills in Sim, Then Ship Them Frozen",
+  "hook": "Instead of fine-tuning a robot policy, Skill2Real has an LLM agent write and refine executable skills against a shared robot API in simulation — then ships that skill memory to a real robot untouched.",
+  "key_points": [
+    "Skills are executable code written against a shared robot API, so they survive sim-to-real gaps in perception, dynamics, and embodiment.",
+    "A Proposer-Verifier-Governor loop uses privileged sim evidence to diagnose failures and validate skill updates.",
+    "Skills stay grounded in public observations and API semantics, so they don't depend on information unavailable on the real robot.",
+    "Two-level memory: a Cerebellum learns local manipulation skills, then a Brain learns task composition with the Cerebellum frozen.",
+    "Frozen sim-trained skills reached 78.75% mean completion on four real-world tasks, with no fine-tuning or memory updates.",
+    "Ablations: removing the Verifier or Governor cut final LIBERO-Pro Long success by 17.3 and 13.3 points."
+  ],
+  "content_html": "\u003cp\u003eSim-to-real transfer usually means training a policy in simulation and hoping its weights survive the jump. Skill2Real, from Xincheng He, Chenfanfu Jiang, and colleagues, moves the learning out of the weights entirely: an LLM agent writes executable skills against a shared robot API, improves them in simulation, and carries the resulting skill memory to a physical robot without changing it.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eLearning runs through a Proposer-Verifier-Governor loop. The proposer suggests skill updates, and the verifier and governor use privileged simulation evidence to diagnose what went wrong and accept only validated changes, while keeping the skills grounded in what the real robot can actually observe. Memory is hierarchical: a \u0026quot;Cerebellum\u0026quot; learns local manipulation skills first, then a \u0026quot;Brain\u0026quot; learns to compose them into tasks with the Cerebellum frozen.\u003c/p\u003e\n\u003cp\u003eThe authors report that skills learned on LIBERO-90 raised success on the harder, unseen LIBERO-Pro Long suite from 2.0% to 56.3%, and frozen sim-trained skills reached 78.75% mean completion across four real-world manipulation tasks. Dropping the verifier or governor cost 17.3 and 13.3 points respectively, which suggests that careful update validation is doing much of the work. arXiv, October 2026.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Xincheng He",
+      "Siyu Ma",
+      "Chang Yu",
+      "Yunuo Chen",
+      "Yanjia Huang",
+      "Ying Nian Wu",
+      "Yin Yang",
+      "Chenfanfu Jiang"
+    ],
+    "url": "https://arxiv.org/abs/2610.02788",
+    "published_at": "2026-10-02",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "robotics",
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-05",
+  "date": "2026-10-02",
+  "related": [
+    {
+      "id": "card_6cb117",
+      "slug": "shaper-skill-harness-evolution",
+      "type": "paper",
+      "title": "SHAPER: Adapting Embodied Agents by Evolving Skills and Harness, Not Weights",
+      "hook": "When a robot agent fails in a new environment, the reflex is to fine-tune. SHAPER freezes the model and instead evolves the skills and harness wrapped around it — no data, no rewards, no training run.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-11"
+    },
+    {
+      "id": "card_d1536d",
+      "slug": "gpt-6-astra-embodied-policies",
+      "type": "paper",
+      "title": "GPT-6 Astra as an Embodied Policy: Six Domains, One Gap",
+      "hook": "GPT-6 Astra can emit raw robot actions, not just plans. A six-domain stress test finds it makes good task decisions but still can't reliably control a body — and it's far too slow to try.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-09-29"
+    },
+    {
+      "id": "card_e8196c",
+      "slug": "embodiedswe-coding-agents-robotics",
+      "type": "paper",
+      "title": "EmbodiedSWE: Coding Agents as a Source of Robot Training Data",
+      "hook": "Frontier coding agents can write programs that solve long, contact-rich robot tasks in simulation. EmbodiedSWE turns those one-off solutions into demonstrations for training a general VLA policy.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-09-23"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_4f43b7#0",
+      "format": "flip",
+      "prompt": "Why do Skill2Real's learned skills transfer from simulation to a real robot without fine-tuning?",
+      "back_html": "\u003cp\u003eThey're executable skills written against a shared robot API and grounded only in public observations, so they don't depend on sim-only details — the same skill memory runs on the real robot frozen.\u003c/p\u003e"
+    },
+    {
+      "id": "card_4f43b7#1",
+      "format": "quiz",
+      "prompt": "What role does privileged simulation information play in Skill2Real?",
+      "choices": [
+        {
+          "text": "It helps diagnose outcomes and validate skill updates during learning, but skills can't rely on it",
+          "correct": true
+        },
+        {
+          "text": "It is fed to the skills at run time on the real robot",
+          "correct": false
+        },
+        {
+          "text": "It is used to fine-tune the LLM's weights",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe Proposer-Verifier-Governor loop uses privileged sim evidence to judge updates, while the skills themselves stay grounded in public observations and API semantics.\u003c/p\u003e"
+    },
+    {
+      "id": "card_4f43b7#2",
+      "format": "flip",
+      "prompt": "How do Skill2Real's Cerebellum and Brain divide the work?",
+      "back_html": "\u003cp\u003eThe Cerebellum first learns local manipulation skills; the Brain then learns task-level composition of those skills while the Cerebellum stays frozen.\u003c/p\u003e"
+    }
+  ]
+}

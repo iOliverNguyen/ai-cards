@@ -1,0 +1,117 @@
+{
+  "id": "card_115e38",
+  "slug": "belief-state-geometry-in-context",
+  "type": "paper",
+  "title": "LLMs Develop Belief State Geometry In-Context",
+  "hook": "Prompt an LLM with data from a hidden Markov model and its residual stream linearly encodes the exact Bayesian posterior over hidden states — built on the fly, from context alone.",
+  "key_points": [
+    "Setup: prompt six open-source LLMs with sequences from 40 hidden Markov models chosen for non-trivial belief structure.",
+    "The belief state — the posterior over hidden states given the token history — is linearly decodable from residual stream activations.",
+    "Probe R-squared peaks between 0.83 and 0.99 across HMM and model combinations, at layers ranging from early to late.",
+    "Causal check: patching and steering inside the probe-identified subspace preserves downstream prediction quality, while control interventions degrade it badly.",
+    "Reads as representation-level evidence that in-context learning approximates optimal Bayesian prediction over a generative model inferred from context.",
+    "Extends prior toy-network results linking input-distribution structure to activation geometry up to production-scale LLMs."
+  ],
+  "content_html": "\u003cp\u003eIn-context learning works, and we mostly explain it by pointing at behavior: show the model examples, it does the task. This paper goes after the representations instead, in a setting clean enough to know the right answer. Prompt an LLM with sequences emitted by a hidden Markov model, and ask whether the residual stream carries the \u003cem\u003ebelief state\u003c/em\u003e — the Bayesian posterior over hidden states given the history so far.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eAcross six open-source LLMs prompted with data from 40 HMMs selected for non-trivial belief structure, belief states turn out to be linearly decodable from residual stream activations, with peak probe R-squared between 0.83 and 0.99 depending on the HMM-model pairing, and with the peak appearing anywhere from early to late layers. Because decodability alone is correlational, the authors intervene: patching and steering directly on the probe-identified subspace leaves downstream prediction quality on the order of the untampered model, while control interventions degrade it substantially — evidence the subspace is functionally load-bearing, not incidental. The framing that emerges is that in-context learning in these models approximates optimal Bayesian prediction over a generative model the network infers from the context itself. It also extends a line of prior work, which linked input-distribution structure to activation geometry in toy networks trained explicitly on HMM data, up to production-scale LLMs that never saw such training. Balcells, Lee, Rastogi, Riechers, Shai, and Poncini, arXiv 2026.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Daniel Balcells",
+      "Andrew Jun Lee",
+      "Chirag Rastogi",
+      "Paul M. Riechers",
+      "Adam Shai",
+      "Xavier Poncini"
+    ],
+    "url": "https://arxiv.org/abs/2609.17376",
+    "published_at": "2026-09-15",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "interpretability",
+    "prompting",
+    "papers-this-week"
+  ],
+  "tags": [
+    "interpretability",
+    "reasoning",
+    "foundational",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "deep",
+  "created_at": "2026-09-17",
+  "date": "2026-09-15",
+  "related": [
+    {
+      "id": "card_13953d",
+      "slug": "in-context-learning",
+      "type": "concept",
+      "title": "In-Context Learning",
+      "hook": "Paste a few examples into a prompt and a large language model performs the task - no gradient updates, no fine-tuning, the prompt is the program.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-12-31"
+    },
+    {
+      "id": "card_321aee",
+      "slug": "toy-models-superposition",
+      "type": "paper",
+      "title": "Toy Models of Superposition",
+      "hook": "Why is a single neuron so hard to interpret? It may be doing several jobs at once. Networks pack more features than they have neurons by overlapping them.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2022-09-14"
+    },
+    {
+      "id": "card_bdcf21",
+      "slug": "encoded-early-used-late",
+      "type": "paper",
+      "title": "Encoded Early, Used Late: When a Model Starts Acting on What It Knows",
+      "hook": "A transformer can infer how expert you are in its first few layers, then not let that inference touch its output until past the midpoint. Reading a feature and steering it are different addresses.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-09-07"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_115e38#0",
+      "format": "flip",
+      "prompt": "What is a \"belief state\" in this paper's setup?",
+      "back_html": "\u003cp\u003eThe posterior distribution over a hidden Markov model's hidden states given the observed token history — what an optimal Bayesian predictor would track while watching the sequence.\u003c/p\u003e"
+    },
+    {
+      "id": "card_115e38#1",
+      "format": "quiz",
+      "prompt": "A linear probe decodes belief states at R-squared up to 0.99. Why isn't that enough on its own?",
+      "choices": [
+        {
+          "text": "A probe shows information is present, not that the model uses it — so they patched and steered the subspace causally",
+          "correct": true
+        },
+        {
+          "text": "R-squared is unreliable above 0.9 and needs a nonlinear baseline",
+          "correct": false
+        },
+        {
+          "text": "Probes trained on HMM data don't transfer to natural language",
+          "correct": false
+        },
+        {
+          "text": "The probe could be reading the prompt tokens rather than activations",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eDecodability is correlational. Intervening on the probe-identified subspace kept downstream prediction quality near the untampered model while controls degraded it substantially — that's what establishes functional relevance.\u003c/p\u003e"
+    },
+    {
+      "id": "card_115e38#2",
+      "format": "flip",
+      "prompt": "What broader claim about in-context learning do these results support?",
+      "back_html": "\u003cp\u003eThat ICL in open-source LLMs approximates optimal Bayesian prediction over a generative model inferred from the context — evidenced at the level of representations, not just behavior.\u003c/p\u003e"
+    }
+  ]
+}

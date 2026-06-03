@@ -1,0 +1,112 @@
+{
+  "id": "card_5eca88",
+  "slug": "qwen4-35b-a3b",
+  "type": "news",
+  "title": "Qwen4-35B-A3B: A Hybrid-Attention MoE Built to Run On-Device",
+  "hook": "The first Qwen 4 open model activates only about 3.8B parameters per token, mixes Gated DeltaNet with sparse attention for 1M context, and ships Apache-2.0 with day-0 llama.cpp and MLX support.",
+  "key_points": [
+    "Released Apache-2.0 by Alibaba's Qwen team: about 35B parameters, about 3.8B active per token, natively multimodal (text, image, video in).",
+    "Decoder repeats a 4-layer block: three Gated DeltaNet (linear) layers, then one Qwen Sparse Attention layer.",
+    "MoE with 256 routed experts (8 picked per token, plus a shared expert); 1M-token context.",
+    "Adds a large per-layer n-gram embedding table, multi-token-prediction drafting, and adjustable reasoning effort.",
+    "Day-0 support in transformers, llama.cpp, vLLM, SGLang and MLX, with GGUF and FP8 checkpoints."
+  ],
+  "content_html": "\u003cp\u003eOn December 4, 2026, Alibaba's Qwen team released Qwen4-35B-A3B, the first open-weight model of the Qwen 4 generation (announced in September), under Apache-2.0. It is a natively multimodal mixture-of-experts model that takes text, images and video and outputs text, with a 1M-token context. It has about 35B main parameters but activates only about 3.8B per token.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe architecture combines two recent trends. The text decoder repeats a four-layer block ten times: three Gated DeltaNet layers (linear attention with a fixed-size state), then one Qwen Sparse Attention layer whose indexer picks a limited set of token groups to attend to. The MoE layers route each token to 8 of 256 experts plus a shared expert. Other additions include multiple residual streams, a large per-layer n-gram embedding table, multi-token-prediction drafting for faster decoding, and a \u003ccode\u003ereasoning_effort\u003c/code\u003e control ranging from off to extra-high.\u003c/p\u003e\n\u003cp\u003eHugging Face's launch post highlights day-0 support across transformers, llama.cpp, vLLM, SGLang and MLX, with BF16, FP8 and GGUF checkpoints. The post doesn't list benchmark numbers in its text. It says the model is comparable to, and on some tasks better than, the much larger Qwen 3.8 Flash Next, and points to the model card for scores.\u003c/p\u003e",
+  "source": {
+    "name": "Hugging Face Blog",
+    "authors": [
+      "Hugging Face",
+      "Qwen Team"
+    ],
+    "url": "https://huggingface.co/blog/qwen4",
+    "published_at": "2026-12-04",
+    "license": "Hugging Face (blog)"
+  },
+  "topic_ids": [
+    "releases",
+    "moe",
+    "ssm-mamba"
+  ],
+  "tags": [
+    "open-source",
+    "architecture",
+    "efficiency",
+    "news"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-12-07",
+  "date": "2026-12-04",
+  "related": [
+    {
+      "id": "card_65dd14",
+      "slug": "qwen-4",
+      "type": "news",
+      "title": "Qwen 4 Announced",
+      "hook": "Alibaba announced the next generation of its Qwen family at the Apsara Conference — the series that has anchored open-weight releases for two years.",
+      "importance": 3,
+      "difficulty": "intro",
+      "date": "2026-09-22"
+    },
+    {
+      "id": "card_7e0a67",
+      "slug": "qwen3-8-flash-next",
+      "type": "news",
+      "title": "Qwen3.8-Flash-Next: MoE Plus an N-Gram Table",
+      "hook": "An imminent Qwen release pairs a sparse ~125B-A6B mixture-of-experts with a 51B n-gram component — an unusual hybrid the local community thinks will fit on one machine.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-25"
+    },
+    {
+      "id": "card_8c7d52",
+      "slug": "gated-delta-networks",
+      "type": "paper",
+      "title": "Feature Learning in Gated Delta Networks at Scale",
+      "hook": "muP lets you tune hyperparameters on a small model and transfer them to a huge one. This paper derives the equivalent rules for gated delta networks, so sub-quadratic models scale without re-tuning.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-06-02"
+    },
+    {
+      "id": "card_e39ce8",
+      "slug": "ark-attention-routing-kernels",
+      "type": "paper",
+      "title": "Ark: Letting Each Token Choose Softmax or Linear Attention",
+      "hook": "Hybrid models pick softmax or linear attention per layer. Ark picks per token: a router keeps the tokens worth remembering exactly and folds the rest into a fixed-size state.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-12-03"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_5eca88#0",
+      "format": "flip",
+      "prompt": "How does Qwen4-35B-A3B keep 1M-token context affordable?",
+      "back_html": "\u003cp\u003eMost layers are Gated DeltaNet (linear attention with a fixed-size state). Only one layer in every four uses Qwen Sparse Attention, which attends to a selected subset of token groups.\u003c/p\u003e"
+    },
+    {
+      "id": "card_5eca88#1",
+      "format": "quiz",
+      "prompt": "Why can a 35B-parameter MoE like Qwen4-35B-A3B be practical on-device?",
+      "choices": [
+        {
+          "text": "Only about 3.8B parameters are active per token, because each token is routed to a few experts",
+          "correct": true
+        },
+        {
+          "text": "All 35B parameters are quantized to 1 bit",
+          "correct": false
+        },
+        {
+          "text": "It drops the image and video encoders on device",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003ePer-token compute scales with active parameters. Routing each token to 8 of 256 experts (plus a shared one) keeps it near 3.8B, and quantized GGUF checkpoints shrink memory further.\u003c/p\u003e"
+    }
+  ]
+}

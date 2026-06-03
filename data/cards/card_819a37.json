@@ -1,0 +1,108 @@
+{
+  "id": "card_819a37",
+  "slug": "correctness-direction-hidden-states",
+  "type": "paper",
+  "title": "Correctness Is a Direction in a Language Model's Hidden States",
+  "hook": "Fifty labeled examples are enough to find a direction in hidden space that picks right answers far better than the model's own probabilities. Models know more than they say.",
+  "key_points": [
+    "The mean shift from incorrect to correct answer representations, at about 70% depth, defines a 'correctness direction'.",
+    "Built from 50 labeled examples with no training, it beats log-probability scoring by up to 32 points on ARC and MMLU.",
+    "On TruthfulQA the gain is 38 to 52 points, across five 1B-8B models from Llama, Qwen and Gemma.",
+    "As a hallucination detector it reaches 0.693 AUROC versus 0.578 for log-probability.",
+    "Directions for factual reasoning, domain knowledge and truthfulness are near-orthogonal, so they don't transfer across task types."
+  ],
+  "content_html": "\u003cp\u003eArmstrong and colleagues (arXiv, October 2026) find that whether an answer is correct is encoded as a recoverable direction in a language model's hidden states. They average the displacement from wrong-answer to right-answer representations at about 70% of model depth, using fifty labeled examples and no training. Scoring candidates along that direction beats zero-shot log-probability by up to 32 points on ARC-Challenge and MMLU, and by 38 to 52 points on TruthfulQA, across five models from 1B to 8B parameters.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eCheap and useful\u003c/h2\u003e\n\u003cp\u003eThe method needs one forward pass and one dot product per candidate, with no generation. Used as a hallucination detector on single question-answer pairs, it scores 0.693 AUROC against 0.578 for log-probability.\u003c/p\u003e\n\u003ch2\u003eMany kinds of correct\u003c/h2\u003e\n\u003cp\u003eThe directions for factual reasoning, domain knowledge and calibrated truthfulness are nearly orthogonal. That explains why a direction calibrated on one task type transfers within its type but not across. The authors suggest calibration failures may be a routing problem: the model's representations contain more correctness signal than its outputs use.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Marcus Armstrong",
+      "Navid Ayoobi",
+      "Pradham Mummaleti",
+      "Alexander Chulzhanov",
+      "Arjun Mukherjee"
+    ],
+    "url": "https://arxiv.org/abs/2610.04512",
+    "published_at": "2026-10-03",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "interpretability",
+    "papers-this-week"
+  ],
+  "tags": [
+    "interpretability",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-08",
+  "date": "2026-10-03",
+  "related": [
+    {
+      "id": "card_6db282",
+      "slug": "probe-direction-property-of-prompt",
+      "type": "paper",
+      "title": "A Probe Direction Is a Property of Its Prompt",
+      "hook": "Two published studies disagree about whether bigger models better sense they're being evaluated. Both trends are reproducible from one design — by changing only the prompt.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-08-13"
+    },
+    {
+      "id": "card_23931b",
+      "slug": "linear-representation-hypothesis-group-action",
+      "type": "paper",
+      "title": "The Linear Representation Hypothesis Needs a Group Action",
+      "hook": "\"Concepts are directions in activation space\" sounds like one claim. It's really a family — and which one you're testing depends on what you count as the same representation.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-22"
+    },
+    {
+      "id": "card_261997",
+      "slug": "bias-steering-captures-confidence",
+      "type": "paper",
+      "title": "LLM 'Bias Directions' Capture Confidence, Not Fairness",
+      "hook": "Steering a model along its 'debiasing direction' does cut measured bias, but mostly by making it less confident about everything, not by fixing its preferences.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-06"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_819a37#0",
+      "format": "flip",
+      "prompt": "How is the 'correctness direction' computed?",
+      "back_html": "\u003cp\u003eTake the mean displacement from incorrect to correct answer representations at about 70% of model depth, using around 50 labeled examples, with no parameter updates.\u003c/p\u003e"
+    },
+    {
+      "id": "card_819a37#1",
+      "format": "quiz",
+      "prompt": "Why does a direction calibrated on factual questions fail to transfer to truthfulness tasks?",
+      "choices": [
+        {
+          "text": "Different notions of correctness live in near-orthogonal directions",
+          "correct": true
+        },
+        {
+          "text": "Truthfulness questions are processed only in the final layer",
+          "correct": false
+        },
+        {
+          "text": "The direction overfits because 50 examples is too few",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eFactual reasoning, domain knowledge and calibrated truthfulness occupy geometrically independent subspaces, so transfer works within a task type but not across types.\u003c/p\u003e"
+    },
+    {
+      "id": "card_819a37#2",
+      "format": "flip",
+      "prompt": "What do the authors suggest calibration failures might really be?",
+      "back_html": "\u003cp\u003eA routing problem: the internal representation holds more correctness signal than the model's output behavior uses.\u003c/p\u003e"
+    }
+  ]
+}

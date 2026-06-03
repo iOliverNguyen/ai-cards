@@ -1,0 +1,102 @@
+{
+  "id": "card_dbf89f",
+  "slug": "multi-epoch-pretraining-ensembles",
+  "type": "paper",
+  "title": "A Scaling Theory for When Pretraining Runs Out of Data",
+  "hook": "When there's no fresh data left, repeating epochs eventually hurts. Averaging an ensemble's logits delays that damage, and a theory says how to split compute between ensemble size and training time.",
+  "key_points": [
+    "Pretraining is heading toward a regime limited by total data, not compute, so scaling laws need revisiting.",
+    "On FineWeb, averaging ensemble members' logits reduces late-training deterioration and delays the best stopping point.",
+    "At matched parameter-token budgets, an ensemble can beat a single wider or deeper model.",
+    "A dynamical mean-field theory traces late-time overfitting to prediction variance, which ensembling reduces.",
+    "Optimal allocation: ensemble size should grow with compute at least as fast as training time per member."
+  ],
+  "content_html": "\u003cp\u003eScaling laws were built for a world where fresh data was effectively unlimited. Yang, Miao and Bordelon (arXiv, November 2026) start from the opposite premise: pretraining will soon be bound by total data rather than total compute. Then the questions become how many times to repeat the data, and what to do with the compute left over.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eExperiments\u003c/h2\u003e\n\u003cp\u003eIn language-model runs on FineWeb, \u003cstrong\u003elogit averaging\u003c/strong\u003e across an ensemble reduces the late-training deterioration that comes from reusing data. It also pushes back the optimal stopping point. At matched parameter-token budgets over a common training horizon, the ensemble can outperform a single wider or deeper model.\u003c/p\u003e\n\u003ch2\u003eTheory\u003c/h2\u003e\n\u003cp\u003eTo explain this, the authors derive a dynamical mean-field theory (DMFT) for multi-epoch SGD in power-law random-feature ensembles, tracking how errors correlate across epochs and across models. Ensembling cuts the prediction variance that causes test error to rise late in training. From the shifted stopping times they derive compute-allocation laws at fixed data. Ensemble size should grow with compute at least as fast as training time per member, and excess test loss then falls as a power of compute.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eOnce data is the binding constraint, spending extra compute on one model's extra epochs isn't the only option. Training several models and averaging them is another, with its own scaling law.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Zhen Yang",
+      "Yidi Miao",
+      "Blake Bordelon"
+    ],
+    "url": "https://arxiv.org/abs/2611.03590",
+    "published_at": "2026-11-02",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "pretraining",
+    "generalization",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-11-05",
+  "date": "2026-11-02",
+  "related": [
+    {
+      "id": "card_85f66a",
+      "slug": "scaling-laws",
+      "type": "paper",
+      "title": "Scaling Laws for Neural Language Models",
+      "hook": "Loss doesn't drop randomly as models grow — it follows a smooth power law in size, data, and compute. That predictability is what made betting on bigger models rational.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2020-01-23"
+    },
+    {
+      "id": "card_46fd66",
+      "slug": "chinchilla-scaling-laws",
+      "type": "paper",
+      "title": "Chinchilla: Compute-Optimal Scaling",
+      "hook": "Most giant models were starved of data. Chinchilla showed that for a fixed compute budget you should grow parameters and tokens together — and a smaller, longer-trained model won.",
+      "importance": 5,
+      "difficulty": "deep",
+      "date": "2022-03-29"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_85f66a",
+      "slug": "scaling-laws",
+      "type": "paper",
+      "title": "Scaling Laws for Neural Language Models",
+      "hook": "Loss doesn't drop randomly as models grow — it follows a smooth power law in size, data, and compute. That predictability is what made betting on bigger models rational.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2020-01-23"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_dbf89f#0",
+      "format": "flip",
+      "prompt": "In multi-epoch training on fixed data, what causes test error to start rising late in training, according to this theory?",
+      "back_html": "\u003cp\u003ePrediction variance, which grows as the same data is reused. Ensembling reduces that variance, so the rise is delayed and the best stopping time moves later.\u003c/p\u003e"
+    },
+    {
+      "id": "card_dbf89f#1",
+      "format": "quiz",
+      "prompt": "With fixed data and growing compute, how does the paper say to split the budget?",
+      "choices": [
+        {
+          "text": "Grow ensemble size at least as fast as training time per member",
+          "correct": true
+        },
+        {
+          "text": "Keep one model and spend all extra compute on more epochs",
+          "correct": false
+        },
+        {
+          "text": "Hold ensemble size fixed and only make each member wider",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eUnder the derived compute-allocation laws, ensemble size grows with compute at least as fast as per-member training time, and excess loss falls as a power of compute.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "id": "card_1a6f25",
+  "slug": "x-aut-audio-encoder-compression",
+  "type": "paper",
+  "title": "X-AuT: Shrinking the Audio Encoder in a Speech LLM",
+  "hook": "Dropping layers from a speech model's audio encoder makes it cheap — and makes it drop words and stop early. X-AuT prunes progressively, then repairs the damage with distillation.",
+  "key_points": [
+    "Reducing audio-encoder depth cuts speech-LLM inference cost, but removing whole blocks perturbs the embeddings the decoder consumes.",
+    "The failure modes are concrete: deletion errors and premature end-of-sequence predictions.",
+    "X-AuT selects which layer combinations to keep using short behavioral probes rather than a fixed heuristic.",
+    "Recovery combines representation alignment, cross-scale distillation, scheduled student-policy supervision, and LoRA finetuning.",
+    "The language-model backbone stays frozen; only attention LoRA adapters and the tied output embedding adapt."
+  ],
+  "content_html": "\u003cp\u003eA speech LLM pays a lot of its inference cost in the audio encoder that sits in front of the language model. The obvious saving is to make that encoder shallower. Haojun Zhang and colleagues show why the obvious version fails: cutting whole blocks perturbs the embeddings the decoder was trained to consume, and the errors that result are specific and ugly — words get deleted, and generation stops before the utterance is finished.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eX-AuT does the pruning progressively and then repairs it. Which layers to keep is chosen by short behavioral probes over candidate combinations rather than by a depth heuristic. The pruned model is then restored through a stack of techniques: representation alignment, cross-scale distillation from the uncompressed teacher, scheduled student-policy supervision, and LoRA finetuning. Crucially the language-model backbone is frozen throughout — only attention LoRA adapters and the tied output embedding move, which keeps the LM's general abilities intact while the audio path relearns how to talk to it.\u003c/p\u003e\n\u003cp\u003eTraining data comes from the highest-agreement tier of a transcript-consistency pipeline, a small detail that matters: when you're distilling, label noise in the student's data undoes the teacher's signal. Zhang and colleagues, arXiv 2026 (11 HF community upvotes).\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Haojun Zhang",
+      "Yi Zou",
+      "Min Chen",
+      "Qize Yu",
+      "Hao Li",
+      "Shuchang Zhou",
+      "Xianming Liu",
+      "Shiyu Huang"
+    ],
+    "url": "https://arxiv.org/abs/2609.11412",
+    "published_at": "2026-09-10",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "video-audio",
+    "distillation",
+    "papers-this-week"
+  ],
+  "tags": [
+    "speech",
+    "efficiency",
+    "paper",
+    "training"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-09-14",
+  "date": "2026-09-10",
+  "related": [
+    {
+      "id": "card_1e4ede",
+      "slug": "audex-unified-audio-text-llm",
+      "type": "paper",
+      "title": "Audex: A Unified Audio-Text LLM That Doesn't Forget How to Think",
+      "hook": "Bolting audio onto a strong text model usually costs some of its reasoning. NVIDIA's Audex treats speech and text as one token stream, reporting top audio skills with little to no loss on text.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-06"
+    },
+    {
+      "id": "card_c31cb7",
+      "slug": "knowledge-distillation",
+      "type": "paper",
+      "title": "Distilling the Knowledge in a Neural Network",
+      "hook": "A big model's softened probabilities say more than hard labels - they reveal how classes relate, so training a small model to mimic them transfers knowledge a one-hot target never could.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2015-03-09"
+    },
+    {
+      "id": "card_815edf",
+      "slug": "efficient-knowledge-distillation-single-gpu",
+      "type": "blog",
+      "title": "Making Knowledge Distillation Cheap Enough to Run at Scale",
+      "hook": "Distillation is expensive mostly for two boring reasons: the teacher hogs memory, and the KL loss materializes a huge vocab-by-sequence matrix. Fix both and a four-GPU job fits on one.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-10"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_c31cb7",
+      "slug": "knowledge-distillation",
+      "type": "paper",
+      "title": "Distilling the Knowledge in a Neural Network",
+      "hook": "A big model's softened probabilities say more than hard labels - they reveal how classes relate, so training a small model to mimic them transfers knowledge a one-hot target never could.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2015-03-09"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_1a6f25#0",
+      "format": "quiz",
+      "prompt": "What goes wrong when you naively remove blocks from a speech LLM's audio encoder?",
+      "choices": [
+        {
+          "text": "The perturbed embeddings cause deletion errors and premature end-of-sequence predictions",
+          "correct": true
+        },
+        {
+          "text": "The model starts hallucinating extra speakers",
+          "correct": false
+        },
+        {
+          "text": "Training loss diverges immediately",
+          "correct": false
+        },
+        {
+          "text": "The decoder's vocabulary becomes unusable",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe decoder was trained on the full encoder's embeddings; perturbing them shows up as dropped words and early stopping.\u003c/p\u003e"
+    },
+    {
+      "id": "card_1a6f25#1",
+      "format": "flip",
+      "prompt": "How does X-AuT decide which encoder layers to keep?",
+      "back_html": "\u003cp\u003eWith short behavioral probes that evaluate candidate layer combinations, instead of a fixed pruning rule.\u003c/p\u003e"
+    },
+    {
+      "id": "card_1a6f25#2",
+      "format": "flip",
+      "prompt": "Which parts of the model are trained during X-AuT's recovery phase?",
+      "back_html": "\u003cp\u003eThe LM backbone stays frozen; attention LoRA adapters and the tied output embedding adapt during cross-scale distillation.\u003c/p\u003e"
+    }
+  ]
+}

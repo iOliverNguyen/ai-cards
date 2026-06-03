@@ -1,0 +1,127 @@
+{
+  "id": "card_c356e9",
+  "slug": "attention-sinks-self-concentration",
+  "type": "paper",
+  "title": "It's Not RoPE That Creates Attention Sinks",
+  "hook": "The first token of a sequence hoards attention and grows enormous activations, whatever token it happens to be. The culprit isn't positional encoding — it's the causal mask itself.",
+  "key_points": [
+    "LLMs show an Attention Sink at position 0 plus Massive Activations there, regardless of which token occupies the slot.",
+    "A common story blames RoPE, the rotary positional encoding; the authors' experiments point elsewhere.",
+    "Self-concentration of attention, forced by the causal mask, is one contributing factor.",
+    "Value-non-mixing in the attention output is the other: the sink position's value barely blends with anything.",
+    "Massive Activations are a practical headache for low-bit quantization, since outliers blow up activation ranges.",
+    "Understanding the mechanism gives quantization strategies something principled to target."
+  ],
+  "content_html": "\u003cp\u003eLook inside almost any trained LLM and you find the same oddity: the first position in the sequence soaks up a disproportionate share of attention, and its hidden state carries activations orders of magnitude larger than everything around it. The token there is usually semantically empty — a beginning-of-sequence marker — and swapping it for something else does not remove the effect. The position is what matters, not the content.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eWhat was being blamed\u003c/h2\u003e\n\u003cp\u003eOne popular explanation pinned the sink on RoPE, the rotary positional encoding most modern LLMs use. Kiya and colleagues run experiments that point somewhere more basic.\u003c/p\u003e\n\u003ch2\u003eThe two factors\u003c/h2\u003e\n\u003cp\u003eThe first is \u003cstrong\u003eself-concentration\u003c/strong\u003e, a consequence of the causal mask. Position 0 can attend to exactly one thing: itself. Every later position has a growing menu. Softmax over a single option puts all the weight there by construction, and that structural asymmetry propagates.\u003c/p\u003e\n\u003cp\u003eThe second is \u003cstrong\u003evalue-non-mixing\u003c/strong\u003e in the attention output. Because the sink position's output is dominated by its own value vector rather than a blend of many, whatever magnitude it has survives intact instead of being averaged down — which is how the massive activations get and stay massive.\u003c/p\u003e\n\u003ch2\u003eWhy anyone should care\u003c/h2\u003e\n\u003cp\u003eMassive Activations are one of the standing obstacles to low-bit quantization. Quantizing means mapping a tensor's range onto a small number of levels; a few enormous outliers stretch the range and starve every ordinary value of precision. Most current workarounds treat sinks as an anomaly to detect and route around. Locating the cause in the causal mask and the value path suggests targeting the mechanism instead. The paper is an empirical analysis, so treat the account as evidence rather than proof.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Raito Kiya",
+      "Satoki Ohashi",
+      "Kosuke Sato",
+      "Go Kamoda",
+      "Ryosuke Takahashi",
+      "Yuji Yamamoto",
+      "Daiki Shiono",
+      "Keisuke Sakaguchi",
+      "Goro Kobayashi"
+    ],
+    "url": "https://arxiv.org/abs/2609.09085",
+    "published_at": "2026-09-08",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "attention-mechanisms",
+    "interpretability",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "attention",
+    "interpretability",
+    "efficiency"
+  ],
+  "importance": 4,
+  "difficulty": "deep",
+  "created_at": "2026-09-10",
+  "date": "2026-09-08",
+  "related": [
+    {
+      "id": "card_7ed03d",
+      "slug": "what-is-attention",
+      "type": "concept",
+      "title": "What Is Attention?",
+      "hook": "Attention lets a model decide what to focus on: it scores how relevant each piece of input is to the current question, then blends them by those scores.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2018-06-24"
+    },
+    {
+      "id": "card_cf813a",
+      "slug": "rope-aware-kv-quantization",
+      "type": "paper",
+      "title": "Block-GTQ: RoPE-Aware Bit Allocation for KV-Cache Quantization",
+      "hook": "Most KV-cache quantizers spend bits evenly across a key. Block-GTQ shows that under RoPE some frequency blocks matter far more — and gives them more bits, hitting near-fp16 quality at 2–3 bits.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-06-23"
+    },
+    {
+      "id": "card_5867e3",
+      "slug": "softwater-softmax-quantization",
+      "type": "paper",
+      "title": "SoftWater: The 2-Bit Model With an fp16 Head Isn't 2-Bit",
+      "hook": "In small LLMs with modern vocabularies, the output head holds 15–30% of all parameters. Leave it in fp16 and your '2-bit' model quietly stores several times as many bits per weight.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-08-12"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_7ed03d",
+      "slug": "what-is-attention",
+      "type": "concept",
+      "title": "What Is Attention?",
+      "hook": "Attention lets a model decide what to focus on: it scores how relevant each piece of input is to the current question, then blends them by those scores.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2018-06-24"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_c356e9#0",
+      "format": "flip",
+      "prompt": "What is an attention sink?",
+      "back_html": "\u003cp\u003eA position — usually the first in the sequence — that absorbs a large share of attention across heads and layers, regardless of what token actually sits there.\u003c/p\u003e"
+    },
+    {
+      "id": "card_c356e9#1",
+      "format": "quiz",
+      "prompt": "What two factors do the authors identify behind attention sinks and massive activations?",
+      "choices": [
+        {
+          "text": "Self-concentration of attention caused by the causal mask, and value-non-mixing in attention outputs",
+          "correct": true
+        },
+        {
+          "text": "Rotary positional encoding and layer normalization placement",
+          "correct": false
+        },
+        {
+          "text": "Tokenizer choice and the frequency of the beginning-of-sequence token",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eBoth are structural properties of causal attention itself, which is why the sink appears whatever token occupies position 0.\u003c/p\u003e"
+    },
+    {
+      "id": "card_c356e9#2",
+      "format": "flip",
+      "prompt": "Why do practitioners doing low-bit quantization care about massive activations?",
+      "back_html": "\u003cp\u003eQuantization maps a tensor's range onto few levels. A handful of enormous outlier activations stretch that range, so everything else loses precision.\u003c/p\u003e"
+    }
+  ]
+}

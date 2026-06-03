@@ -1,0 +1,108 @@
+{
+  "id": "card_fee810",
+  "slug": "budget-forcing-wait-extensions-noise",
+  "type": "paper",
+  "title": "Forcing a Model to 'Wait' Barely Helps",
+  "hook": "Appending 'Wait' to make a reasoning model think longer was credited with big gains. A 410,000-answer re-check finds the effect is near zero. The real effect is the token cap, plus run-to-run noise.",
+  "key_points": [
+    "Budget forcing (from s1) does two things: it caps thinking tokens, and it extends thinking by suppressing the stop and appending 'Wait'.",
+    "On s1-32B, four forced Waits changed accuracy by +0.67 points, effectively zero, while using 28% more thinking tokens.",
+    "Cutting thinking at 2,000 tokens cost 10.8 points: the 'scaling curve' is really a truncation curve.",
+    "In the original s1 outputs, the headline gain is two problems out of 30, and none of 42 forcing comparisons is significant.",
+    "Identical greedy requests flip the grade of 3–7% of answers, enough noise to fake a gain on small benchmarks."
+  ],
+  "content_html": "\u003cp\u003eBudget forcing, introduced with the s1 reasoning model, became a popular trick: when the model tries to stop thinking, suppress the stop and append \u0026quot;Wait\u0026quot; so it reasons longer. It was credited with raising s1-32B's AIME 2024 score from 50.0% to 56.7%. Luis Leal re-measured the effect with about 410,000 generated answers from ten open models, plus a paired re-analysis of the s1 authors' own released outputs.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eWhat the numbers say\u003c/h2\u003e\n\u003cp\u003eOn s1-32B, four forced \u0026quot;Wait\u0026quot;s moved accuracy by +0.67 points (confidence interval spanning zero) while spending 28% more thinking tokens. Cutting thinking at 2,000 tokens, by contrast, cost 10.8 points. So the familiar \u0026quot;more thinking, higher accuracy\u0026quot; curve is mostly about what you lose when you truncate. In the original s1 files the headline gain comes down to two problems out of thirty, and none of 42 forcing comparisons is statistically significant. Across six reasoning models the extension effect is small and positive, driven by two models, and its sign depends on how capped traces are scored.\u003c/p\u003e\n\u003ch2\u003eThe broader lesson\u003c/h2\u003e\n\u003cp\u003eReasoning models are noisy: identical greedy requests flipped the grade on 3–7% of answers. In simulation, a 30-problem study with a true +0.67 effect reports a 6.7-point gain surprisingly often. The author notes their pipeline doesn't reproduce the published s1 baseline. The takeaway still stands: test-time-compute claims on tiny benchmarks need paired runs and confidence intervals.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Luis Leal"
+    ],
+    "url": "https://arxiv.org/abs/2612.02436",
+    "published_at": "2026-12-01",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "prompting",
+    "evaluation",
+    "papers-this-week"
+  ],
+  "tags": [
+    "reasoning",
+    "inference",
+    "benchmark",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-12-04",
+  "date": "2026-12-01",
+  "related": [
+    {
+      "id": "card_eeadff",
+      "slug": "not-all-test-time-compute-is-evidence",
+      "type": "paper",
+      "title": "Not All Test-Time Compute Is Evidence: Correlated Errors in Reasoning Models",
+      "hook": "Sampling the same reasoning model again and again feels like gathering more evidence. It isn't: its mistakes are correlated, so more compute from one model is not more independent votes.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-16"
+    },
+    {
+      "id": "card_9f80ef",
+      "slug": "modal-ceiling-test-time-scaling",
+      "type": "paper",
+      "title": "When More Sampling Hurts: The Modal Ceiling and Correlation Ceiling of Test-Time Scaling",
+      "hook": "Sample a reasoning model dozens of times and coverage keeps climbing — but picking the right answer from the pile plateaus fast, and extra samples past that point can backfire.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-06-27"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_1f00c3",
+      "slug": "test-time-compute-scaling",
+      "type": "paper",
+      "title": "Scaling LLM Test-Time Compute",
+      "hook": "A new scaling axis: instead of a bigger model, let a model think longer at inference — often a better use of compute, and the principle behind o1 and R1.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2024-08-06"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_fee810#0",
+      "format": "flip",
+      "prompt": "What are the two parts of 'budget forcing'?",
+      "back_html": "\u003cp\u003eA cap that truncates thinking at a token budget, and an extension that suppresses the end-of-thinking delimiter and appends \u0026quot;Wait\u0026quot; to make the model keep thinking.\u003c/p\u003e"
+    },
+    {
+      "id": "card_fee810#1",
+      "format": "quiz",
+      "prompt": "In this re-analysis, which part of budget forcing actually moved accuracy?",
+      "choices": [
+        {
+          "text": "The token cap: truncating thinking cost about 11 points",
+          "correct": true
+        },
+        {
+          "text": "The forced 'Wait' extensions, which added several points each",
+          "correct": false
+        },
+        {
+          "text": "Neither; accuracy was flat across all budgets",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eFour forced Waits changed s1-32B's accuracy by only +0.67 points, but cutting thinking at 2,000 tokens cost 10.8. The curve mostly reflects truncation.\u003c/p\u003e"
+    },
+    {
+      "id": "card_fee810#2",
+      "format": "flip",
+      "prompt": "Why are small benchmarks like a 30-problem AIME set risky for test-time-compute claims?",
+      "back_html": "\u003cp\u003eIdentical greedy runs flip 3–7% of grades, so on 30 problems noise alone can show a gain of 6.7+ points fairly often, even when the true effect is under one point.\u003c/p\u003e"
+    }
+  ]
+}

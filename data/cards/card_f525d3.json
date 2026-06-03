@@ -1,0 +1,125 @@
+{
+  "id": "card_f525d3",
+  "slug": "flattening-moe-memory-peaks",
+  "type": "paper",
+  "title": "Flattening Every Memory Peak in Long-Context MoE Training",
+  "hook": "Training blows up when any single component exceeds device memory — so shaving the biggest peak just promotes the next one. This paper bounds all four at once.",
+  "key_points": [
+    "Four peaks go unbounded by common parallelism plans: expert dispatch, the vocabulary projection, checkpoint boundaries, and optimizer state.",
+    "Each grows differently, so which one OOMs first shifts with model, context length, and device count.",
+    "Four schedules fix the GPU working set at launch — capped dispatch chunks, a ring-passed online log-sum-exp over logits, CPU-held checkpoint tensors, and a pipelined CPU Adam.",
+    "All four only reorder computation and data movement, so loss and gradients stay exact.",
+    "Authors report dispatch peak down up to 59.3%, vocabulary projection down 86.6%, and the offloaded optimizer step 2.05x faster.",
+    "Composed on 120B–667B MoE models, they train at 1M context — 8–32x a tuned FSDP2 baseline's reach."
+  ],
+  "content_html": "\u003cp\u003eTraining a Mixture-of-Experts model at long context fails the moment any one component's peak allocation overflows device memory — so the target isn't the average footprint, it's \u003cem\u003eevery\u003c/em\u003e peak simultaneously. This paper names four peaks that standard parallelism plans leave unbounded and gives each a schedule whose GPU working set is fixed before the run starts.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe four culprits grow along different axes: expert dispatch with the routing matrix, the vocabulary projection with tokens times vocabulary, gradient-checkpoint boundaries with depth times sequence length, and optimizer state with parameter count. Which one runs out first depends on the model, the context length, and the device count — which is why lowering the biggest one just promotes the runner-up.\u003c/p\u003e\n\u003cp\u003eThe fixes are all rescheduling, never approximation. PipelinedLLEP caps how many tokens each source contributes to a dispatch chunk; Ring-DTP passes activations or weight shards around a ring at the vocabulary projection and folds each block of logits into an online log-sum-exp; Selective checkpoint offload parks each checkpoint boundary's one long-lived tensor in CPU memory; and OffloadStreamAdamW turns the serial CPU Adam update into a bucket pipeline. Because only the order and granularity of work changes, loss and gradients stay exact. In matched component tests the authors report the dispatch peak cut by up to 59.3%, the vocabulary projection peak by 86.6%, and the offloaded optimizer step 2.05x faster; composed on MoE models from 120B to 667B parameters, the schedules reach 1M-token context — 8 to 32 times the reach of a tuned FSDP2 baseline, at up to 10.4x its throughput. Shrey Pandit and colleagues, arXiv 2026.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Shrey Pandit",
+      "Xuan-Phi Nguyen",
+      "Yiran Zhao",
+      "Shafiq Joty"
+    ],
+    "url": "https://arxiv.org/abs/2609.14306",
+    "published_at": "2026-09-13",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "distributed-training",
+    "moe",
+    "context-memory",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-09-17",
+  "date": "2026-09-13",
+  "related": [
+    {
+      "id": "card_1480e5",
+      "slug": "zero",
+      "type": "paper",
+      "title": "ZeRO: Memory Optimizations for Trillion-Parameter Models",
+      "hook": "Data-parallel training wastes memory by copying optimizer states, gradients, and parameters onto every GPU. ZeRO partitions them instead — fitting 100B+ parameter models.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2019-10-04"
+    },
+    {
+      "id": "card_c00b8d",
+      "slug": "gpipe",
+      "type": "paper",
+      "title": "GPipe: Pipeline Parallelism for Giant Networks",
+      "hook": "Spread a network's layers across accelerators as pipeline stages, then split each batch into micro-batches so no accelerator sits idle — near-linear speedup for giant models.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2018-11-16"
+    },
+    {
+      "id": "card_e83622",
+      "slug": "seqmoe-predictive-expert-offloading",
+      "type": "paper",
+      "title": "Offloading MoE Experts Without Paying for It",
+      "hook": "Only a few experts fire per token, so most weights could live off-GPU — if you could predict which ones you'll need. SeqMoE treats that as a sequence modeling problem.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-11"
+    },
+    {
+      "id": "card_7d420c",
+      "slug": "async-pipeline-parallel-gradient-delay",
+      "type": "paper",
+      "title": "One-Step Gradient Delay Isn't a Barrier — With the Right Optimizer",
+      "hook": "Asynchronous pipeline parallelism kills GPU idle time during pretraining — the field avoided it fearing instability, but that turns out to be an AdamW problem, not a fundamental one.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-06-29"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_f525d3#0",
+      "format": "flip",
+      "prompt": "Why isn't it enough to reduce the single largest memory consumer in MoE training?",
+      "back_html": "\u003cp\u003eA run fails when \u003cem\u003eany\u003c/em\u003e component's peak allocation exceeds device memory. Lowering the largest peak only exposes the next one, and the four peaks grow along different axes.\u003c/p\u003e"
+    },
+    {
+      "id": "card_f525d3#1",
+      "format": "quiz",
+      "prompt": "What do the paper's four memory schedules change about the training computation?",
+      "choices": [
+        {
+          "text": "Only the order and granularity of computation and data movement — loss and gradients stay exact",
+          "correct": true
+        },
+        {
+          "text": "They approximate the loss to trade a little accuracy for memory",
+          "correct": false
+        },
+        {
+          "text": "They drop low-value experts from the routing decision",
+          "correct": false
+        },
+        {
+          "text": "They reduce precision of activations and optimizer state",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe authors stress that all four are rescheduling tricks, not approximations, so training stays numerically identical to the unbounded version.\u003c/p\u003e"
+    },
+    {
+      "id": "card_f525d3#2",
+      "format": "flip",
+      "prompt": "How does Ring-DTP keep the vocabulary projection from blowing up memory?",
+      "back_html": "\u003cp\u003eIt circulates activations or weight shards around a ring at the projection and folds each block of logits into an online log-sum-exp, so the full tokens x vocabulary matrix is never materialized.\u003c/p\u003e"
+    }
+  ]
+}

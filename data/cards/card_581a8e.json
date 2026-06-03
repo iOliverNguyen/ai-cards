@@ -1,0 +1,101 @@
+{
+  "id": "card_581a8e",
+  "slug": "balloon-effect-subliminal-traits",
+  "type": "paper",
+  "title": "The Balloon Effect: Subliminal Traits Always Slip Through the Channel Left Open",
+  "hook": "Ban the tokens a hidden trait leaks through and it just moves elsewhere, like squeezing a balloon. Cutting the circuit that writes the trait works much better.",
+  "key_points": [
+    "Subliminal learning: a student trained on a teacher's outputs (e.g. number lists) picks up traits the outputs never mention.",
+    "The intuitive defense is to find and forbid the tokens a trait shows up through.",
+    "Across two models, six output formats and 16 traits, bans didn't remove the trait; it moved to whatever channel remained.",
+    "The authors trace the transfer to specific attention heads and neurons that write the trait into outputs.",
+    "Patching that circuit stopped the chains and halved the trait passed to students; patching random heads did nothing detectable."
+  ],
+  "content_html": "\u003cp\u003eSubliminal learning is one of the odder findings in recent safety research: a model fine-tuned on another model's outputs can inherit that model's traits even when the data never mentions them, such as a fondness for a particular animal carried through plain lists of numbers. If unwanted traits can ride along this way, distillation pipelines have a hidden contamination path.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe obvious fix is filtering: identify the tokens through which the trait surfaces and forbid them. Kim and Choi tested that by closing a trait's outlets one at a time in two stress tests, across two models, six output formats and 16 traits. Bans did not remove the trait. It reappeared wherever the format still left room, a pattern they name the balloon effect.\u003c/p\u003e\n\u003cp\u003eRather than chasing the surface, they decompose the transfer down to individual attention heads and neurons and find the circuit that writes the trait into the output. Patching that circuit while the teacher generates numbers stopped the chains, sharply cut the overt leak and halved the trait the student acquired; patching the same number of random heads made no detectable difference. The takeaway is that output filtering is the wrong layer for this defense: the trait lives in the computation, so the fix has to as well.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Keuntae Kim",
+      "Yong Suk Choi"
+    ],
+    "url": "https://arxiv.org/abs/2611.02509",
+    "published_at": "2026-12-04",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evals-safety",
+    "interpretability",
+    "papers-this-week"
+  ],
+  "tags": [
+    "safety",
+    "interpretability",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-12-10",
+  "date": "2026-12-04",
+  "related": [
+    {
+      "id": "card_9a4ad5",
+      "slug": "subliminal-learning-data-attribution",
+      "type": "paper",
+      "title": "Can Data Attribution Catch Subliminal Learning? Not Reliably",
+      "hook": "Models can transmit traits through training data with no semantic link to them, defeating content filters. Gradient attribution should be the answer — it only sometimes is.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-17"
+    },
+    {
+      "id": "card_9109f3",
+      "slug": "subliminal-leakage-secrets-in-context",
+      "type": "paper",
+      "title": "LLMs Leak Secrets Through Unrelated Outputs",
+      "hook": "Put a PIN in a model's system prompt, tell it to keep quiet, then ask for random numbers. The secret still shifts its output probabilities enough to be recovered.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-11-30"
+    },
+    {
+      "id": "card_346b15",
+      "slug": "circuits-zoom-in",
+      "type": "resource",
+      "title": "Zoom In: An Introduction to Circuits",
+      "hook": "What if neural networks aren't black boxes but circuits you can read? This piece argues their features and weights form algorithms we can reverse-engineer.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2020-03-10"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_581a8e#0",
+      "format": "flip",
+      "prompt": "What is the 'balloon effect' in subliminal learning?",
+      "back_html": "\u003cp\u003eWhen you ban the surface tokens a hidden trait leaks through, the trait doesn't disappear. It shifts to whatever outputs the format still allows, like a squeezed balloon bulging elsewhere.\u003c/p\u003e"
+    },
+    {
+      "id": "card_581a8e#1",
+      "format": "quiz",
+      "prompt": "Which intervention reduced subliminal trait transfer in this study?",
+      "choices": [
+        {
+          "text": "Patching the circuit that writes the trait into the teacher's output",
+          "correct": true
+        },
+        {
+          "text": "Banning the tokens where the trait visibly appears",
+          "correct": false
+        },
+        {
+          "text": "Patching an equal number of randomly chosen heads",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eCircuit patching halved trait transfer to students, while token bans just moved the trait and random-head patching had no detectable effect.\u003c/p\u003e"
+    }
+  ]
+}

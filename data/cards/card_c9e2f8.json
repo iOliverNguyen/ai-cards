@@ -1,0 +1,102 @@
+{
+  "id": "card_c9e2f8",
+  "slug": "benchmark-compression-survey",
+  "type": "paper",
+  "title": "Are We Testing Too Much? A Survey of Benchmark Compression for LLM Evaluation",
+  "hook": "Many LLM benchmarks are redundant, so you can often estimate the full score from a slice of it. This survey maps 119 papers on how to pick that slice without fooling yourself.",
+  "key_points": [
+    "Benchmark compression estimates full-benchmark scores and rankings from a partial evaluation, cutting eval cost.",
+    "Three levers: pick representative subsets, reuse cheaper or existing information, and test adaptively.",
+    "Taxonomy covers compression within one benchmark, across benchmark suites, and during adaptive evaluation.",
+    "Risks: subsets can miss coverage, estimates can be inaccurate, and adaptive testing adds sequential delays.",
+    "Reviews 119 papers in a field that has grown quickly since 2024, plus a practical guide to choosing and validating methods."
+  ],
+  "content_html": "\u003cp\u003eRunning every model on every benchmark item is expensive, and much of it is wasted: many items tell you nothing new about how models rank. \u003cstrong\u003eBenchmark compression\u003c/strong\u003e estimates the full result from a partial evaluation. This survey by Ling et al. (arXiv, October 2026) organizes the 119 papers on the topic, which the authors say had not yet been systematically reviewed.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe map\u003c/h2\u003e\n\u003cp\u003eThe taxonomy has three settings: compressing a single benchmark, compressing across a suite of benchmarks, and compressing during adaptive evaluation, where the next item depends on earlier answers (the idea behind item response theory). A separate thread studies redundancy and reliability directly. For each family, the authors compare what information the method needs, its total cost, and how it checks that the estimate holds up.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eCompression is a tradeoff. Smaller subsets save compute but can miss capabilities, produce biased estimates, or, in the adaptive case, slow things down because items have to run in sequence. The survey closes with a practical guide to choosing, validating, and deploying these methods. It's worth reading before you trust a leaderboard built from a \u0026quot;tiny\u0026quot; version of a benchmark.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Guoming Ling",
+      "Yupei Lin",
+      "Zhongzhan Huang",
+      "Junxin Li",
+      "Junjie Liu",
+      "Shanshan Zhong",
+      "Hefeng Wu",
+      "Liang Lin"
+    ],
+    "url": "https://arxiv.org/abs/2610.18248",
+    "published_at": "2026-10-13",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evaluation",
+    "papers-this-week"
+  ],
+  "tags": [
+    "benchmark",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-15",
+  "date": "2026-10-13",
+  "related": [
+    {
+      "id": "card_35a936",
+      "slug": "item-response-theory-ai-evaluation",
+      "type": "paper",
+      "title": "Can We Trust Item Response Theory for AI Evaluation?",
+      "hook": "IRT ranks models off a handful of items instead of averaging accuracy — but the math was built for human test-takers, and AI benchmarks break its assumptions in ways that quietly distort rankings.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-16"
+    },
+    {
+      "id": "card_7f92e0",
+      "slug": "budget-dependent-rankings",
+      "type": "paper",
+      "title": "Who Thinks Best Depends on How Long You Let Them",
+      "hook": "Change the token budget and the leaderboard changes with it. Model rankings reversed on every benchmark tested — which means a single-budget eval is measuring the budget as much as the model.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-12"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_c9e2f8#0",
+      "format": "flip",
+      "prompt": "What does benchmark compression try to do?",
+      "back_html": "\u003cp\u003eEstimate a model's full-benchmark score and ranking from only part of the evaluation, because many benchmark items are redundant.\u003c/p\u003e"
+    },
+    {
+      "id": "card_c9e2f8#1",
+      "format": "quiz",
+      "prompt": "Which of these is a risk the survey flags for compressed evaluation?",
+      "choices": [
+        {
+          "text": "A subset can miss coverage and give inaccurate estimates",
+          "correct": true
+        },
+        {
+          "text": "Compressed evals always cost more compute than full ones",
+          "correct": false
+        },
+        {
+          "text": "It only works for models with open weights",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eCheaper evaluation trades away coverage and accuracy. Adaptive testing also adds sequential delays, which is why the survey stresses reliability checks.\u003c/p\u003e"
+    },
+    {
+      "id": "card_c9e2f8#2",
+      "format": "flip",
+      "prompt": "Name the three broad ways compression methods cut evaluation cost.",
+      "back_html": "\u003cp\u003eSelecting representative subsets, using cheaper or reusable information, and testing adaptively.\u003c/p\u003e"
+    }
+  ]
+}

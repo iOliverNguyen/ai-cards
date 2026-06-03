@@ -1,0 +1,116 @@
+{
+  "id": "card_d8f8da",
+  "slug": "confidence-training-efficient-reasoning",
+  "type": "paper",
+  "title": "Learning to Stop without Learning to Stop: Self-Supervised Confidence Training Improves Reasoning Efficiency",
+  "hook": "Teach a reasoning model to predict how confident it is mid-thought — and it starts thinking less, even though nothing ever told it to be shorter.",
+  "key_points": [
+    "Fine-tunes reasoning models to predict confidence in their answer at intermediate points of their own reasoning traces.",
+    "Self-supervised and cheap: only 600 training problems, and the loss has no term for length, efficiency, or stopping.",
+    "At inference nothing changes — no confidence prompt, no early-exit rule — yet traces get up to 25% shorter at matched accuracy.",
+    "Holds across Gemma, Qwen, Nemotron, and GPT-OSS on math, science, and coding; gains rival methods that directly reward brevity.",
+    "Reasoning structure is largely preserved, suggesting efficiency emerges from a learned metacognitive signal, not suppressed behaviors."
+  ],
+  "content_html": "\u003cp\u003eReasoning models are expensive because they think long. The usual fixes either bolt on an inference-time stopping rule or train the model with a length penalty. This paper from Hosseini, Feizi, and colleagues tries something indirect: train the model only to know how confident it is, and see what happens to its length.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe setup\u003c/h2\u003e\n\u003cp\u003eUsing a self-supervised procedure on just 600 problems, the model learns to predict, at intermediate points along its own reasoning trajectories, how confident it is in the eventual answer. Confidence is purely a training target — the loss contains nothing about length, efficiency, or when to stop. At inference, the model generates normally, with no confidence prompt and no early-exit machinery.\u003c/p\u003e\n\u003ch2\u003eThe result\u003c/h2\u003e\n\u003cp\u003eReasoning still got leaner: up to 25% fewer generated tokens at matched accuracy across Gemma, Qwen, Nemotron, and GPT-OSS models on math, science, and coding benchmarks — efficiency gains the authors report as comparable to methods that explicitly optimize for shorter reasoning. Analysis of the traces shows the high-level reasoning composition is largely preserved rather than particular behaviors being cut. The authors' reading: efficient reasoning may fall out of learning a metacognitive signal, without ever being targeted directly.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Parsa Hosseini",
+      "Akasha Tigalappanavara",
+      "Sumit Nawathe",
+      "Chenrui Fan",
+      "Sourya Basu",
+      "Genta Indra Winata",
+      "Anirban Das",
+      "Soheil Feizi",
+      "Nima Chitsazan"
+    ],
+    "url": "https://arxiv.org/abs/2609.31619",
+    "published_at": "2026-09-25",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "prompting",
+    "finetuning",
+    "papers-this-week"
+  ],
+  "tags": [
+    "reasoning",
+    "efficiency",
+    "training",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-09-28",
+  "date": "2026-09-25",
+  "related": [
+    {
+      "id": "card_f184ec",
+      "slug": "learning-when-to-think",
+      "type": "paper",
+      "title": "Learning When to Think: Adaptive Test-Time Compute",
+      "hook": "Let the model pick its own thinking budget with its very first token. On MATH500 that cut response length 41% while accuracy barely moved.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-20"
+    },
+    {
+      "id": "card_4fbed7",
+      "slug": "shadow-price-of-reasoning",
+      "type": "paper",
+      "title": "The Shadow Price of Reasoning",
+      "hook": "When you can't afford to let every query think as long as it wants, who gets the compute? Treat reasoning tokens like a scarce resource and economics gives a clean answer.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-06-02"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_1f00c3",
+      "slug": "test-time-compute-scaling",
+      "type": "paper",
+      "title": "Scaling LLM Test-Time Compute",
+      "hook": "A new scaling axis: instead of a bigger model, let a model think longer at inference — often a better use of compute, and the principle behind o1 and R1.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2024-08-06"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_d8f8da#0",
+      "format": "quiz",
+      "prompt": "What does the training objective in this paper directly optimize?",
+      "choices": [
+        {
+          "text": "Predicting confidence in the answer at intermediate reasoning points",
+          "correct": true
+        },
+        {
+          "text": "Penalizing reasoning length via reinforcement learning",
+          "correct": false
+        },
+        {
+          "text": "Learning an explicit early-stopping decision",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eConfidence is the only training target — there's no length, efficiency, or stopping objective. Shorter reasoning appears as a side effect.\u003c/p\u003e"
+    },
+    {
+      "id": "card_d8f8da#1",
+      "format": "flip",
+      "prompt": "What changes at inference time for the confidence-trained model?",
+      "back_html": "\u003cp\u003eNothing — it uses standard generation with no confidence elicitation or early-exit mechanism, yet produces up to 25% fewer tokens at matched accuracy.\u003c/p\u003e"
+    },
+    {
+      "id": "card_d8f8da#2",
+      "format": "flip",
+      "prompt": "What does the paper suggest about where efficient reasoning comes from?",
+      "back_html": "\u003cp\u003eIt can emerge as a downstream consequence of learning a metacognitive signal (knowing how confident you are), rather than being optimized directly.\u003c/p\u003e"
+    }
+  ]
+}

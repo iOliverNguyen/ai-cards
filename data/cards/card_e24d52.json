@@ -1,0 +1,113 @@
+{
+  "id": "card_e24d52",
+  "slug": "soft-spatial-reasoning",
+  "type": "paper",
+  "title": "Soft Spatial Reasoning: Letting VLMs Think in Blended Tokens",
+  "hook": "Chain-of-thought forces a model to commit to one token per step, even when it is unsure which way is left. This paper lets each step stay a weighted mix — and learns how much.",
+  "key_points": [
+    "Hard CoT picks one discrete token per step, so an early wrong spatial guess propagates — the authors call it premature discretization.",
+    "Soft thinking instead feeds a continuous state: a mixture of token embeddings, keeping several candidates alive.",
+    "Too much softness hurts when candidates imply conflicting spatial relations, so the right blend varies by step.",
+    "AdaptSoft, a small controller, sets softness per step from the hidden state and predictive uncertainty.",
+    "A gradient-alignment objective trains it without any step-level reasoning supervision.",
+    "On spatial benchmarks it beats hard and fixed-soft CoT on the same backbone, per the authors."
+  ],
+  "content_html": "\u003cp\u003eVision-language models usually reason about space the same way they reason about anything: by writing out a chain of thought, one discrete token at a time. Rafi Ibn Sultan and colleagues argue that this \u0026quot;hard thinking\u0026quot; is a poor fit when the model is genuinely unsure — say, whether an object is left of or behind another — because it must commit anyway, and a wrong token poisons the rest of the chain.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eTheir post-training framework, Soft Spatial Reasoning, swaps each intermediate token for a soft state: a mixture of token embeddings that lets multiple candidate continuations shape the next step. The catch is that mixing is not always good — blending candidates that disagree about spatial relations can muddle what follows. So the core contribution is AdaptSoft, a controller that reads the current hidden state and the model's predictive uncertainty to decide how soft each step should be. It is trained with a gradient-alignment objective that supplies a step-specific signal without needing labeled intermediate reasoning. The authors report gains over hard CoT and fixed-softness baselines on the same backbone, and over a range of existing LVLMs, across diverse spatial benchmarks; code is on GitHub and the paper is on arXiv.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Rafi Ibn Sultan",
+      "Md. Sajid Alam Chowdhury",
+      "Saleh Zare Zade",
+      "Chengyin Li",
+      "Prashant Khanduri",
+      "Marco Brocanelli",
+      "Dongxiao Zhu"
+    ],
+    "url": "https://arxiv.org/abs/2609.38717",
+    "published_at": "2026-09-30",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "vlms",
+    "papers-this-week"
+  ],
+  "tags": [
+    "multimodal",
+    "reasoning",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-01",
+  "date": "2026-09-30",
+  "related": [
+    {
+      "id": "card_a9cdbe",
+      "slug": "visual-scaffolds-vlm-spatial-reasoning",
+      "type": "paper",
+      "title": "Visual Scaffolds Reveal What VLM Benchmarks Measure",
+      "hook": "Redraw the same spatial puzzle to make its structure legible and accuracy jumps up to 34 points — so was the benchmark ever testing reasoning?",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-21"
+    },
+    {
+      "id": "card_01a1d7",
+      "slug": "cot-scaling-trap-latent-reasoning",
+      "type": "blog",
+      "title": "Chain of Thought Is a Scaling Trap? The Case for Latent Reasoning",
+      "hook": "A visible chain of thought reads like the model's thinking — but it can be an unfaithful, expensive trace. The next wave reasons in hidden state instead of tokens.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-13"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_7d42a1",
+      "slug": "chain-of-thought",
+      "type": "paper",
+      "title": "Chain-of-Thought Prompting",
+      "hook": "Ask a big model to 'think step by step' and its math and logic scores jump. Reasoning was there all along — you just had to ask it to show its work.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2022-01-28"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_e24d52#0",
+      "format": "flip",
+      "prompt": "What is 'premature discretization' in chain-of-thought reasoning?",
+      "back_html": "\u003cp\u003eCommitting to a single discrete token at each step while the right interpretation is still uncertain — a wrong pick then propagates through every later step.\u003c/p\u003e"
+    },
+    {
+      "id": "card_e24d52#1",
+      "format": "quiz",
+      "prompt": "In soft thinking, what does the model feed forward at each intermediate reasoning step?",
+      "choices": [
+        {
+          "text": "A continuous state formed by mixing token embeddings",
+          "correct": true
+        },
+        {
+          "text": "The single most likely token, as in standard CoT",
+          "correct": false
+        },
+        {
+          "text": "A rendered image of its intermediate reasoning",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eInstead of sampling one token, the model blends candidate token embeddings, so several possible continuations influence the next step.\u003c/p\u003e"
+    },
+    {
+      "id": "card_e24d52#2",
+      "format": "flip",
+      "prompt": "Why not just use a fixed amount of softness at every step?",
+      "back_html": "\u003cp\u003eKeeping candidates helps when they are compatible, but if they imply conflicting spatial relations, blending them interferes with later reasoning — so AdaptSoft tunes softness per step from hidden state and uncertainty.\u003c/p\u003e"
+    }
+  ]
+}

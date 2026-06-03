@@ -1,0 +1,131 @@
+{
+  "id": "card_119e47",
+  "slug": "phase-sensitivity-chunked-kv-compression",
+  "type": "paper",
+  "title": "Periodic Weak Spots from Chunked KV-Cache Compression",
+  "hook": "Compress the KV cache in fixed windows and a fact's retrievability starts depending on where it lands in the window — by up to 40 points.",
+  "key_points": [
+    "Chunked KV compression merges fixed-stride windows of tokens into fewer cache entries to save memory and attention cost.",
+    "That creates a new coordinate: a token's phase, its position relative to window boundaries.",
+    "In large open-weight models using it, long-context retrieval accuracy varies by up to 40 points across phases.",
+    "Models pretrained from scratch with several compression designs reproduce the effect.",
+    "Causal interventions show different attention components specialize in different source phases.",
+    "Evaluate across phases: a high average can hide systematic positional failures."
+  ],
+  "content_html": "\u003cp\u003eTo make long contexts affordable, some models compress their KV cache in chunks: every fixed-size window of consecutive tokens gets squashed into fewer cache entries. Xingyu Zhu and colleagues show this quietly introduces a new positional coordinate — a token's phase, where it sits relative to the window boundaries — and that models care about it a lot.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eIn large open-weight models with chunked compression, long-context retrieval accuracy for the same information differed by up to 40 percentage points depending on phase. The authors reproduced the effect by pretraining transformers from scratch across several compression designs, then used causal interventions to find phase specialization: different attention components handle retrieval from different phases, unevenly. An analysis of idealized retrieval models suggests gradient flow can push toward that sharp specialization. The practical upshot is for evaluation: test across compression phases, because a strong average can mask periodic blind spots.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Xingyu Zhu",
+      "Pu",
+      "Yi",
+      "Ziheng Cheng",
+      "Ang Lv",
+      "Jing Liu",
+      "Lexing Ying",
+      "Yiyuan Ma",
+      "Xin Dong"
+    ],
+    "url": "https://arxiv.org/abs/2609.36322",
+    "published_at": "2026-09-28",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "inference",
+    "context-memory",
+    "papers-this-week"
+  ],
+  "tags": [
+    "efficiency",
+    "inference",
+    "benchmark",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-01",
+  "date": "2026-09-28",
+  "related": [
+    {
+      "id": "card_688904",
+      "slug": "kv-cache-and-batching",
+      "type": "concept",
+      "title": "The KV Cache \u0026 Continuous Batching",
+      "hook": "Generating one token reuses every prior key and value - that growing cache is why LLM inference is memory-bound, and continuous batching is how servers fight back.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-11-09"
+    },
+    {
+      "id": "card_5217ab",
+      "slug": "deepseek-v4-1-flash-kv-compression",
+      "type": "paper",
+      "title": "DeepSeek V4.1-Flash: 890 Bytes of KV Cache per Token",
+      "hook": "Agents send far more tokens in than they get out. DeepSeek's answer: an architecture that spends half as many parameters reading as writing, and a KV cache squeezed to 890 bytes a token.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-17"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_688904",
+      "slug": "kv-cache-and-batching",
+      "type": "concept",
+      "title": "The KV Cache \u0026 Continuous Batching",
+      "hook": "Generating one token reuses every prior key and value - that growing cache is why LLM inference is memory-bound, and continuous batching is how servers fight back.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-11-09"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_119e47#0",
+      "format": "flip",
+      "prompt": "What is a token's 'phase' under chunked KV-cache compression?",
+      "back_html": "\u003cp\u003eIts position relative to the boundaries of the fixed-stride compression windows its neighbors get merged into.\u003c/p\u003e"
+    },
+    {
+      "id": "card_119e47#1",
+      "format": "quiz",
+      "prompt": "Why can average long-context benchmark scores be misleading for these models?",
+      "choices": [
+        {
+          "text": "Retrieval accuracy swings periodically with phase, and averaging hides the weak spots",
+          "correct": true
+        },
+        {
+          "text": "Compression makes all positions equally accurate, so averages are exact",
+          "correct": false
+        },
+        {
+          "text": "Benchmarks only test the first compression window",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe same fact can be easy to retrieve at one phase and hard at another — up to 40 points apart in large open-weight models.\u003c/p\u003e"
+    },
+    {
+      "id": "card_119e47#2",
+      "format": "quiz",
+      "prompt": "What mechanism did causal interventions reveal behind phase sensitivity?",
+      "choices": [
+        {
+          "text": "Different attention components specialize in retrieving from different source phases",
+          "correct": true
+        },
+        {
+          "text": "The tokenizer splits words differently at window boundaries",
+          "correct": false
+        },
+        {
+          "text": "Positional embeddings are reset at every window",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe authors call this phase specialization, and argue gradient-flow dynamics can favor it sharply.\u003c/p\u003e"
+    }
+  ]
+}

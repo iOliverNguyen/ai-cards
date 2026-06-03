@@ -1,0 +1,122 @@
+{
+  "id": "card_760f02",
+  "slug": "ruler-instance-aware-rubric-rewards",
+  "type": "paper",
+  "title": "RULER: Rubric Rewards for Tasks With No Ground Truth",
+  "hook": "There's no correct SVG for a prompt, so CLIP-style scalar rewards get hacked. RULER turns each instruction into a six-item rubric and lets a VLM judge grade it.",
+  "key_points": [
+    "Open-ended generation has no absolute ground truth, so both evaluation and RL reward design lack a faithful signal.",
+    "Scalar metrics calibrated on natural images (CLIP, Aesthetic) transfer poorly to stylized vector art and invite reward hacking when reused as rewards.",
+    "The authors first show a VLM judge prompted with a multi-axis rubric tracks human judgment far better than scalar metrics.",
+    "RULER converts each instruction into an instance-aware rubric of six items across semantic, visual, and stylistic axes.",
+    "A judge VLM scores rendered rollouts item by item; weighted satisfactions become the reward, optimized with GRPO.",
+    "Because rubrics derive from the text alone, no paired ground-truth SVGs and no human preference labels are needed."
+  ],
+  "content_html": "\u003cp\u003eAsk a model to write SVG code from a natural-language instruction and there is no single right answer to score against. Ran and colleagues note this leaves both evaluation and policy optimization without a faithful signal: scalar metrics such as CLIP or Aesthetic scores were calibrated on natural photographs, transfer badly to stylized vector content, and reward-hack when you optimize against them.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eRubrics instead of scalars\u003c/h2\u003e\n\u003cp\u003eThe paper first establishes the empirical ground: a vision-language judge prompted with a multi-axis rubric correlates with human judgment far better than scalar metrics, both across samples and within a single instruction. RULER builds on that. Each instruction is turned into an instance-aware rubric of six items covering semantic, visual, and stylistic axes. A judge VLM scores rendered rollouts item by item, and the weighted satisfactions form a fine-grained reward optimized with Group Relative Policy Optimization. Because the rubric is derived from the instruction text alone, the pipeline needs neither paired ground-truth SVGs nor human preference labels.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eOn MMSVG-Illustration and MMSVG-Icon the authors report rubric scores rising from 0.432/0.395 to 0.693/0.683, surpassing dedicated SVG specialists and matching a substantially larger model. Their ablations point at rubric design itself as the active lever — a useful data point for anyone trying to run RL on a task where \u0026quot;correct\u0026quot; isn't defined.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Hangyu Ran",
+      "Yuhao Zheng",
+      "Yingying Zhang",
+      "Kevin Qinghong Lin",
+      "Han Peng"
+    ],
+    "url": "https://arxiv.org/abs/2609.25270",
+    "published_at": "2026-09-21",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "rlhf",
+    "papers-this-week"
+  ],
+  "tags": [
+    "alignment",
+    "multimodal",
+    "generative",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-09-24",
+  "date": "2026-09-21",
+  "related": [
+    {
+      "id": "card_3e0124",
+      "slug": "group-relative-policy-optimization",
+      "type": "paper",
+      "title": "GRPO: Group Relative Policy Optimization",
+      "hook": "GRPO dropped the value network from PPO and scored each answer against a group of sampled siblings — the cheap RL recipe that made DeepSeek-R1's reasoning trainable.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2024-02-05"
+    },
+    {
+      "id": "card_55a59d",
+      "slug": "dynamicrubric-co-evolving-evaluators",
+      "type": "paper",
+      "title": "DynamicRubric: Co-Evolving LLM Evaluators and Policies",
+      "hook": "As a model improves, its candidate answers get so close in quality that the reward model can't tell them apart. DynamicRubric fixes the bottleneck by evolving the evaluator alongside the policy.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-22"
+    },
+    {
+      "id": "card_65914a",
+      "slug": "v-rubrics-visual-faithfulness",
+      "type": "paper",
+      "title": "V-Rubrics: Grading a VLM's Answer Fact by Fact",
+      "hook": "A single ungrounded object or misread chart value can sink an otherwise good answer — and a pass/fail reward can't tell you which part broke. V-Rubrics hands out partial credit per visual claim.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-26"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_3e0124",
+      "slug": "group-relative-policy-optimization",
+      "type": "paper",
+      "title": "GRPO: Group Relative Policy Optimization",
+      "hook": "GRPO dropped the value network from PPO and scored each answer against a group of sampled siblings — the cheap RL recipe that made DeepSeek-R1's reasoning trainable.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2024-02-05"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_760f02#0",
+      "format": "flip",
+      "prompt": "Why do scalar metrics like CLIP make poor RL rewards for SVG generation?",
+      "back_html": "\u003cp\u003eThey're calibrated on natural images and transfer poorly to stylized vector content, and optimizing against them triggers reward hacking.\u003c/p\u003e"
+    },
+    {
+      "id": "card_760f02#1",
+      "format": "quiz",
+      "prompt": "What makes RULER's rubrics 'instance-aware'?",
+      "choices": [
+        {
+          "text": "Each instruction is converted into its own six-item rubric spanning semantic, visual, and stylistic axes",
+          "correct": true
+        },
+        {
+          "text": "One fixed rubric is reused, with weights tuned per model checkpoint",
+          "correct": false
+        },
+        {
+          "text": "Human annotators write a rubric for each generated sample",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe rubric is derived from the instruction text itself, so every prompt gets criteria specific to what it asked for — and no paired ground truth is required.\u003c/p\u003e"
+    },
+    {
+      "id": "card_760f02#2",
+      "format": "flip",
+      "prompt": "What does RULER need that a preference-based reward model would, and what does it not?",
+      "back_html": "\u003cp\u003eIt needs a judge VLM able to score rubric items; it needs no paired SVG ground truth and no human preference labels, since rubrics come from the text alone.\u003c/p\u003e"
+    }
+  ]
+}

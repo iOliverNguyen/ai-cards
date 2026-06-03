@@ -1,0 +1,122 @@
+{
+  "id": "card_fef3e6",
+  "slug": "beaconkv",
+  "type": "paper",
+  "title": "BeaconKV: Keeping the Cache a Reasoning Model Will Come Back To",
+  "hook": "KV-cache compression guesses what a model will need next from its recent queries. Reasoning models break that guess by looping back to plans made thousands of tokens ago.",
+  "key_points": [
+    "Long chain-of-thought makes the KV cache grow linearly with the trace, often past GPU memory.",
+    "Existing compressors rank KV pairs by recent queries, assuming recent attention predicts future attention.",
+    "That assumption fails on Thought Revisiting Tokens (TRT) — steps that re-attend to distant early context such as the original plan.",
+    "The authors find TRT queries cluster into a small number of similarity groups in embedding space.",
+    "BeaconKV keeps one compact beacon query per cluster, so it can anticipate revisits without storing full query history.",
+    "Training-free; across four open LRMs it reports up to 5.8x memory reduction and over 4.3x throughput while nearly preserving full-cache accuracy."
+  ],
+  "content_html": "\u003cp\u003eLarge reasoning models buy their accuracy with length: a long chain of thought is a long sequence, and the key-value cache grows linearly with it. On hard problems the cache alone can exceed GPU memory, which is why KV-cache compression has become a standard part of serving them.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe assumption that fails\u003c/h2\u003e\n\u003cp\u003eNearly every compressor scores KV pairs by looking at recent queries, on the theory that what the model has been attending to predicts what it will attend to. Kim and colleagues show that reasoning traces violate this. Certain decoding steps — they call the outputs Thought Revisiting Tokens — reach back to far-away context, typically the task-solving plan written early in the trace. A recency-based compressor has long since thrown that away.\u003c/p\u003e\n\u003cp\u003eThe obvious fix, keeping every query around to consult, defeats the purpose.\u003c/p\u003e\n\u003ch2\u003eThe trick\u003c/h2\u003e\n\u003cp\u003eThe authors' key observation is structural: the queries that do the revisiting are not scattered. They cluster into a small number of similarity groups in embedding space. So BeaconKV maintains one \u003cem\u003ebeacon query\u003c/em\u003e per cluster — a compact representative — and uses those to decide which KV pairs are likely to be revisited. Cheap to store, and it captures the global pattern that recency misses.\u003c/p\u003e\n\u003ch2\u003eWhat it buys\u003c/h2\u003e\n\u003cp\u003eBeaconKV is training-free. Across four open-source large reasoning models and a range of reasoning benchmarks the authors report it generally outperforming existing compression methods, with up to 5.8× memory reduction and over 4.3× throughput improvement while nearly preserving full-cache accuracy.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Janghyeon Kim",
+      "Minsoo Kim",
+      "Kyuhong Shim",
+      "Jungwook Choi"
+    ],
+    "url": "https://arxiv.org/abs/2609.04971",
+    "published_at": "2026-09-04",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "context-memory",
+    "inference",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "efficiency",
+    "inference",
+    "reasoning"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-09-10",
+  "date": "2026-09-04",
+  "related": [
+    {
+      "id": "card_e8e6f5",
+      "slug": "probabilistic-kv-cache-eviction",
+      "type": "paper",
+      "title": "KV Cache Eviction, Formalized",
+      "hook": "Everyone drops KV cache entries with clever heuristics. Formalize the problem properly and it turns into expectation estimation — which finally lets you correct for what you threw away.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-08-28"
+    },
+    {
+      "id": "card_202003",
+      "slug": "refreekv-threshold-free-kv-cache",
+      "type": "paper",
+      "title": "ReFreeKV: Threshold-Free KV Cache Compression",
+      "hook": "Most KV-cache pruning needs a hand-tuned budget threshold per input — pick wrong and performance craters. ReFreeKV adapts the budget on the fly instead.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-06-26"
+    },
+    {
+      "id": "card_688904",
+      "slug": "kv-cache-and-batching",
+      "type": "concept",
+      "title": "The KV Cache \u0026 Continuous Batching",
+      "hook": "Generating one token reuses every prior key and value - that growing cache is why LLM inference is memory-bound, and continuous batching is how servers fight back.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-11-09"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_688904",
+      "slug": "kv-cache-and-batching",
+      "type": "concept",
+      "title": "The KV Cache \u0026 Continuous Batching",
+      "hook": "Generating one token reuses every prior key and value - that growing cache is why LLM inference is memory-bound, and continuous batching is how servers fight back.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-11-09"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_fef3e6#0",
+      "format": "flip",
+      "prompt": "What is a Thought Revisiting Token, and why does it break KV-cache compression?",
+      "back_html": "\u003cp\u003eA decoding step that re-attends to distant earlier context — like the plan laid out at the start of a reasoning trace. Compressors that predict importance from recent queries have already evicted what it needs.\u003c/p\u003e"
+    },
+    {
+      "id": "card_fef3e6#1",
+      "format": "quiz",
+      "prompt": "What observation lets BeaconKV anticipate revisits cheaply?",
+      "choices": [
+        {
+          "text": "Revisiting queries cluster into a small number of similarity groups, so a few representatives cover them",
+          "correct": true
+        },
+        {
+          "text": "Revisits always target the first 128 tokens of the sequence",
+          "correct": false
+        },
+        {
+          "text": "Revisiting steps can be detected from the token's logit entropy",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eBecause the clusters are few, one compact beacon query per cluster stands in for the whole query history — no need to store it all.\u003c/p\u003e"
+    },
+    {
+      "id": "card_fef3e6#2",
+      "format": "flip",
+      "prompt": "Does BeaconKV require retraining the model?",
+      "back_html": "\u003cp\u003eNo. It is training-free — it changes only which KV pairs are kept at inference time.\u003c/p\u003e"
+    }
+  ]
+}

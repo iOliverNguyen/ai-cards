@@ -1,0 +1,143 @@
+{
+  "id": "card_6b6917",
+  "slug": "sketchpad-certified-exact-arithmetic",
+  "type": "paper",
+  "title": "Sketchpad: A Small Model With a Proof It Never Gets Arithmetic Wrong",
+  "hook": "Restrict each model step to a tiny view of a working sheet, and \"exact at every input length\" becomes a finite thing you can test exhaustively — and prove in Lean.",
+  "key_points": [
+    "Benchmark accuracy on arithmetic is sampled; it guarantees nothing for an unseen input. Tools are exact but compute outside the net.",
+    "In Sketchpad, each forward pass reads only a three-cell view of a rendered sheet and emits one step: a digit, carry/borrow, next op.",
+    "A fixed runtime only moves the view; every digit of the result is written by the model itself.",
+    "Lean proof: the model is exact on all inputs of any length iff it is exact on the finite set of views the runtime presents.",
+    "If steps can also read earlier steps, no finite test suffices — the bounded view is what makes certification possible.",
+    "A LoRA-adapted Qwen3.5-0.8B passes all 2,446 views in-browser and does long multiplication, division, square roots and GCDs."
+  ],
+  "content_html": "\u003cp\u003eLanguage models get most long-arithmetic problems right, but that accuracy is measured on samples and says nothing certain about the next input. Calling a calculator is exact, but then the network isn't doing the math. Mohsenvand (Nov 2026) shows a third option: constrain how the model sees its work, and exactness at every input length becomes a finite, provable property.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eIn Sketchpad, a small vision-language model (Qwen3.5-0.8B with a LoRA adapter) runs arithmetic procedures on a rendered sheet. Each forward pass looks at just a three-cell view and outputs one step — a digit, a carry or borrow, and the next operation — while a fixed runtime moves the view and never writes a result digit. The author proves in Lean that the model is exact on all inputs iff it is exact on the finite set of views the runtime can present, that the guarantee survives bounded numerical perturbation and composes across procedures, and that no finite test works if steps can read earlier steps.\u003c/p\u003e\n\u003cp\u003eAll 2,446 views pass on a laptop GPU running in a browser. The certified model solved 200/200 pre-registered problems and 220/220 large sums and products (the best of ten other models tested solved 217), and a symbolic runtime built on it solves and factors polynomials with every number computed by the model. The broader idea — trading free-form context for a bounded, enumerable view to get a real guarantee — is worth knowing beyond arithmetic.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Mostafa 'Neo' Mohsenvand"
+    ],
+    "url": "https://arxiv.org/abs/2611.04434",
+    "published_at": "2026-11-03",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "generalization",
+    "vlms",
+    "papers-this-week"
+  ],
+  "tags": [
+    "reasoning",
+    "paper",
+    "efficiency",
+    "multimodal"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-11-09",
+  "date": "2026-11-03",
+  "related": [
+    {
+      "id": "card_80120a",
+      "slug": "transformer-length-generalization-algebra",
+      "type": "paper",
+      "title": "Which Tasks Do Transformers Extrapolate To? Now Decidable",
+      "hook": "Transformers sometimes handle sequences longer than they trained on, sometimes not. For regular languages there's now a complete characterization — and a polynomial-time algorithm to check.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-08-13"
+    },
+    {
+      "id": "card_676044",
+      "slug": "mentalthink-svg-scratchpad",
+      "type": "paper",
+      "title": "MentalThink: Reasoning Through Rendered SVG Sketches",
+      "hook": "Instead of imagining a scene in words, this model sketches it — generating SVG code, rendering it, and looking at the result to check its own spatial reasoning.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-03"
+    },
+    {
+      "id": "card_200002",
+      "slug": "toolformer",
+      "type": "paper",
+      "title": "Toolformer: Language Models That Use Tools",
+      "hook": "Instead of hand-scripting when to call a calculator or search, Toolformer lets the model teach itself — try API calls during training, keep the ones that actually help.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2023-02-09"
+    },
+    {
+      "id": "card_7d42a1",
+      "slug": "chain-of-thought",
+      "type": "paper",
+      "title": "Chain-of-Thought Prompting",
+      "hook": "Ask a big model to 'think step by step' and its math and logic scores jump. Reasoning was there all along — you just had to ask it to show its work.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2022-01-28"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_cae140",
+      "slug": "lora",
+      "type": "paper",
+      "title": "LoRA: Low-Rank Adaptation",
+      "hook": "Why retrain billions of weights when you can freeze them all and train tiny add-on matrices instead? LoRA tunes under ~1% of the parameters with near-full-fine-tune quality.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2021-06-17"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_6b6917#0",
+      "format": "flip",
+      "prompt": "Why does Sketchpad's bounded three-cell view make exactness at all input lengths checkable?",
+      "back_html": "\u003cp\u003eThe model only ever sees one of a finite set of views, so being correct on every view (2,446 here) implies correctness on inputs of any length — proven in Lean.\u003c/p\u003e"
+    },
+    {
+      "id": "card_6b6917#1",
+      "format": "quiz",
+      "prompt": "According to the paper, what breaks the finite-test guarantee?",
+      "choices": [
+        {
+          "text": "Letting each step also read earlier steps",
+          "correct": true
+        },
+        {
+          "text": "Running the model in a web browser",
+          "correct": false
+        },
+        {
+          "text": "Using a low-rank adapter instead of full fine-tuning",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eWith access to earlier steps the set of possible inputs is unbounded, and the authors prove no finite test suffices.\u003c/p\u003e"
+    },
+    {
+      "id": "card_6b6917#2",
+      "format": "quiz",
+      "prompt": "How does Sketchpad differ from ordinary tool use for arithmetic?",
+      "choices": [
+        {
+          "text": "The model writes every result digit; the runtime only moves the view",
+          "correct": true
+        },
+        {
+          "text": "A calculator computes the answer and the model formats it",
+          "correct": false
+        },
+        {
+          "text": "The model samples many answers and votes",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eTool use is exact but moves computation outside the network. Here the fixed runtime writes no result digit — the computation stays in the model.\u003c/p\u003e"
+    }
+  ]
+}

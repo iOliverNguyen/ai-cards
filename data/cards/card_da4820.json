@@ -1,0 +1,115 @@
+{
+  "id": "card_da4820",
+  "slug": "speak-early-commit-late-anchor-producer",
+  "type": "paper",
+  "title": "Speak Early, Commit Late: An Anchor-Producer Architecture for Full-Duplex Voice",
+  "hook": "Voice assistants must answer fast, but hard questions need thought. Here one model talks like a news anchor while a private 'producer' reasons, and no verdict is spoken until it's backed.",
+  "key_points": [
+    "Sophon-Realtime v2: one 27B full-duplex audio-language model on one GPU plays both roles.",
+    "The executive producer reasons privately from the user's audio; the anchor speaks clause by clause, reading whatever reasoning has arrived.",
+    "Commitment policy: the anchor may talk freely but can't state a verdict or number until the producer supports it.",
+    "That policy alone lifts Big Bench Audio spoken accuracy from 83.1% to 97.6% and cuts retractions from 11.6% to 2.2%, for 0.34 s more delay.",
+    "Pacing writes the next clause only when queued speech is about to run out, leaving compute for reasoning.",
+    "Released 29B system: weights, code and eval scripts under Apache-2.0."
+  ],
+  "content_html": "\u003cp\u003eVoice assistants face a timing conflict: users expect a reply within about a second, but a genuinely hard question needs several seconds of reasoning. Jin and colleagues borrow the solution from live television. A news anchor keeps the programme flowing with no dead air, while an executive producer in the earpiece works out the facts and figures. Their Sophon-Realtime v2 builds that division of labor into one full-duplex audio-language model running on a single GPU.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe same 27B model judges when the user has finished, reasons privately as the producer, and speaks as the anchor, clause by clause, drawing on whatever reasoning is ready. The key design question is commitment: a spoken claim can't be unsaid, only retracted. Their policy lets the anchor talk but forbids stating a verdict or a number until the producer supports it. On the same weights, with thinking-while-speaking already in place, that rule alone raised spoken accuracy on Big Bench Audio from 83.1% to 97.6% and cut retractions sharply, at the cost of about a third of a second before first sound.\u003c/p\u003e\n\u003cp\u003eCompared to answering directly, the full structure lifts several voice reasoning benchmarks by large margins and starts speaking seconds earlier than think-first. The authors release a 29B system, weights and code under Apache-2.0, and also discuss where the structure doesn't help. The idea generalizes: separate the part that keeps the user engaged from the part that decides what is true.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Jie Jin",
+      "Ziyin Ma",
+      "Min Yin",
+      "Jinyu Chen",
+      "Haigang Song",
+      "Zhaoyi Zhang",
+      "Shude Yang",
+      "Yu Yao"
+    ],
+    "url": "https://arxiv.org/abs/2612.12517",
+    "published_at": "2026-12-08",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "video-audio",
+    "inference",
+    "papers-this-week"
+  ],
+  "tags": [
+    "speech",
+    "reasoning",
+    "open-source",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-12-10",
+  "date": "2026-12-08",
+  "related": [
+    {
+      "id": "card_d94e05",
+      "slug": "duopra-full-duplex-agency",
+      "type": "paper",
+      "title": "Duopra: From Full-Duplex Conversation to Full-Duplex Agency",
+      "hook": "Voice models that talk and listen at once handle interruptions well but rarely finish tasks. Duopra learns to send the right tool request on time and revise it when the user corrects themselves.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-11-19"
+    },
+    {
+      "id": "card_b00363",
+      "slug": "nemotronlabs-voicechat",
+      "type": "paper",
+      "title": "NemotronLabs VoiceChat: Full-Duplex Speech That Can Call Tools",
+      "hook": "Most voice models take turns. This open one listens and speaks at the same time — handling interruptions, backchannels, and function calls inside a single streaming stack.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-09-18"
+    },
+    {
+      "id": "card_3fb149",
+      "slug": "gpt-live-openai",
+      "type": "news",
+      "title": "GPT-Live: Full-Duplex Voice Models for ChatGPT",
+      "hook": "Voice assistants that wait their turn to speak have always felt a little robotic. GPT-Live listens and talks at the same time — interjecting a quiet 'mhmm' or letting you think, mid-sentence.",
+      "importance": 4,
+      "difficulty": "intro",
+      "date": "2026-07-08"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_da4820#0",
+      "format": "flip",
+      "prompt": "Why is committing to an answer the critical decision for a voice model that thinks while speaking?",
+      "back_html": "\u003cp\u003eOnce something is heard it can only be retracted, not silently fixed. So the model must decide when a spoken utterance is allowed to state a verdict.\u003c/p\u003e"
+    },
+    {
+      "id": "card_da4820#1",
+      "format": "quiz",
+      "prompt": "What does the commitment policy allow the 'anchor' to do before the 'producer' finishes reasoning?",
+      "choices": [
+        {
+          "text": "Talk freely, but not state a verdict or a number",
+          "correct": true
+        },
+        {
+          "text": "State a provisional answer and correct it later",
+          "correct": false
+        },
+        {
+          "text": "Stay silent until reasoning is complete",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe anchor keeps speech flowing without dead air, but conclusions and figures must wait for the producer's support, which cut retractions from 11.6% to 2.2%.\u003c/p\u003e"
+    },
+    {
+      "id": "card_da4820#2",
+      "format": "flip",
+      "prompt": "What is the purpose of 'pacing' in the anchor-producer design?",
+      "back_html": "\u003cp\u003eThe anchor writes its next clause only when queued speech is about to run out, holding output to speaking speed and leaving most compute for the producer's reasoning.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "id": "card_bce41d",
+  "slug": "structured-output-failure-taxonomy",
+  "type": "paper",
+  "title": "Why Structured Output Fails: It's Often Just Markdown Fences, and What They Hide",
+  "hook": "Two models with the same JSON validity rate can fail in completely different ways. The most common failure is JSON wrapped in markdown fences, and stripping them often reveals deeper violations.",
+  "key_points": [
+    "Studies prompt-specified Pydantic schemas with validate-and-retry, across nine OpenAI and Anthropic configurations.",
+    "Introduces a taxonomy of schema-conformance failures plus a deterministic classifier for them.",
+    "Markdown-fenced JSON was the most common failure, yet only 48.0% of fenced outputs validated once the fences were removed.",
+    "Most of the remaining fenced failures hid field-length violations.",
+    "Similar aggregate validity rates can mask very different failure mixes, so report failure categories too."
+  ],
+  "content_html": "\u003cp\u003eA common production pattern: describe a Pydantic schema in the prompt, validate the model's reply, retry on failure. Amit Verma (October 2026) looks at \u003cem\u003ewhy\u003c/em\u003e those replies fail. The study covers 3,997 generation attempts across nine OpenAI and Anthropic model and API configurations, on HotpotQA and FinanceBench questions, using a new failure taxonomy and a deterministic classifier that labels each failure from the response and the Pydantic error.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe top failure is mundane: JSON wrapped in markdown code fences. But fences are often hiding something else. Of 681 fenced failures, only 48.0% validated after the fences were stripped. Most of the rest also broke the schema, mostly by violating field-length limits. Prompt tweaks that suppress fences seem to shift failures toward length violations, but the author reads that as exposing violations that were already there.\u003c/p\u003e\n\u003cp\u003eThe broader point is to stop summarizing reliability with one validity percentage. The paper offers four practices for validator, schema, retry and evaluation design (three backed by the data, one about retry feedback proposed but untested) and releases the classifier and annotations. Native structured-output modes are an alternative, but application-side validation is still needed for custom constraints.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Amit Verma"
+    ],
+    "url": "https://arxiv.org/abs/2610.33949",
+    "published_at": "2026-10-24",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "prompting",
+    "inference",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "nlp",
+    "benchmark",
+    "agent"
+  ],
+  "importance": 3,
+  "difficulty": "intro",
+  "created_at": "2026-10-29",
+  "date": "2026-10-24",
+  "related": [
+    {
+      "id": "card_ce1931",
+      "slug": "constrained-decoding-revisited",
+      "type": "paper",
+      "title": "Does Constrained Decoding Hurt Reasoning? Mostly, the Prompt Does",
+      "hook": "Forcing an LLM's output into a grammar is widely blamed for worse answers. Careful ablations suggest the culprit is usually mismatched prompts and formats, not the decoder masking.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-26"
+    },
+    {
+      "id": "card_a139f8",
+      "slug": "grpo-structured-outputs-350m",
+      "type": "blog",
+      "title": "100 GRPO Steps to Make a 350M Model Respect Your Schema",
+      "hook": "Small models are cheap but sloppy about output format. Three simple programmatic rewards and about 500 samples nearly doubled a 350M model's JSON pass rate.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-09-03"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_bce41d#0",
+      "format": "flip",
+      "prompt": "Why is a single validity rate a weak way to judge a structured-output pipeline?",
+      "back_html": "\u003cp\u003eSimilar validity rates can hide very different failure patterns, and the dominant failures shift with schema constraints and task.\u003c/p\u003e"
+    },
+    {
+      "id": "card_bce41d#1",
+      "format": "quiz",
+      "prompt": "What did stripping markdown fences from failed JSON outputs reveal?",
+      "choices": [
+        {
+          "text": "Under half then validated; most of the rest hid other violations, mainly field lengths",
+          "correct": true
+        },
+        {
+          "text": "Almost all of them validated, so fences were the only problem",
+          "correct": false
+        },
+        {
+          "text": "The JSON inside was usually truncated mid-object",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eOnly 48.0% of 681 fenced failures passed after fence removal. The rest concealed additional violations, mostly field-length ones.\u003c/p\u003e"
+    }
+  ]
+}

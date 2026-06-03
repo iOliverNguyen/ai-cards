@@ -1,0 +1,100 @@
+{
+  "id": "card_a7e8bc",
+  "slug": "sign-code-binary-deep-networks",
+  "type": "paper",
+  "title": "The Sign Code: Deep Classifiers Run Mostly on Which Neurons Are Positive",
+  "hook": "Replace every neuron's magnitude with random noise but keep its sign, and a ResNet barely notices. Flip 20% of the signs and it drops to chance.",
+  "key_points": [
+    "Each neuron's output splits into sign and magnitude; the set of all signs is the 'sign code'.",
+    "A k-nearest-neighbor classifier on the binary sign code alone matches full-model accuracy across architectures and datasets.",
+    "Randomizing all magnitudes while keeping signs barely changes residual network performance.",
+    "Flipping just 20% of signs drops accuracy to chance.",
+    "Generalization tracks whether same-class inputs share similar sign codes; the sign term grows as sqrt(width)."
+  ],
+  "content_html": "\u003cp\u003eEvery neuron in a trained network outputs a number with a sign and a magnitude. Niclas Göring, Ard Louis and colleagues (arXiv, October 2026) call the collection of all signs the \u003cem\u003esign code\u003c/em\u003e and ask which one classification actually depends on. For overparameterized vision classifiers with sign-preserving activations, the answer is overwhelmingly the signs.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe evidence\u003c/h2\u003e\n\u003cp\u003eA k-nearest-neighbor classifier using only the binary sign code reaches accuracy comparable to the full model across architectures, activation functions and datasets. Replacing all magnitudes in every layer with random noise while keeping signs barely changes residual network performance — yet flipping 20% of signs drops accuracy to chance. Networks generalize when same-class inputs share similar sign codes; disrupt that overlap with a regularizer and training accuracy stays high while test performance collapses.\u003c/p\u003e\n\u003ch2\u003eWhy\u003c/h2\u003e\n\u003cp\u003eA margin decomposition shows the sign-only contribution to each logit grows as the square root of width, dominating the magnitude residual. The authors suggest the natural unit for analyzing these networks may be their discrete sign codes rather than continuous weight space.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Niclas Göring",
+      "Shuofeng Zhang",
+      "Roi Holtzman",
+      "Yoonsoo Nam",
+      "Ard A. Louis"
+    ],
+    "url": "https://arxiv.org/abs/2610.23616",
+    "published_at": "2026-10-16",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "interpretability",
+    "generalization",
+    "papers-this-week"
+  ],
+  "tags": [
+    "interpretability",
+    "vision",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-22",
+  "date": "2026-10-16",
+  "related": [
+    {
+      "id": "card_321aee",
+      "slug": "toy-models-superposition",
+      "type": "paper",
+      "title": "Toy Models of Superposition",
+      "hook": "Why is a single neuron so hard to interpret? It may be doing several jobs at once. Networks pack more features than they have neurons by overlapping them.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2022-09-14"
+    },
+    {
+      "id": "card_c022ac",
+      "slug": "weakening-neurons",
+      "type": "paper",
+      "title": "The Rare Neurons That Erase What They Detect",
+      "hook": "Take the cosine of a neuron's input and output weights. Strongly negative means it deletes the very direction it fires on — and those few neurons swing model behavior far above their weight.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-16"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_a7e8bc#0",
+      "format": "quiz",
+      "prompt": "In overparameterized vision classifiers, which perturbation destroys accuracy?",
+      "choices": [
+        {
+          "text": "Flipping 20% of neuron signs",
+          "correct": true
+        },
+        {
+          "text": "Replacing all magnitudes with random noise while keeping signs",
+          "correct": false
+        },
+        {
+          "text": "Classifying with kNN on the sign code alone",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eSigns carry the information: random magnitudes barely hurt ResNets, and kNN on signs matches the full model, but flipping 20% of signs drops it to chance.\u003c/p\u003e"
+    },
+    {
+      "id": "card_a7e8bc#1",
+      "format": "flip",
+      "prompt": "What links the sign code to generalization?",
+      "back_html": "\u003cp\u003eModels generalize well when same-class inputs share similar sign codes; a regularizer that disrupts this overlap keeps training accuracy high but collapses test performance.\u003c/p\u003e"
+    },
+    {
+      "id": "card_a7e8bc#2",
+      "format": "flip",
+      "prompt": "Why does the sign dominate magnitude in wide networks, per the margin decomposition?",
+      "back_html": "\u003cp\u003eThe sign-only contribution to each logit grows as the square root of network width, outweighing the magnitude residual.\u003c/p\u003e"
+    }
+  ]
+}

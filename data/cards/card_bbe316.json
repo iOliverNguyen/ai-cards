@@ -1,0 +1,136 @@
+{
+  "id": "card_bbe316",
+  "slug": "va-tdm-velocity-adversarial-distillation",
+  "type": "paper",
+  "title": "VA-TDM: One Critic to Unify Few-Step Diffusion Distillation",
+  "hook": "Score distillation, Fisher matching and moment matching look like rival recipes for few-step generators. This paper recasts them as special cases of one idea: a critic comparing velocity fields.",
+  "key_points": [
+    "Few-step distillation compresses a many-step diffusion or flow model into a generator that samples in about four steps.",
+    "Distribution-matching methods must track the student's shifting distribution, which gets unreliable at intermediate steps.",
+    "Velocity Adversarial Distillation (VAD) trains a critic to compare student and teacher velocity fields and turns disagreement into feedback.",
+    "The authors show VAD unifies score distillation, Fisher-based and moment matching, and explains heuristic MMD updates.",
+    "VA-TDM supervises partial denoising along the student's own trajectory and reports state-of-the-art four-step text-to-image and video.",
+    "It scales to the 33B MiniMax-H3 video model, where human raters prefer it over the existing few-step Fast-H3."
+  ],
+  "content_html": "\u003cp\u003eDiffusion and flow models produce great images and video but need many sampling steps. Few-step distillation trains a student that gets close in about four, and the strongest recipes match the student's output distribution to the teacher's. Luo, Pang and Hu argue those recipes rest on a fragile piece: estimating the student's score at intermediate steps, where common estimators can describe a different distribution than the one actually being trained.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eTheir fix leans on flow matching, which lets you build supervision from velocity fields along the student's own sampling path. Velocity Adversarial Distillation (VAD) trains a critic to compare student and teacher velocity fields and uses the gap as a learning signal. The authors show this framing covers score distillation, Fisher-based matching and moment matching as special cases, explains existing heuristic MMD updates, and yields new objectives. VA-TDM applies it to trajectory distribution matching, supervising partial denoising across intermediate student transitions with online velocity learning. They report state-of-the-art four-step results for text-to-image and text-to-video across several backbones, and at 33B scale their H3 student beats the existing few-step Fast-H3 in human preference, landing closer to the full many-step model. Luo et al., arXiv 2026 (arxiv.org/abs/2611.06796).\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Yihong Luo",
+      "Tianyu Pang",
+      "Tianyang Hu"
+    ],
+    "url": "https://arxiv.org/abs/2611.06796",
+    "published_at": "2026-11-04",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "distillation",
+    "diffusion",
+    "video-audio",
+    "papers-this-week"
+  ],
+  "tags": [
+    "generative",
+    "efficiency",
+    "training",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-11-05",
+  "date": "2026-11-04",
+  "related": [
+    {
+      "id": "card_02cb45",
+      "slug": "glance-forcing-causal-video-distillation",
+      "type": "paper",
+      "title": "Glance Forcing: Turning Video Diffusion Causal for One GPU-Hour",
+      "hook": "Converting a bidirectional video diffusion model into a fast causal streamer used to cost tens of thousands of GPU-hours of teacher trajectories. Glance Forcing does it with a single trajectory.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-10-14"
+    },
+    {
+      "id": "card_c31cb7",
+      "slug": "knowledge-distillation",
+      "type": "paper",
+      "title": "Distilling the Knowledge in a Neural Network",
+      "hook": "A big model's softened probabilities say more than hard labels - they reveal how classes relate, so training a small model to mimic them transfers knowledge a one-hot target never could.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2015-03-09"
+    },
+    {
+      "id": "card_cadc87",
+      "slug": "lafa-large-flow-language-models",
+      "type": "paper",
+      "title": "Lafa: Continuous Flow Language Models Scaled to 8B",
+      "hook": "Flow models generate text in parallel blocks instead of one token at a time. Lafa adapts a pretrained AR model with under 30B tokens and runs 2.54x faster at comparable quality.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-10-20"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_2b95b6",
+      "slug": "denoising-diffusion-probabilistic-models",
+      "type": "paper",
+      "title": "Denoising Diffusion Probabilistic Models (DDPM)",
+      "hook": "Wreck an image into pure static one tiny step at a time, then train a network to undo it. Run the undo from random noise and you get a brand-new image.",
+      "importance": 5,
+      "difficulty": "deep",
+      "date": "2020-06-19"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_bbe316#0",
+      "format": "flip",
+      "prompt": "What weakness of distribution-matching distillation does VAD target?",
+      "back_html": "\u003cp\u003eIt relies on tracking the student's changing distribution, and at intermediate few-step stages the student-score estimate can be hard to get right, or even describe a different distribution than the one being updated.\u003c/p\u003e"
+    },
+    {
+      "id": "card_bbe316#1",
+      "format": "quiz",
+      "prompt": "What does Velocity Adversarial Distillation compare to produce a training signal?",
+      "choices": [
+        {
+          "text": "Student and teacher velocity fields, via a learned critic",
+          "correct": true
+        },
+        {
+          "text": "Student and teacher output images, via a pixel loss",
+          "correct": false
+        },
+        {
+          "text": "Real and generated images, via a standard GAN discriminator",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eVAD builds on flow matching: a learned critic compares the student's and teacher's velocity fields and turns their disagreement into feedback for the student.\u003c/p\u003e"
+    },
+    {
+      "id": "card_bbe316#2",
+      "format": "quiz",
+      "prompt": "What is VA-TDM's 'trajectory distribution matching' about?",
+      "choices": [
+        {
+          "text": "Supervising partial denoising at intermediate steps along the student's own trajectory",
+          "correct": true
+        },
+        {
+          "text": "Matching only the final clean sample to the teacher's output",
+          "correct": false
+        },
+        {
+          "text": "Collecting offline teacher ODE trajectories for regression",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eRather than judging only the end result, VA-TDM applies VAD supervision across intermediate student transitions, with velocity learned online.\u003c/p\u003e"
+    }
+  ]
+}

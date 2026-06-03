@@ -1,0 +1,107 @@
+{
+  "id": "card_cadc87",
+  "slug": "lafa-large-flow-language-models",
+  "type": "paper",
+  "title": "Lafa: Continuous Flow Language Models Scaled to 8B",
+  "hook": "Flow models generate text in parallel blocks instead of one token at a time. Lafa adapts a pretrained AR model with under 30B tokens and runs 2.54x faster at comparable quality.",
+  "key_points": [
+    "Blockwise flow model: causal attention over the prefix, bidirectional asynchronous flow within each block.",
+    "Adapts pretrained autoregressive models, enabling prefix caching and blockwise parallel decoding.",
+    "Trained at 0.5B, 7B and 8B with fewer than 30B tokens; matches or beats AR quality on instructions, reasoning and code.",
+    "Can be distilled into flow maps for one- and few-step generation.",
+    "Self-speculative decoding (flow drafts, AR verification in one model) yields 2.54x AR throughput."
+  ],
+  "content_html": "\u003cp\u003eContinuous flow language models promise parallel generation along with control and acceleration tools that discrete diffusion lacks, but building them at billion-parameter scale is less established. Arnav Chavan, Jinwoo Kim and colleagues (arXiv, October 2026) present Lafa, a large flow language model scaled to 8B parameters data-efficiently.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eDesign\u003c/h2\u003e\n\u003cp\u003eLafa is blockwise: causal attention on the prefix and bidirectional, asynchronous flow inside each block. That makes training efficient — it adapts pretrained autoregressive models — and inference fast through prefix caching and blockwise parallel decoding. Trained at 0.5B, 7B and 8B scales with fewer than 30B tokens (more efficient than previous diffusion models), its learned flow matches or surpasses AR quality on instruction following, reasoning and coding, and can be distilled into flow maps for one- and few-step generation.\u003c/p\u003e\n\u003ch2\u003eA bonus speedup\u003c/h2\u003e\n\u003cp\u003eFlow training preserves or even improves the pretrained AR model's abilities through a multi-token prediction effect. The authors use that for self-speculative decoding, verifying flow-based drafts autoregressively within one model, reaching 2.54x the throughput of an AR model at comparable quality and beating multi-token prediction and discrete diffusion methods.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Arnav Chavan",
+      "Chanhyuk Lee",
+      "Udbhav Bamba",
+      "Jaehoon Yoo",
+      "Seunghoon Hong",
+      "Aditi Raghunathan",
+      "Jinwoo Kim"
+    ],
+    "url": "https://arxiv.org/abs/2610.28559",
+    "published_at": "2026-10-20",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "diffusion",
+    "language-models",
+    "papers-this-week"
+  ],
+  "tags": [
+    "generative",
+    "nlp",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-22",
+  "date": "2026-10-20",
+  "related": [
+    {
+      "id": "card_7f2461",
+      "slug": "discrete-diffusion-oracle-distance",
+      "type": "paper",
+      "title": "What Does a Discrete Diffusion Model Learn?",
+      "hook": "A discrete diffusion model can be read as a denoiser, a score, or a bridge predictor. This paper proves they're the same optimum in different coordinates — with one exact best solution.",
+      "importance": 5,
+      "difficulty": "deep",
+      "date": "2026-07-06"
+    },
+    {
+      "id": "card_951958",
+      "slug": "speculative-decoding",
+      "type": "paper",
+      "title": "Speculative Decoding",
+      "hook": "Let a small, fast model guess the next few words, then have the big model check them all in one shot. Same output, fewer slow steps.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2022-11-30"
+    },
+    {
+      "id": "card_af0589",
+      "slug": "lossy-speculative-decoding-length-inflation",
+      "type": "paper",
+      "title": "Acceptance Is Not Speed: Lossy Speculative Decoding Makes Answers Longer",
+      "hook": "Loosen speculative decoding's verification and more draft tokens get accepted per round. But completions grow 1.54x longer, eating most of the apparent speedup.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-10-16"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_cadc87#0",
+      "format": "flip",
+      "prompt": "How does Lafa combine autoregressive and flow-based generation?",
+      "back_html": "\u003cp\u003eIt's blockwise: causal attention over the prefix (like AR, enabling prefix caching) with bidirectional, asynchronous flow within each block for parallel decoding.\u003c/p\u003e"
+    },
+    {
+      "id": "card_cadc87#1",
+      "format": "quiz",
+      "prompt": "What does Lafa's self-speculative decoding scheme do?",
+      "choices": [
+        {
+          "text": "Drafts with the flow and verifies the draft autoregressively within the same model",
+          "correct": true
+        },
+        {
+          "text": "Uses a separate small drafter model to propose tokens",
+          "correct": false
+        },
+        {
+          "text": "Skips verification entirely to maximize speed",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eFlow training adds a multi-token-prediction effect, so one model can draft via flow and verify autoregressively — 2.54x AR throughput.\u003c/p\u003e"
+    }
+  ]
+}

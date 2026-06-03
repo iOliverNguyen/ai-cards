@@ -1,0 +1,111 @@
+{
+  "id": "card_c06fb9",
+  "slug": "trace2env-agentic-language-world-models",
+  "type": "paper",
+  "title": "From Traces to Agentic Worlds: Simulating Environments from Interaction Logs",
+  "hook": "Can't rebuild the system your agent needs to practice on? Trace2Env turns old interaction logs into an LLM-run simulator that remembers what earlier actions did.",
+  "key_points": [
+    "Agentic language world modeling: an LLM 'world model agent' plays the environment for a task agent, instead of a rebuilt executable replica.",
+    "Trace2Env is learning-free: it compiles historical traces into a 'worldbook' of schemas, grounded evidence, and induced behavior rules.",
+    "At runtime the world model consults the worldbook plus persistent episodic state to predict each observation and its lasting effects.",
+    "Across nine environments it beats prompt-only LLM world models on next-observation fidelity and long-horizon consistency.",
+    "Actions planned against Trace2Env replay validly in the real environment more often — the simulated consequences carry over."
+  ],
+  "content_html": "\u003cp\u003eTraining and evaluating LLM agents needs realistic environments, but the real system is often inaccessible or impractical to reproduce. Long et al. propose skipping the rebuild entirely: let another LLM agent \u003cem\u003ebe\u003c/em\u003e the environment, grounded in logs of how the real system behaved.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eHow it works\u003c/h2\u003e\n\u003cp\u003eTheir framework, Trace2Env, assumes the original system is gone but historical interaction traces remain. Without any training, it reconstructs those traces into a reusable \u0026quot;worldbook\u0026quot; — environment schemas, grounded evidence, and induced knowledge about how the system behaves. At runtime, the world model agent actively looks things up in the worldbook and keeps persistent episodic state, so it can infer both the immediate observation for each action and that action's lasting effects.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eThe authors report that across nine environments Trace2Env improves next-observation fidelity and long-horizon consistency over conventional prompt-based language world models. The more practical test: actions a task agent generated against the simulator stayed valid more often when replayed in the real environment. It's a promising route to cheap, stateful practice grounds for agents wherever logs exist but the system itself can't be cloned.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Quanyu Long",
+      "Xiao Chen",
+      "Jianda Chen",
+      "Haozhen Zhang",
+      "Qisheng Hu",
+      "Jianzhu Bao",
+      "Wenya Wang"
+    ],
+    "url": "https://arxiv.org/abs/2610.06100",
+    "published_at": "2026-10-05",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "paper",
+    "generative"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-10-12",
+  "date": "2026-10-05",
+  "related": [
+    {
+      "id": "card_9a9bd2",
+      "slug": "world-models-meet-language-models",
+      "type": "paper",
+      "title": "World Models Meet Language Models",
+      "hook": "A world model can imagine what happens next; an LLM can reason about it. The hard part is knowing when to trust the daydream — and when the simulation is just plausible nonsense.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-06-02"
+    },
+    {
+      "id": "card_1b799b",
+      "slug": "agentic-environment-engineering-survey",
+      "type": "paper",
+      "title": "Agentic Environment Engineering: A Survey",
+      "hook": "Agents only get as good as the worlds they practice in. This survey maps the full lifecycle of agent environments — how we model, synthesize, evaluate, and grow them.",
+      "importance": 3,
+      "difficulty": "intro",
+      "date": "2026-06-10"
+    },
+    {
+      "id": "card_5af72a",
+      "slug": "agentmercury-synthesized-environments",
+      "type": "paper",
+      "title": "AgentMercury: Synthesizing Worlds, Not Tasks",
+      "hook": "Instead of building an environment per task, build a persistent business world with entities, services and invariants — and let the tasks fall out of it.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-21"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_c06fb9#0",
+      "format": "flip",
+      "prompt": "What does 'agentic language world modeling' replace, and with what?",
+      "back_html": "\u003cp\u003eInstead of rebuilding an executable replica of an environment, an LLM-based world model agent \u003cem\u003eacts as\u003c/em\u003e the environment, simulating observations and state for the task agent.\u003c/p\u003e"
+    },
+    {
+      "id": "card_c06fb9#1",
+      "format": "quiz",
+      "prompt": "What does Trace2Env build from historical interaction traces?",
+      "choices": [
+        {
+          "text": "A reusable 'worldbook' of schemas, grounded evidence, and induced behavioral rules",
+          "correct": true
+        },
+        {
+          "text": "A fine-tuned simulator model trained on the traces",
+          "correct": false
+        },
+        {
+          "text": "A reconstructed copy of the original executable system",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eTrace2Env is learning-free: it reorganizes traces into a worldbook the world model agent consults at runtime, alongside persistent episodic state.\u003c/p\u003e"
+    },
+    {
+      "id": "card_c06fb9#2",
+      "format": "flip",
+      "prompt": "How did the authors check that Trace2Env's simulation is faithful over multiple turns?",
+      "back_html": "\u003cp\u003eThey replayed task-agent actions generated against Trace2Env in the real environment — they stayed valid more often than with prompt-based world models, showing earlier actions' consequences were preserved.\u003c/p\u003e"
+    }
+  ]
+}

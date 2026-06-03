@@ -1,0 +1,119 @@
+{
+  "id": "card_2d4446",
+  "slug": "forgetting-lives-in-output-embeddings",
+  "type": "paper",
+  "title": "Catastrophic Forgetting Lives in the Output Embeddings of Missing Tokens",
+  "hook": "When you fine-tune an LLM, much of the forgetting hides in one place: output-embedding rows for tokens your new data never uses. A one-line Adam tweak cuts a large share of it.",
+  "key_points": [
+    "Freezing experiments show forgetting concentrates in output-embedding rows of tokens rare or absent in the new corpus.",
+    "Cause: absent tokens get steady one-sided softmax gradients, and Adam's sqrt(v-hat) normalization blows them up to full-size updates.",
+    "So a corpus's vocabulary gaps, countable from token frequencies, let you rank forgetting risk before training.",
+    "Fix: raise Adam's epsilon only for the output projection; it removed roughly 40-68% of forgetting across tested settings.",
+    "Fixing the drifted rows after training recovers under 5%, so the fix has to be applied during training."
+  ],
+  "content_html": "\u003cp\u003eContinual pre-training and fine-tuning make LLMs forget, and the usual remedy (replaying the original data) is often impossible because that data isn't available. Han, Song and Park (arXiv, October 2026) ask \u003cem\u003ewhere\u003c/em\u003e forgetting happens. Freezing different parameter groups in models up to 1.4B, they find it concentrates in the output-embedding rows of tokens the new corpus rarely or never contains. New learning happens elsewhere in the network.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe mechanism\u003c/h2\u003e\n\u003cp\u003eEvery softmax step pushes down the logits of tokens that don't appear in the data. The gradient is tiny but always points the same way. Adam divides each update by a running estimate of gradient magnitude, so a small but consistent gradient ends up with a full-size step. Those rows drift, and the model loses the ability to produce tokens it used to handle well.\u003c/p\u003e\n\u003ch2\u003eThe fix\u003c/h2\u003e\n\u003cp\u003eThe authors raise Adam's epsilon for the output projection only, which caps how much tiny gradients get amplified. Across eight settings from 160M to 12B parameters and four model families, they report it removes roughly 40-68% of forgetting in the stable configurations, without hurting learning of the new data or needing per-model tuning. It also stacks with replay. Correcting the drifted rows after training recovers under 5% of the forgetting, so the change has to be made during training.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Jonghyun Han",
+      "Younghoon Song",
+      "Jongyoul Park"
+    ],
+    "url": "https://arxiv.org/abs/2610.09835",
+    "published_at": "2026-10-07",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "optimization",
+    "finetuning",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "interpretability",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-10-08",
+  "date": "2026-10-07",
+  "related": [
+    {
+      "id": "card_e41b8a",
+      "slug": "adam-optimizer",
+      "type": "paper",
+      "title": "Adam: The Default Optimizer",
+      "hook": "Adam gives every parameter its own adaptive step size by tracking the gradient's recent average and spread — and it mostly just works.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2014-12-22"
+    },
+    {
+      "id": "card_5f3b5b",
+      "slug": "spurious-forgetting-mechanics",
+      "type": "paper",
+      "title": "When Forgetting Is Not Catastrophic: The Mechanics of Spurious Forgetting",
+      "hook": "When fine-tuning seems to wipe old facts, they're often just hidden: shifted along one shared direction that can be undone. Only a slower, fact-by-fact erosion is truly lost.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-10-06"
+    },
+    {
+      "id": "card_037239",
+      "slug": "continual-learning-in-transition",
+      "type": "paper",
+      "title": "Continual Learning Has Quietly Moved Outside the Weights",
+      "hook": "Classical continual learning was about updating weights without forgetting. This survey argues the field has moved to system-level adaptation — memory, skill libraries, harnesses.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-06"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_e41b8a",
+      "slug": "adam-optimizer",
+      "type": "paper",
+      "title": "Adam: The Default Optimizer",
+      "hook": "Adam gives every parameter its own adaptive step size by tracking the gradient's recent average and spread — and it mostly just works.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2014-12-22"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_2d4446#0",
+      "format": "flip",
+      "prompt": "Why do output embeddings of tokens absent from the new corpus drift so much under Adam?",
+      "back_html": "\u003cp\u003eSoftmax keeps pushing their logits down with small one-sided gradients, and Adam's per-parameter normalization (dividing by sqrt(v-hat)) turns those small, consistent gradients into full-size updates.\u003c/p\u003e"
+    },
+    {
+      "id": "card_2d4446#1",
+      "format": "quiz",
+      "prompt": "What intervention do the authors propose against this kind of forgetting?",
+      "choices": [
+        {
+          "text": "Raise Adam's epsilon only for the output projection during training",
+          "correct": true
+        },
+        {
+          "text": "Edit the drifted embedding rows back after training finishes",
+          "correct": false
+        },
+        {
+          "text": "Freeze the whole transformer body and train only the output head",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eA larger epsilon damps Adam's normalization for the output head. Editing after training recovers under 5% of the forgetting, so the fix has to happen while training.\u003c/p\u003e"
+    },
+    {
+      "id": "card_2d4446#2",
+      "format": "flip",
+      "prompt": "How can you estimate forgetting risk for a fine-tuning corpus before training on it?",
+      "back_html": "\u003cp\u003eCount tokens: the more of the base model's vocabulary the corpus rarely or never uses, the more forgetting you should expect. The paper finds vocabulary gaps matter more than the training mode.\u003c/p\u003e"
+    }
+  ]
+}

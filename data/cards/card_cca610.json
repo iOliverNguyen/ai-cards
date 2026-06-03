@@ -1,0 +1,136 @@
+{
+  "id": "card_cca610",
+  "slug": "diff-diffusion-edit-paths",
+  "type": "paper",
+  "title": "Diff Diffusion: Denoising Edits, Not Whole Files",
+  "hook": "IDE edit prediction usually changes a few tokens, yet models regenerate the whole snippet. Diff Diffusion makes each denoising step an edit operation, so compute goes only where code changes.",
+  "key_points": [
+    "Target task: next-edit prediction in AI IDEs, inferred from recent edits, the current file, and cursor-local context.",
+    "Real edits are sparse and keep most tokens, so regenerating a full code segment wastes computation.",
+    "Diff Diffusion recasts diffusion denoising as structured edit operations that map an original snippet to its revision.",
+    "Combines multi-stage training with parallel decoding, allowing several positions to be modified at once.",
+    "Authors report parity or better vs. autoregressive baselines, 2.78x faster inference on public edit-completion benchmarks.",
+    "In production they report a 39.0% reduction in P50 model latency."
+  ],
+  "content_html": "\u003cp\u003eDiffusion LLMs can update many tokens in parallel, but most are trained to synthesize whole sequences. In an AI-assisted IDE the job is different: guess the \u003cem\u003enext change\u003c/em\u003e from recent edits, the open file, and the code around the cursor. Those changes are small and leave most of the code alone. \u003cstrong\u003eDiff Diffusion\u003c/strong\u003e (Xu et al., arXiv, October 2026) builds this sparsity into the model, so it predicts an edit path instead of rewriting the snippet.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eHow it works\u003c/h2\u003e\n\u003cp\u003eThe authors treat denoising as a series of \u003cstrong\u003estructured edit operations\u003c/strong\u003e that turn the original snippet into its revised form. They train the model in several stages and pair it with a parallel decoder, so it can change several spots at once and skip the tokens that stay the same. Because compute goes only to the changed regions, edits come back fast.\u003c/p\u003e\n\u003ch2\u003eResults and caveats\u003c/h2\u003e\n\u003cp\u003eThe authors report that Diff Diffusion matches or beats autoregressive baselines on public edit-completion benchmarks, on edit-prediction evaluations, and in online validation. It also runs 2.78x faster on those benchmarks and cuts P50 model latency by 39.0% in production. These figures come from the authors and haven't been independently reproduced. It's an interesting counterpoint to work showing that diff-style \u003cem\u003eoutput formats\u003c/em\u003e often lose to rewriting the whole file: here the edit structure is built into the generation process itself, not just into the output text.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Xiaolong Xu",
+      "Hao Jiang",
+      "Bo Jiang",
+      "Zhiwen Deng",
+      "Ningyuan Sun",
+      "Bingzhou Chen",
+      "Jin Chen",
+      "Chenxing Wei"
+    ],
+    "url": "https://arxiv.org/abs/2610.17831",
+    "published_at": "2026-10-13",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "ai-for-code",
+    "diffusion",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "efficiency",
+    "inference",
+    "generative"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-15",
+  "date": "2026-10-13",
+  "related": [
+    {
+      "id": "card_7f11d0",
+      "slug": "diffs-vs-whole-files-task-locality",
+      "type": "paper",
+      "title": "Diffs vs. Whole Files: When Edit-Based Code Generation Actually Wins",
+      "hook": "Emitting search/replace diffs feels like how developers work and costs far fewer tokens — but in a controlled comparison, rewriting the whole file won on every metric.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-09-05"
+    },
+    {
+      "id": "card_7f11ff",
+      "slug": "diffusion-gemma",
+      "type": "news",
+      "title": "DiffusionGemma: Generating Text by Denoising, Not Decoding",
+      "hook": "DeepMind's DiffusionGemma generates text by refining a whole sequence in parallel instead of one token at a time — which the team reports is about 4x faster than standard autoregressive decoding.",
+      "importance": 3,
+      "difficulty": "intro",
+      "date": "2026-06-10"
+    },
+    {
+      "id": "card_522704",
+      "slug": "flash-dllm",
+      "type": "paper",
+      "title": "Flash-dLLM: Making Diffusion LLMs Fast to Serve",
+      "hook": "Diffusion LLMs promise non-autoregressive generation but serve slowly. Flash-dLLM finds the bottleneck is GPU memory I/O, not compute — and fuses the KV cache around it.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-09-22"
+    },
+    {
+      "id": "card_cf3048",
+      "slug": "illada-diffusion-language-model",
+      "type": "paper",
+      "title": "iLLaDA: Improved Large Language Diffusion Models",
+      "hook": "An 8B language model trained from scratch with full bidirectional attention and a masked-diffusion objective — no autoregression — that holds its own against same-size autoregressive LLMs.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-06-24"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_7f11ff",
+      "slug": "diffusion-gemma",
+      "type": "news",
+      "title": "DiffusionGemma: Generating Text by Denoising, Not Decoding",
+      "hook": "DeepMind's DiffusionGemma generates text by refining a whole sequence in parallel instead of one token at a time — which the team reports is about 4x faster than standard autoregressive decoding.",
+      "importance": 3,
+      "difficulty": "intro",
+      "date": "2026-06-10"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_cca610#0",
+      "format": "flip",
+      "prompt": "Why is full-sequence regeneration a poor fit for IDE edit prediction?",
+      "back_html": "\u003cp\u003eTypical edits are sparse and preserve most of the source tokens, so regenerating the whole code segment spends compute on text that doesn't change.\u003c/p\u003e"
+    },
+    {
+      "id": "card_cca610#1",
+      "format": "quiz",
+      "prompt": "What does Diff Diffusion change about how a diffusion LLM denoises?",
+      "choices": [
+        {
+          "text": "Each denoising step is a structured edit operation from the original snippet toward its revision",
+          "correct": true
+        },
+        {
+          "text": "It denoises the full file left-to-right, one token at a time",
+          "correct": false
+        },
+        {
+          "text": "It swaps diffusion for search/replace diffs produced by an autoregressive model",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe model predicts an \u003cem\u003eedit path\u003c/em\u003e: denoising is expressed as edit operations, so computation concentrates on the changed regions and several positions can be edited in parallel.\u003c/p\u003e"
+    },
+    {
+      "id": "card_cca610#2",
+      "format": "flip",
+      "prompt": "What speed gains do the authors report for Diff Diffusion?",
+      "back_html": "\u003cp\u003e2.78x faster inference on public edit-completion benchmarks, and a 39.0% cut in P50 model latency in production — while matching or leading autoregressive baselines on accuracy.\u003c/p\u003e"
+    }
+  ]
+}

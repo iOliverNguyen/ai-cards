@@ -1,0 +1,109 @@
+{
+  "id": "card_c022ac",
+  "slug": "weakening-neurons",
+  "type": "paper",
+  "title": "The Rare Neurons That Erase What They Detect",
+  "hook": "Take the cosine of a neuron's input and output weights. Strongly negative means it deletes the very direction it fires on — and those few neurons swing model behavior far above their weight.",
+  "key_points": [
+    "Method is one line: for each GLU neuron, take the cosine similarity between its reading (input) and writing (output) weight vectors.",
+    "Strong negative similarity means the neuron suppresses the residual-stream direction it detects — a 'weakening neuron'.",
+    "Nine different LLMs share the layout: weakening neurons cluster in late layers, (conditional) strengthening neurons in early-middle layers.",
+    "Weakening neurons are few but activate often and exert outsize influence on model behavior.",
+    "Their effect is strongest when gate values are negative — surprising, since negative gates are not expected to carry functionality."
+  ],
+  "content_html": "\u003cp\u003eMost interpretability work asks what a neuron detects. This paper asks what it does with what it\ndetected, using a measurement anyone can run in an afternoon: for each GLU-based neuron, compute\nthe cosine similarity between its input weights (the direction it reads from the residual stream)\nand its output weights (the direction it writes back).\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eA positive cosine means the neuron \u003cem\u003estrengthens\u003c/em\u003e the feature it sees. A strongly negative one means\nit \u003cstrong\u003eweakens\u003c/strong\u003e it — writing the opposite of what it detected, actively erasing that direction from\nthe stream.\u003c/p\u003e\n\u003cp\u003eGerstner, AlQuabeh, Inui and Schütze report three findings. The layout is consistent across nine\ndifferent LLMs: weakening neurons sit mostly in late layers, while strengthening and conditionally\nstrengthening ones dominate the early-middle stack, consistent with a build-then-prune picture of\nhow representations form. Weakening neurons are rare, but they punch above their count — they fire\noften and removing or perturbing them has a large effect on behavior. And their influence is\nlargest when gate values are negative, a regime that is not supposed to carry function in a GLU at\nall. Paper on \u003ca href=\"https://arxiv.org/abs/2609.18612\"\u003earXiv\u003c/a\u003e.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Sebastian Gerstner",
+      "Hilal AlQuabeh",
+      "Kentaro Inui",
+      "Hinrich Schütze"
+    ],
+    "url": "https://arxiv.org/abs/2609.18612",
+    "published_at": "2026-09-16",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "interpretability",
+    "transformers",
+    "papers-this-week"
+  ],
+  "tags": [
+    "interpretability",
+    "architecture",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-09-17",
+  "date": "2026-09-16",
+  "related": [
+    {
+      "id": "card_321aee",
+      "slug": "toy-models-superposition",
+      "type": "paper",
+      "title": "Toy Models of Superposition",
+      "hook": "Why is a single neuron so hard to interpret? It may be doing several jobs at once. Networks pack more features than they have neurons by overlapping them.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2022-09-14"
+    },
+    {
+      "id": "card_6f79d6",
+      "slug": "super-weights-selective-training-failure",
+      "type": "paper",
+      "title": "Super Weights Are Critical to Read — But Useless to Train Alone",
+      "hook": "A handful of parameters wreck accuracy if removed. You'd think training just those would be the cheapest fine-tune ever. It isn't — it collapses the model to random guessing instead.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-07-09"
+    },
+    {
+      "id": "card_426fcd",
+      "slug": "scaling-monosemanticity",
+      "type": "paper",
+      "title": "Scaling Monosemanticity: Features from Claude 3 Sonnet",
+      "hook": "Does dictionary learning survive at production scale? Anthropic found millions of features in Claude 3 Sonnet — and could steer the model by turning one up.",
+      "importance": 5,
+      "difficulty": "deep",
+      "date": "2024-05-21"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_c022ac#0",
+      "format": "flip",
+      "prompt": "How is a 'weakening neuron' identified?",
+      "back_html": "\u003cp\u003eBy a strongly negative cosine similarity between its input (reading) weight vector and its output (writing) weight vector — it writes the opposite of the direction it detects.\u003c/p\u003e"
+    },
+    {
+      "id": "card_c022ac#1",
+      "format": "quiz",
+      "prompt": "What layer-wise pattern held across all nine LLMs examined?",
+      "choices": [
+        {
+          "text": "Weakening neurons concentrate in late layers; strengthening neurons in early-middle layers",
+          "correct": true
+        },
+        {
+          "text": "Weakening neurons are spread uniformly across all layers",
+          "correct": false
+        },
+        {
+          "text": "Weakening neurons appear only in the first and last layer",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe consistency across nine models suggests the split reflects something structural about how transformers build then refine representations, not a quirk of one training run.\u003c/p\u003e"
+    },
+    {
+      "id": "card_c022ac#2",
+      "format": "flip",
+      "prompt": "What is surprising about when weakening neurons matter most?",
+      "back_html": "\u003cp\u003eTheir effect on the output is strong when gate values are \u003cem\u003enegative\u003c/em\u003e — a regime not normally expected to encode functionality in GLU-based neurons.\u003c/p\u003e"
+    }
+  ]
+}

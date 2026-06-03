@@ -1,0 +1,142 @@
+{
+  "id": "card_d46e35",
+  "slug": "softmax-cross-entropy-numerical-fix",
+  "type": "paper",
+  "title": "A Fix for Softmax and Cross-Entropy: Two Numerical Bugs in Every Training Loop",
+  "hook": "The standard softmax and cross-entropy code has two rounding bugs. Fixing them makes the Slingshot effect go away and changes how grokking and distillation behave.",
+  "key_points": [
+    "Softmax Collapse: when one logit dwarfs the rest, its gradient rounds to zero and the gradients no longer sum to zero.",
+    "Softmax Cancellation: when student logits nearly match the teacher's, rounding leaves nonzero gradients even at equality.",
+    "The authors give drop-in implementations of log-softmax, softmax and cross-entropy that avoid both bugs.",
+    "With the fix, the 'Slingshot' phenomenon disappears and grokking with weight decay happens faster.",
+    "Distilled students stop drifting away from the teacher once the cancellation bug is gone."
+  ],
+  "content_html": "\u003cp\u003eJonathan Barron, Dan Gnanapragasam and Michael Tschannen (arXiv, October 2026) argue that the softmax, log-softmax and cross-entropy code nearly everyone uses has two floating-point bugs. They also present simple replacements that fix both.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe two bugs\u003c/h2\u003e\n\u003cp\u003e\u003cstrong\u003eSoftmax Collapse\u003c/strong\u003e shows up once a model is confident. If the target logit is much larger than the others, its gradient rounds to exactly zero, and the gradient vector no longer sums to zero the way the math says it should. \u003cstrong\u003eSoftmax Cancellation\u003c/strong\u003e shows up in distillation. When a student's logits are close to a teacher's, the subtraction loses precision and produces nonzero gradients even when the two are identical.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eSome puzzling training behavior turns out to come from these bugs. With the fixed implementations, the \u0026quot;Slingshot\u0026quot; instability goes away, grokking with weight decay happens sooner, accuracy no longer collapses when training without weight decay, and distilled students stay close to their teachers. The authors also show that after memorization, logit growth levels off at a balance between weight decay and Adam's epsilon. The practical lesson: your loss function's numerics can be part of your results.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Jonathan T. Barron",
+      "Dan Gnanapragasam",
+      "Michael Tschannen"
+    ],
+    "url": "https://arxiv.org/abs/2610.31642",
+    "published_at": "2026-10-22",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "training-intuition",
+    "optimization",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-10-26",
+  "date": "2026-10-22",
+  "related": [
+    {
+      "id": "card_2c585b",
+      "slug": "loss-functions",
+      "type": "concept",
+      "title": "Loss Functions",
+      "hook": "A loss function turns 'how wrong was I?' into a single number the model chases downhill — and the loss you pick decides what it learns to care about.",
+      "importance": 5,
+      "difficulty": "intro",
+      "date": "2026-06-03"
+    },
+    {
+      "id": "card_bbc68f",
+      "slug": "grokking",
+      "type": "paper",
+      "title": "Grokking: Generalization Long After Overfitting",
+      "hook": "A network memorizes the training set and seems done. Keep training anyway, and much later it can suddenly snap into real generalization — an effect called grokking.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2022-01-06"
+    },
+    {
+      "id": "card_c31cb7",
+      "slug": "knowledge-distillation",
+      "type": "paper",
+      "title": "Distilling the Knowledge in a Neural Network",
+      "hook": "A big model's softened probabilities say more than hard labels - they reveal how classes relate, so training a small model to mimic them transfers knowledge a one-hot target never could.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2015-03-09"
+    },
+    {
+      "id": "card_1718c4",
+      "slug": "mixed-precision-training",
+      "type": "paper",
+      "title": "Mixed Precision Training",
+      "hook": "Store weights, activations, and gradients in 16-bit floats to roughly halve memory - but keep a 32-bit master copy of the weights and scale the loss so tiny gradients don't vanish.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2017-10-10"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_2c585b",
+      "slug": "loss-functions",
+      "type": "concept",
+      "title": "Loss Functions",
+      "hook": "A loss function turns 'how wrong was I?' into a single number the model chases downhill — and the loss you pick decides what it learns to care about.",
+      "importance": 5,
+      "difficulty": "intro",
+      "date": "2026-06-03"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_d46e35#0",
+      "format": "flip",
+      "prompt": "What is 'Softmax Collapse'?",
+      "back_html": "\u003cp\u003eWhen the target logit is much larger than the others, its gradient rounds to zero in floating point. The gradients then no longer sum to zero, as they should.\u003c/p\u003e"
+    },
+    {
+      "id": "card_d46e35#1",
+      "format": "quiz",
+      "prompt": "In distillation, what goes wrong because of 'Softmax Cancellation'?",
+      "choices": [
+        {
+          "text": "Gradients stay nonzero even when student and teacher logits are equal, so the student drifts",
+          "correct": true
+        },
+        {
+          "text": "The teacher's logits overflow and turn into NaNs",
+          "correct": false
+        },
+        {
+          "text": "The student's loss becomes negative and training stops",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eNear-equal logits cancel badly in floating point. The leftover gradient pushes a student away from a teacher it already matches.\u003c/p\u003e"
+    },
+    {
+      "id": "card_d46e35#2",
+      "format": "quiz",
+      "prompt": "According to the authors, what happens to the 'Slingshot' phenomenon after the fix?",
+      "choices": [
+        {
+          "text": "It disappears, which suggests it was a numerical artifact",
+          "correct": true
+        },
+        {
+          "text": "It gets stronger and speeds up grokking",
+          "correct": false
+        },
+        {
+          "text": "It is unchanged, since it comes from Adam and not softmax",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe fixed implementations eliminate Slingshot. That points to the softmax numerics, not the learning dynamics, as its cause.\u003c/p\u003e"
+    }
+  ]
+}

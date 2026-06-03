@@ -1,0 +1,124 @@
+{
+  "id": "card_0df30a",
+  "slug": "portal-training-free-projector",
+  "type": "paper",
+  "title": "PORTAL: Skipping Projector Training in Multimodal LLMs",
+  "hook": "Multimodal LLMs usually train a projector on hundreds of thousands of image-caption pairs. That stage turns out to be coarse alignment, and simple statistics can replace it.",
+  "key_points": [
+    "The usual recipe: train a projector that maps vision features into the LLM, then train the whole model jointly.",
+    "Training the projector on only 10–20% of the data recovers most of the downstream gains.",
+    "Projectors trained on different datasets can be linearly interpolated with little loss, a sign the stage is only coarse alignment.",
+    "PORTAL uses optimal transport between Gaussian fits of vision and text features in a shared principal subspace.",
+    "No paired data or gradients: it matches the standard 558k-pair pipeline on 6 LLMs, 2 encoders, 16 benchmarks."
+  ],
+  "content_html": "\u003cp\u003eMultimodal LLMs in the LLaVA mold are usually built in two stages. First a projector, which maps vision-encoder features into the language model's embedding space, is trained on a large image-caption dataset. Then the full model is trained jointly. Fabian Gröger, Maria Brbić and colleagues (arXiv, October 2026) ask what that first stage actually contributes. Their answer: only a coarse alignment, which many different projectors achieve equally well.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eTwo findings support this. Training the projector on just 10–20% of the data recovers most downstream gains, and projectors trained on different datasets can be linearly interpolated while largely keeping their performance. Building on that, the authors propose \u003cstrong\u003ePORTAL\u003c/strong\u003e, a training-free projector initialization. It fits Gaussian approximations to the vision and language feature distributions, projects both onto a shared principal subspace, and computes an optimal-transport map between them. It uses no paired data and no gradient steps, only per-modality summary statistics.\u003c/p\u003e\n\u003cp\u003eThe authors report that PORTAL matches the standard pipeline trained on 558k image-caption pairs across six LLM backbones, two vision encoders and 16 benchmarks. It beat that pipeline in 3 of 7 (encoder, LLM) settings and averaged 98% of its score in the other four. The practical upshot: a whole training stage may be optional, and the hard alignment work happens during joint training.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Fabian Gröger",
+      "Naël Ouerghemi",
+      "Shuo Wen",
+      "Maria Brbić"
+    ],
+    "url": "https://arxiv.org/abs/2610.18598",
+    "published_at": "2026-10-13",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "vlms",
+    "papers-this-week"
+  ],
+  "tags": [
+    "multimodal",
+    "efficiency",
+    "training",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-15",
+  "date": "2026-10-13",
+  "related": [
+    {
+      "id": "card_837a7b",
+      "slug": "llava",
+      "type": "paper",
+      "title": "LLaVA: Visual Instruction Tuning",
+      "hook": "Connect a CLIP vision encoder to an LLM with just a linear projection, fine-tune on GPT-4-generated image dialogues, and get a capable open chat-with-images model for under a day of training.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2023-04-17"
+    },
+    {
+      "id": "card_51315f",
+      "slug": "encoder-free-mllm-scaling-laws",
+      "type": "paper",
+      "title": "Scaling Laws for Encoder-Free Multimodal Pretraining",
+      "hook": "Do multimodal models need a pretrained vision encoder? Scaling laws suggest its head start fades — encoder-free models are predicted to catch up around 10^22 FLOPs.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-28"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_837a7b",
+      "slug": "llava",
+      "type": "paper",
+      "title": "LLaVA: Visual Instruction Tuning",
+      "hook": "Connect a CLIP vision encoder to an LLM with just a linear projection, fine-tune on GPT-4-generated image dialogues, and get a capable open chat-with-images model for under a day of training.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2023-04-17"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_0df30a#0",
+      "format": "flip",
+      "prompt": "What two findings suggest projector training in multimodal LLMs only does coarse alignment?",
+      "back_html": "\u003cp\u003e10–20% of the usual data recovers most of the gains, and projectors trained on different datasets can be linearly interpolated with little loss. Many different projectors work about equally well.\u003c/p\u003e"
+    },
+    {
+      "id": "card_0df30a#1",
+      "format": "quiz",
+      "prompt": "What does PORTAL need to build its projector?",
+      "choices": [
+        {
+          "text": "Only per-modality summary statistics of vision and language features",
+          "correct": true
+        },
+        {
+          "text": "A small set of paired image-caption examples",
+          "correct": false
+        },
+        {
+          "text": "A few gradient steps of contrastive training",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003ePORTAL fits Gaussians to each modality's features and computes an optimal-transport map between them in a shared principal subspace. It needs no paired data and no gradient-based optimization.\u003c/p\u003e"
+    },
+    {
+      "id": "card_0df30a#2",
+      "format": "quiz",
+      "prompt": "How did PORTAL compare with the standard projector pipeline trained on 558k image-caption pairs?",
+      "choices": [
+        {
+          "text": "It roughly matched it overall, beating it in some settings",
+          "correct": true
+        },
+        {
+          "text": "It clearly beat it in every setting",
+          "correct": false
+        },
+        {
+          "text": "It trailed badly without the joint training stage",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003ePORTAL outperformed the standard pipeline in 3 of 7 encoder-LLM settings and averaged 98% of its score in the other four.\u003c/p\u003e"
+    }
+  ]
+}

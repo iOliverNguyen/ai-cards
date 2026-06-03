@@ -1,0 +1,119 @@
+{
+  "id": "card_0e3024",
+  "slug": "leaderboard-resolution-vernier",
+  "type": "paper",
+  "title": "Leaderboard Resolution: How Small a Gap Can a Board Detect?",
+  "hook": "Time-series forecasting leaderboards rank models more finely than their data can support. On GIFT-Eval, the top ten places hold fewer than two statistically resolvable steps.",
+  "key_points": [
+    "A board's resolution is the smallest score difference its datasets can reliably detect; no major board reported it.",
+    "Vernier computes resolution from per-dataset scores that boards already publish.",
+    "GIFT-Eval resolves about 6.8 rank places, while neighbouring entries sit only 0.91 places apart.",
+    "Below resolution, order depends on who else submitted: pool-relative rules flipped 43 top-ten pairs with no reruns.",
+    "Boards don't record how much history a model sees; shortening it raised error for three of four open models."
+  ],
+  "content_html": "\u003cp\u003eZero-shot time-series foundation models are judged mostly by a few public leaderboards, but none of those boards says how small a difference it can actually detect. Arya Sikder and Sriram Pillutla call that number a board's \u003cem\u003eresolution\u003c/em\u003e. They release Vernier, a one-command tool that computes it from the per-dataset scores boards already publish.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe results are humbling. GIFT-Eval resolves about 6.8 rank places, yet adjacent entries sit 0.91 places apart, so its top ten contains fewer than two resolvable steps. fev-bench, Chronos Benchmark II and TIME show the same pattern, with resolution 3.6 to 19 times the neighbour gap. Only BOOM, which treats each of its 2,554 series as an independent source, resolves its top ten. Below resolution, rankings depend on who else submitted: across four boards, pool-relative scoring flipped 43 top-ten pairs without either model being rerun. The authors also find that boards don't record how much history each model receives, and shortening that history raised error for three of four open models, two of them by 15%. The lesson applies to any leaderboard: before reading a rank gap as a real difference, ask whether the board can detect a gap that small.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Arya Sikder",
+      "Sriram Pillutla"
+    ],
+    "url": "https://arxiv.org/abs/2611.31619",
+    "published_at": "2026-11-23",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evaluation",
+    "papers-this-week"
+  ],
+  "tags": [
+    "benchmark",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-30",
+  "date": "2026-11-23",
+  "related": [
+    {
+      "id": "card_618fe7",
+      "slug": "hidden-model-selection-leaderboards",
+      "type": "paper",
+      "title": "How Sensitive Are Leaderboard Claims to Hidden Model Selection?",
+      "hook": "A provider can evaluate many private variants and publish only the winner. This asks how many hidden tries a given margin can absorb before the claim stops meaning anything.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-23"
+    },
+    {
+      "id": "card_42e442",
+      "slug": "forecast-collapse-time-series",
+      "type": "paper",
+      "title": "Forecast Collapse in Time-Series Foundation Models",
+      "hook": "Ask a forecasting model to predict hourly stock returns and it hedges into a nearly flat line — technically well-calibrated, useless for ranking. Per-series metrics never show you this.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-14"
+    },
+    {
+      "id": "card_7f92e0",
+      "slug": "budget-dependent-rankings",
+      "type": "paper",
+      "title": "Who Thinks Best Depends on How Long You Let Them",
+      "hook": "Change the token budget and the leaderboard changes with it. Model rankings reversed on every benchmark tested — which means a single-budget eval is measuring the budget as much as the model.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-12"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_0e3024#0",
+      "format": "flip",
+      "prompt": "What is a leaderboard's resolution, and why does it matter?",
+      "back_html": "\u003cp\u003eThe smallest score difference its held-out datasets can reliably detect. Rank gaps smaller than that are noise, so they don't show that one model is better.\u003c/p\u003e"
+    },
+    {
+      "id": "card_0e3024#1",
+      "format": "quiz",
+      "prompt": "Below a board's resolution, what was found to change the ranking between two models that weren't rerun?",
+      "choices": [
+        {
+          "text": "Which other models had been submitted to the pool",
+          "correct": true
+        },
+        {
+          "text": "The hardware the board was hosted on",
+          "correct": false
+        },
+        {
+          "text": "The order in which the two models were evaluated",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eRanking rules that score against the pool flipped 43 top-ten pairs across four boards when unrelated entries were added, roughly one update in seven.\u003c/p\u003e"
+    },
+    {
+      "id": "card_0e3024#2",
+      "format": "quiz",
+      "prompt": "Which forecasting board was the only one able to resolve its own top ten?",
+      "choices": [
+        {
+          "text": "BOOM, which treats each of its 2,554 series as an independent source",
+          "correct": true
+        },
+        {
+          "text": "GIFT-Eval, the most widely cited board",
+          "correct": false
+        },
+        {
+          "text": "Chronos Benchmark II",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eTreating thousands of series as independent sources gives BOOM enough statistical power. The other boards' resolution was 3.6 to 19 times the gap between neighbouring entries.\u003c/p\u003e"
+    }
+  ]
+}

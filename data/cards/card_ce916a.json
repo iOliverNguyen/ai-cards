@@ -1,0 +1,136 @@
+{
+  "id": "card_ce916a",
+  "slug": "dqwen3-5-hybrid-attention-diffusion-lms",
+  "type": "paper",
+  "title": "dQwen3.5: Turning Hybrid Attention-RNN Models Into Diffusion LMs",
+  "hook": "Converting an autoregressive model into a diffusion one is cheap — unless it has RNN layers, which are causal by construction. It works anyway, and converges in half the tokens.",
+  "key_points": [
+    "Most diffusion language models are adapted from full-attention transformers, which bidirectionalize easily.",
+    "Modern backbones interleave attention with RNN layers, and RNNs are structurally causal — awkward to run in both directions.",
+    "The authors adapt Qwen3.5 at 0.8B, 2B, 4B and 9B into the dQwen3.5 family despite that mismatch.",
+    "Against a full-attention control, the hybrid backbone reaches a given training loss in about half the tokens.",
+    "Across scales dQwen3.5 matches full-attention DLMs on any-order decoding and performs strongly under parallel decoding."
+  ],
+  "content_html": "\u003cp\u003eDiffusion language models generate text by denoising a whole sequence rather than one token at a time, and the cheapest way to get one is to adapt a pretrained autoregressive model instead of training from scratch. Nearly every such adaptation starts from a full-attention transformer, because making attention bidirectional is a matter of removing a mask. Meanwhile autoregressive modeling itself has been drifting toward hybrids that interleave attention with RNN layers — and RNNs are causal by construction, with no obvious bidirectional counterpart.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eXue and colleagues test whether the mismatch matters, adapting Qwen3.5 at 0.8B, 2B, 4B and 9B into what they call the dQwen3.5 family. It does not. Measured against a full-attention control, the hybrid backbone reaches a given training loss in about half the tokens, making it the \u003cem\u003ebetter\u003c/em\u003e starting point rather than a compromise. Across all four scales the resulting models behave like full-attention diffusion LMs on any-order decoding, and the authors report strong results under parallel decoding — the property that makes diffusion LMs interesting in the first place.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Anton Xue",
+      "Litu Rout",
+      "Aditya Akella",
+      "Adam Klivans",
+      "Sujay Sanghavi",
+      "Sanjay Shakkottai"
+    ],
+    "url": "https://arxiv.org/abs/2609.20751",
+    "published_at": "2026-09-17",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "diffusion",
+    "papers-this-week"
+  ],
+  "tags": [
+    "architecture",
+    "attention",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-09-21",
+  "date": "2026-09-17",
+  "related": [
+    {
+      "id": "card_cf3048",
+      "slug": "illada-diffusion-language-model",
+      "type": "paper",
+      "title": "iLLaDA: Improved Large Language Diffusion Models",
+      "hook": "An 8B language model trained from scratch with full bidirectional attention and a masked-diffusion objective — no autoregression — that holds its own against same-size autoregressive LLMs.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-06-24"
+    },
+    {
+      "id": "card_7f11ff",
+      "slug": "diffusion-gemma",
+      "type": "news",
+      "title": "DiffusionGemma: Generating Text by Denoising, Not Decoding",
+      "hook": "DeepMind's DiffusionGemma generates text by refining a whole sequence in parallel instead of one token at a time — which the team reports is about 4x faster than standard autoregressive decoding.",
+      "importance": 3,
+      "difficulty": "intro",
+      "date": "2026-06-10"
+    },
+    {
+      "id": "card_764d0e",
+      "slug": "nemotron-twotower-diffusion-lm",
+      "type": "news",
+      "title": "NVIDIA Nemotron-TwoTower: A Diffusion-Based Language Model",
+      "hook": "NVIDIA's open Nemotron-TwoTower bolts a diffusion 'denoiser' tower onto a frozen autoregressive model to fill token blocks in parallel — reportedly 2.42x faster at ~98.7% of baseline quality.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-06-25"
+    },
+    {
+      "id": "card_1e18df",
+      "slug": "diffusion-lm-parallelism-separations",
+      "type": "paper",
+      "title": "Not All Diffusion LMs Parallelize Equally",
+      "hook": "Masked, uniform and Gaussian diffusion all promise parallel text generation. A first provable separation shows masked diffusion can need quadratically more forward passes — for a surprising reason.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-09-17"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_cf3048",
+      "slug": "illada-diffusion-language-model",
+      "type": "paper",
+      "title": "iLLaDA: Improved Large Language Diffusion Models",
+      "hook": "An 8B language model trained from scratch with full bidirectional attention and a masked-diffusion objective — no autoregression — that holds its own against same-size autoregressive LLMs.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-06-24"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_ce916a#0",
+      "format": "flip",
+      "prompt": "Why are hybrid attention-RNN backbones awkward to adapt into diffusion language models?",
+      "back_html": "\u003cp\u003eDiffusion decoding wants bidirectional context, and attention bidirectionalizes trivially by unmasking. RNN layers are structurally causal — they carry state forward in one direction — so there's no equally simple way to let them see the future.\u003c/p\u003e"
+    },
+    {
+      "id": "card_ce916a#1",
+      "format": "quiz",
+      "prompt": "What did the authors find when comparing adaptation from a hybrid backbone against a full-attention control?",
+      "choices": [
+        {
+          "text": "The hybrid reached a given training loss in roughly half the tokens",
+          "correct": true
+        },
+        {
+          "text": "The hybrid failed to converge without re-pretraining from scratch",
+          "correct": false
+        },
+        {
+          "text": "Both needed the same token budget, but the hybrid decoded sequentially only",
+          "correct": false
+        },
+        {
+          "text": "The hybrid matched on loss but lost all parallel-decoding ability",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe causality mismatch turned out not to be disqualifying: hybrid backbones were actually the more token-efficient starting point for adaptation.\u003c/p\u003e"
+    },
+    {
+      "id": "card_ce916a#2",
+      "format": "flip",
+      "prompt": "What is the appeal of adapting an existing AR model into a diffusion LM rather than training one?",
+      "back_html": "\u003cp\u003eCost. The pretrained model already holds the language knowledge; adaptation only has to teach it to denoise in any order, which is far cheaper than a fresh pretraining run.\u003c/p\u003e"
+    }
+  ]
+}

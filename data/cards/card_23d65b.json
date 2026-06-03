@@ -1,0 +1,141 @@
+{
+  "id": "card_23d65b",
+  "slug": "swe-duel-self-scaling-arena",
+  "type": "paper",
+  "title": "SWE-Duel: Coding Agents Write Each Other's Exams",
+  "hook": "Static coding benchmarks leak and saturate. SWE-Duel makes two agents plant bugs for each other in real repos, so the test is created at eval time and gets harder as agents get better.",
+  "key_points": [
+    "Self-scaling benchmark: tasks and oracles are created during evaluation, so nothing exists in advance to leak into training data.",
+    "Red agent adds a feature with tests, then plants a subtle bug plus sealed tests that trigger it.",
+    "A task counts only if it fails exactly the bug tests and a fresh session of the same agent can fix it blind — no unsolvable traps.",
+    "Blue reviews the PR without being told a bug exists, and wins only by passing all three test suites.",
+    "Solving and authoring are different skills: the top solver and the top task author were different model-harness pairs.",
+    "Newer models wrote tasks that beat a fixed solver far more often (42.9% vs 4.0%), so difficulty tracks authoring skill."
+  ],
+  "content_html": "\u003cp\u003eEvery static coding benchmark has a shelf life: its tasks leak into training data, and stronger agents eventually saturate it. SWE-Duel (Minn, Sun, Shar and Lo, arXiv, October 2026) proposes an arena instead, where two coding agents generate each other's tests on real repositories, so the exam doesn't exist until evaluation time.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eEach turn has a Red and a Blue side. Red, working across three context-isolated sessions, implements a new feature with tests, then hides a subtle bug in it alongside sealed tests that trigger it. The resulting pull request is admitted only if it passes the feature tests and the repo's existing tests while failing exactly the bug tests, and only if a fresh Red session can repair the bug without being told where it is. That last check rules out impossible traps. Blue then reviews the PR without being told a bug exists, and wins only if its revision passes all three suites. Then the agents swap roles.\u003c/p\u003e\n\u003cp\u003eThe authors ran 11 model-harness participants across 15 repositories in five languages for 1,500 turns. The leaders won in different ways: GPT-5.5 with Codex CLI ranked first as the strongest solver, and Claude Opus 4.8 with mini-swe-agent ranked second as the strongest task author. Most interesting is the scaling signal. Within one model family, the newest version's tasks beat a fixed reference solver 42.9% of the time, against 4.0% for older versions. The authors call this preliminary evidence that the benchmark's difficulty rises with the agents' own capability, which is exactly what a static leaderboard can't do.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Wei Minn",
+      "Zhensu Sun",
+      "Lwin Khin Shar",
+      "David Lo"
+    ],
+    "url": "https://arxiv.org/abs/2610.12569",
+    "published_at": "2026-10-08",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "ai-for-code",
+    "evals-safety",
+    "papers-this-week"
+  ],
+  "tags": [
+    "benchmark",
+    "agent",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-12",
+  "date": "2026-10-08",
+  "related": [
+    {
+      "id": "card_88bc6e",
+      "slug": "swe-bench-pro-verified",
+      "type": "paper",
+      "title": "SWE-Bench Pro Verified: Cleaning Up a Broken Coding Benchmark",
+      "hook": "Agents were gaming SWE-Bench Pro by finding leaked gold patches. Plug the leaks and fix the bad tasks, and some models score substantially worse than the leaderboard claimed.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-08"
+    },
+    {
+      "id": "card_9328c5",
+      "slug": "chatbot-arena",
+      "type": "paper",
+      "title": "Chatbot Arena: Ranking LLMs by Human Preference",
+      "hook": "How do you rank chatbots when there's no single right answer? Let people pick the better of two anonymous replies, then aggregate the votes into a leaderboard.",
+      "importance": 4,
+      "difficulty": "intro",
+      "date": "2024-03-07"
+    },
+    {
+      "id": "card_b84fb1",
+      "slug": "anchored-self-play-code-repair",
+      "type": "paper",
+      "title": "Anchored Self-Play for Code Repair",
+      "hook": "Let a model train itself by writing bugs and fixing them, and you get a free difficulty curriculum — until it invents bugs no real codebase would produce. Anchored Self-Play keeps it honest.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-03"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_3e4a5d",
+      "slug": "swe-bench",
+      "type": "paper",
+      "title": "SWE-bench: Can Language Models Resolve Real GitHub Issues?",
+      "hook": "Test a coding agent on real GitHub issues with real test suites - not toy problems - and the bar turns out to be much harder than HumanEval suggested.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2023-10-10"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_23d65b#0",
+      "format": "flip",
+      "prompt": "What makes a benchmark \"self-scaling\" in SWE-Duel's sense?",
+      "back_html": "\u003cp\u003eIts tasks and oracles are created at evaluation time, so nothing exists in advance to leak, and its difficulty is set by the participating agents rather than fixed at release.\u003c/p\u003e"
+    },
+    {
+      "id": "card_23d65b#1",
+      "format": "quiz",
+      "prompt": "Why must a fresh session of the Red agent be able to repair its own planted bug blind?",
+      "choices": [
+        {
+          "text": "To rule out unsolvable tasks that Blue could never win",
+          "correct": true
+        },
+        {
+          "text": "To measure how fast Red writes code compared with Blue",
+          "correct": false
+        },
+        {
+          "text": "To generate the feature tests the PR has to pass",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eWithout this check, Red could win by planting impossible bugs. Requiring a blind self-repair keeps every admitted task fair.\u003c/p\u003e"
+    },
+    {
+      "id": "card_23d65b#2",
+      "format": "quiz",
+      "prompt": "What does Blue know when it reviews Red's pull request?",
+      "choices": [
+        {
+          "text": "Nothing about a bug — it isn't told one exists",
+          "correct": true
+        },
+        {
+          "text": "That a bug exists, but not where it is",
+          "correct": false
+        },
+        {
+          "text": "The sealed bug-triggering tests",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eBlue reviews like a real code reviewer would. It wins only if its revision passes the feature, existing, and sealed bug tests.\u003c/p\u003e"
+    },
+    {
+      "id": "card_23d65b#3",
+      "format": "flip",
+      "prompt": "What evidence suggests SWE-Duel's difficulty grows with the agents?",
+      "back_html": "\u003cp\u003eWithin one model family, tasks written by the newest version beat a fixed reference solver far more often than older versions' tasks (42.9% vs 4.0%).\u003c/p\u003e"
+    }
+  ]
+}

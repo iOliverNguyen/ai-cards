@@ -1,0 +1,109 @@
+{
+  "id": "card_2db682",
+  "slug": "fallacy-benchmarks-scheme-recognition",
+  "type": "paper",
+  "title": "Your Benchmark's Negative Class Is Doing the Work",
+  "hook": "Fallacy detectors look accurate because their 'valid argument' class is a grab bag. Swap in correct arguments that use the same scheme and false positives jump from 5.7% to 62%.",
+  "key_points": [
+    "Fallacy benchmarks pair each fallacy class against one catch-all 'valid/none' class of everything not labeled a fallacy.",
+    "The informative negative is a correct argument using the same argumentation scheme — at most a few percent of the valid class in four benchmarks examined.",
+    "On scheme-matched negatives, false-positive rates rose from 16.6% to 58.9% on CoCoLoFa and 5.7% to 62.0% on Reddit.",
+    "Classifiers labeled scheme-matched negatives as the source fallacy 40.9 points more often than wrong-scheme negatives.",
+    "Wrong-scheme negatives were identified as the scheme they actually use 85.9% of the time, versus 0.4% for the source fallacy type.",
+    "The same dissociation appears in three zero-shot LLM detectors that never saw these benchmarks; the items are released as SchemeFoils."
+  ],
+  "content_html": "\u003cp\u003eBenchmarks for detecting logical fallacies report reassuringly low false-positive rates. This paper\nargues that number is an artifact of how the benchmark is built, not evidence that anything can\ntell a fallacy from a sound argument.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe setup: fallacy datasets label some items with a fallacy class and sweep everything else into a\nsingle \u0026quot;valid\u0026quot; or \u0026quot;none\u0026quot; class. Singh, Pathak and Singh point out that the \u003cem\u003einformative\u003c/em\u003e negative\nfor, say, an appeal to authority is a correct appeal to authority — same argumentation scheme,\nused properly. Across four benchmarks they examined, such arguments make up at most a few percent\nof the valid class.\u003c/p\u003e\n\u003cp\u003eConstruct those negatives deliberately and the reported performance collapses: false positives go\nfrom 16.6% to 58.9% on CoCoLoFa and from 5.7% to 62.0% on Reddit. Because that rate depends on how\nthe negatives are written, the authors also compare two conditions from the same pipeline differing\nonly in scheme identity — and find classifiers call scheme-matched negatives the source fallacy\n40.9 points more often than wrong-scheme ones, while correctly naming the scheme of wrong-scheme\nitems 85.9% of the time against 0.4% for the fallacy label. The models learned which scheme is in\nplay, not whether it was misused, and the benchmarks' own test sets cannot tell the two apart. The\nsame pattern shows up in three zero-shot LLM detectors. The authors release the items as\nSchemeFoils; paper on \u003ca href=\"https://arxiv.org/abs/2609.18644\"\u003earXiv\u003c/a\u003e.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Navyansh Singh",
+      "Animesh Pathak",
+      "Aarav Singh"
+    ],
+    "url": "https://arxiv.org/abs/2609.18644",
+    "published_at": "2026-09-16",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evaluation",
+    "evals-safety",
+    "papers-this-week"
+  ],
+  "tags": [
+    "benchmark",
+    "nlp",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-09-17",
+  "date": "2026-09-16",
+  "related": [
+    {
+      "id": "card_8fd5a4",
+      "slug": "truthfulqa-surface-feature-leakage",
+      "type": "paper",
+      "title": "You Can Judge a Wrong Answer by Its Cover",
+      "hook": "A six-feature logistic regression — no understanding, just surface stats — separates true from false answers in TruthfulQA. The benchmark leaks its own key.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-11"
+    },
+    {
+      "id": "card_ddce7e",
+      "slug": "agent-benchmark-protocol-validity",
+      "type": "paper",
+      "title": "Do Agent Benchmarks Measure Capability?",
+      "hook": "An agent score only means something if the task still requires the skill it claims to test. Auditing 2,385 traces, two-thirds showed the agent taking a shortcut instead.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-24"
+    },
+    {
+      "id": "card_9b754f",
+      "slug": "precision-recall-f1",
+      "type": "concept",
+      "title": "Precision, Recall \u0026 F1",
+      "hook": "On rare events, a model can be 99% accurate and still useless. Precision and recall reveal what accuracy hides.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-06-02"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_2db682#0",
+      "format": "flip",
+      "prompt": "What is a 'scheme-matched negative' and why is it the informative one?",
+      "back_html": "\u003cp\u003eA correct argument that uses the same argumentation scheme as the fallacy. It isolates whether the model detects misuse of the scheme, rather than just recognizing which scheme is present.\u003c/p\u003e"
+    },
+    {
+      "id": "card_2db682#1",
+      "format": "quiz",
+      "prompt": "What do the classifiers turn out to have actually learned?",
+      "choices": [
+        {
+          "text": "Which argumentation scheme an argument uses, not whether it uses it correctly",
+          "correct": true
+        },
+        {
+          "text": "To memorize the specific fallacious sentences in the training set",
+          "correct": false
+        },
+        {
+          "text": "To detect the topic of the argument and map topics to fallacy labels",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eWrong-scheme negatives get labeled with the scheme they genuinely use 85.9% of the time, while scheme-matched negatives get labeled as the fallacy — scheme recognition, not fallacy detection.\u003c/p\u003e"
+    },
+    {
+      "id": "card_2db682#2",
+      "format": "flip",
+      "prompt": "What is the transferable lesson for anyone building a detection benchmark?",
+      "back_html": "\u003cp\u003eA low false-positive rate is only meaningful if the negative class contains hard, near-miss cases. Audit what the catch-all class is actually made of before trusting the number.\u003c/p\u003e"
+    }
+  ]
+}

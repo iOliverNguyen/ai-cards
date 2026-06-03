@@ -1,0 +1,101 @@
+{
+  "id": "card_cb2082",
+  "slug": "temporal-grounding-reliance-video-reasoning",
+  "type": "paper",
+  "title": "Video Models That 'Ground' Their Answers Often Ignore the Clip",
+  "hook": "Video reasoning models point to the clip that supports their answer, then often answer without relying on it. Better grounding helps only once the model actually depends on the evidence.",
+  "key_points": [
+    "Temporally grounded reasoning (TGR) models first predict supporting video spans, then answer.",
+    "ReGAP measures 'grounding reliance': confidence drop from deleting the predicted span vs. deleting random spans of equal length.",
+    "Despite strong standard scores, most TGR models rely on their predicted spans less than their pretrained backbones do.",
+    "Training on just 20k QA pairs with correct, necessary evidence spans more than doubles ReGAP.",
+    "Supervised initialization is needed to couple answering with localization before RL."
+  ],
+  "content_html": "\u003cp\u003eA popular recipe for video reasoning models is to first predict the time spans that support the answer, then answer. That looks interpretable, but does the answer actually depend on those spans? Yan Shu, Thomas De Min, Moreno D'Incà, Massimiliano Mancini and Paolo Rota measure this \u0026quot;grounding reliance\u0026quot; directly. It was the most upvoted paper on Hugging Face's daily list that week.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eMeasuring reliance\u003c/h2\u003e\n\u003cp\u003eThey build ReliaNeedle, a needle-in-a-haystack video benchmark where the answer requires the evidence inside the annotated span. To measure reliance without ground-truth spans they introduce \u003cstrong\u003eReGAP\u003c/strong\u003e: compare how much the model's confidence drops when its own predicted span is deleted with the drop from deleting random segments of the same length. Despite strong standard metrics, most grounded models depend on their predicted spans \u003cem\u003eless\u003c/em\u003e than the pretrained backbones they started from.\u003c/p\u003e\n\u003ch2\u003eThe fix is in data and recipe\u003c/h2\u003e\n\u003cp\u003eThe authors' RelyGen pipeline annotates VideoQA pairs with correctly located, necessary evidence spans. Training on just 20k of them more than doubles ReGAP. Supervised initialization is needed to tie answering to localization before reinforcement learning. And better grounding raises accuracy only for models that actually rely on it.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Yan Shu",
+      "Thomas De Min",
+      "Moreno D'Incà",
+      "Massimiliano Mancini",
+      "Paolo Rota"
+    ],
+    "url": "https://arxiv.org/abs/2611.37452",
+    "published_at": "2026-11-27",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "vlms",
+    "video-audio",
+    "papers-this-week"
+  ],
+  "tags": [
+    "multimodal",
+    "vision",
+    "reasoning",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-12-04",
+  "date": "2026-11-27",
+  "related": [
+    {
+      "id": "card_6c5047",
+      "slug": "sleuthvlm-omni-video-agent",
+      "type": "paper",
+      "title": "SleuthVLM: Omni Video Understanding Without Hearing the Audio",
+      "hook": "A vision-language model that never hears the audio — only a transcript — beats omni models on long-video benchmarks. The bottleneck was agentic ability, not hearing.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-11-04"
+    },
+    {
+      "id": "card_a9cdbe",
+      "slug": "visual-scaffolds-vlm-spatial-reasoning",
+      "type": "paper",
+      "title": "Visual Scaffolds Reveal What VLM Benchmarks Measure",
+      "hook": "Redraw the same spatial puzzle to make its structure legible and accuracy jumps up to 34 points — so was the benchmark ever testing reasoning?",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-21"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_cb2082#0",
+      "format": "flip",
+      "prompt": "What does ReGAP measure, and how?",
+      "back_html": "\u003cp\u003eGrounding reliance: how much the model's confidence drops when its predicted evidence span is deleted, compared with deleting random segments of equal length.\u003c/p\u003e"
+    },
+    {
+      "id": "card_cb2082#1",
+      "format": "quiz",
+      "prompt": "What did the authors find about most temporally grounded reasoning models?",
+      "choices": [
+        {
+          "text": "They rely on their predicted spans less than their pretrained backbones do",
+          "correct": true
+        },
+        {
+          "text": "They rely entirely on the predicted spans and ignore the rest of the video",
+          "correct": false
+        },
+        {
+          "text": "Their grounding accuracy is too low to measure reliance",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eDespite strong standard metrics, the span prediction is often decorative; the answer doesn't depend on it.\u003c/p\u003e"
+    },
+    {
+      "id": "card_cb2082#2",
+      "format": "flip",
+      "prompt": "When does better temporal grounding actually improve video QA accuracy?",
+      "back_html": "\u003cp\u003eOnly for models that rely heavily on their grounded spans. Grounding helps video reasoning only when the answer depends on it.\u003c/p\u003e"
+    }
+  ]
+}

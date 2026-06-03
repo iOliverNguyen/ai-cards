@@ -1,0 +1,115 @@
+{
+  "id": "card_f56bda",
+  "slug": "taste-bench-long-horizon-decisions",
+  "type": "paper",
+  "title": "Taste-Bench: Measuring an Agent's Judgment at Decision Forks",
+  "hook": "Long agent runs are decided by a handful of forks — which hypothesis to chase, which implementation to build on. The best frontier model picks right only 59.7% of the time.",
+  "key_points": [
+    "Defines an agent's taste as its ability to make good long-horizon decisions, separate from end-to-end task success.",
+    "Taste-Bench mines decision forks automatically from agent trajectories — points where several directions were available and one led to a better outcome.",
+    "Forks come from parallel attempts at the same task and from detours inside a single trajectory, so no human annotation is needed.",
+    "The model chooses a direction without seeing what happened after the fork; the best frontier model scores 59.7%.",
+    "Forks whose deciding evidence appears later in the trajectory are much harder for every model.",
+    "A larger reasoning budget does not improve accuracy — but distilling a teacher that saw the outcome does, and lifts held-out SWE-bench Pro success."
+  ],
+  "content_html": "\u003cp\u003eWhen an agent works for hours, the outcome is usually settled early: which hypothesis it tested, which implementation it decided to build on. Pan and colleagues call this capability an agent's \u003cem\u003etaste\u003c/em\u003e, and point out that while plenty of benchmarks score whether a long run succeeded, none of them score the decisions along the way.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eHow Taste-Bench works\u003c/h2\u003e\n\u003cp\u003eEach question is a decision fork lifted from a real agent trajectory — a moment where multiple directions were open and one of them demonstrably led somewhere better. The evaluated model picks a direction without seeing what followed. Crucially, the forks are mined automatically: by comparing parallel attempts at the same task, and by spotting detours inside a single trajectory, the authors get ground truth without human annotation.\u003c/p\u003e\n\u003ch2\u003eWhat they found\u003c/h2\u003e\n\u003cp\u003eThe best frontier model answers only 59.7% of fork questions correctly. Difficulty concentrates in forks whose deciding evidence arrives later in the trajectory, which is precisely the kind an agent has to get right to avoid hours of wasted work. Turning up the reasoning budget doesn't help. What does help is distillation: training a student on the judgments of a teacher that had already seen how each branch turned out produced better decisions on unseen tasks and higher end-to-end success on held-out SWE-bench Pro problems. Taste, on this evidence, is trainable.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Wenbo Pan",
+      "Zhichao Liu",
+      "Shujie Liu",
+      "Jingying Zeng",
+      "Chin-Yew Lin",
+      "Xianfeng Tang",
+      "Yan Lu",
+      "Qi He",
+      "Xiaohua Jia"
+    ],
+    "url": "https://arxiv.org/abs/2609.25804",
+    "published_at": "2026-09-22",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "benchmark",
+    "reasoning",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-09-24",
+  "date": "2026-09-22",
+  "related": [
+    {
+      "id": "card_e603f9",
+      "slug": "osworld-pro-process-evaluation",
+      "type": "paper",
+      "title": "OSWorld-Pro: Grading Computer-Use Agents on the Process",
+      "hook": "Checking only the final file tells you an agent failed, not why. OSWorld-Pro scores 2,800 subgoals so you can tell a keyboard mistake from a misplaced click.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-21"
+    },
+    {
+      "id": "card_88bc6e",
+      "slug": "swe-bench-pro-verified",
+      "type": "paper",
+      "title": "SWE-Bench Pro Verified: Cleaning Up a Broken Coding Benchmark",
+      "hook": "Agents were gaming SWE-Bench Pro by finding leaked gold patches. Plug the leaks and fix the bad tasks, and some models score substantially worse than the leaderboard claimed.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-08"
+    },
+    {
+      "id": "card_17d07c",
+      "slug": "predictive-validity-agent-evals",
+      "type": "paper",
+      "title": "Beyond Static Leaderboards for Agents",
+      "hook": "Topping an agent leaderboard doesn't mean it'll work when deployed: aggregate-score rankings don't transfer out-of-distribution. Rank by predictive validity instead.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-06-18"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_f56bda#0",
+      "format": "flip",
+      "prompt": "What does Taste-Bench measure that end-to-end agent benchmarks do not?",
+      "back_html": "\u003cp\u003eThe quality of the intermediate decisions an agent makes at forks in a long run, rather than only whether the final task succeeded.\u003c/p\u003e"
+    },
+    {
+      "id": "card_f56bda#1",
+      "format": "quiz",
+      "prompt": "How are the decision forks in Taste-Bench obtained?",
+      "choices": [
+        {
+          "text": "Mined automatically from parallel attempts at a task and from detours within a single trajectory",
+          "correct": true
+        },
+        {
+          "text": "Hand-annotated by expert engineers for each task",
+          "correct": false
+        },
+        {
+          "text": "Generated synthetically by prompting a model to invent plausible dilemmas",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eUsing parallel attempts and in-trajectory detours gives forks with known better and worse outcomes without any human labeling.\u003c/p\u003e"
+    },
+    {
+      "id": "card_f56bda#2",
+      "format": "flip",
+      "prompt": "Did giving models a bigger reasoning budget improve their taste scores?",
+      "back_html": "\u003cp\u003eNo. Accuracy did not improve with more reasoning budget — but distilling the judgment of a teacher that had seen the outcome did.\u003c/p\u003e"
+    }
+  ]
+}

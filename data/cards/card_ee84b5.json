@@ -1,0 +1,120 @@
+{
+  "id": "card_ee84b5",
+  "slug": "rag-techniques-dont-compose",
+  "type": "paper",
+  "title": "RAG Techniques Don't Simply Stack: Testing Pipelines as a Whole",
+  "hook": "Three retrieval tricks that each look like wins predicted +47% together but delivered only +17%. Isolated RAG gains are a poor guide to the full pipeline.",
+  "key_points": [
+    "LASAGNA, an open-source framework, tests 450 RAG configurations across eight benchmarks and corpora of 5K to 200K documents.",
+    "Gains don't add up: three retrieval techniques predicted a +47% combined improvement but delivered only +17% together.",
+    "Retrieval quality and answer faithfulness reward different choices; optimizing one can hurt the other.",
+    "The best combination shifts with corpus size: what wins on a small corpus may lose at large scale.",
+    "Takeaway: evaluate a new RAG technique inside the full surrounding stack, not alone."
+  ],
+  "content_html": "\u003cp\u003eModern RAG pipelines stack many parts: chunking, embedding, retrieval, reranking, query augmentation, context compression, agentic verification. Each new technique is usually benchmarked alone. Ido Levy, Segev Shlomov and Leshem Choshen (arXiv, October 2026) asked whether those isolated wins survive when you combine them. They pre-declared three hypotheses, built an open-source harness called LASAGNA, and ran 450 configurations across eight benchmarks.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThree findings\u003c/h2\u003e\n\u003cp\u003eFirst, gains don't compose. Three retrieval techniques whose individual improvements predicted +47% delivered only +17% together. Second, retrieval quality and answer faithfulness pull in different directions, so tuning for one can hurt the other. Third, scale changes the answer: across corpora from 5K to 200K documents, the winning combination on a small corpus isn't necessarily the winner at large scale.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eIf you're building a RAG system, a paper's headline gain is a hint, not a promise. The authors argue new techniques should be tested inside the full surrounding stack, at realistic corpus sizes, and measured on both retrieval and faithfulness. LASAGNA is released to make those experiments cheaper.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Ido Levy",
+      "Segev Shlomov",
+      "Leshem Choshen"
+    ],
+    "url": "https://arxiv.org/abs/2610.29722",
+    "published_at": "2026-10-21",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "rag",
+    "evaluation",
+    "papers-this-week"
+  ],
+  "tags": [
+    "rag",
+    "benchmark",
+    "open-source",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-22",
+  "date": "2026-10-21",
+  "related": [
+    {
+      "id": "card_02ad74",
+      "slug": "retrieval-augmented-generation",
+      "type": "paper",
+      "title": "Retrieval-Augmented Generation (RAG)",
+      "hook": "Why force a model to memorize everything? RAG lets it look things up — fetch relevant documents, then answer from that evidence instead of frozen weights alone.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2020-05-22"
+    },
+    {
+      "id": "card_2b912a",
+      "slug": "retrievalrouter-query-aware-pipeline-selection",
+      "type": "paper",
+      "title": "RetrievalRouter: Pick the Retrieval Pipeline Per Query",
+      "hook": "Retrieval forces a choice between accurate-but-slow and fast-but-blind. A router reading only the query text claims both: 2.5% more accurate, 12.4x faster than the best static pipeline.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-26"
+    },
+    {
+      "id": "card_667a26",
+      "slug": "dense-passage-retrieval",
+      "type": "paper",
+      "title": "Dense Passage Retrieval (DPR)",
+      "hook": "Keyword search misses answers that use different words. DPR embeds questions and passages into one vector space and retrieves by meaning — the backbone of modern vector search.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2020-04-10"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_b43f8e",
+      "slug": "what-is-rag",
+      "type": "concept",
+      "title": "Why RAG? Grounding LLMs in Your Data",
+      "hook": "An LLM only knows what it was trained on — until it's stale, private, or just wrong. RAG bolts on a search step so the model answers from your data and can cite it.",
+      "importance": 4,
+      "difficulty": "intro",
+      "date": "2026-06-02"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_ee84b5#0",
+      "format": "quiz",
+      "prompt": "Three retrieval techniques each improve a RAG pipeline on their own. What did this study find when they were combined?",
+      "choices": [
+        {
+          "text": "The combined gain was far smaller than the sum of individual gains (+17% vs a predicted +47%)",
+          "correct": true
+        },
+        {
+          "text": "The gains added up almost exactly as predicted",
+          "correct": false
+        },
+        {
+          "text": "The combination beat the predicted sum thanks to synergy",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eTechniques from different pipeline phases overlap or interfere, so isolated wins don't reliably compose.\u003c/p\u003e"
+    },
+    {
+      "id": "card_ee84b5#1",
+      "format": "flip",
+      "prompt": "Why can't you tune a RAG pipeline for retrieval quality and assume answer faithfulness follows?",
+      "back_html": "\u003cp\u003eThe study found component gains stack differently for the two metrics; a choice that boosts retrieval can hurt faithfulness.\u003c/p\u003e"
+    },
+    {
+      "id": "card_ee84b5#2",
+      "format": "flip",
+      "prompt": "Why might a RAG configuration tuned on a small test corpus disappoint in production?",
+      "back_html": "\u003cp\u003eThe best combination changes as the corpus grows (5K to 200K docs here), so small-corpus winners may not stay best at scale.\u003c/p\u003e"
+    }
+  ]
+}

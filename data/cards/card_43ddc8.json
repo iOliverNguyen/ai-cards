@@ -1,0 +1,117 @@
+{
+  "id": "card_43ddc8",
+  "slug": "lookaway-thinking-vlms-long-video",
+  "type": "paper",
+  "title": "LookAway: Take Notes, Then Stop Watching the Video",
+  "hook": "A reasoning VLM re-reads the whole video's KV cache at every token. LookAway has it write notes first, then hides the video, at a fraction of the decode cost.",
+  "key_points": [
+    "Long-video VLMs re-read the entire video KV cache at every decoding step while they reason.",
+    "LookAway: the model writes timestamped notes on what the question needs, then the engine hides the video's KV cache.",
+    "Dependence on the video is concentrated early in the response, so later reasoning can run on the notes.",
+    "Without training it nearly matches full-video thinking at 0.12-0.13x the modeled decode cost.",
+    "With fine-tuning and RL that penalizes KV reads, models look away after ~66-68 tokens, reading 27-35% as many KV positions."
+  ],
+  "content_html": "\u003cp\u003eWhen a vision-language model \u0026quot;thinks\u0026quot; about a long video, each new token attends over the key-value (KV) cache of the entire video. Pengyu Li and colleagues (arXiv, November 2026) ask whether the model really needs to keep looking. Their method, LookAway, has the model first write timestamped notes on what the question needs; once the notes close, the inference engine hides the video's KV cache for the rest of the answer.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eAcross hybrid and pure-attention VLMs, dependence on the video is concentrated early in the response. On Qwen3.6-27B, writing notes preserves accuracy better than free reasoning cut off at the same point, and swapping in another video's notes hurts. Without extra training, LookAway nearly matches full-video thinking at 0.12-0.13x its modeled decode cost. The authors then shorten the initial look: fine-tune on the model's own correct LookAway responses, then use reinforcement learning that rewards right answers and penalizes KV reads. The trained model puts the video away after a median of 66-68 tokens and reads only 27-35% as many KV positions as a full-video model at matched accuracy. The general idea, summarize what you need and drop the raw context, echoes context management for text agents.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Pengyu Li",
+      "Zhitao Gao",
+      "Lingling Zhang",
+      "Heng Wang",
+      "Chengqian Ma",
+      "WenHao Wang",
+      "Wenxuan Huang",
+      "Chen Zheng",
+      "Jun Liu"
+    ],
+    "url": "https://arxiv.org/abs/2611.24259",
+    "published_at": "2026-11-18",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "vlms",
+    "video-audio",
+    "papers-this-week"
+  ],
+  "tags": [
+    "multimodal",
+    "efficiency",
+    "inference",
+    "reasoning",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-19",
+  "date": "2026-11-18",
+  "related": [
+    {
+      "id": "card_688904",
+      "slug": "kv-cache-and-batching",
+      "type": "concept",
+      "title": "The KV Cache \u0026 Continuous Batching",
+      "hook": "Generating one token reuses every prior key and value - that growing cache is why LLM inference is memory-bound, and continuous batching is how servers fight back.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-11-09"
+    },
+    {
+      "id": "card_6a785b",
+      "slug": "saver-sparse-video-reasoning",
+      "type": "paper",
+      "title": "Less from More: Teaching Video Models to Reason from Fewer Frames",
+      "hook": "More frames isn't the fix for video reasoning — SAVER uses dense views only at training time so a model learns to reason well from a sparse handful.",
+      "importance": 2,
+      "difficulty": "core",
+      "date": "2026-10-07"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_688904",
+      "slug": "kv-cache-and-batching",
+      "type": "concept",
+      "title": "The KV Cache \u0026 Continuous Batching",
+      "hook": "Generating one token reuses every prior key and value - that growing cache is why LLM inference is memory-bound, and continuous batching is how servers fight back.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-11-09"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_43ddc8#0",
+      "format": "flip",
+      "prompt": "Why is reasoning over a long video expensive for a VLM even after the video is encoded?",
+      "back_html": "\u003cp\u003eEvery decoding step attends over the whole video's KV cache, so each reasoning token re-reads thousands of video positions.\u003c/p\u003e"
+    },
+    {
+      "id": "card_43ddc8#1",
+      "format": "quiz",
+      "prompt": "What finding makes it safe to hide the video partway through the response?",
+      "choices": [
+        {
+          "text": "Dependence on the video is concentrated early in the response",
+          "correct": true
+        },
+        {
+          "text": "VLMs ignore video tokens entirely once reasoning starts",
+          "correct": false
+        },
+        {
+          "text": "The video KV cache is automatically compressed after the first frame",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe authors find the model leans on the video mostly early; notes written then carry what later reasoning needs.\u003c/p\u003e"
+    },
+    {
+      "id": "card_43ddc8#2",
+      "format": "flip",
+      "prompt": "How do we know the model's own notes matter, not just any text?",
+      "back_html": "\u003cp\u003eSwapping in another video's notes hurts accuracy, while keeping the video visible next to the model's own notes adds no significant benefit.\u003c/p\u003e"
+    }
+  ]
+}
