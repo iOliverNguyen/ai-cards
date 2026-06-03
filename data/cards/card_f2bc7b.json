@@ -1,0 +1,123 @@
+{
+  "id": "card_f2bc7b",
+  "slug": "latentloop-asymmetric-looped-moe",
+  "type": "paper",
+  "title": "LatentLoop: Not Every Pass Through a Looped Model Needs Full Resolution",
+  "hook": "In a looped model the first pass through a shared block matters less than the second. LatentLoop compresses that first pass and spends the savings on a wider model, lowering loss at matched compute.",
+  "key_points": [
+    "Looped MoE reuses one block several times, getting depth from shared weights while sparse experts keep compute low.",
+    "Learned residual scales show the first loop visit contributes less: shrinking it is harmless, shrinking the second hurts.",
+    "LatentLoop runs the first visit on a compressed sequence and the second at full resolution.",
+    "The compute saved goes into a larger hidden size; MoE weights are shared across visits, attention is not.",
+    "Across 15 configs (1.3B–7B), it lowered validation NLL; predicted compute savings 19% vs vanilla MoE, 7.9% vs looped."
+  ],
+  "content_html": "\u003cp\u003eLooped models get depth by running the same block more than once, and looped Mixture-of-Experts models pair that weight reuse with sparse experts. The usual assumption is that every pass deserves the same compute. He et al. (arXiv, October 2026) tested it by learning a separate residual coefficient for each visit of a block applied twice. The first visit learned a smaller scale. When they fixed the scales by hand, shrinking the first visit kept or improved performance, while shrinking the second hurt.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe design\u003c/h2\u003e\n\u003cp\u003eLatentLoop puts that asymmetry to work. The first visit runs on a compressed version of the sequence, and the second runs at full resolution. The compute this saves pays for a wider hidden size. The model also learns how strongly the first visit should update the full sequence. MoE weights are shared across visits, but each visit gets its own attention parameters because the two see different sequence lengths.\u003c/p\u003e\n\u003ch2\u003eResults\u003c/h2\u003e\n\u003cp\u003eAcross 15 configurations from 1.3B to 7B parameters, with the largest run above 10^21 FLOPs, LatentLoop consistently lowered validation loss. At a fitted loss target, the authors predict 19.0% compute savings over vanilla MoE and 7.9% over the plain looped baseline, plus higher average scores on nine benchmarks at every size, both 0-shot and 5-shot. They present this as evidence that asymmetric compute allocation is worth exploring for looped MoE models, not as a settled recipe.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Zefeng He",
+      "Yunkai Chai",
+      "Xiaoyang Chen",
+      "Tong Zhu",
+      "Zongliang Wu",
+      "Yun Luo",
+      "Yafu Li",
+      "Yu Cheng"
+    ],
+    "url": "https://arxiv.org/abs/2610.19975",
+    "published_at": "2026-10-14",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "moe",
+    "papers-this-week"
+  ],
+  "tags": [
+    "architecture",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 2,
+  "difficulty": "deep",
+  "created_at": "2026-10-15",
+  "date": "2026-10-14",
+  "related": [
+    {
+      "id": "card_fb5f91",
+      "slug": "looped-moe-scaling-laws",
+      "type": "paper",
+      "title": "Loop Scaling Laws: Recurrence and Sparsity, Modeled Together",
+      "hook": "Looping adds depth without parameters; MoE adds parameters without compute. The first scaling law to model both says they stack — a looped MoE matched one about twice its size on reasoning.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-30"
+    },
+    {
+      "id": "card_0bbf02",
+      "slug": "what-makes-recurrence-effective-looped-lms",
+      "type": "paper",
+      "title": "What Makes Recurrence Effective in Looped Language Models?",
+      "hook": "Looping a model's layers more at inference can sharpen reasoning past what it was trained for, while quietly eroding what it knows. A controlled study maps when extra loops help and when they hurt.",
+      "importance": 2,
+      "difficulty": "deep",
+      "date": "2026-09-29"
+    },
+    {
+      "id": "card_4ef1fa",
+      "slug": "looped-transformers-hidden-reasoning",
+      "type": "blog",
+      "title": "Looped Transformers and the Hidden-Reasoning Worry",
+      "hook": "Reusing the same transformer blocks buys depth without buying parameters. Raschka walks through the designs — and argues shorter reasoning traces are competence, not concealment.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-09"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_4fc64b",
+      "slug": "what-is-mixture-of-experts",
+      "type": "concept",
+      "title": "What Is a Mixture of Experts?",
+      "hook": "Instead of running every input through one big network, route each token to a few specialist sub-networks - total capacity grows without proportional compute.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2017-01-23"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_f2bc7b#0",
+      "format": "quiz",
+      "prompt": "In a block applied twice, what happened when the authors reduced each visit's residual scale?",
+      "choices": [
+        {
+          "text": "Shrinking the first visit preserved or improved performance; shrinking the second hurt it",
+          "correct": true
+        },
+        {
+          "text": "Shrinking either visit hurt performance equally",
+          "correct": false
+        },
+        {
+          "text": "Shrinking the second visit helped; shrinking the first hurt",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe two visits share weights but play unequal roles. The first contributes less, and that asymmetry is what LatentLoop exploits.\u003c/p\u003e"
+    },
+    {
+      "id": "card_f2bc7b#1",
+      "format": "flip",
+      "prompt": "How does LatentLoop reallocate compute between loop visits?",
+      "back_html": "\u003cp\u003eIt runs the first visit on a compressed sequence, keeps the second at full resolution, and spends the saved compute on a larger hidden size.\u003c/p\u003e"
+    },
+    {
+      "id": "card_f2bc7b#2",
+      "format": "flip",
+      "prompt": "Why does LatentLoop use separate attention parameters per visit while sharing MoE weights?",
+      "back_html": "\u003cp\u003eThe two visits see different sequence resolutions (compressed vs. full), so attention gets its own parameters per visit. The MoE experts stay shared to keep the parameter reuse.\u003c/p\u003e"
+    }
+  ]
+}

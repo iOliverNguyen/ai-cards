@@ -1,0 +1,121 @@
+{
+  "id": "card_3cca45",
+  "slug": "probe-of-internal-recognition",
+  "type": "paper",
+  "title": "A Lie Detector for Language Models",
+  "hook": "A model's output can't tell you whether it's hiding an answer or simply doesn't have one. Reading its internal states can — by borrowing a forensic interrogation trick.",
+  "key_points": [
+    "Borrows the Concealed Information Test: show a suspect the true detail among plausible decoys and watch for a stronger response to the one they recognize.",
+    "PIR (Probe of Internal Recognition) does this inside the model — it reads which candidate answer the internal states recognize as correct.",
+    "Reference-free: no honest reference model, no labeled truth corpus required.",
+    "Across eight models from Gemma, Qwen, Llama, Mistral and Phi, PIR recovers the recognized answer at 0.70–0.87 balanced accuracy vs. 0.25 chance.",
+    "Recognition stays at 0.85–0.93 under prompted deception, trained sandbagging, password-locking, and circuit-breaking.",
+    "Crucially it separates won't-answer from can't-answer: after unlearning removes the knowledge, recognition falls to never-knew levels."
+  ],
+  "content_html": "\u003cp\u003eSandbagging is the uncomfortable case in capability evaluation: a model that underperforms on purpose. From the outside it's indistinguishable from a model that just doesn't know the answer, because in both cases you get a wrong or evasive response. Hiskias Dingeto's paper reaches for an old forensic tool to break the tie.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eBorrowing from the interrogation room\u003c/h2\u003e\n\u003cp\u003eThe Concealed Information Test works by showing a suspect the real detail of a crime mixed among plausible decoys and watching for a stronger physiological reaction to the one they recognize. You don't need them to confess; you need them to react. PIR — Probe of Internal Recognition — runs the same play inside a language model. Present the question with its candidate answers and read, from internal activations, which candidate the model recognizes as correct. No honest reference model is needed, and no labeled truth corpus.\u003c/p\u003e\n\u003ch2\u003eWhat it recovers\u003c/h2\u003e\n\u003cp\u003eAcross eight models from five families (Gemma, Qwen, Llama, Mistral, Phi), PIR recovers the recognized answer at 0.70 to 0.87 balanced accuracy, against a 0.25 chance rate and a 0.28–0.40 baseline on items the model genuinely doesn't know. It survives every form of concealment tested — prompted deception, trained sandbagging, externally password-locked checkpoints, circuit-broken checkpoints — holding recognition between 0.85 and 0.93. The cleanest result is the control: when unlearning actually removes the knowledge, recognition drops to the level of a question the model never knew. That asymmetry is what makes the method useful for sandbagging audits and unlearning verification. The author reports the signal is causal, adds information beyond black-box behavioral cues, and extends from multiple choice to free-form generation.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Hiskias Dingeto"
+    ],
+    "url": "https://arxiv.org/abs/2609.21996",
+    "published_at": "2026-09-18",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "interpretability",
+    "papers-this-week"
+  ],
+  "tags": [
+    "interpretability",
+    "safety",
+    "paper",
+    "benchmark"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-09-21",
+  "date": "2026-09-18",
+  "related": [
+    {
+      "id": "card_6e175b",
+      "slug": "internal-state-probes-misalignment-monitoring",
+      "type": "paper",
+      "title": "Internal-State Probes Read the Situation, Not the Action",
+      "hook": "Probes that seem to detect an LLM's harmful intent before it acts mostly just detect the prompt's topic — three careful tests find they don't predict future misbehavior.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-06-29"
+    },
+    {
+      "id": "card_0aa2e3",
+      "slug": "linguistic-vs-internal-confidence",
+      "type": "paper",
+      "title": "When a Model Says 90%, Does It Mean It?",
+      "hook": "Across 30 models, the confidence an LLM reports in words is only loosely coupled to the confidence in its logits — a lossy channel, not a readout.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-28"
+    },
+    {
+      "id": "card_d9c6e9",
+      "slug": "reading-between-the-dots",
+      "type": "paper",
+      "title": "Reading Between the Dots: Hidden Computation in Filler Tokens",
+      "hook": "Frontier models can solve multi-step problems while outputting nothing but dots — no visible reasoning at all. This paper shows that 'hidden' computation is still legible, just not in the output.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-07-03"
+    },
+    {
+      "id": "card_1cd207",
+      "slug": "two-process-machine-self-report",
+      "type": "paper",
+      "title": "The Two-Process Theory of Machine Self-Report",
+      "hook": "When a chatbot describes its 'inner life' it isn't reporting facts — post-training installs a warm persona and gates unsafe first-person claims. A psychometric theory pulls the two apart.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-07-22"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_3cca45#0",
+      "format": "flip",
+      "prompt": "What forensic method does PIR adapt, and what is its core trick?",
+      "back_html": "\u003cp\u003eThe Concealed Information Test. Present the true detail among plausible decoys and measure a stronger response to the item the subject recognizes — PIR measures that recognition in the model's internal states rather than in behavior.\u003c/p\u003e"
+    },
+    {
+      "id": "card_3cca45#1",
+      "format": "quiz",
+      "prompt": "Why is distinguishing 'won't answer' from 'can't answer' the paper's key contribution?",
+      "choices": [
+        {
+          "text": "It lets you audit sandbagging and verify unlearning — two things output behavior alone cannot tell apart",
+          "correct": true
+        },
+        {
+          "text": "It proves models are conscious of their own deception",
+          "correct": false
+        },
+        {
+          "text": "It replaces the need for capability evaluations entirely",
+          "correct": false
+        },
+        {
+          "text": "It shows that models never actually conceal information",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eA refusal and a genuine gap look identical from outside. PIR's recognition signal stays high when knowledge is hidden and drops to never-knew levels when unlearning actually removed it.\u003c/p\u003e"
+    },
+    {
+      "id": "card_3cca45#2",
+      "format": "flip",
+      "prompt": "What does 'reference-free' mean for PIR, and why does it matter practically?",
+      "back_html": "\u003cp\u003eIt needs no honest reference model and no labeled truth corpus — so it can be applied to a model you suspect of concealment without first having a trusted twin to compare against.\u003c/p\u003e"
+    }
+  ]
+}

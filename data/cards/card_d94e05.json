@@ -1,0 +1,110 @@
+{
+  "id": "card_d94e05",
+  "slug": "duopra-full-duplex-agency",
+  "type": "paper",
+  "title": "Duopra: From Full-Duplex Conversation to Full-Duplex Agency",
+  "hook": "Voice models that talk and listen at once handle interruptions well but rarely finish tasks. Duopra learns to send the right tool request on time and revise it when the user corrects themselves.",
+  "key_points": [
+    "Conversational agency (turn-taking, backchannels, interruptions) is not the same as task agency (timely tool calls, revising arguments after corrections).",
+    "In a frontend-backend voice agent, most failures on Full-Duplex-Bench v3 happen before any domain tool runs: requests never get sent or are incomplete.",
+    "Duopra treats the backend as just another tool that takes a self-contained natural-language request, sharing one action interface with direct calls.",
+    "Training has three stages: protocol SFT, full-duplex RL that rewards timely and complete execution, and a projector-only repair of the talker.",
+    "With the same backend, Pass@1 rises from 4.7% to 44.7%, while conversational takeover rates on FDB v1.0 improve over the base model."
+  ],
+  "content_html": "\u003cp\u003eFull-duplex voice models listen and speak at the same time, so they can be interrupted, hear an \u0026quot;mhm\u0026quot; without stopping, and take turns naturally. Chen et al. (November 2026) point out that this conversational skill doesn't translate into getting things done. Completing a task also needs \u003cem\u003etask agency\u003c/em\u003e: calling tools at the right moment and fixing their arguments when the user changes their mind mid-sentence.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eWhere things break\u003c/h2\u003e\n\u003cp\u003eA common design splits the agent in two: a fast conversational frontend decides \u003cem\u003ewhether\u003c/em\u003e and \u003cem\u003ewhat\u003c/em\u003e to request, and a backend works out \u003cem\u003ehow\u003c/em\u003e to do it. The authors find that on Full-Duplex-Bench v3, most failures of such a pipeline happen before any domain tool runs. The backend can't execute a request that was never sent, and an incomplete request sends it the wrong way.\u003c/p\u003e\n\u003ch2\u003eDuopra\u003c/h2\u003e\n\u003cp\u003eDuopra trains the full-duplex model to handle execution as well as conversation. The backend becomes just another tool that takes a self-contained natural-language request. Training combines protocol SFT, full-duplex RL that rewards timely and complete execution, and a projector-only repair of the talker after the thinker is updated. With the same backend, the authors report Pass@1 rising from 4.7% to 44.7%, and 47.7% when Duopra calls tools directly. Takeover rates on FDB v1.0 also improve over the base model, so conversational ability isn't lost.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Chiyu Chen",
+      "Pengzhou Cheng",
+      "Yuezhao Ma",
+      "Xiaocheng Li",
+      "Can Liu",
+      "Haonan Hu",
+      "Yao Yao",
+      "Yifei Yang",
+      "Yijie Lu",
+      "Taolei Wang",
+      "Yansi Li",
+      "Muhuan Wu",
+      "Chenglu Sun",
+      "Gongshen Liu",
+      "Zhuosheng Zhang"
+    ],
+    "url": "https://arxiv.org/abs/2611.25773",
+    "published_at": "2026-11-19",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "video-audio",
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "speech",
+    "agent",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-23",
+  "date": "2026-11-19",
+  "related": [
+    {
+      "id": "card_b00363",
+      "slug": "nemotronlabs-voicechat",
+      "type": "paper",
+      "title": "NemotronLabs VoiceChat: Full-Duplex Speech That Can Call Tools",
+      "hook": "Most voice models take turns. This open one listens and speaks at the same time — handling interruptions, backchannels, and function calls inside a single streaming stack.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-09-18"
+    },
+    {
+      "id": "card_524d11",
+      "slug": "stepaudio-3-realtime",
+      "type": "paper",
+      "title": "StepAudio 3 Realtime: Think While You Speak",
+      "hook": "A reasoning model that pauses to think sounds broken on a phone call. StepAudio 3 Realtime runs private deliberation in parallel with speech, claiming reasoning quality at conversational latency.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-12"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_d94e05#0",
+      "format": "quiz",
+      "prompt": "Where do most failures of the frontend-backend voice agent on FDB v3 happen, according to Duopra's authors?",
+      "choices": [
+        {
+          "text": "Before any domain tool runs: requests are never sent or are sent incomplete",
+          "correct": true
+        },
+        {
+          "text": "Inside the backend, which picks the wrong tool despite a good request",
+          "correct": false
+        },
+        {
+          "text": "In speech recognition, which mishears the user's words",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe backend can only execute what it is asked. Unsent requests can't run and incomplete ones misdirect it, so the bottleneck is the frontend's initiation.\u003c/p\u003e"
+    },
+    {
+      "id": "card_d94e05#1",
+      "format": "flip",
+      "prompt": "What is the difference between conversational agency and task agency in full-duplex models?",
+      "back_html": "\u003cp\u003eConversational agency is natural turn-taking, backchannels, and handling interruptions. Task agency is invoking tools at the right time and revising their arguments when the user corrects themselves.\u003c/p\u003e"
+    },
+    {
+      "id": "card_d94e05#2",
+      "format": "flip",
+      "prompt": "How does Duopra unify direct tool calls and backend delegation?",
+      "back_html": "\u003cp\u003eIt treats the backend as a tool that accepts a self-contained natural-language request, so both go through the same action interface with the same requirements for faithful initiation and correct execution.\u003c/p\u003e"
+    }
+  ]
+}

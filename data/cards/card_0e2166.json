@@ -1,0 +1,120 @@
+{
+  "id": "card_0e2166",
+  "slug": "selective-supervision-direct-opd",
+  "type": "paper",
+  "title": "Not Every Token Is Worth Distilling: Selective Supervision for Direct-OPD",
+  "hook": "Direct-OPD rewards the RL policy shift at every token, even where the teacher barely changed. Keeping only the 10% most-divergent states works better.",
+  "key_points": [
+    "Direct-OPD uses the log-ratio of a small model's post-RL vs pre-RL checkpoints as a dense reward on a bigger student's own rollouts.",
+    "A log-ratio only measures relative change: it can stay fixed while the probability both checkpoints give the student's tokens vanishes.",
+    "The authors construct a case where the Direct-OPD update is unchanged while JSD and both KL directions between checkpoints go to zero.",
+    "S2D-OPD ranks student states by teacher-reference JSD and masks supervision at low-divergence ones, keeping the top 10% per response.",
+    "Across 1.7B to 8B students, it beats dense Direct-OPD on AIME and HMMT in seven of eight settings and ties the eighth, with no extra forward passes."
+  ],
+  "content_html": "\u003cp\u003eDirect On-Policy Distillation reuses a cheap RL run on a small model to improve a bigger one. It scores the student's own rollouts with the log-ratio between the small model's post-RL and pre-RL checkpoints, at every token. This paper argues that much of that dense signal is noise.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eYibo Zhao, Xiang Li and colleagues (arXiv, September 2026) point out that a log-ratio only measures relative change. Through an exact construction, they show that the Direct-OPD reward and update can stay unchanged even as the probability mass both checkpoints give the student's tokens disappears, and with it the Jensen-Shannon divergence and both KL directions between them. Since a small JSD bounds how much the teacher's behavior changed, their fix, S2D-OPD, ranks student-sampled states by teacher-reference JSD and supervises only the top 10% per response. Across two teacher pairs and four students from 1.7B to 8B parameters, it beats dense Direct-OPD on held-out AIME and HMMT accuracy in seven of eight settings and matches it in the eighth, without extra forward passes. The takeaway: in distillation, choosing which tokens to supervise can matter as much as what signal you use.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Yibo Zhao",
+      "Zixuan Yang",
+      "Yunshi Lan",
+      "Xiang Li"
+    ],
+    "url": "https://arxiv.org/abs/2609.29142",
+    "published_at": "2026-09-26",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "distillation",
+    "rlhf",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "reasoning",
+    "paper"
+  ],
+  "importance": 2,
+  "difficulty": "deep",
+  "created_at": "2026-10-01",
+  "date": "2026-09-26",
+  "related": [
+    {
+      "id": "card_63a204",
+      "slug": "direct-on-policy-distillation",
+      "type": "paper",
+      "title": "Weak-to-Strong Generalization via Direct On-Policy Distillation",
+      "hook": "RL post-training gets pricier as models scale, since it needs the strong model's own rollouts. Direct-OPD reuses a cheap RL run on a small model instead, transferring the direction RL moved it.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-07-06"
+    },
+    {
+      "id": "card_822dbf",
+      "slug": "geometry-of-on-policy-distillation",
+      "type": "paper",
+      "title": "On the Geometry of On-Policy Distillation",
+      "hook": "On-policy distillation isn't a midpoint between fine-tuning and RL — it carves its own narrow path through parameter space, locking into a low-dimensional subspace early in training.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-06-05"
+    },
+    {
+      "id": "card_c31cb7",
+      "slug": "knowledge-distillation",
+      "type": "paper",
+      "title": "Distilling the Knowledge in a Neural Network",
+      "hook": "A big model's softened probabilities say more than hard labels - they reveal how classes relate, so training a small model to mimic them transfers knowledge a one-hot target never could.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2015-03-09"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_63a204",
+      "slug": "direct-on-policy-distillation",
+      "type": "paper",
+      "title": "Weak-to-Strong Generalization via Direct On-Policy Distillation",
+      "hook": "RL post-training gets pricier as models scale, since it needs the strong model's own rollouts. Direct-OPD reuses a cheap RL run on a small model instead, transferring the direction RL moved it.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-07-06"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_0e2166#0",
+      "format": "flip",
+      "prompt": "Why can Direct-OPD's log-ratio reward mislead the student at some tokens?",
+      "back_html": "\u003cp\u003eThe log-ratio measures only relative change. It can stay the same even when both checkpoints give the student's candidate tokens almost no probability, so it signals a shift where the teacher's behavior barely changed.\u003c/p\u003e"
+    },
+    {
+      "id": "card_0e2166#1",
+      "format": "quiz",
+      "prompt": "Which states does S2D-OPD keep supervision on?",
+      "choices": [
+        {
+          "text": "The states with the highest JSD between post-RL and pre-RL checkpoints, about the top 10% per response",
+          "correct": true
+        },
+        {
+          "text": "The states with the largest absolute log-ratio reward",
+          "correct": false
+        },
+        {
+          "text": "Only the final-answer tokens of each response",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eA small JSD bounds how much the teacher's behavior changed, so S2D-OPD ranks states by teacher-reference JSD and masks the low-divergence ones.\u003c/p\u003e"
+    },
+    {
+      "id": "card_0e2166#2",
+      "format": "flip",
+      "prompt": "Why use JSD rather than the log-ratio itself to pick states?",
+      "back_html": "\u003cp\u003eA small JSD bounds how much the teacher actually changed at that state. The log-ratio can look large even when the change in behavior is negligible.\u003c/p\u003e"
+    }
+  ]
+}

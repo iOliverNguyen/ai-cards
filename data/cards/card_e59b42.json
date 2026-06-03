@@ -1,0 +1,114 @@
+{
+  "id": "card_e59b42",
+  "slug": "training-free-on-policy-distillation",
+  "type": "paper",
+  "title": "Training-Free On-Policy Distillation: Merging Specialists With Forward Passes Only",
+  "hook": "When specialists share a base model, fusing them into one generalist has an exact per-layer least-squares solution. No gradients needed, just a few hundred forward passes.",
+  "key_points": [
+    "When specialists share a base model, on-policy distillation has an exact layer-wise least-squares solution.",
+    "Each fused linear layer must reproduce every specialist's output on the inputs that specialist sees.",
+    "The solve needs only second moments of those inputs, which one forward pass over a few hundred rollouts provides.",
+    "Data hygiene matters more than the solver: dropping rollouts stuck in repetition loops lifts AIME25 to specialist level.",
+    "On Olmo 3 7B, a few GPU-hours per specialist yields a generalist keeping most gains across 7 math/code benchmarks."
+  ],
+  "content_html": "\u003cp\u003eOn-policy distillation can combine several specialist models into one student, but it normally costs rollouts, teacher passes and gradient steps for every teacher. Yang et al. show that when the specialists share a base model, none of that training is needed.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe trick is that the problem decomposes by layer. Each linear layer of the fused model must reproduce every specialist's output on the inputs that specialist receives while reading its own answers. That is a least-squares problem, and solving it needs only the second moments of those inputs. One forward pass over a few hundred rollouts supplies them. The authors call it training-free on-policy distillation.\u003c/p\u003e\n\u003cp\u003eThe surprise is that data hygiene beats solver choice. A math specialist's rollouts that get truncated in repetition loops are rare but contain a large share of the tokens. Filtering them out lifted the fused model on AIME25 from task-arithmetic level to the specialist's own. On Olmo 3 7B, a few GPU-hours of forward computation per specialist yielded a generalist that kept most of each specialist's gain across seven math and code benchmarks.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Bangji Yang",
+      "Jiajun Fan",
+      "Zhaoyu Zhu",
+      "Hongbo Ma",
+      "Ge Liu"
+    ],
+    "url": "https://arxiv.org/abs/2610.22236",
+    "published_at": "2026-10-15",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "distillation",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-19",
+  "date": "2026-10-15",
+  "related": [
+    {
+      "id": "card_c31cb7",
+      "slug": "knowledge-distillation",
+      "type": "paper",
+      "title": "Distilling the Knowledge in a Neural Network",
+      "hook": "A big model's softened probabilities say more than hard labels - they reveal how classes relate, so training a small model to mimic them transfers knowledge a one-hot target never could.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2015-03-09"
+    },
+    {
+      "id": "card_63a204",
+      "slug": "direct-on-policy-distillation",
+      "type": "paper",
+      "title": "Weak-to-Strong Generalization via Direct On-Policy Distillation",
+      "hook": "RL post-training gets pricier as models scale, since it needs the strong model's own rollouts. Direct-OPD reuses a cheap RL run on a small model instead, transferring the direction RL moved it.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-07-06"
+    },
+    {
+      "id": "card_dc0a43",
+      "slug": "rlvr-domain-fusion-merge-mix-mopd",
+      "type": "paper",
+      "title": "Three Ways to Fuse Domain Experts, Compared",
+      "hook": "Merge task vectors, pool the RL data, or distil from multiple teachers? Average scores differ by 1.4 points — but on a single benchmark the gap hits 8.6.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-08-27"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_c31cb7",
+      "slug": "knowledge-distillation",
+      "type": "paper",
+      "title": "Distilling the Knowledge in a Neural Network",
+      "hook": "A big model's softened probabilities say more than hard labels - they reveal how classes relate, so training a small model to mimic them transfers knowledge a one-hot target never could.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2015-03-09"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_e59b42#0",
+      "format": "flip",
+      "prompt": "Why can specialist models sharing a base be fused without training?",
+      "back_html": "\u003cp\u003eDistillation then has an exact per-layer solution: each fused linear layer is a least-squares fit to every specialist's outputs on its own inputs, needing only those inputs' second moments.\u003c/p\u003e"
+    },
+    {
+      "id": "card_e59b42#1",
+      "format": "quiz",
+      "prompt": "What change did the authors find mattered most for fused-model quality?",
+      "choices": [
+        {
+          "text": "Removing rollouts truncated in repetition loops",
+          "correct": true
+        },
+        {
+          "text": "Switching to a more accurate least-squares solver",
+          "correct": false
+        },
+        {
+          "text": "Adding more gradient steps after fusion",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eLooping rollouts are few in number but carry a large share of tokens, which skews the statistics. Filtering them lifted AIME25 from task-arithmetic level to the specialist's.\u003c/p\u003e"
+    }
+  ]
+}

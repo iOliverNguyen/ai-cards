@@ -1,0 +1,100 @@
+{
+  "id": "card_e7fd0f",
+  "slug": "good-pretraining-bad-sft",
+  "type": "paper",
+  "title": "Good Pretraining, Bad SFT: The Best Checkpoint Isn't the Best Starting Point",
+  "hook": "Everyone picks the checkpoint with the lowest pretraining loss and starts post-training from there. In a 30B MoE pipeline, that choice can be wrong — and solution density predicts which one survives.",
+  "key_points": [
+    "Checkpoints are usually selected by pretraining loss or benchmark score, assuming the best now stays best later.",
+    "In a full 30B mixture-of-experts pipeline the authors show that assumption can fail.",
+    "The checkpoints that come out ahead after the whole downstream training stack are not necessarily the ones that led before it.",
+    "Those winners have higher solution density: they retain downstream performance under local weight perturbations.",
+    "Solution density is a property of the loss basin's shape, not of the loss value at its bottom.",
+    "Implication: checkpoint selection should probe robustness, not only read the metric."
+  ],
+  "content_html": "\u003cp\u003ePretraining a large model produces a sequence of checkpoints, and somebody has to choose which one goes into post-training. In practice that choice is made on pretraining loss or benchmark score, on the reasonable-sounding assumption that whichever model is best today will still be best after SFT and everything downstream of it.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe counterexample\u003c/h2\u003e\n\u003cp\u003eMaskey and colleagues show the assumption failing in a full 30B mixture-of-experts training pipeline — not a toy setup, but the scale where the decision actually costs money. A checkpoint that leads on the pretraining metric is not reliably the one that leads after the whole downstream stack has run.\u003c/p\u003e\n\u003ch2\u003eWhat does predict it\u003c/h2\u003e\n\u003cp\u003eThe checkpoints that come out ahead have higher \u003cstrong\u003esolution density\u003c/strong\u003e: they retain downstream performance when their weights are locally perturbed. This is a statement about the \u003cem\u003eshape\u003c/em\u003e of the region the weights occupy rather than the loss value at its bottom, and it connects to a long-running intuition in optimization that flat, wide minima generalize and transfer better than sharp ones.\u003c/p\u003e\n\u003cp\u003eThe practical consequence is small and concrete. Loss is a point measurement; robustness is not. If you want to know which checkpoint will still be good after you have moved it, perturb it and see — cheap relative to discovering the answer by running post-training twice.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Sohir Maskey",
+      "Philipp Scholl",
+      "Jonas Knupp",
+      "Pit Neitemeier",
+      "Sascha Wirges"
+    ],
+    "url": "https://arxiv.org/abs/2609.08966",
+    "published_at": "2026-09-08",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "pretraining",
+    "finetuning",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "training"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-09-10",
+  "date": "2026-09-08",
+  "related": [
+    {
+      "id": "card_85f66a",
+      "slug": "scaling-laws",
+      "type": "paper",
+      "title": "Scaling Laws for Neural Language Models",
+      "hook": "Loss doesn't drop randomly as models grow — it follows a smooth power law in size, data, and compute. That predictability is what made betting on bigger models rational.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2020-01-23"
+    },
+    {
+      "id": "card_4b901c",
+      "slug": "moe-hyperparameter-scaling-laws",
+      "type": "paper",
+      "title": "Hyperparameter Scaling Laws Across MoE Sparsity",
+      "hook": "200,000 GPU-hours to answer one question: how should learning rate and batch size change as you make a mixture-of-experts sparser? Neither total nor active parameter count predicts it.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-09-08"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_e7fd0f#0",
+      "format": "quiz",
+      "prompt": "What assumption about checkpoint selection does the paper challenge?",
+      "choices": [
+        {
+          "text": "That the checkpoint with the best pretraining loss or benchmark score is the best starting point for subsequent training",
+          "correct": true
+        },
+        {
+          "text": "That pretraining loss can be measured reliably on MoE models",
+          "correct": false
+        },
+        {
+          "text": "That checkpoints should be saved at regular token intervals",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eScore at the checkpoint measures where the model is now; what matters is where it can still go, and the paper shows the two can disagree.\u003c/p\u003e"
+    },
+    {
+      "id": "card_e7fd0f#1",
+      "format": "flip",
+      "prompt": "What is solution density, and why does it track post-training success?",
+      "back_html": "\u003cp\u003eA checkpoint's tendency to retain downstream performance under local weight perturbations. It describes the shape of the basin the weights sit in, and a wide, robust basin is one that further training can move within without falling out.\u003c/p\u003e"
+    },
+    {
+      "id": "card_e7fd0f#2",
+      "format": "flip",
+      "prompt": "What practical change does the finding suggest?",
+      "back_html": "\u003cp\u003eProbe candidate checkpoints for robustness — perturb the weights and re-measure — rather than selecting on the headline metric alone.\u003c/p\u003e"
+    }
+  ]
+}

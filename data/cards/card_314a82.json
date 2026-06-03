@@ -1,0 +1,116 @@
+{
+  "id": "card_314a82",
+  "slug": "t1-terminal-agent-rl",
+  "type": "paper",
+  "title": "T1: Training a Terminal Agent with RL over 300+ Tool Calls",
+  "hook": "A 122B mixture-of-experts model trained by reinforcement learning to drive a real shell in a cloud sandbox — rewarded by running each task's own verifier.",
+  "key_points": [
+    "T1 is a 122B-total-parameter MoE model trained with RL for long-horizon terminal tasks.",
+    "It operates a real shell in a cloud sandbox for up to 300+ tool-call turns per task.",
+    "Reward comes from executing each task's own verifier, plus a dense process reward counting how many verifiers pass.",
+    "Training is warm-started aggressively to stabilize actor-critic learning before RL takes over.",
+    "TITO construction trains on the exact sampled token identifiers with drift repair at turn boundaries."
+  ],
+  "content_html": "\u003cp\u003eAgent work is drifting toward tasks that take a long time: writing and debugging code, running experiments, driving a machine through many steps. T1, from Junyao Yang and colleagues, trains for exactly that setting — a 122B-total-parameter mixture-of-experts model that operates a real shell inside a cloud sandbox for up to 300-plus tool-call turns on a single task.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe interesting part is the reward. Rather than a learned preference model, each task carries its own verifier, and the agent is rewarded by actually running it. The team adds a dense process reward that scores a trajectory by the raw number of passing verifiers, which gives gradient signal long before a task is fully solved — important when episodes are hundreds of turns long and full success is rare early in training.\u003c/p\u003e\n\u003cp\u003eTwo stability ingredients round out the recipe: an aggressive warm start before actor-critic RL kicks in, and what the authors call TITO construction, which trains on the exact sampled token identifiers and repairs drift at turn boundaries — the mismatch that creeps in when the tokens you trained on aren't quite the tokens the environment saw. Yang and colleagues, arXiv 2026 (10 HF community upvotes).\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Junyao Yang",
+      "Yucheng Shi",
+      "Zhongzhi Li",
+      "Ruhan Wang",
+      "Zongxia Li",
+      "Haitao Mi",
+      "Leowei Liang"
+    ],
+    "url": "https://arxiv.org/abs/2609.11042",
+    "published_at": "2026-09-10",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "training",
+    "paper",
+    "reasoning"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-09-14",
+  "date": "2026-09-10",
+  "related": [
+    {
+      "id": "card_488a94",
+      "slug": "long-horizon-terminal-bench",
+      "type": "paper",
+      "title": "Long-Horizon-Terminal-Bench: Testing the Limits of Agents on Long-Horizon Terminal Tasks",
+      "hook": "46 terminal tasks that take hours, not minutes — and today's best agent still only nails 15% of them, with the average model managing barely 4%.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-09"
+    },
+    {
+      "id": "card_c24f1d",
+      "slug": "harness-handbook",
+      "type": "paper",
+      "title": "Harness Handbook: Making Evolving Agent Harnesses Readable, Navigable, and Editable",
+      "hook": "An agent is only as good as its harness — the code that builds prompts, manages state, calls tools. The real bottleneck isn't editing that code, it's finding where a behavior lives in a huge codebase.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-14"
+    },
+    {
+      "id": "card_7e5a32",
+      "slug": "agentic-test-time-training",
+      "type": "paper",
+      "title": "Agentic Test-Time Training: Adapting Mid-Episode",
+      "hook": "LLM agents degrade over long episodes, repeating failed moves — this method updates the model's weights continuously during the episode itself, but only on genuinely new information.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-03"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_314a82#0",
+      "format": "flip",
+      "prompt": "Where does T1's reward signal come from?",
+      "back_html": "\u003cp\u003eFrom executing each task's own verifier — plus a dense process reward that scores a trajectory by the absolute number of verifiers it passes.\u003c/p\u003e"
+    },
+    {
+      "id": "card_314a82#1",
+      "format": "quiz",
+      "prompt": "What makes T1's setting 'long-horizon'?",
+      "choices": [
+        {
+          "text": "It runs a real shell in a cloud sandbox for up to 300+ tool-call turns per task",
+          "correct": true
+        },
+        {
+          "text": "It is trained for 300 days of wall-clock compute",
+          "correct": false
+        },
+        {
+          "text": "It reads documents up to 300,000 tokens long",
+          "correct": false
+        },
+        {
+          "text": "It coordinates 300 parallel sub-agents",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe horizon here is the number of sequential tool-call turns inside one episode — hundreds of shell interactions before a task is done.\u003c/p\u003e"
+    },
+    {
+      "id": "card_314a82#2",
+      "format": "flip",
+      "prompt": "Why does T1 warm-start before reinforcement learning?",
+      "back_html": "\u003cp\u003eTo stabilize actor-critic training — RL over hundreds of turns is fragile from a cold start, so the policy is brought up first.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "id": "card_a1df2f",
+  "slug": "enoki-multi-level-hallucination-detection",
+  "type": "paper",
+  "title": "Enoki: One Representation for Claim- and Span-Level Hallucination Detection",
+  "hook": "Hallucination detectors either name the false claim or highlight the bad text, and stitching the two together is expensive. Enoki extracts anchored facts so one pass does both.",
+  "key_points": [
+    "Claim-level detectors give interpretable factual units; span-level detectors localize the unsupported text. Bridging them normally costs extra LLM calls or an alignment step.",
+    "Enoki uses Open Information Extraction to pull text-anchored relational facts, verifies them against evidence, then projects unsupported facts back onto spans.",
+    "Because the facts stay anchored to the source text, claim verification and span localization fall out of the same representation — no separate alignment.",
+    "Extraction is pluggable: LLM-based, encoder-based, or rule-based behind a common interface, trading accuracy against inference cost.",
+    "The authors report parity with strong claim-level systems at lower cost, and better fine-grained span- and entity-level localization.",
+    "Ships EnokiQA, a dual-granularity dataset with aligned claim-verification and span-localization annotations."
+  ],
+  "content_html": "\u003cp\u003eFactuality checking has split into two camps. Claim-level detectors decompose a model's output into checkable statements, which is interpretable but doesn't tell you where in the text the problem lives. Span-level detectors highlight the offending text, which is actionable but opaque about \u003cem\u003ewhat\u003c/em\u003e is actually false. Getting both usually means running two systems and aligning their outputs.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eElisei Rykov and colleagues (arXiv, September 2026) propose Enoki, which sidesteps the alignment problem by choosing a representation that serves both views. It applies Open Information Extraction to pull relational facts that remain anchored to their position in the text, verifies those facts against the evidence, then projects any unsupported fact back onto the span it came from — so claim-level verification and span-level localization are two readings of one pass rather than two pipelines. Extraction is deliberately pluggable across LLM-based, encoder-based and rule-based regimes behind a shared interface, which is how the authors attack the cost problem: LLM-heavy detectors burn calls on decomposition and verification, and not every deployment can afford that. They report staying competitive with strong claim-level systems while using fewer resources, with better performance on fine-grained span- and entity-level localization, and release EnokiQA, a dataset annotated at both granularities so the two tasks can be evaluated together.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Elisei Rykov",
+      "Timur Ionov",
+      "Nikolay Ivanov",
+      "Maksim Savkin",
+      "Maksim Makarenko",
+      "Alexander Panchenko",
+      "Vasily Konovalov",
+      "Julia Belikova"
+    ],
+    "url": "https://arxiv.org/abs/2609.00581",
+    "published_at": "2026-09-01",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evals-safety",
+    "rag",
+    "papers-this-week"
+  ],
+  "tags": [
+    "safety",
+    "benchmark",
+    "paper",
+    "nlp"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-09-07",
+  "date": "2026-09-01",
+  "related": [
+    {
+      "id": "card_92ec6c",
+      "slug": "deceptive-grounding-rag-entity-attribution",
+      "type": "paper",
+      "title": "Deceptive Grounding: When RAG Cites the Right Text, Wrong Entity",
+      "hook": "A RAG system can pass every faithfulness, hallucination, and citation check while quietly citing the wrong entity's evidence — real text, real citation, wrong subject.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-10"
+    },
+    {
+      "id": "card_261868",
+      "slug": "srm-lora-hallucination-mitigation",
+      "type": "paper",
+      "title": "SRM-LoRA: Steering LoRA's Gradients Away from Hallucination-Prone Directions",
+      "hook": "Most LoRA variants just shrink how many parameters you tune. SRM-LoRA changes which directions get updated at all — using geometry to steer fine-tuning away from directions tied to hallucination.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-07-14"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_a1df2f#0",
+      "format": "flip",
+      "prompt": "What's the difference between claim-level and span-level hallucination detection?",
+      "back_html": "\u003cp\u003eClaim-level methods break output into factual units you can check and read; span-level methods point at which stretch of text is unsupported. Each answers half the question.\u003c/p\u003e"
+    },
+    {
+      "id": "card_a1df2f#1",
+      "format": "quiz",
+      "prompt": "How does Enoki get both claim verification and span localization without an alignment step?",
+      "choices": [
+        {
+          "text": "It extracts text-anchored relational facts, so unsupported facts project straight back onto spans",
+          "correct": true
+        },
+        {
+          "text": "It runs a claim detector and a span detector, then matches their outputs with a learned aligner",
+          "correct": false
+        },
+        {
+          "text": "It fine-tunes the generator so it emits span offsets alongside every claim",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe facts Enoki's Open Information Extraction step produces stay anchored in the text, so the two views share one representation — the alignment is free rather than a second model.\u003c/p\u003e"
+    },
+    {
+      "id": "card_a1df2f#2",
+      "format": "flip",
+      "prompt": "Why does Enoki support rule-based and encoder-based extraction, not just LLM-based?",
+      "back_html": "\u003cp\u003eCost. LLM-heavy detection pipelines need many decomposition and verification calls, so a common interface lets you dial accuracy against inference cost per deployment.\u003c/p\u003e"
+    }
+  ]
+}

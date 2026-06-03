@@ -1,0 +1,111 @@
+{
+  "id": "card_a2a8d0",
+  "slug": "rufus-air-open-post-training-recipe",
+  "type": "paper",
+  "title": "Rufus-Air: An Open LLM Post-Training Recipe",
+  "hook": "An eight-stage, fully documented post-training pipeline on public data — and a useful rule of thumb: order stages from hard, verifiable rewards to soft, judge-based ones.",
+  "key_points": [
+    "Built on GLM-4.5-Air-Base (106B total, 12B active) with eight serial stages, from SFT through agent training to RLHF.",
+    "Stages run from basic to advanced skills and from verifiable rewards to softer judge-based signals.",
+    "Uses open components and public data, with no new human annotation or in-house distillation teacher.",
+    "Findings: diverse high-quality SFT sets the floor; difficulty filtering keeps RL prompts in a productive range.",
+    "Reward reliability is a practical principle for ordering stages; infrastructure choices are part of the recipe."
+  ],
+  "content_html": "\u003cp\u003eMost strong open-weight models ship without the post-training recipe that made them good. Rufus-Air (arXiv, September 2026) publishes one end to end: data, reward design, infrastructure, stage order and stagewise results, applied to GLM-4.5-Air-Base.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe pipeline runs eight stages in series: SFT, then RL for reasoning, coding and instruction following, then general, coding and search agent training, and finally RLHF. It relies on open components and public data, much of it used as released, with no new human labels and no private teacher model. The authors' lessons are the transferable part: broad, high-quality SFT sets the capability floor; difficulty filtering keeps RL prompts productive; reward reliability tells you which stage comes first; and infrastructure choices belong to the recipe rather than being mere implementation. They report gains over the official GLM-4.5-Air post-trained release and competitiveness with similarly sized open models.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Chia-Yuan Chang",
+      "Renyuan Cheng",
+      "Rui Feng",
+      "Xiaotian Han",
+      "Yuan He",
+      "Hongye Jin",
+      "Linwei Li",
+      "Shiyang Li",
+      "Fenglin Liu",
+      "Xin Liu",
+      "Priyanka Nigam",
+      "Haoyang Wen",
+      "Zhenghao Xu",
+      "Zhuocheng Xu",
+      "Bing Yin",
+      "Qingyu Yin",
+      "Chao Zhang",
+      "Rongzhi Zhang",
+      "Zhihan Zhang",
+      "Zixuan Zhang",
+      "Tuo Zhao"
+    ],
+    "url": "https://arxiv.org/abs/2609.29421",
+    "published_at": "2026-09-24",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "finetuning",
+    "rlhf",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "open-source",
+    "alignment",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-09-28",
+  "date": "2026-09-24",
+  "related": [
+    {
+      "id": "card_9bc413",
+      "slug": "sft-conflicts-rl-coexists",
+      "type": "paper",
+      "title": "Why Multi-Task SFT Fights Itself and Multi-Task RL Doesn't",
+      "hook": "Train a model on several tasks with SFT and they interfere; with RL they coexist. The difference is a bound: SFT interference scales with gradient magnitude, RL's only with variance.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-06"
+    },
+    {
+      "id": "card_e7fd0f",
+      "slug": "good-pretraining-bad-sft",
+      "type": "paper",
+      "title": "Good Pretraining, Bad SFT: The Best Checkpoint Isn't the Best Starting Point",
+      "hook": "Everyone picks the checkpoint with the lowest pretraining loss and starts post-training from there. In a 30B MoE pipeline, that choice can be wrong — and solution density predicts which one survives.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-09-08"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_a2a8d0#0",
+      "format": "flip",
+      "prompt": "What principle does Rufus-Air use to order its post-training stages?",
+      "back_html": "\u003cp\u003eReward reliability: go from basic to advanced skills and from hard, verifiable rewards to softer judge-based signals, ending with RLHF.\u003c/p\u003e"
+    },
+    {
+      "id": "card_a2a8d0#1",
+      "format": "quiz",
+      "prompt": "What role does difficulty filtering play in the recipe?",
+      "choices": [
+        {
+          "text": "It keeps RL prompts within a productive learning range",
+          "correct": true
+        },
+        {
+          "text": "It removes hard examples from SFT to speed up training",
+          "correct": false
+        },
+        {
+          "text": "It replaces the need for a reward model",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003ePrompts that are too easy or too hard give little learning signal in RL; filtering keeps them in the useful middle.\u003c/p\u003e"
+    }
+  ]
+}

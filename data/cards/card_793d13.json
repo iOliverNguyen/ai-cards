@@ -1,0 +1,110 @@
+{
+  "id": "card_793d13",
+  "slug": "compositional-policy-violations",
+  "type": "paper",
+  "title": "Every Step Passed. The Workflow Still Broke the Rule.",
+  "hook": "Guardrails check one step at a time. Real policies — authority limits, referral thresholds, review requirements — are properties of the whole run. No step-level monitor can ever see the gap.",
+  "key_points": [
+    "Agentic governance today is almost entirely step-scoped: input/output classifiers, per-turn rails, span-level evaluators.",
+    "Real organizational policies (referral thresholds, authority limits, review requirements) are properties of a whole execution, not of any one step.",
+    "A Compositional Policy Violation (CPV) is when every individual step passes its check yet the composed execution violates the policy.",
+    "This is not a monitor-accuracy problem: a predicate over one step cannot evaluate a property that step does not determine.",
+    "The authors give four CPV types: Authority Creep, Threshold Laundering, Cumulative Sum Violation, and Context Collapse.",
+    "Their fix is a provenance-aware runtime that evaluates policies over full execution traces, recomputing guarded quantities from raw provenance."
+  ],
+  "content_html": "\u003cp\u003eThe guardrails wrapped around agentic workflows almost all operate on one step at a time: classify\nthe input, classify the output, score the span, check the turn. The policies organizations actually\ncare about do not work that way. A referral threshold, a spending authority limit, a\n\u0026quot;this requires a second reviewer\u0026quot; rule — each is a property of the entire execution.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eKurady and coauthors name the resulting failure mode a \u003cstrong\u003eCompositional Policy Violation\u003c/strong\u003e: every\nstep passes its own check, and the composed run still breaks the policy. Crucially, they argue this\nis not something better monitors can solve. A predicate over a single step cannot evaluate a\nproperty that step does not determine, so no amount of classifier accuracy closes the gap.\u003c/p\u003e\n\u003cp\u003eThey offer a taxonomy of four flavors — \u003cem\u003eAuthority Creep\u003c/em\u003e (privilege accumulating across steps),\n\u003cem\u003eThreshold Laundering\u003c/em\u003e (splitting an action until each piece clears the limit), \u003cem\u003eCumulative Sum\nViolation\u003c/em\u003e (a total that only exists across the trace), and \u003cem\u003eContext Collapse\u003c/em\u003e (a constraint losing\nthe context that made it binding) — and argue the right repair for each is dictated by where the\nguarded quantity mutates. Their proposed architecture is a provenance-aware runtime that evaluates\npolicy over the whole trace, recomputing guarded quantities from raw provenance instead of trusting\nwhatever the pipeline derived along the way. Paper on \u003ca href=\"https://arxiv.org/abs/2609.18820\"\u003earXiv\u003c/a\u003e.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Ashwini Kurady",
+      "Sri Sai Charith Grandhi",
+      "Rajesh Gupta",
+      "Sumit Mamoria"
+    ],
+    "url": "https://arxiv.org/abs/2609.18820",
+    "published_at": "2026-09-16",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evals-safety",
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "safety",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-09-17",
+  "date": "2026-09-16",
+  "related": [
+    {
+      "id": "card_1be11a",
+      "slug": "agent-safety-runtime-contract",
+      "type": "paper",
+      "title": "Agent Safety Should Be a Runtime Contract",
+      "hook": "Safety trained into the weights can't stop an agent that deletes a file or claims a test passed. This position paper argues the unit of safety is the trajectory, not the model.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-11"
+    },
+    {
+      "id": "card_fc2988",
+      "slug": "openskillrisk-agent-safety",
+      "type": "paper",
+      "title": "OpenSkillRisk: Benchmarking Agent Safety with Risky Third-Party Skills",
+      "hook": "Give an AI agent a third-party 'skill' and even the safest setups still run unsafe actions about 17% of the time — a benchmark of 263 risky skills shows exactly how they slip through.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-22"
+    },
+    {
+      "id": "card_6114ae",
+      "slug": "bounded-agents-delegation-security",
+      "type": "paper",
+      "title": "Bounded Agents: Delegation Security for Multi-Agent AI Systems",
+      "hook": "Prompt injection only matters if the agent had the authority to obey. Treat it as an authorization-architecture bug and enforce the limits outside the model.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-16"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_793d13#0",
+      "format": "flip",
+      "prompt": "What is a Compositional Policy Violation?",
+      "back_html": "\u003cp\u003eA run where every individual step passes its own compliance check, yet the composed execution as a whole violates the governing policy.\u003c/p\u003e"
+    },
+    {
+      "id": "card_793d13#1",
+      "format": "quiz",
+      "prompt": "Why can't a more accurate step-level classifier fix CPVs?",
+      "choices": [
+        {
+          "text": "A predicate over a single step cannot evaluate a property that step does not determine",
+          "correct": true
+        },
+        {
+          "text": "Step-level classifiers are too slow to run on every turn of a long workflow",
+          "correct": false
+        },
+        {
+          "text": "The classifiers are trained on the wrong distribution of prompts",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eIt is a scoping failure, not an accuracy failure — the quantity being governed (a cumulative total, an authority level) simply isn't visible inside one step.\u003c/p\u003e"
+    },
+    {
+      "id": "card_793d13#2",
+      "format": "flip",
+      "prompt": "What architectural change do the authors propose?",
+      "back_html": "\u003cp\u003eA provenance-aware runtime that evaluates policies over complete execution traces, recomputing each guarded quantity from raw provenance rather than trusting the pipeline's derived representation.\u003c/p\u003e"
+    }
+  ]
+}

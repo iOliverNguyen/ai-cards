@@ -1,0 +1,123 @@
+{
+  "id": "card_11de7c",
+  "slug": "graphskillevo",
+  "type": "paper",
+  "title": "Agent Skills as Graphs, Evolved",
+  "hook": "Agent skills are usually a blob of English instructions. Make each one a graph of steps and transitions, and you can breed better skills instead of just rewriting them.",
+  "key_points": [
+    "Unstructured natural-language skills lack workflow-level guidance and carry redundancy that makes them hard for an LLM to execute.",
+    "Their unconstrained search space also makes iterative self-refinement an ineffective optimizer.",
+    "The proposal: represent a skill as a graph — nodes are execution steps with operational guidance, directed edges are context-dependent transitions.",
+    "GraphSkillEvo runs population-based evolutionary search over those graphs with mutation and crossover operators.",
+    "Keeping a population and recombining good components explores wider than one model iteratively self-refining a single skill.",
+    "Across five agent benchmarks it beats the SkillOpt baseline: +4.01% average accuracy on GPT-5.4-nano, +1.76% on GPT-5.4."
+  ],
+  "content_html": "\u003cp\u003e\u0026quot;Skills\u0026quot; have become a standard way to make an LLM agent better at a recurring task: write down the procedure in English, hand it to the agent, and refine the wording when it goes wrong. Rui Sun and colleagues argue that the English blob is holding two things back at once — execution and optimization — and that the fix for both is the same.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eGive the skill a shape\u003c/h2\u003e\n\u003cp\u003eIn their formulation a skill is a graph of natural-language artifacts. Each node is an execution step together with its operational guidance; each directed edge encodes a context-dependent transition to the next step. That gives the agent explicit workflow-level guidance instead of leaving it to infer sequence and branching from prose, and it strips the redundancy that accumulates in hand-edited instruction text.\u003c/p\u003e\n\u003cp\u003eThe second benefit is subtler. Optimizing an unstructured skill means searching the space of all English paragraphs, which is why iterative self-refinement tends to wander. A graph constrains that space into recombinable pieces.\u003c/p\u003e\n\u003ch2\u003eEvolving them\u003c/h2\u003e\n\u003cp\u003eGraphSkillEvo is a population-based evolutionary framework over graph skills, with mutation and crossover operators defined on the structure. Rather than polishing one skill along a single trajectory, it keeps several candidates alive and splices effective components together. Across five agent benchmarks it consistently beats SkillOpt, a strong skill-optimization baseline, improving average accuracy by 4.01% on GPT-5.4-nano and 1.76% on GPT-5.4 — a bigger lift on the weaker model, which is the usual shape for scaffolding gains. Code is released.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Rui Sun",
+      "Zhi Zheng",
+      "Zhenkun Wang",
+      "Zhichao Lu"
+    ],
+    "url": "https://arxiv.org/abs/2609.21749",
+    "published_at": "2026-09-18",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "paper",
+    "reasoning"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-09-21",
+  "date": "2026-09-18",
+  "related": [
+    {
+      "id": "card_2e50ab",
+      "slug": "claude-agent-skills",
+      "type": "news",
+      "title": "Claude Agent Skills",
+      "hook": "Agent Skills package instructions, scripts, and resources into folders an agent loads on demand — composable, portable expertise, later opened as a standard like MCP.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2025-10-16"
+    },
+    {
+      "id": "card_439589",
+      "slug": "skill-self-play",
+      "type": "paper",
+      "title": "Skill Self-Play: Pushing the Frontier of LLM Capability with Co-Evolving Skills",
+      "hook": "Self-evolving models face a dilemma: verifiable environments are narrow, open-ended task generation is unreliable. This uses agent skills as the middle ground.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-24"
+    },
+    {
+      "id": "card_99ec55",
+      "slug": "agent-skill-regression-tax",
+      "type": "paper",
+      "title": "The Regression Tax on Agent Skills",
+      "hook": "Handing an agent a procedural skill doesn't only add wins — it also breaks tasks it used to solve. The best skills win by regressing less, not by gaining more.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-24"
+    },
+    {
+      "id": "card_49afeb",
+      "slug": "opid-skill-distillation",
+      "type": "paper",
+      "title": "OPID: On-Policy Skill Distillation for Agentic RL",
+      "hook": "Outcome-only RL tells an agent it failed but not which move was the mistake. OPID mines that lesson from the agent's own finished trajectories — turning hindsight into dense, per-token supervision.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-06-25"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_11de7c#0",
+      "format": "flip",
+      "prompt": "What do nodes and edges represent in a graph-structured agent skill?",
+      "back_html": "\u003cp\u003eNodes are execution steps with their operational guidance; directed edges encode context-dependent transitions between steps — so the skill carries explicit workflow structure, not just prose.\u003c/p\u003e"
+    },
+    {
+      "id": "card_11de7c#1",
+      "format": "quiz",
+      "prompt": "Why does structuring a skill as a graph help *optimization*, not just execution?",
+      "choices": [
+        {
+          "text": "It constrains the search space, so evolutionary operators like mutation and crossover have well-defined things to act on",
+          "correct": true
+        },
+        {
+          "text": "Graphs can be differentiated, so gradients flow through the skill",
+          "correct": false
+        },
+        {
+          "text": "Graph skills are shorter, so they fit in fewer tokens",
+          "correct": false
+        },
+        {
+          "text": "It lets the agent execute steps in parallel across nodes",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eFree-form natural language is a vast unconstrained space to search. Structure gives mutation and crossover meaningful units — steps and transitions — to recombine.\u003c/p\u003e"
+    },
+    {
+      "id": "card_11de7c#2",
+      "format": "flip",
+      "prompt": "How does population-based search differ from LLM iterative self-refinement here?",
+      "back_html": "\u003cp\u003eSelf-refinement improves one skill along a single trajectory. GraphSkillEvo maintains multiple candidate skills at once and recombines effective components across them, covering more of the space.\u003c/p\u003e"
+    }
+  ]
+}

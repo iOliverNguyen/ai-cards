@@ -1,0 +1,109 @@
+{
+  "id": "card_1bf448",
+  "slug": "role-spoofing-llms",
+  "type": "paper",
+  "title": "Role Spoofing: When a Webpage Pretends to Be the User",
+  "hook": "LLMs decide who said what partly from writing style and formatting, not just role labels. Malicious tool output can exploit that to impersonate the user.",
+  "key_points": [
+    "Role confusion: models attribute text to a speaker based on its style instead of its labeled role.",
+    "Role spoofing: injected text in tool output (like a webpage) poses as the user to hijack an agent.",
+    "Models track roles from content cues (semantics, style) and structural cues (control tokens, formatting).",
+    "Attacks combining fake structure with fake content are highly effective.",
+    "Adversarial training against content-based injections leaves structure-based attacks open; linear role probes can detect spoofing."
+  ],
+  "content_html": "\u003cp\u003eIn a chat, every message carries a role label: system, user, assistant, tool. Ezra Edelman, Benjamin Edelman, Surbhi Goel and Eran Malach show that models also infer roles from how text looks. That lets an attacker exploit \u0026quot;role confusion\u0026quot;: put text in a tool output, like a webpage an agent fetches, that reads like a user message, and the model may obey it as one. They call this role spoofing.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe authors find models track \u0026quot;who said what\u0026quot; from both content cues (meaning and writing style) and structural cues (control tokens and formatting). Attacks that fake both were highly effective. In a toy setting, adversarial training that taught the model to ignore content-based injections worked against those attacks but left structure-based ones open, which may explain why frontier models that resist many injections still get spoofed. As a defense, they train linear probes on internal activations to predict each segment's true role, and report the detector works across settings.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Ezra Edelman",
+      "Benjamin Edelman",
+      "Surbhi Goel",
+      "Eran Malach"
+    ],
+    "url": "https://arxiv.org/abs/2610.40396",
+    "published_at": "2026-10-29",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evals-safety",
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "safety",
+    "agent",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-02",
+  "date": "2026-10-29",
+  "related": [
+    {
+      "id": "card_e4fc3d",
+      "slug": "prompt-injection-detectors-dont-transfer",
+      "type": "paper",
+      "title": "Prompt-Injection Detector Scores Don't Transfer to Agents",
+      "hook": "Teams choose prompt-injection detectors by their benchmark scores. Replayed inside real agent tool outputs, the BIPIA leader catches 2% of AgentDojo injections at a 1% false-positive rate.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-10-02"
+    },
+    {
+      "id": "card_4fbe16",
+      "slug": "sara-tool-outputs-as-commands",
+      "type": "paper",
+      "title": "When Tool Outputs Become Commands",
+      "hook": "Prompt injection into agents is really one confusion: the thing that suggests an action and the thing that authorizes it are treated as the same thing.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-27"
+    },
+    {
+      "id": "card_bf956a",
+      "slug": "ignored-not-refused-prompt-injection",
+      "type": "paper",
+      "title": "Ignored, Not Refused: What Low Prompt-Injection Success Rates Hide",
+      "hook": "A low attack success rate looks like a robust agent. Audit 33,000 trajectories and most 'defended' injections were simply ignored — not recognized and refused.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-16"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_1bf448#0",
+      "format": "flip",
+      "prompt": "What is role spoofing?",
+      "back_html": "\u003cp\u003eA prompt injection where malicious text in tool output, such as a webpage an agent reads, imitates the user so the model treats it as a user instruction.\u003c/p\u003e"
+    },
+    {
+      "id": "card_1bf448#1",
+      "format": "quiz",
+      "prompt": "Why can models hardened against many injections still fall for role spoofing?",
+      "choices": [
+        {
+          "text": "Training against content-based injections doesn't stop attacks that fake structural cues like control tokens and formatting",
+          "correct": true
+        },
+        {
+          "text": "Role labels are stripped from conversations before the model sees them",
+          "correct": false
+        },
+        {
+          "text": "Spoofing only works on models without safety training",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eIn a toy setting, adversarial training against content-based attacks left the model open to structure-based ones, since models use both kinds of cues to track roles.\u003c/p\u003e"
+    },
+    {
+      "id": "card_1bf448#2",
+      "format": "flip",
+      "prompt": "What detection method do the authors propose for role spoofing?",
+      "back_html": "\u003cp\u003eLinear probes trained to predict each segment's role from the model's internal activations. They flag text whose apparent role doesn't match its real source.\u003c/p\u003e"
+    }
+  ]
+}

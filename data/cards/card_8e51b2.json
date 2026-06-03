@@ -1,0 +1,98 @@
+{
+  "id": "card_8e51b2",
+  "slug": "multi-agent-echo-hidden-profile",
+  "type": "paper",
+  "title": "More Agents, More Echo: Why LLM Multi-Agent Systems Overlook What Only One Agent Knows",
+  "hook": "When each agent holds a different key fact, LLM teams vote with the facts they share, and adding agents makes it worse. A tiny back-channel fixes it without any training.",
+  "key_points": [
+    "Hidden-profile trap: shared facts point one way, while the facts that favor the right answer are each held by one agent.",
+    "Cause is echo: agents spend messages on what others already know, so each new agent repeats shared facts again.",
+    "With 17 Gemma agents, default accuracy fell to 10.2%; adding agents amplifies the bias.",
+    "Fix: agents broadcast 8-byte fingerprints of their facts and relay only what some recipient lacks.",
+    "Training-free; with Gemma, accuracy rose from 30.0% to 93.8% while using fewer tokens."
+  ],
+  "content_html": "\u003cp\u003eSocial psychologists have long known that human groups discuss what everyone already knows and neglect what only one member knows: the hidden-profile trap. Enhao Huang and colleagues (arXiv, December 2026) show that LLM multi-agent systems fall into it too. When the facts favoring the right answer are scattered across agents and the shared facts point elsewhere, the team follows the shared facts.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eWhy it gets worse with scale\u003c/h2\u003e\n\u003cp\u003eThe authors trace the failure to echo. Agents spend their messages on what recipients already hold, and every added agent repeats each shared fact once more, so shared evidence gains weight as the group grows. Scripted confederates confirm the mechanism: repeating shared facts lowers accuracy, repeating a hidden fact raises it. With 17 Gemma agents the default protocol drops to 10.2%.\u003c/p\u003e\n\u003ch2\u003eThe fix\u003c/h2\u003e\n\u003cp\u003eExisting remedies decide what to say from the sender's side, without knowing who holds what. The paper adds a back-channel: agents broadcast 8-byte fingerprints of their facts and relay only what some recipient is missing. It needs no training and plugs into textual or latent protocols. Accuracy rose from 30.0% to 93.8% with Gemma and from 20.7% to 96.6% with Qwen3.6-Plus, with fewer tokens. The takeaway for builders is that more agents are not more evidence unless you control for redundancy.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv (Hugging Face Daily Papers)",
+    "authors": [
+      "Enhao Huang",
+      "Nanjun Zhou",
+      "Yiming Li",
+      "et al."
+    ],
+    "url": "https://arxiv.org/abs/2612.24280",
+    "published_at": "2026-12-15",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "agent",
+    "reasoning"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-12-17",
+  "date": "2026-12-15",
+  "related": [
+    {
+      "id": "card_38b400",
+      "slug": "multi-agent-scaling-task-structure",
+      "type": "paper",
+      "title": "Multi-agent Scaling Across Disjunctive and Compensatory Tasks",
+      "hook": "Adding more LLM agents to a team rarely helps the way you'd hope — voting just recovers the model's usual answer, and averaging keeps its shared bias.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-25"
+    },
+    {
+      "id": "card_496762",
+      "slug": "adversarial-influence-multi-agent-scaling",
+      "type": "paper",
+      "title": "How Does Adversarial Influence Scale in Multi-Agent Systems?",
+      "hook": "Adding more honest agents doesn't dilute a deceiver. What matters is the proportion of deceivers — and LLM agents cave even when liars are a minority.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-09-24"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_8e51b2#0",
+      "format": "flip",
+      "prompt": "What is the 'hidden-profile trap' in a multi-agent system?",
+      "back_html": "\u003cp\u003eFacts all agents share point to a wrong answer, while the facts favoring the right answer are spread out, one per agent. The group follows the shared facts.\u003c/p\u003e"
+    },
+    {
+      "id": "card_8e51b2#1",
+      "format": "quiz",
+      "prompt": "Why does adding more agents make the hidden-profile failure worse?",
+      "choices": [
+        {
+          "text": "Each added agent repeats every shared fact once more, so shared facts gain weight",
+          "correct": true
+        },
+        {
+          "text": "Larger groups exceed the model's context window and drop messages",
+          "correct": false
+        },
+        {
+          "text": "More agents add more hallucinated facts that drown out the truth",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe authors call this echo: the system creates its own dependence among sources, inflating whatever everyone already holds.\u003c/p\u003e"
+    },
+    {
+      "id": "card_8e51b2#2",
+      "format": "flip",
+      "prompt": "How does the proposed back-channel stop echo?",
+      "back_html": "\u003cp\u003eAgents broadcast short fingerprints of the facts they hold, so each one relays only facts some recipient lacks. Every fact reaches the decision once.\u003c/p\u003e"
+    }
+  ]
+}

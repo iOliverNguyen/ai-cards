@@ -1,0 +1,108 @@
+{
+  "id": "card_181b25",
+  "slug": "cot-hidden-state-directions",
+  "type": "paper",
+  "title": "Chain-of-Thought's Hidden States Point to a Shortcut",
+  "hook": "Rotate a direct prompt's last hidden state toward a direction mined from chain-of-thought, and a 7-8B model beats its own CoT accuracy with a tenth of the tokens.",
+  "key_points": [
+    "Each CoT hidden state is labeled recovering if patching it into the direct prompt yields the right answer, failed otherwise.",
+    "A linear probe separates recovering from failed states, so the model encodes the difference.",
+    "For each question, a direction built from its own recovering and failed states is applied once, before generation.",
+    "Across 25 tasks, LLaMA 3.1 8B direct accuracy rose from 46% to 85% (CoT: 69%); Qwen 2.5 7B from 52% to 86% (CoT: 77%).",
+    "These short generations use about a tenth of CoT's tokens: CoT is not the shortest route to that accuracy."
+  ],
+  "content_html": "\u003cp\u003eChain-of-thought (CoT) prompting helps LLMs, but it's costly and sometimes hurts accuracy. Houman Mehrafarin and Ioannis Konstas (arXiv, November 2026) look inside the reasoning trace to ask where its benefit actually lives. Their answer: in directions in hidden-state space that a direct prompt can reach in one step.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe method starts by patching each CoT hidden state into the direct-answer prompt. States that lead to the correct answer are \u0026quot;recovering\u0026quot;; the rest are \u0026quot;failed.\u0026quot; A linear probe distinguishes the two, so the model represents them differently. For each question, the authors then build a direction from its own recovering and failed states and rotate the direct prompt's final hidden state toward it once, before generating.\u003c/p\u003e\n\u003cp\u003eAcross 25 tasks this lifted mean direct-answer accuracy from 46% to 85% on LLaMA 3.1 8B and from 52% to 86% on Qwen 2.5 7B, above CoT's 69% and 77%, using roughly a tenth of the tokens. One caveat: each direction is built from that question's own CoT states, so this is an analysis tool rather than a deployable shortcut. The authors pitch it as a target for future training that teaches models to land on these directions directly.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Houman Mehrafarin",
+      "Ioannis Konstas"
+    ],
+    "url": "https://arxiv.org/abs/2611.24598",
+    "published_at": "2026-11-18",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "interpretability",
+    "prompting",
+    "papers-this-week"
+  ],
+  "tags": [
+    "interpretability",
+    "reasoning",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "deep",
+  "created_at": "2026-11-19",
+  "date": "2026-11-18",
+  "related": [
+    {
+      "id": "card_819a37",
+      "slug": "correctness-direction-hidden-states",
+      "type": "paper",
+      "title": "Correctness Is a Direction in a Language Model's Hidden States",
+      "hook": "Fifty labeled examples are enough to find a direction in hidden space that picks right answers far better than the model's own probabilities. Models know more than they say.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-03"
+    },
+    {
+      "id": "card_fa8463",
+      "slug": "probing-vs-steering-directions",
+      "type": "paper",
+      "title": "Probing and Steering Favor Different Directions",
+      "hook": "The direction that best detects a concept in a model isn't the one that best pushes the model toward it. Reusing probe directions for steering leaves effect on the table.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-11-14"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_7d42a1",
+      "slug": "chain-of-thought",
+      "type": "paper",
+      "title": "Chain-of-Thought Prompting",
+      "hook": "Ask a big model to 'think step by step' and its math and logic scores jump. Reasoning was there all along — you just had to ask it to show its work.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2022-01-28"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_181b25#0",
+      "format": "flip",
+      "prompt": "How did the authors decide whether a chain-of-thought hidden state was 'recovering' or 'failed'?",
+      "back_html": "\u003cp\u003eThey patched the CoT hidden state into the direct-answer prompt. If the model then produced the correct answer, the state was labeled recovering; otherwise failed.\u003c/p\u003e"
+    },
+    {
+      "id": "card_181b25#1",
+      "format": "quiz",
+      "prompt": "What did steering the direct prompt along a per-question direction achieve compared with full chain-of-thought?",
+      "choices": [
+        {
+          "text": "Higher accuracy with about a tenth of the tokens",
+          "correct": true
+        },
+        {
+          "text": "Matching accuracy, but only with longer generations",
+          "correct": false
+        },
+        {
+          "text": "Lower accuracy, but much faster decoding",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eOn LLaMA 3.1 8B direct accuracy went from 46% to 85% versus 69% for CoT, and similarly on Qwen 2.5 7B, while generating far fewer tokens.\u003c/p\u003e"
+    },
+    {
+      "id": "card_181b25#2",
+      "format": "flip",
+      "prompt": "What does this result suggest about chain-of-thought as a route to accuracy?",
+      "back_html": "\u003cp\u003eCoT isn't the shortest path: the needed answer direction already exists in the direct prompt's representation space. The authors propose training models to align their states with such directions.\u003c/p\u003e"
+    }
+  ]
+}

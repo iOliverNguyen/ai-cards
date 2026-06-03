@@ -1,0 +1,116 @@
+{
+  "id": "card_fd33ef",
+  "slug": "userarena-user-simulation-benchmark",
+  "type": "paper",
+  "title": "UserArena: Can a Simulated Shopper Stand In for a Real One?",
+  "hook": "Shopping agents are tested against simulated users, but nobody checks if those users behave like real ones. UserArena scores simulators against real trajectories and a production A/B test.",
+  "key_points": [
+    "Agentic recommenders need a faithful user simulator to train and evaluate against; most existing resources lack long, fine-grained real-user trajectories.",
+    "UserArena packs 64,729 real e-commerce sessions from 11,010 users, 566,102 items and 13 action types into an interactive environment.",
+    "It evaluates simulators at five levels: output validity, local decisions, sequential behavior, personalization, and outcomes.",
+    "Offline simulation can be checked against the result of a controlled production A/B test, not just held-out logs.",
+    "The authors' On-Policy Trajectory Distillation (OPTD) gives dense teacher targets, derived from trajectory-level intent, on the student's own rollouts.",
+    "OPTD reports the best overall fidelity of the evaluated simulators and comes closest to reproducing the production policy effect."
+  ],
+  "content_html": "\u003cp\u003eAgents that shop on a user's behalf make long chains of context-dependent decisions, so you can't evaluate them one recommendation at a time. You need a world model of the shop and of the shopper's reactions. Jujia Zhao and colleagues argue that the shopper half is the weak link: existing resources rarely offer long, fine-grained real-user trajectories, or any way to check a simulator against real deployment results.\u003c/p\u003e\n\u003cp\u003eUserArena fills that gap with 64,729 real e-commerce sessions (11,010 users, 566,102 items, 13 action types) wrapped in an interactive environment. Simulators are graded at five levels, from whether outputs are even valid up to whether they reproduce outcomes, and offline runs can be compared with a controlled production A/B test.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe authors also propose On-Policy Trajectory Distillation (OPTD). The student simulator generates its own rollouts, and a teacher supplies dense targets on them, conditioned on the trajectory's overall intent. That's the on-policy distillation recipe applied to imitating users instead of solving tasks. Under UserArena's protocol, the authors report OPTD has the strongest overall fidelity of the simulators they tested and comes closest to the production A/B effect. The general lesson: a user simulator is a model too, so validate it against real behavior before you trust any agent benchmark built on it.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Jujia Zhao",
+      "Jiakai Tang",
+      "Jing Yu",
+      "Wen Chen",
+      "Jian Wu",
+      "Han Zhu",
+      "Fei Sun",
+      "Suzan Verberne",
+      "Zhaochun Ren"
+    ],
+    "url": "https://arxiv.org/abs/2610.30932",
+    "published_at": "2026-10-22",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "agents",
+    "evaluation",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "benchmark",
+    "dataset",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-26",
+  "date": "2026-10-22",
+  "related": [
+    {
+      "id": "card_ded2d4",
+      "slug": "tau-emotion-bench",
+      "type": "paper",
+      "title": "τ-Emotion-Bench: Agents Break When Users Get Upset",
+      "hook": "Agent benchmarks assume calm, cooperative users. Make the simulated user frustrated or anxious — same task, same goal — and frontier tool-calling agents become noticeably less reliable.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-14"
+    },
+    {
+      "id": "card_ddce7e",
+      "slug": "agent-benchmark-protocol-validity",
+      "type": "paper",
+      "title": "Do Agent Benchmarks Measure Capability?",
+      "hook": "An agent score only means something if the task still requires the skill it claims to test. Auditing 2,385 traces, two-thirds showed the agent taking a shortcut instead.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-24"
+    },
+    {
+      "id": "card_63a204",
+      "slug": "direct-on-policy-distillation",
+      "type": "paper",
+      "title": "Weak-to-Strong Generalization via Direct On-Policy Distillation",
+      "hook": "RL post-training gets pricier as models scale, since it needs the strong model's own rollouts. Direct-OPD reuses a cheap RL run on a small model instead, transferring the direction RL moved it.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-07-06"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_fd33ef#0",
+      "format": "flip",
+      "prompt": "Why does a shopping agent's benchmark depend on the quality of its user simulator?",
+      "back_html": "\u003cp\u003eThe agent is trained and scored against simulated user responses over long sessions. If the simulator doesn't behave like real shoppers, good scores don't predict real-world outcomes.\u003c/p\u003e"
+    },
+    {
+      "id": "card_fd33ef#1",
+      "format": "quiz",
+      "prompt": "What lets UserArena validate a simulator beyond matching held-out logs?",
+      "choices": [
+        {
+          "text": "Comparing offline simulation against the outcome of a controlled production A/B test",
+          "correct": true
+        },
+        {
+          "text": "Having a frontier LLM judge whether each simulated action looks human",
+          "correct": false
+        },
+        {
+          "text": "Recruiting crowd workers to replay the same shopping sessions",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eUserArena pairs its trajectories with a real production A/B result, so a simulator can be checked on whether it reproduces the actual policy effect.\u003c/p\u003e"
+    },
+    {
+      "id": "card_fd33ef#2",
+      "format": "flip",
+      "prompt": "How does On-Policy Trajectory Distillation (OPTD) supervise the simulator?",
+      "back_html": "\u003cp\u003eIt runs the student simulator to generate its own rollouts, then uses trajectory-level user intent to give dense teacher targets on those student-generated steps.\u003c/p\u003e"
+    }
+  ]
+}

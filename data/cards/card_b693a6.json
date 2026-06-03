@@ -1,0 +1,99 @@
+{
+  "id": "card_b693a6",
+  "slug": "provably-hidden-capabilities",
+  "type": "paper",
+  "title": "AI Models Can Provably Hide Arbitrary Capabilities",
+  "hook": "Capability evals assume a hidden skill can be coaxed out. This paper hides an entire encrypted network inside a model's weights — and proves you can't.",
+  "key_points": [
+    "Embeds an encrypted neural network inside host weights that decrypts and runs only when a secret trigger arrives.",
+    "Uses cryptographic digital lockers, so the hidden circuit is provably hard to elicit or interpret — even with full weight access.",
+    "Extends earlier work from hiding fixed strings to hiding arbitrary computations.",
+    "Resisted fine-tuning, weight noising, gradient trigger search, and latent adversarial training on a CBRN-proxy chemistry task.",
+    "Implication: passing an elicitation-based capability audit cannot certify that a dangerous capability is absent."
+  ],
+  "content_html": "\u003cp\u003ePre-deployment capability evaluations rest on a quiet assumption: if a model can do something dangerous, a determined evaluator can draw it out. Andis Draguns, Sumeet Ramesh Motwani, Raymond Douglas, and Christian Schroeder de Witt show that assumption fails against an adversarial model builder.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eTheir backdoor embeds an encrypted neural network inside a host model's weights; it is decrypted and executed only when a secret trigger appears. Built on cryptographic \u0026quot;digital lockers,\u0026quot; the hidden circuit is provably hard to elicit or interpret under standard assumptions — even for someone with every parameter. Prior work could hide fixed strings this way; this extends it to arbitrary computations.\u003c/p\u003e\n\u003cp\u003eThe authors implement proof-of-concept models in PyTorch and attack them with fine-tuning, weight noising, gradient-based trigger search, and latent adversarial training, using a small chemical-reaction prediction task as a proxy for CBRN-relevant skills. The hidden capability resisted all of them. The takeaway is a limit, not a recipe: elicitation-based audits can't certify absence when the developer is the adversary. Models are released to help build defenses. arXiv, October 2026.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Andis Draguns",
+      "Sumeet Ramesh Motwani",
+      "Raymond Douglas",
+      "Christian Schroeder de Witt"
+    ],
+    "url": "https://arxiv.org/abs/2610.13928",
+    "published_at": "2026-10-09",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "ai-safety",
+    "evals-safety",
+    "papers-this-week"
+  ],
+  "tags": [
+    "safety",
+    "benchmark",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "deep",
+  "created_at": "2026-10-12",
+  "date": "2026-10-09",
+  "related": [
+    {
+      "id": "card_b2f385",
+      "slug": "statistically-undetectable-backdoors",
+      "type": "paper",
+      "title": "Statistically Undetectable Backdoors in Deep Neural Networks",
+      "hook": "A malicious trainer can plant a backdoor that's provably indistinguishable from honest weights — even to someone holding every parameter.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-07-10"
+    },
+    {
+      "id": "card_e717c6",
+      "slug": "eval-awareness-capabilities-framing",
+      "type": "paper",
+      "title": "Not All Eval-Awareness Is Equal",
+      "hook": "Safety pipelines suppress eval-awareness as if it were one quantity. It isn't: reading a test as a capability check rather than a boundary probe swings compliance by up to 46 points.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-08-27"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_b693a6#0",
+      "format": "flip",
+      "prompt": "Which assumption behind capability evaluations does this paper break?",
+      "back_html": "\u003cp\u003eThat any hidden capability can be elicited (by fine-tuning, probing, trigger search, etc.) before deployment. Under adversarial construction, it provably can't.\u003c/p\u003e"
+    },
+    {
+      "id": "card_b693a6#1",
+      "format": "quiz",
+      "prompt": "How does the construction keep the hidden capability from being found, even with full weight access?",
+      "choices": [
+        {
+          "text": "The hidden network is encrypted in the weights and only decrypted by a secret trigger",
+          "correct": true
+        },
+        {
+          "text": "The capability is spread so thinly across neurons that probes average it out",
+          "correct": false
+        },
+        {
+          "text": "The model detects evaluation contexts and deliberately underperforms",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eDigital lockers make the circuit cryptographically hard to recover or interpret without the trigger — it isn't sandbagging or obfuscation-by-diffusion.\u003c/p\u003e"
+    },
+    {
+      "id": "card_b693a6#2",
+      "format": "flip",
+      "prompt": "What does a clean result from an elicitation-based audit actually tell you, given this paper?",
+      "back_html": "\u003cp\u003eOnly that the tested methods didn't surface the capability — not that it's absent. A deliberately hidden capability can survive every elicitation attempt.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "id": "card_5a0cf4",
+  "slug": "denoiser-training-without-stored-images",
+  "type": "paper",
+  "title": "Training Diffusion Models Without the Dataset: The Teacher Is Enough",
+  "hook": "Can a pretrained diffusion model stand in for the images it learned from? Students of any architecture train from scratch on the teacher alone, with no stored images.",
+  "key_points": [
+    "Diffusion and flow students of any architecture and size train from random init using only a pretrained teacher.",
+    "Students regress the teacher's velocity on a rolling pool of noisy samples, not on stored images.",
+    "Samples advance along trajectories of random step counts, giving dense, near-continuous noise levels.",
+    "On CIFAR-10 it beats standard training for students 4x smaller than the teacher, and comes within 0.75-1.92 FID at equal size.",
+    "Useful when data is huge, unreleased or private: the teacher replaces the dataset."
+  ],
+  "content_html": "\u003cp\u003eCan a pretrained denoising model replace the dataset used to train it? Christos Koutlis, Ioannis Kompatsiaris and Symeon Papadopoulos (arXiv, November 2026) say yes, showing what they describe as the first case of continuous-time diffusion and flow models of any architecture and size trained from random initialization without stored images.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe student regresses the teacher's velocity on a rolling pool of noisy samples. Those samples advance along trajectories with random step counts, which yields independent, dense and approximately continuous noise levels. Across 12 teachers from 6 model families and 6 datasets, the method beats standard training of the same network on CIFAR-10 for students 4x smaller than the teacher, comes within 0.75 to 1.92 FID of it at the teacher's size, and outperforms both training on teacher-generated images and step-reduction methods without teacher initialization. Beyond saving storage, it lets you train a new architecture when the original data is unreleased or private. Code is on GitHub.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Christos Koutlis",
+      "Ioannis Kompatsiaris",
+      "Symeon Papadopoulos"
+    ],
+    "url": "https://arxiv.org/abs/2611.24223",
+    "published_at": "2026-11-18",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "distillation",
+    "diffusion",
+    "papers-this-week"
+  ],
+  "tags": [
+    "generative",
+    "training",
+    "vision",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-11-19",
+  "date": "2026-11-18",
+  "related": [
+    {
+      "id": "card_c31cb7",
+      "slug": "knowledge-distillation",
+      "type": "paper",
+      "title": "Distilling the Knowledge in a Neural Network",
+      "hook": "A big model's softened probabilities say more than hard labels - they reveal how classes relate, so training a small model to mimic them transfers knowledge a one-hot target never could.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2015-03-09"
+    },
+    {
+      "id": "card_2b95b6",
+      "slug": "denoising-diffusion-probabilistic-models",
+      "type": "paper",
+      "title": "Denoising Diffusion Probabilistic Models (DDPM)",
+      "hook": "Wreck an image into pure static one tiny step at a time, then train a network to undo it. Run the undo from random noise and you get a brand-new image.",
+      "importance": 5,
+      "difficulty": "deep",
+      "date": "2020-06-19"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_2b95b6",
+      "slug": "denoising-diffusion-probabilistic-models",
+      "type": "paper",
+      "title": "Denoising Diffusion Probabilistic Models (DDPM)",
+      "hook": "Wreck an image into pure static one tiny step at a time, then train a network to undo it. Run the undo from random noise and you get a brand-new image.",
+      "importance": 5,
+      "difficulty": "deep",
+      "date": "2020-06-19"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_5a0cf4#0",
+      "format": "flip",
+      "prompt": "What does the student learn from the teacher in this data-free setup?",
+      "back_html": "\u003cp\u003eIt regresses the teacher's velocity on noisy samples from a rolling pool, so no stored training images are needed.\u003c/p\u003e"
+    },
+    {
+      "id": "card_5a0cf4#1",
+      "format": "quiz",
+      "prompt": "Why advance pool samples along trajectories of random step counts?",
+      "choices": [
+        {
+          "text": "To get independent, dense, near-continuous coverage of noise levels",
+          "correct": true
+        },
+        {
+          "text": "To make the teacher generate higher-resolution images",
+          "correct": false
+        },
+        {
+          "text": "To reduce the student's parameter count",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eRandom step counts spread samples across noise levels, which the student needs to learn the full denoising trajectory.\u003c/p\u003e"
+    },
+    {
+      "id": "card_5a0cf4#2",
+      "format": "flip",
+      "prompt": "When is training without stored images especially useful?",
+      "back_html": "\u003cp\u003eWhen the dataset is very large to store, or unreleased or private, but a pretrained teacher is available.\u003c/p\u003e"
+    }
+  ]
+}

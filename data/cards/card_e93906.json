@@ -1,0 +1,133 @@
+{
+  "id": "card_e93906",
+  "slug": "aliceai-foundation-80b-a3b",
+  "type": "paper",
+  "title": "AliceAI-Foundation-80B-A3B: Yandex's Open MoE Base Model and What It Learned",
+  "hook": "Yandex trained an 80B mixture-of-experts from scratch that uses only ~3B parameters per token, released it under Apache 2.0, and found held-out loss is a poor guide to how good a model gets.",
+  "key_points": [
+    "MoE base model: 80B total, ~3B active params per token, trained from scratch at Yandex and released under Apache 2.0.",
+    "Hybrid architecture: Kimi Delta Attention mixed with full attention, plus Attention Residuals; trained with the Muon optimizer.",
+    "Pretrained on 17.5T tokens, then two context-extension stages and a stage dedicated to reasoning and agentic interaction.",
+    "The authors find held-out training loss is an unreliable proxy for downstream performance when comparing choices.",
+    "An auxiliary loss on MoE outputs stabilizes training at the learning rate their scaling laws predict.",
+    "Agent trajectories mixed into pretraining improve agentic benchmarks after SFT; two Russian factual-knowledge benchmarks released."
+  ],
+  "content_html": "\u003cp\u003eYandex (arXiv, 25 November 2026) describes \u003cstrong\u003eAliceAI-Foundation-80B-A3B-Base\u003c/strong\u003e, a mixture-of-experts language model with 80B total parameters and roughly 3B active per token, trained from scratch and released under Apache 2.0. The architecture mixes Kimi Delta Attention, a linear-attention variant, with standard full attention, adds Attention Residuals, and is trained with the Muon optimizer.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eTraining runs in stages: general pretraining on 17.5 trillion tokens, two context-extension stages, then a stage aimed at reasoning and agentic interaction. The report covers the data pipelines, architecture ablations and scaling-law experiments. Two lessons carry over to other models. First, the authors find that held-out training loss is an unreliable proxy for downstream quality, so picking designs by loss alone can mislead. Second, they add an auxiliary loss on the MoE outputs so training stays stable at the learning rate their scaling laws predict. Domain-targeted data selection and augmentation improve knowledge, math and code, and mixing agent trajectories into pretraining lifts agentic scores after supervised fine-tuning.\u003c/p\u003e\n\u003cp\u003eOn results, the authors report leading zero-shot reasoning scores among open base models of similar size (e.g. 88.7% pass@8 on IMO-AnswerBench). They also release two Russian factual-knowledge benchmarks, WikiWebFacts and HardMultiQA, where the model edges out larger bases like DeepSeek-V4-Flash-Base. These are the authors' own evaluations.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Nikolay Skachkov",
+      "Ekaterina Redina",
+      "Maksim Konoplev",
+      "Evgenii Uskov",
+      "et al. (Yandex)"
+    ],
+    "url": "https://arxiv.org/abs/2611.34529",
+    "published_at": "2026-11-25",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "moe",
+    "pretraining",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "open-source",
+    "architecture",
+    "training"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-30",
+  "date": "2026-11-25",
+  "related": [
+    {
+      "id": "card_f399a5",
+      "slug": "muon-optimizer",
+      "type": "blog",
+      "title": "Muon: An Optimizer for Hidden Layers",
+      "hook": "Muon orthogonalizes each gradient update before applying it — and trained networks faster than AdamW, the first serious challenger to Adam's reign in years.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2024-12-08"
+    },
+    {
+      "id": "card_ea2ede",
+      "slug": "multi-stream-attention-residuals",
+      "type": "paper",
+      "title": "Multi-Stream Attention Residuals: Multi-Head Attention, Turned Sideways Onto Depth",
+      "hook": "Residual connections just add each layer's output to a running sum. MSAR lets each layer look back over earlier layers with several attention heads, and reports a 1.58x compute-efficiency gain.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-10-09"
+    },
+    {
+      "id": "card_53911f",
+      "slug": "lfm2-5-24b-a2b",
+      "type": "news",
+      "title": "LFM2.5-24B-A2B: Liquid AI's 24B Agent Model That Runs on a Laptop",
+      "hook": "24B parameters, only 2B active per token: Liquid AI's open-weight reasoning model is built to run tool-using agents locally, and it trades knowledge depth for speed on purpose.",
+      "importance": 3,
+      "difficulty": "intro",
+      "date": "2026-10-13"
+    },
+    {
+      "id": "card_c0948e",
+      "slug": "deepseek-v4",
+      "type": "news",
+      "title": "DeepSeek-V4: Sparse Attention, Million-Token Default",
+      "hook": "DeepSeek-V4 makes a 1M-token context window the default and pairs token-wise compression with sparse attention, so long-context inference no longer pays the usual compute and memory tax.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-04-24"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_4fc64b",
+      "slug": "what-is-mixture-of-experts",
+      "type": "concept",
+      "title": "What Is a Mixture of Experts?",
+      "hook": "Instead of running every input through one big network, route each token to a few specialist sub-networks - total capacity grows without proportional compute.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2017-01-23"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_e93906#0",
+      "format": "flip",
+      "prompt": "What does '80B-A3B' mean, and why is that shape attractive?",
+      "back_html": "\u003cp\u003e80B total parameters, but only about 3B active per token thanks to mixture-of-experts routing. You get a large model's stored capacity at roughly a small model's per-token compute.\u003c/p\u003e"
+    },
+    {
+      "id": "card_e93906#1",
+      "format": "quiz",
+      "prompt": "What caution about model development does the AliceAI report raise?",
+      "choices": [
+        {
+          "text": "Held-out training loss can be a poor proxy for downstream performance",
+          "correct": true
+        },
+        {
+          "text": "Muon cannot train mixture-of-experts models stably",
+          "correct": false
+        },
+        {
+          "text": "Adding agent data during pretraining hurts agentic benchmarks",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe authors found lower held-out loss doesn't reliably mean better downstream results, so comparing design choices by loss alone can mislead. Agent trajectories in pretraining actually helped after SFT.\u003c/p\u003e"
+    },
+    {
+      "id": "card_e93906#2",
+      "format": "flip",
+      "prompt": "Why did the team add an auxiliary loss on the MoE outputs?",
+      "back_html": "\u003cp\u003eTo keep training stable at the learning rate their scaling-law experiments predicted. Without it, that predicted rate was not reliably trainable.\u003c/p\u003e"
+    }
+  ]
+}

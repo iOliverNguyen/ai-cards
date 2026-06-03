@@ -1,0 +1,101 @@
+{
+  "id": "card_13dbfa",
+  "slug": "predictable-performance-routing",
+  "type": "paper",
+  "title": "Predictable Performance Is Suboptimal: What It Means for Model Routing",
+  "hook": "LLM routers train predictors to guess when a model will be right. But a predictor can only beat the model's own confidence if the model is miscalibrated or the predictor adds real capacity.",
+  "key_points": [
+    "Baseline: a model's self-confidence, meaning the probability it assigns to the answer it chose.",
+    "Any predictor that beats self-confidence could recalibrate the model to improve its own log loss.",
+    "So a predictor's edge is bounded by the model's suboptimality plus the capacity the predictor adds.",
+    "Across 16 LLMs and four benchmarks, predictors helped more on weaker models, and the edge shrank after fine-tuning.",
+    "Two-model cascades show the same pattern compared with confidence-based routing."
+  ],
+  "content_html": "\u003cp\u003eRouting systems send each query to the cheapest model likely to get it right. To do that, they usually train a separate predictor of each model's correctness. Guanhua Zhang and Moritz Hardt (arXiv, October 2026) ask how much such predictors can really add beyond the obvious baseline: the probability the model itself puts on its chosen answer.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eTheir key observation: any predictor that beats self-confidence can be turned into a recalibration that improves the model's own log loss. So a predictor only helps when the model is suboptimal on the task, or when the predictor brings significant extra capacity. They bound the advantage accordingly and extend the result to two-model cascades, which escalate to a stronger model when the first one is predicted to fail. Experiments with 16 language models on four benchmarks match the theory. Predictors beat self-confidence most on weaker models, and the advantage shrinks as models get better through fine-tuning. For routing in practice, check confidence-based routing first. A learned router mainly pays off when your models are miscalibrated.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Guanhua Zhang",
+      "Moritz Hardt"
+    ],
+    "url": "https://arxiv.org/abs/2610.31428",
+    "published_at": "2026-10-22",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "inference",
+    "evaluation",
+    "papers-this-week"
+  ],
+  "tags": [
+    "inference",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-26",
+  "date": "2026-10-22",
+  "related": [
+    {
+      "id": "card_969cdf",
+      "slug": "model-routing-systems-optimization",
+      "type": "blog",
+      "title": "Model Routing Is Simple. Until It Isn't.",
+      "hook": "Picking the 'right' model per query looks like classification. IBM Research argues it's really a systems-optimization problem — and treating it as less costs money and speed.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-15"
+    },
+    {
+      "id": "card_faf5cb",
+      "slug": "trace-router-task-level-routing",
+      "type": "paper",
+      "title": "Route the Task, Not the Call",
+      "hook": "Agent quality only reveals itself at the end of a long workflow — so a router deciding per LLM call can never tell which decision earned the reward. Decide once, at admission.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-24"
+    },
+    {
+      "id": "card_dff496",
+      "slug": "post-training-confidence-calibration",
+      "type": "paper",
+      "title": "Post-Training Shifts Confidence: SFT, RL, and OPD Shape Calibration Differently",
+      "hook": "SFT, RL, and on-policy distillation all boost reasoning accuracy — but they leave completely different fingerprints on when a model's confidence signal can actually be trusted.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-07-15"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_13dbfa#0",
+      "format": "flip",
+      "prompt": "Why can't a performance predictor beat a well-trained model's self-confidence for free?",
+      "back_html": "\u003cp\u003eIf it did, you could use it to recalibrate the model and lower the model's own log loss. Its edge is therefore limited by how suboptimal the model is, plus whatever capacity the predictor adds.\u003c/p\u003e"
+    },
+    {
+      "id": "card_13dbfa#1",
+      "format": "quiz",
+      "prompt": "When do trained routing predictors gain the most over self-confidence?",
+      "choices": [
+        {
+          "text": "On more suboptimal models; the gain shrinks as fine-tuning improves them",
+          "correct": true
+        },
+        {
+          "text": "On the strongest models, which are hardest to predict",
+          "correct": false
+        },
+        {
+          "text": "Equally on all models, regardless of training",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eExperiments across 16 models matched the theory: predictor advantage grows with suboptimality and falls after fine-tuning. Cascades behaved the same way.\u003c/p\u003e"
+    }
+  ]
+}

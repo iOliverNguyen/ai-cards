@@ -1,0 +1,109 @@
+{
+  "id": "card_fa0f06",
+  "slug": "robocombine-skill-recombination-start-state-gap",
+  "type": "paper",
+  "title": "RoboCombine: Why Robots Fail to Chain Skills They Already Know",
+  "hook": "A robot that can do A and B often can't do A-then-B. The failures pile up at the handoff, because skill B was only trained from a clean start, not from wherever A leaves things.",
+  "key_points": [
+    "VLAs trained on full long-horizon instructions get 40.0% ordered success on seen skill combos but only 7.7% on new recombinations.",
+    "That gap points to memorized sequence templates, not real skill recombination.",
+    "RoboCombine is a benchmark for recombining skills with no combined-skill training trajectories, and it scores transitions between subtasks.",
+    "Failures cluster at the 'start state gap': downstream skills begin from handoff states, not the canonical starts they were trained on.",
+    "PRTI post-trains atomic skills on broader start states: 18.16% ordered success vs 9.47% for a robot-reset oracle."
+  ],
+  "content_html": "\u003cp\u003eVision-language-action (VLA) models can learn atomic skills, but long tasks need those skills chained in orders nobody demonstrated. Zhang, Yang and colleagues (arXiv, October 2026) run a controlled study showing that the obvious approach, training on full long-horizon instructions, mostly memorizes: 40.0% ordered success on covered skill combinations drops to 7.7% on recombinations.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eDiagnosing the handoff\u003c/h2\u003e\n\u003cp\u003eTo find where chaining breaks, the authors built Hierarchical Subtask Execution (HSE), a modular planner/trigger/policy interface that splits long-horizon failures into separate modes, and RoboCombine, a benchmark with no combined-skill training data that scores both ordered success and conversion across subtask boundaries. The main finding is that being good at each skill isn't enough. Failures cluster at transitions, where a downstream skill has to start from whatever state the previous one left behind instead of the clean canonical start it was trained on. The authors call this the start state gap.\u003c/p\u003e\n\u003ch2\u003eRobust starts, not more decomposition\u003c/h2\u003e\n\u003cp\u003eTheir fix, Pose Robust Task Initialization (PRTI), is a lightweight post-training step that widens each atomic skill's start-state coverage. Under oracle-timed HSE, PRTI reaches 18.16% ordered success, compared with 4.21% for random perturbation and 9.47% for a robot-reset oracle. The authors' takeaway: combinatorial generalization needs skills that hold up at handoffs, not just a breakdown into known subtasks. Code is on \u003ca href=\"https://github.com/AutoLab-SAI-SJTU/RoboCombine\"\u003eGitHub\u003c/a\u003e.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Xupeng Zhang",
+      "Yantai Yang",
+      "Chang Guo",
+      "Zhaokai Yin",
+      "Zhipeng Zhang"
+    ],
+    "url": "https://arxiv.org/abs/2610.15425",
+    "published_at": "2026-10-11",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "robotics",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "benchmark",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-15",
+  "date": "2026-10-11",
+  "related": [
+    {
+      "id": "card_dd8539",
+      "slug": "rt-2",
+      "type": "paper",
+      "title": "RT-2: Vision-Language-Action Models",
+      "hook": "Treat a robot's actions as just more text tokens, and a vision-language model can learn to act — carrying its web knowledge into the physical world.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2023-07-28"
+    },
+    {
+      "id": "card_0dc810",
+      "slug": "pi-zero",
+      "type": "paper",
+      "title": "π0: A Vision-Language-Action Model",
+      "hook": "π0 is a generalist robot policy: it takes camera images, joint angles, and a plain-language instruction, and outputs smooth action sequences — folding laundry, bussing tables, bagging groceries.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2024-10-31"
+    },
+    {
+      "id": "card_0ba1e3",
+      "slug": "registerwam-acting-through-registers",
+      "type": "paper",
+      "title": "Acting Through Registers: Cleaning Up World-Action Model Representations",
+      "hook": "World-action models hide action signals in a few high-norm outlier patches. RegisterWAM gives those signals dedicated register tokens and conditions the robot's actions on them.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-10-13"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_fa0f06#0",
+      "format": "quiz",
+      "prompt": "In RoboCombine, where do long-horizon failures concentrate when atomic skills are chained?",
+      "choices": [
+        {
+          "text": "At transitions, where the next skill starts from the previous skill's handoff state",
+          "correct": true
+        },
+        {
+          "text": "Inside each atomic skill, because the individual skills are poorly learned",
+          "correct": false
+        },
+        {
+          "text": "In the high-level planner, which picks subtasks in the wrong order",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eBeing good at each atomic skill didn't guarantee ordered execution. Downstream skills failed when they started from handoff states instead of their canonical starts, which the authors call the start state gap.\u003c/p\u003e"
+    },
+    {
+      "id": "card_fa0f06#1",
+      "format": "flip",
+      "prompt": "What does the drop from 40.0% (seen combos) to 7.7% (recombinations) suggest about full-instruction training?",
+      "back_html": "\u003cp\u003eThe model memorizes sequence templates instead of learning to recombine skills, so it barely generalizes to skill orderings it hasn't seen.\u003c/p\u003e"
+    },
+    {
+      "id": "card_fa0f06#2",
+      "format": "flip",
+      "prompt": "How does Pose Robust Task Initialization (PRTI) close the start state gap?",
+      "back_html": "\u003cp\u003eIt post-trains each atomic skill on start states beyond the canonical one, so the skill still works from wherever the previous skill leaves things. It needs no combined-skill trajectories.\u003c/p\u003e"
+    }
+  ]
+}

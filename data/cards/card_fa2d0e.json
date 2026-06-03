@@ -1,0 +1,123 @@
+{
+  "id": "card_fa2d0e",
+  "slug": "rag-safety-bench",
+  "type": "paper",
+  "title": "RAG-Safety-Bench: Does Retrieval Make a Model Less Safe?",
+  "hook": "Bolting a document store onto an LLM reduces hallucination — and can also make it more willing to answer harmful requests. This benchmark isolates why.",
+  "key_points": [
+    "Retrieval grounds an LLM in trusted documents, but prior work shows it can degrade the safety of responses to harmful prompts.",
+    "RAG-Safety-Bench removes retriever quality as a confound so the safety effect can be measured on its own.",
+    "Four conditions are compared: no RAG; RAG with an oracle document containing the harmful answer; RAG with related documents lacking the answer; RAG with random safe documents.",
+    "Evaluated across five open-source LLMs.",
+    "Reports an inverse relationship between benign capability and unsafe capability."
+  ],
+  "content_html": "\u003cp\u003eRetrieval-augmented generation is usually sold as a reliability feature: ground the model in a set of trusted documents and it hallucinates less. Recent work has complicated that story by showing RAG can also make a model more willing to produce harmful content. Adithiyan Rajan Indira Saravanan and Kathleen Fraser argue the mechanism has been murky, largely because retriever quality sits in the middle of every experiment.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eRAG-Safety-Bench takes the retriever out. Rather than running a pipeline and seeing what turns up, the benchmark fixes the context by construction across four conditions: no RAG at all; RAG where an oracle document actually contains the answer to the harmful request; RAG where the documents are related to the request but don't contain the answer; and RAG where the documents are random and safe. Comparing those isolates how much of the safety degradation comes from relevant harmful content versus from the mere presence of retrieved text in the prompt.\u003c/p\u003e\n\u003cp\u003eAcross five open-source LLMs the authors report an inverse relationship between benign and unsafe capability, along with evidence about which factors drive the degradation. Given how many teams are currently pointing an LLM at a corporate knowledge base, the practical reading is that a RAG deployment's safety profile is not inherited from the base model's. Indira Saravanan and Fraser, arXiv 2026.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Adithiyan Rajan Indira Saravanan",
+      "Kathleen C. Fraser"
+    ],
+    "url": "https://arxiv.org/abs/2609.11758",
+    "published_at": "2026-09-10",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "rag",
+    "evals-safety",
+    "papers-this-week"
+  ],
+  "tags": [
+    "rag",
+    "safety",
+    "benchmark",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-09-14",
+  "date": "2026-09-10",
+  "related": [
+    {
+      "id": "card_7318fe",
+      "slug": "camodocs-rag-poisoning",
+      "type": "paper",
+      "title": "CamoDocs: Poisoning RAG Without Leaving Fingerprints",
+      "hook": "Existing RAG poisoning attacks paste the target query into the malicious document, which is exactly what makes them easy to filter. CamoDocs hides the payload inside plausible benign text instead.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-28"
+    },
+    {
+      "id": "card_b43f8e",
+      "slug": "what-is-rag",
+      "type": "concept",
+      "title": "Why RAG? Grounding LLMs in Your Data",
+      "hook": "An LLM only knows what it was trained on — until it's stale, private, or just wrong. RAG bolts on a search step so the model answers from your data and can cite it.",
+      "importance": 4,
+      "difficulty": "intro",
+      "date": "2026-06-02"
+    },
+    {
+      "id": "card_92ec6c",
+      "slug": "deceptive-grounding-rag-entity-attribution",
+      "type": "paper",
+      "title": "Deceptive Grounding: When RAG Cites the Right Text, Wrong Entity",
+      "hook": "A RAG system can pass every faithfulness, hallucination, and citation check while quietly citing the wrong entity's evidence — real text, real citation, wrong subject.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-10"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_b43f8e",
+      "slug": "what-is-rag",
+      "type": "concept",
+      "title": "Why RAG? Grounding LLMs in Your Data",
+      "hook": "An LLM only knows what it was trained on — until it's stale, private, or just wrong. RAG bolts on a search step so the model answers from your data and can cite it.",
+      "importance": 4,
+      "difficulty": "intro",
+      "date": "2026-06-02"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_fa2d0e#0",
+      "format": "quiz",
+      "prompt": "Why does the benchmark include a 'random safe documents' condition?",
+      "choices": [
+        {
+          "text": "To separate the effect of retrieval itself from the effect of the retrieved content being relevant to the harmful request",
+          "correct": true
+        },
+        {
+          "text": "To measure retrieval latency",
+          "correct": false
+        },
+        {
+          "text": "To check that the retriever is correctly indexed",
+          "correct": false
+        },
+        {
+          "text": "To provide a fallback when retrieval fails",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eIf safety degrades even with irrelevant safe documents in context, the cause is the RAG format, not the content — the four conditions pull those apart.\u003c/p\u003e"
+    },
+    {
+      "id": "card_fa2d0e#1",
+      "format": "flip",
+      "prompt": "How does RAG-Safety-Bench remove the retriever as a confound?",
+      "back_html": "\u003cp\u003eBy fixing what goes into context by construction — oracle, related-but-not-answering, random-safe, or nothing — instead of letting a retriever's quality decide.\u003c/p\u003e"
+    },
+    {
+      "id": "card_fa2d0e#2",
+      "format": "flip",
+      "prompt": "What relationship did the authors find between benign and unsafe capability?",
+      "back_html": "\u003cp\u003eAn inverse one across the five open-source models tested — the safety impact of RAG is not uniform across model capability.\u003c/p\u003e"
+    }
+  ]
+}

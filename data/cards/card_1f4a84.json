@@ -1,0 +1,118 @@
+{
+  "id": "card_1f4a84",
+  "slug": "whisper-encoder-layer-pruning",
+  "type": "paper",
+  "title": "Six Layers Less: Pruning Whisper's Encoder, Not Just Its Decoder",
+  "hook": "Whisper speedups so far came from gutting the decoder. This paper drops six encoder layers instead — and because the result is just a shallower model, it needs no custom inference code.",
+  "key_points": [
+    "Past Whisper speedups pruned the decoder: large-v3-turbo went from 32 to 4 decoder layers; Distil-Whisper to 2.",
+    "Encoder compression hasn't caught on, plausibly because it usually needs custom inference code.",
+    "Method: rank encoder layers by leave-one-layer-out change in WER, then remove the six least important (18.5%).",
+    "The pruned model is a plain shallower encoder, so standard Whisper inference runs it unchanged.",
+    "Recovery uses distillation on unlabeled monolingual speech — no transcripts needed.",
+    "Mean WER over four languages: 18.2% baseline, 21.9% after pruning, 20.1% after distillation."
+  ],
+  "content_html": "\u003cp\u003eMost of the practical speedups for OpenAI's Whisper have come from shrinking the decoder — whisper-large-v3-turbo cut it from 32 layers to 4, and Distil-Whisper to 2. The encoder has stayed largely intact, which Rasmus Aagaard and Nicki Skafte Detlefsen suggest is because encoder compression tricks typically require custom inference implementations to pay off.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eTheir approach is deliberately simple. Remove each encoder layer in turn, measure how much the word error rate changes, and cut the six layers that matter least — 18.5% of the encoder stack. Because whole layers are gone, the output is just a shallower Whisper that existing tooling runs as-is. To claw back the zero-shot damage they distill on unlabeled monolingual speech, so no transcripts are needed.\u003c/p\u003e\n\u003cp\u003eThe trade-off is real and worth stating plainly: across four languages, mean WER goes from an 18.2% baseline to 21.9% after pruning and 20.1% after distillation. The takeaway is less a free lunch than a cheap, drop-in knob for trading a little accuracy for a smaller encoder. Code and the pruned model are released. Source: arXiv, September 2026.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Rasmus Aagaard",
+      "Nicki Skafte Detlefsen"
+    ],
+    "url": "https://arxiv.org/abs/2609.27980",
+    "published_at": "2026-09-23",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "video-audio",
+    "papers-this-week"
+  ],
+  "tags": [
+    "speech",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 2,
+  "difficulty": "core",
+  "created_at": "2026-09-24",
+  "date": "2026-09-23",
+  "related": [
+    {
+      "id": "card_8a4426",
+      "slug": "whisper",
+      "type": "paper",
+      "title": "Whisper: Robust Speech Recognition at Scale",
+      "hook": "Train a plain encoder-decoder transformer on 680,000 hours of weakly-labeled multilingual audio and you get near-human transcription robustness without task-specific fine-tuning.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-12-06"
+    },
+    {
+      "id": "card_c31cb7",
+      "slug": "knowledge-distillation",
+      "type": "paper",
+      "title": "Distilling the Knowledge in a Neural Network",
+      "hook": "A big model's softened probabilities say more than hard labels - they reveal how classes relate, so training a small model to mimic them transfers knowledge a one-hot target never could.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2015-03-09"
+    },
+    {
+      "id": "card_1a6f25",
+      "slug": "x-aut-audio-encoder-compression",
+      "type": "paper",
+      "title": "X-AuT: Shrinking the Audio Encoder in a Speech LLM",
+      "hook": "Dropping layers from a speech model's audio encoder makes it cheap — and makes it drop words and stop early. X-AuT prunes progressively, then repairs the damage with distillation.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-10"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_8a4426",
+      "slug": "whisper",
+      "type": "paper",
+      "title": "Whisper: Robust Speech Recognition at Scale",
+      "hook": "Train a plain encoder-decoder transformer on 680,000 hours of weakly-labeled multilingual audio and you get near-human transcription robustness without task-specific fine-tuning.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-12-06"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_1f4a84#0",
+      "format": "quiz",
+      "prompt": "How does the paper decide which Whisper encoder layers to remove?",
+      "choices": [
+        {
+          "text": "Remove each layer alone and measure the change in word error rate",
+          "correct": true
+        },
+        {
+          "text": "Drop the layers with the smallest weight norms",
+          "correct": false
+        },
+        {
+          "text": "Keep only every other layer, uniformly",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eLayers are ranked by leave-one-layer-out change in WER; the six whose removal hurts least are cut.\u003c/p\u003e"
+    },
+    {
+      "id": "card_1f4a84#1",
+      "format": "flip",
+      "prompt": "Why does this pruned encoder need no custom inference code?",
+      "back_html": "\u003cp\u003eWhole layers are removed, so the result is simply a shallower Whisper encoder that standard inference stacks already know how to run.\u003c/p\u003e"
+    },
+    {
+      "id": "card_1f4a84#2",
+      "format": "flip",
+      "prompt": "How do the authors recover accuracy without labeled data?",
+      "back_html": "\u003cp\u003eThey distill the pruned model using unlabeled monolingual speech, cutting mean WER from 21.9% (zero-shot pruned) to 20.1%, versus an 18.2% baseline.\u003c/p\u003e"
+    }
+  ]
+}

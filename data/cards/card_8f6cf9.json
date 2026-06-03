@@ -1,0 +1,135 @@
+{
+  "id": "card_8f6cf9",
+  "slug": "ego-longqa-2b-distillation",
+  "type": "paper",
+  "title": "Distilling a Long-Video Agent's Perception into a Sub-2B Model",
+  "hook": "Don't distill the agent — distill the part of it that actually sees. A 2B student kept 89% of an agentic pipeline's long-video accuracy on 1.1% of its parameters.",
+  "key_points": [
+    "Winning entry in the \u003c=2B division of the ECCV 2026 Wearable-AI EgoLongQA track, scoring 0.8279 on the held-out test set.",
+    "The student answers multiple-choice questions about ten-minute egocentric videos in a single greedy forward pass — no tool calls, no agent loop.",
+    "The teacher signal comes from the junior perception module of a tool-using agentic pipeline, not from the agent as a whole.",
+    "Teacher traces were filtered to those that answered correctly, so the student only imitates successful perception.",
+    "Distillation lifted the base model from 27.1% to 81.4% on the authors' held-out questions.",
+    "To meet the 2B divisional limit, they pruned the multilingual embedding table from 248,320 to 143,469 rows — provably identical logits on retained rows."
+  ],
+  "content_html": "\u003cp\u003eAgentic video pipelines answer questions about long clips by calling tools, sampling frames, and reasoning over the results — accurate, but slow and large. Umapathi's entry to the EgoLongQA track of the ECCV 2026 Wearable-AI Challenge asks a sharper question: what part of that pipeline is actually doing the work, and can it be compressed?\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eWhat's new\u003c/h2\u003e\n\u003cp\u003eRather than distilling the agent, the author distills the agent's \u003cem\u003ejunior perception module\u003c/em\u003e into a single 2B vision-language model, using teacher traces filtered to the ones that answered correctly. The resulting student answers multiple-choice questions about ten-minute egocentric videos in one greedy forward pass, with no tools and no loop. It scored 0.8279 on the held-out test set — first in the \u0026lt;=2B division — and reached 89% of the large agentic pipeline's accuracy with 1.1% of its parameters, lifting the base model from 27.1% to 81.4% on the author's own held-out questions (Umapathi, 2026, arXiv).\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eTwo things travel beyond this challenge. First, the choice of \u003cem\u003ewhat\u003c/em\u003e to distill: if an agentic system's accuracy really rests on perception, copying the perception module is cheaper and cleaner than trying to imitate tool use. Second, a tidy engineering note — the 2B backbone was 2.2132B parameters, over the divisional cap, so the multilingual embedding table was pruned from 248,320 to 143,469 rows to land at 1.9985B with provably identical logits on the rows kept. Vocabulary you never use is parameters you are paying for.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Logesh Kumar Umapathi"
+    ],
+    "url": "https://arxiv.org/abs/2609.07154",
+    "published_at": "2026-09-10",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "distillation",
+    "vlms",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "efficiency",
+    "multimodal"
+  ],
+  "importance": 2,
+  "difficulty": "core",
+  "created_at": "2026-09-14",
+  "date": "2026-09-10",
+  "related": [
+    {
+      "id": "card_95249e",
+      "slug": "ego-proactive-single-token-intervention",
+      "type": "paper",
+      "title": "When Should a Wearable Assistant Speak Up?",
+      "hook": "Asking a model to emit 'yes' or 'no' and reading the renormalised token probabilities beat letting it generate the answer freely — by 0.249 macro-F1 on when to interrupt.",
+      "importance": 2,
+      "difficulty": "core",
+      "date": "2026-09-10"
+    },
+    {
+      "id": "card_c2a6f7",
+      "slug": "test-time-harness-transfer",
+      "type": "paper",
+      "title": "Distillation Without Training: Let a Strong Model Build the Weak One a Harness",
+      "hook": "A strong model writes the scaffolding — code, routing, format rules — and a weak model runs inside it. Average performance nearly doubled, 0.49 to 0.91, with no parameter updates at all.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-12"
+    },
+    {
+      "id": "card_49afeb",
+      "slug": "opid-skill-distillation",
+      "type": "paper",
+      "title": "OPID: On-Policy Skill Distillation for Agentic RL",
+      "hook": "Outcome-only RL tells an agent it failed but not which move was the mistake. OPID mines that lesson from the agent's own finished trajectories — turning hindsight into dense, per-token supervision.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-06-25"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_8f6cf9#0",
+      "format": "quiz",
+      "prompt": "What was distilled into the 2B student model?",
+      "choices": [
+        {
+          "text": "The junior perception module of a tool-using agentic pipeline",
+          "correct": true
+        },
+        {
+          "text": "The full agentic pipeline, including its tool-calling loop",
+          "correct": false
+        },
+        {
+          "text": "A larger model's chain-of-thought traces on text-only questions",
+          "correct": false
+        },
+        {
+          "text": "An ensemble of frame-level captioners",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe insight is that the expensive part worth copying is perception, not orchestration — the student answers in one forward pass with no agent loop.\u003c/p\u003e"
+    },
+    {
+      "id": "card_8f6cf9#1",
+      "format": "flip",
+      "prompt": "Why were the teacher traces filtered before distillation?",
+      "back_html": "\u003cp\u003eOnly traces where the teacher answered correctly were kept, so the student imitates successful perception rather than the teacher's mistakes.\u003c/p\u003e"
+    },
+    {
+      "id": "card_8f6cf9#2",
+      "format": "quiz",
+      "prompt": "How did the team fit a 2.2132B-parameter backbone under the 2B divisional limit?",
+      "choices": [
+        {
+          "text": "Pruned the multilingual embedding table, with identical logits on retained rows",
+          "correct": true
+        },
+        {
+          "text": "Quantized all weights to 8-bit and counted the compressed size",
+          "correct": false
+        },
+        {
+          "text": "Removed the last few transformer layers",
+          "correct": false
+        },
+        {
+          "text": "Shared weights between the vision encoder and the decoder",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eCutting the embedding table from 248,320 to 143,469 rows reached 1.9985B parameters while provably preserving logits for the rows that remain.\u003c/p\u003e"
+    },
+    {
+      "id": "card_8f6cf9#3",
+      "format": "flip",
+      "prompt": "What does the accuracy-versus-size result suggest about agentic video pipelines?",
+      "back_html": "\u003cp\u003eMuch of their accuracy lives in perception, not orchestration — the student reached 89% of the large pipeline's accuracy using 1.1% of its parameters.\u003c/p\u003e"
+    }
+  ]
+}

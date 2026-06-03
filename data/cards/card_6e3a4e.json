@@ -1,0 +1,137 @@
+{
+  "id": "card_6e3a4e",
+  "slug": "slca-grpo-segment-credit",
+  "type": "paper",
+  "title": "SLCA-GRPO: Resolving Cross-Segment Credit Misattribution in Tool-Calling RL",
+  "hook": "A tool-calling agent's output is part API call, part chat summary, yet GRPO gives every token the same advantage. SLCA-GRPO gives each segment its own credit.",
+  "key_points": [
+    "Tool-calling agents interleave structured tool invocations with natural-language summaries for the user.",
+    "Standard GRPO broadcasts one trajectory-level advantage to every token, so gradient noise from the summary leaks into tool-decision tokens.",
+    "SLCA estimates advantages separately per structural segment within one rollout group, with no extra rollouts from intermediate states.",
+    "Hierarchical rewards send execution advantages to tool tokens and preference advantages to summary tokens.",
+    "A schema-guided LLM simulator stands in for real APIs, making exploration cheap and training stable.",
+    "On a 7B backbone it beats GRPO, ToolPO and RLTR on in-domain evals, BFCL and τ²-Bench, and makes fewer redundant tool calls."
+  ],
+  "content_html": "\u003cp\u003eTool-calling agents produce mixed outputs: structured tool calls followed by a friendly summary. GRPO scores the whole trajectory with a single number and applies it to every token, so a clumsy summary can penalize a correct tool call, and a lucky one can reward a wrong call. SLCA-GRPO (Yan Zhan et al., arXiv, September 2026) calls this cross-segment credit misattribution and fixes it at the segment level.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eSegment-Locked Credit Assignment computes separate advantages for the tool segment and the summary segment within the same rollout group. Hierarchical rewards send execution success to tool tokens and preference quality to summary tokens. This avoids the extra intermediate-state rollouts that other fine-grained credit schemes need. Training runs against a schema-guided LLM simulator in place of real APIs. With the same training budget on a 7B model, the authors report gains over GRPO, ToolPO and RLTR on in-domain evaluation, the Berkeley Function-Calling Leaderboard and τ²-Bench, along with fewer redundant tool calls. It is another example of a recurring 2026 theme: outcome-level RL credit is too coarse for agents, and the gains come from deciding which tokens earned the reward.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Yan Zhan",
+      "Shaobo Liu",
+      "Qiunan Liu",
+      "Yuanjun Shi",
+      "Siqi Xu",
+      "WeiYi Hou",
+      "Xiang Xu",
+      "Zekang Li",
+      "Weizhou Pan",
+      "Jiahong Yan"
+    ],
+    "url": "https://arxiv.org/abs/2609.29050",
+    "published_at": "2026-09-24",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "rlhf",
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "training",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-09-28",
+  "date": "2026-09-24",
+  "related": [
+    {
+      "id": "card_b670a8",
+      "slug": "trace-agent-credit-assignment",
+      "type": "paper",
+      "title": "TRACE: Turn-Level Reward Assignment via Credit Estimation for Long-Horizon Agents",
+      "hook": "A failed agent rollout might still contain dozens of genuinely useful actions — outcome-only RL punishes every one of them the same as the final mistake. TRACE assigns credit per tool call instead, with no extra critic.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-07-15"
+    },
+    {
+      "id": "card_19d697",
+      "slug": "spurious-advantage-grpo",
+      "type": "paper",
+      "title": "GRPO Rewards Lucky Guesses",
+      "hook": "GRPO's advantage estimator can't tell reasoning from guessing — a rollout that stumbles onto the right answer gets the same high magnitude, quietly training the policy to gamble.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-03"
+    },
+    {
+      "id": "card_5a32cc",
+      "slug": "agentopsd-turn-level-credit",
+      "type": "paper",
+      "title": "Finding the Turn That Mattered in a Long Agent Rollout",
+      "hook": "RL with verifiable rewards scores a whole trajectory pass/fail, which tells an agent nothing about which of its forty turns was the pivotal one. AgentOPSD recovers turn-level credit without a critic.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-08-06"
+    },
+    {
+      "id": "card_1a659e",
+      "slug": "rubric-to-code-credit-assignment",
+      "type": "paper",
+      "title": "Grading a Web App Feature by Feature, Then Sending the Reward Back to the Right Lines",
+      "hook": "A generated app fails in localized ways — a broken handler, a wrong selector. GRPO flattens all of it into one number. RCCA routes each rubric item's verdict back to the code that caused it.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-08-28"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_4cd8fd",
+      "slug": "deepseek-r1",
+      "type": "paper",
+      "title": "DeepSeek-R1: Incentivizing Reasoning via Reinforcement Learning",
+      "hook": "DeepSeek shows strong reasoning can emerge from RL on verifiable rewards with minimal supervised data - and those reasoning traces can be distilled into smaller models.",
+      "importance": 5,
+      "difficulty": "deep",
+      "date": "2025-01-22"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_6e3a4e#0",
+      "format": "flip",
+      "prompt": "What is 'cross-segment credit misattribution' in GRPO for tool-calling agents?",
+      "back_html": "\u003cp\u003eGRPO gives every token the same trajectory-level advantage, so reward signal and noise from the natural-language summary leak into the gradients of the tool-call tokens, and vice versa.\u003c/p\u003e"
+    },
+    {
+      "id": "card_6e3a4e#1",
+      "format": "quiz",
+      "prompt": "How does SLCA route credit within a single rollout?",
+      "choices": [
+        {
+          "text": "Execution advantages go to tool tokens and preference advantages go to summary tokens",
+          "correct": true
+        },
+        {
+          "text": "It resamples extra rollouts from each intermediate state to estimate per-step values",
+          "correct": false
+        },
+        {
+          "text": "It trains a learned critic to score every token individually",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eSLCA splits advantage estimation by structural segment within one group of rollouts, using hierarchical rewards, and needs no additional rollouts from intermediate states.\u003c/p\u003e"
+    },
+    {
+      "id": "card_6e3a4e#2",
+      "format": "flip",
+      "prompt": "Why does SLCA-GRPO train against a schema-guided LLM simulator instead of real APIs?",
+      "back_html": "\u003cp\u003eReal APIs are costly and unstable for large-scale exploration. The simulator lets the policy explore cheaply and keeps training stable.\u003c/p\u003e"
+    }
+  ]
+}

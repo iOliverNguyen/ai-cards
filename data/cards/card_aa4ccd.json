@@ -1,0 +1,113 @@
+{
+  "id": "card_aa4ccd",
+  "slug": "self-hpo-harness-policy-optimization",
+  "type": "paper",
+  "title": "Self-HPO: Evolve the Coding Agent's Harness and Its Model Together",
+  "hook": "A coding agent is a model plus a harness, and tuning only one leaves gains on the table. Self-HPO alternates between them, with the model proposing its own harness fixes.",
+  "key_points": [
+    "Agent performance depends on both the policy model and the harness that mediates its interaction with the environment.",
+    "H-step: the current policy analyzes its failures and proposes harness candidates. P-step: RL trains the policy under the chosen harness.",
+    "Hard tasks found during training become the next harness search set, keeping the harness aimed at current failure modes.",
+    "Raises Qwen3.5-35B-A3B's average resolve rate across three coding benchmarks from 57.8% to 64.8%.",
+    "The joint gain exceeds the sum of harness-only and policy-only gains."
+  ],
+  "content_html": "\u003cp\u003eAn LLM coding agent is really two things: the policy model and the harness (tools, prompts, control flow) around it. Zhepei Wei, Jianfeng Gao and colleagues (arXiv, October 2026) argue these should evolve together, and propose Self-HPO, a recursive self-improvement loop that alternates between them.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe loop\u003c/h2\u003e\n\u003cp\u003eEach round has two steps. In the H-step, the current policy reads its own failures and proposes new harness candidates. In the P-step, the policy is trained with RL under the selected harness. Hard tasks surfaced during training become the search set for the next harness round, so the harness keeps targeting whatever the latest policy struggles with.\u003c/p\u003e\n\u003ch2\u003eResults\u003c/h2\u003e\n\u003cp\u003eAcross three coding benchmarks, Self-HPO beats harness-only and policy-only baselines, lifting Qwen3.5-35B-A3B's average resolve rate from 57.8% to 64.8%, with gains carrying to out-of-distribution settings. Each optimized piece keeps its gains when paired with the other's base version, the combined gain exceeds the sum of the parts, and both Pass@1 and Pass@k improve. Using a stronger external model (Opus 4.8) as harness proposer helps further.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Zhepei Wei",
+      "Wenlin Yao",
+      "Baolin Peng",
+      "Danqing Wang",
+      "Qianhui Wu",
+      "Hao Cheng",
+      "Yu Meng",
+      "Jianfeng Gao"
+    ],
+    "url": "https://arxiv.org/abs/2610.22791",
+    "published_at": "2026-10-16",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "ai-for-code",
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "training",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-22",
+  "date": "2026-10-16",
+  "related": [
+    {
+      "id": "card_a57d51",
+      "slug": "milo-harness-discovery",
+      "type": "paper",
+      "title": "MILO: Automated Harness Discovery via Orchestrated Multi-Agent Evolution",
+      "hook": "The harness around a model can matter as much as the model. MILO evolves whole agent harnesses — and the search strategy itself — beating hand-built ones on Terminal-Bench.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-09-29"
+    },
+    {
+      "id": "card_ad93e3",
+      "slug": "dcas-cli-agent-scaffolding",
+      "type": "paper",
+      "title": "Open Coding Agents Are Overfitting to Their Harness",
+      "hook": "Almost all open agent trajectory data is collected under OpenHands. Models fine-tuned on it score well there and fall apart under any other scaffold — a gap the base models don't have.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-06"
+    },
+    {
+      "id": "card_467da1",
+      "slug": "coding-agents-have-converged",
+      "type": "paper",
+      "title": "Coding Agents Have Converged: The SWE-bench Leaderboard Can't Order Its Top Entries",
+      "hook": "The top two SWE-bench Verified entries each resolve 396 of 500 instances. An audit of 254 submissions finds the leaderboard's small gaps don't support reading it as a ranking at all.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-15"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_aa4ccd#0",
+      "format": "flip",
+      "prompt": "Why is optimizing only the harness or only the policy suboptimal for coding agents?",
+      "back_html": "\u003cp\u003eThey co-depend: a harness tuned for one checkpoint may miss an updated policy's failure modes, while policy learning is limited to trajectories a fixed harness elicits.\u003c/p\u003e"
+    },
+    {
+      "id": "card_aa4ccd#1",
+      "format": "quiz",
+      "prompt": "In Self-HPO, who proposes the new harness candidates?",
+      "choices": [
+        {
+          "text": "The current policy model, after analyzing its own failures",
+          "correct": true
+        },
+        {
+          "text": "Human engineers reviewing benchmark results",
+          "correct": false
+        },
+        {
+          "text": "A fixed external search algorithm with no model involvement",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe evolving policy is its own harness proposer (H-step); a stronger external proposer like Opus 4.8 can boost results further.\u003c/p\u003e"
+    },
+    {
+      "id": "card_aa4ccd#2",
+      "format": "flip",
+      "prompt": "What did Self-HPO find about combining harness and policy gains?",
+      "back_html": "\u003cp\u003eThe joint gain was larger than the harness-only and policy-only gains added together — the two components reinforce each other.\u003c/p\u003e"
+    }
+  ]
+}

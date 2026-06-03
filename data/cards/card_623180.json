@@ -1,0 +1,135 @@
+{
+  "id": "card_623180",
+  "slug": "on-demand-attention",
+  "type": "paper",
+  "title": "On-Demand Attention: Letting the Model Decide When to Look Back",
+  "hook": "Full attention re-reads the entire history at every decoding step, whether or not it helps. The model already knows which steps need it — you just have to ask.",
+  "key_points": [
+    "Full-attention decoding reads the growing KV history every step, regardless of benefit to the next token.",
+    "The authors show a pretrained model's decoding states already predict whether a global read will help, before it happens.",
+    "On-Demand Attention decodes locally by default and invokes global attention through a lightweight recall head.",
+    "Only the recall head is trained: pretrained weights are untouched and the full KV cache stays available for later recall.",
+    "With GPU-side conditional execution in vLLM, selective recall recovers most of the quality lost to local attention while cutting global reads."
+  ],
+  "content_html": "\u003cp\u003eLong-context reasoning and agent workloads spend most of their time decoding, and every decoding step of a full-attention model re-reads the entire accumulated history. Much of that reading is wasted: plenty of tokens are predictable from local context alone. The usual fix — switch to local or sliding-window attention — trades away the cases where the history genuinely mattered.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eFeng and colleagues find that the model itself can tell the difference. A pretrained model's decoding states carry information predictive of how much a global read will help, and crucially that signal is readable \u003cem\u003ebefore\u003c/em\u003e the read. On-Demand Attention exploits this with a local-first decoder plus a lightweight recall head that fires global attention only when predicted benefit rises. Only the recall head is trained; the backbone is frozen and the complete KV cache stays resident, so nothing is permanently discarded and any later step can still recall it.\u003c/p\u003e\n\u003cp\u003eThey implement conditional execution on the GPU inside vLLM so the skipped reads are actually skipped, and evaluate across Qwen and Gemma models including hybrid-attention backbones. Selective recall recovers most of the quality that pure local attention gives up, while substantially reducing global reads and delivering real decoding speedups at long contexts. The framing the authors like: pretrained models guiding their own access to what they remember.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Haibo Feng",
+      "Ruiqi Liang",
+      "Hanyang Peng",
+      "Shiqi Yu"
+    ],
+    "url": "https://arxiv.org/abs/2609.20734",
+    "published_at": "2026-09-17",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "attention-mechanisms",
+    "context-memory",
+    "papers-this-week"
+  ],
+  "tags": [
+    "attention",
+    "inference",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-09-21",
+  "date": "2026-09-17",
+  "related": [
+    {
+      "id": "card_7ab593",
+      "slug": "sliding-window-beats-linear-attention",
+      "type": "paper",
+      "title": "Sliding Window Beats Linear Attention",
+      "hook": "The cheap baseline nobody bothered to run wins: sliding-window attention with sinks matches or beats retrofitted linear-attention models, and needs no post-training at all.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-28"
+    },
+    {
+      "id": "card_4088cd",
+      "slug": "sparsepr-training-free-sparse-attention",
+      "type": "paper",
+      "title": "SparsePR: Training-Free Sparse Attention for Video Generation",
+      "hook": "Skipping attention blocks in a video model is cheap; knowing what you threw away is the hard part. SparsePR partitions queries by response and then reconstructs the missing residual.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-08-19"
+    },
+    {
+      "id": "card_927a30",
+      "slug": "models-control-own-attention",
+      "type": "paper",
+      "title": "Ask the Model Which Tokens Matter",
+      "hook": "Sparse-attention methods bolt an external scorer onto the model to guess which context tokens matter. But the model already computes that — so why pay O(N) per step to re-derive it?",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-09-05"
+    },
+    {
+      "id": "card_688904",
+      "slug": "kv-cache-and-batching",
+      "type": "concept",
+      "title": "The KV Cache \u0026 Continuous Batching",
+      "hook": "Generating one token reuses every prior key and value - that growing cache is why LLM inference is memory-bound, and continuous batching is how servers fight back.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-11-09"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_7ed03d",
+      "slug": "what-is-attention",
+      "type": "concept",
+      "title": "What Is Attention?",
+      "hook": "Attention lets a model decide what to focus on: it scores how relevant each piece of input is to the current question, then blends them by those scores.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2018-06-24"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_623180#0",
+      "format": "flip",
+      "prompt": "What is the central observation behind On-Demand Attention?",
+      "back_html": "\u003cp\u003eA pretrained model's decoding states already contain information predicting whether reading the full history will help the next token — and that signal is available \u003cem\u003ebefore\u003c/em\u003e the global read is performed.\u003c/p\u003e"
+    },
+    {
+      "id": "card_623180#1",
+      "format": "quiz",
+      "prompt": "What does ODA actually train?",
+      "choices": [
+        {
+          "text": "Only a lightweight recall head; the pretrained weights stay frozen",
+          "correct": true
+        },
+        {
+          "text": "The full model, fine-tuned for local attention",
+          "correct": false
+        },
+        {
+          "text": "A separate draft model used for speculative decoding",
+          "correct": false
+        },
+        {
+          "text": "A compressed replacement for the KV cache",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eKeeping the backbone frozen is what makes the method cheap to adopt, and the complete KV cache is left intact so any later step can still recall from it.\u003c/p\u003e"
+    },
+    {
+      "id": "card_623180#2",
+      "format": "flip",
+      "prompt": "Why does cutting global reads translate into real speedups rather than just fewer FLOPs on paper?",
+      "back_html": "\u003cp\u003eThe authors implement GPU-side conditional execution in vLLM, so a skipped global read genuinely isn't performed — yielding measured decoding speedups over full attention at long context lengths.\u003c/p\u003e"
+    }
+  ]
+}

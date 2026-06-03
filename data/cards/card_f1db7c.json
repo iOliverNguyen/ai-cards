@@ -1,0 +1,139 @@
+{
+  "id": "card_f1db7c",
+  "slug": "glm-5-4-loop-transformer",
+  "type": "news",
+  "title": "GLM-5.4: Z.ai's First Flagship Loop Transformer",
+  "hook": "Z.ai runs a block of 28 shared layers twice per forward pass, buying extra reasoning depth with no new parameters. It's the first time looping has been tried at flagship scale.",
+  "key_points": [
+    "A Loop Transformer runs a group of weight-shared layers for several iterations, so the network gets deeper without gaining parameters.",
+    "GLM-5.4 loops 28 layers of the 750B GLM-5 base twice. It was converted by continued training, not pre-trained from scratch.",
+    "Per-token gates blend each pass into the residual stream so activation norms don't blow up across iterations.",
+    "The second pass reuses first-pass KV and sparse-attention indices, adding only a sliding window of KV cache.",
+    "On a 30B iso-parameter test, ~10% more training compute gave clear gains and 10–14% shorter outputs.",
+    "Z.ai's caveat: the model can get stuck in overly long loops. Weights are promised after safety hardening."
+  ],
+  "content_html": "\u003cp\u003eZ.ai (Zhipu AI) released GLM-5.4 on 2026-11-23, calling it its first flagship model built on a \u003cstrong\u003eLoop Transformer\u003c/strong\u003e. A standard Transformer runs each layer once. GLM-5.4 runs a block of 28 shared layers twice, so the model gets more computational depth without more parameters. Z.ai says this reaches intelligence comparable to 2T–3T-parameter models. That is the lab's claim; the post publishes no flagship benchmark scores.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eWeight-shared depth isn't new: the 2018 Universal Transformer proposed it, and looped language models have shown gains at small scale. The obstacle is that looped models trained from scratch still trail ordinary models at the same pre-training budget. Z.ai's workaround was to take its pre-trained 750B GLM-5 base and convert it through continued training. Before committing the flagship, the team checked that the change held up at 1B, 4B, 30B and 750B.\u003c/p\u003e\n\u003cp\u003eThree engineering changes make looping practical at this scale:\u003c/p\u003e\n\u003cul\u003e\n\u003cli\u003e\u003cstrong\u003eGated updates.\u003c/strong\u003e Overwriting hidden states on each pass made activation norms blow up. Per-token, per-iteration gates instead blend each pass's update into the residual stream. After training, the gates on the first pass write cautiously and the second pass writes in full. Harder tokens get larger first-pass writes.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eHybrid KV cache.\u003c/strong\u003e The second pass reuses the first pass's sparse KV and keeps only a sliding window of its own. An extra loop costs one window of cache, not a whole second copy, which matters at 1M-token context.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eIndex reuse.\u003c/strong\u003e The second pass reuses the first pass's sparse-attention indices, adding no indexing cost. Z.ai reports this performs nearly the same as recomputing them.\u003c/li\u003e\n\u003c/ul\u003e\n\u003cp\u003eIn a controlled 30B test with identical parameter counts and about 10% more training compute, the looped model gained most on math, scientific reasoning and long-context tasks. It also used fewer thinking tokens: average output length fell 10–14% on benchmarks like GPQA-Diamond and MMLU-Pro. In Z.ai's words, part of the reasoning \u0026quot;shifts from explicit output tokens into the implicit depth of the loop.\u0026quot;\u003c/p\u003e\n\u003cp\u003eThe post also introduces \u0026quot;Generalized Coding\u0026quot;: using code as the route to wider tasks such as video editing, whole games, and 3D or mechanical CAD design. Z.ai lists open questions it is still working on, including adaptive compute (more loops for harder tokens) and how looping's returns scale.\u003c/p\u003e",
+  "source": {
+    "name": "Z.ai blog",
+    "authors": [
+      "Z.ai (Zhipu AI)"
+    ],
+    "url": "https://z.ai/blog/glm-5.4",
+    "published_at": "2026-11-23",
+    "license": "Blog post (link-out)"
+  },
+  "topic_ids": [
+    "transformers",
+    "releases",
+    "lab-updates"
+  ],
+  "tags": [
+    "architecture",
+    "reasoning",
+    "efficiency",
+    "news"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-11-23",
+  "date": "2026-11-23",
+  "related": [
+    {
+      "id": "card_058e15",
+      "slug": "loopie",
+      "type": "paper",
+      "title": "Loop the Loopies!",
+      "hook": "Looping a Transformer instead of growing it usually loses to just adding more parameters — Loopie is the looped MoE model that finally breaks that pattern, with IMO/IPhO gold-level reasoning.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-17"
+    },
+    {
+      "id": "card_2ecdfd",
+      "slug": "looped-language-models-tool-calling",
+      "type": "paper",
+      "title": "Looped Language Models Improve Compositional Tool Calling",
+      "hook": "Recurrent depth helps most where tool use is actually hard: chaining calls, holding intermediate state, keeping dependencies straight. Single API calls barely notice.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-17"
+    },
+    {
+      "id": "card_1f00c3",
+      "slug": "test-time-compute-scaling",
+      "type": "paper",
+      "title": "Scaling LLM Test-Time Compute",
+      "hook": "A new scaling axis: instead of a bigger model, let a model think longer at inference — often a better use of compute, and the principle behind o1 and R1.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2024-08-06"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_a7468c",
+      "slug": "attention-is-all-you-need",
+      "type": "paper",
+      "title": "Attention Is All You Need",
+      "hook": "Drop recurrence and convolution, keep only attention — and you get a model that trains in parallel and powers nearly every LLM since.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2017-06-12"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_f1db7c#0",
+      "format": "flip",
+      "prompt": "How does a Loop Transformer get a deeper network without adding parameters?",
+      "back_html": "\u003cp\u003eIt runs a group of weight-shared layers for several iterations, each pass refining the hidden states from the last. The depth comes from reuse, not new weights.\u003c/p\u003e"
+    },
+    {
+      "id": "card_f1db7c#1",
+      "format": "quiz",
+      "prompt": "Why did Z.ai convert an existing base model into a looped one instead of pre-training a looped model from scratch?",
+      "choices": [
+        {
+          "text": "Looped models trained from scratch still lag unshared models at the same pre-training compute",
+          "correct": true
+        },
+        {
+          "text": "Weight-shared layers cannot be trained with gradient descent from random initialization",
+          "correct": false
+        },
+        {
+          "text": "Pre-training from scratch would have required more parameters than the 750B base",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eWeight sharing saves parameters, but from-scratch looped models underperform at equal pre-training compute. Adapting a pre-trained base raises the ceiling at small extra cost.\u003c/p\u003e"
+    },
+    {
+      "id": "card_f1db7c#2",
+      "format": "quiz",
+      "prompt": "What keeps GLM-5.4's KV cache from doubling when it adds a second loop?",
+      "choices": [
+        {
+          "text": "The second pass reuses first-pass KV and keeps only a local sliding window of its own",
+          "correct": true
+        },
+        {
+          "text": "The second pass skips attention entirely and runs only the MLP layers",
+          "correct": false
+        },
+        {
+          "text": "The KV cache is quantized to half precision on the second pass",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe second loop reuses the sparse KV from the first pass and keeps its own new KV only inside a sliding window. An extra loop costs one window, not a full context cache.\u003c/p\u003e"
+    },
+    {
+      "id": "card_f1db7c#3",
+      "format": "flip",
+      "prompt": "In the 30B ablation, why did output length drop when the model was looped?",
+      "back_html": "\u003cp\u003ePart of the reasoning moved from explicit chain-of-thought tokens into the implicit depth of the loop. Most benchmarks saw outputs 10–14% shorter.\u003c/p\u003e"
+    }
+  ]
+}

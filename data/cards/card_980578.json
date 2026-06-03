@@ -1,0 +1,120 @@
+{
+  "id": "card_980578",
+  "slug": "dropout-length-generalization",
+  "type": "paper",
+  "title": "Length Generalization Needs Proper Regularization",
+  "hook": "Whether a model handles contexts longer than it trained on depends on regularization, not just positional encoding. Weight decay hurts, and dropout helps if you put it in the right place.",
+  "key_points": [
+    "Length generalization depends on the training procedure, not only on positional encoding and attention design.",
+    "Weight decay can hinder extrapolation to unseen lengths; dropout can improve it.",
+    "Standard dropout before layer norm creates a train/test distribution mismatch; moving it before the linear projection fixes this.",
+    "A SmolLM3 variant with sliding-window attention and dropout extrapolated perfectly to 64x on Needle-in-a-Haystack.",
+    "Mamba2 benefits too, so the issue looks architecture-agnostic; a new VPAD dropout improves things further."
+  ],
+  "content_html": "\u003cp\u003eVasylenko, Lindemann, Martins and Treviso (arXiv, October 2026) argue that length generalization, doing well on contexts longer than any seen in training, isn't only about architecture. How you regularize during training matters too. Weight decay can hinder extrapolation, while dropout can improve it, but only if it sits in the right place.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe placement fix\u003c/h2\u003e\n\u003cp\u003eThe standard practice of applying dropout before layer normalization introduces a systematic mismatch between training-time and inference-time activations. Moving dropout to just before the linear projection resolves it. With this change, a SmolLM3 variant using sliding-window attention and continually pretrained with dropout extrapolated perfectly to 64x on Needle-in-a-Haystack. It also went far beyond its pretraining context on RULER and HELMET.\u003c/p\u003e\n\u003ch2\u003eBeyond transformers\u003c/h2\u003e\n\u003cp\u003eMamba2 also benefits from dropout, which suggests the problem isn't tied to attention. The authors also propose Variance-Preserving Affine Dropout (VPAD), which shrinks the leftover pre-activation variance mismatch and improves extrapolation further in transformers.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Pavlo Vasylenko",
+      "Matthias Lindemann",
+      "André F. T. Martins",
+      "Marcos Treviso"
+    ],
+    "url": "https://arxiv.org/abs/2610.04518",
+    "published_at": "2026-10-03",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "training-intuition",
+    "context-memory",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "architecture",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-08",
+  "date": "2026-10-03",
+  "related": [
+    {
+      "id": "card_1cf15f",
+      "slug": "dropout",
+      "type": "paper",
+      "title": "Dropout: Preventing Overfitting by Dropping Units",
+      "hook": "Randomly delete units during each training step and you stop neurons from co-adapting - which is secretly like training a huge ensemble of thinned networks and averaging them at test time.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-06-03"
+    },
+    {
+      "id": "card_7ab593",
+      "slug": "sliding-window-beats-linear-attention",
+      "type": "paper",
+      "title": "Sliding Window Beats Linear Attention",
+      "hook": "The cheap baseline nobody bothered to run wins: sliding-window attention with sinks matches or beats retrofitted linear-attention models, and needs no post-training at all.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-28"
+    },
+    {
+      "id": "card_80120a",
+      "slug": "transformer-length-generalization-algebra",
+      "type": "paper",
+      "title": "Which Tasks Do Transformers Extrapolate To? Now Decidable",
+      "hook": "Transformers sometimes handle sequences longer than they trained on, sometimes not. For regular languages there's now a complete characterization — and a polynomial-time algorithm to check.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-08-13"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_1cf15f",
+      "slug": "dropout",
+      "type": "paper",
+      "title": "Dropout: Preventing Overfitting by Dropping Units",
+      "hook": "Randomly delete units during each training step and you stop neurons from co-adapting - which is secretly like training a huge ensemble of thinned networks and averaging them at test time.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-06-03"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_980578#0",
+      "format": "quiz",
+      "prompt": "Which regularizer did the paper find can hinder length extrapolation?",
+      "choices": [
+        {
+          "text": "Weight decay",
+          "correct": true
+        },
+        {
+          "text": "Dropout placed before the linear projection",
+          "correct": false
+        },
+        {
+          "text": "Sliding-window attention",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eWeight decay can hurt extrapolation. Dropout helps, provided it sits just before the linear projection rather than before layer normalization.\u003c/p\u003e"
+    },
+    {
+      "id": "card_980578#1",
+      "format": "flip",
+      "prompt": "What goes wrong with the standard placement of dropout before layer normalization?",
+      "back_html": "\u003cp\u003eIt creates a systematic distributional mismatch between training and inference. Applying dropout just before the linear projection resolves it.\u003c/p\u003e"
+    },
+    {
+      "id": "card_980578#2",
+      "format": "flip",
+      "prompt": "Why do the authors think this regularization problem is architecture-agnostic?",
+      "back_html": "\u003cp\u003eMamba2, a state-space model, also benefits from dropout, not just transformers.\u003c/p\u003e"
+    }
+  ]
+}

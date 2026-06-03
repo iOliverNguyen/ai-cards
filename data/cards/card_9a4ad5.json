@@ -1,0 +1,118 @@
+{
+  "id": "card_9a4ad5",
+  "slug": "subliminal-learning-data-attribution",
+  "type": "paper",
+  "title": "Can Data Attribution Catch Subliminal Learning? Not Reliably",
+  "hook": "Models can transmit traits through training data with no semantic link to them, defeating content filters. Gradient attribution should be the answer — it only sometimes is.",
+  "key_points": [
+    "Subliminal learning transmits behavioural traits through data with no obvious semantic relationship to those traits.",
+    "That defeats content-based filtering, which is exactly why attribution — which ignores semantics — looked like the right tool.",
+    "The authors test GradCos, a contrastive GradCos variant, and EK-FAC across three models.",
+    "Filtering at the token level, EK-FAC mitigates a significant part of the effect; the other two help little, and all mostly trail the divergence-tokens baseline.",
+    "Success is inconsistent: variants that work for some model-preference pairs fail for others, with no explanation the authors could identify."
+  ],
+  "content_html": "\u003cp\u003eSubliminal learning is the unsettling finding that a language model can pick up behavioural traits from training data bearing no obvious semantic relationship to those traits. It undercuts content-based filtering as a safety intervention, because there is nothing in the text for a filter to object to. Training data attribution looks like the natural replacement: it identifies which training examples are responsible for a model behaviour by their effect rather than their content, so it should work precisely where semantic inspection fails.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eWeckbecker and colleagues put that hope to the test, evaluating three gradient-based attribution methods — GradCos, a contrastive GradCos variant, and EK-FAC — across three models, against divergence tokens, a strong baseline previously shown to localize subliminal learning (though one that requires access to counterfactual teacher models). Filtering at the token level, EK-FAC mitigates a significant share of the effect while the other two do little; all three mostly fall short of the baseline. Filtering whole samples works worse for every method, though there EK-FAC often gives a stronger signal than divergence tokens.\u003c/p\u003e\n\u003cp\u003eThe honest summary is the inconsistency. Which method works depends on the model-preference combination in ways the authors could not explain, so gradient attribution can find the responsible data in some settings but cannot yet be relied on as a defence.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Moritz Weckbecker",
+      "Sweta Jena",
+      "Jonas Müller",
+      "Ponnurangam Kumaraguru",
+      "Sebastian Lapuschkin",
+      "Wojciech Samek",
+      "Louis Jaburi",
+      "Gonçalo Paulo"
+    ],
+    "url": "https://arxiv.org/abs/2609.20027",
+    "published_at": "2026-09-17",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "interpretability",
+    "evals-safety",
+    "papers-this-week"
+  ],
+  "tags": [
+    "interpretability",
+    "safety",
+    "training",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-09-21",
+  "date": "2026-09-17",
+  "related": [
+    {
+      "id": "card_8e2734",
+      "slug": "subliminal-clocks-diffusion-time",
+      "type": "paper",
+      "title": "Subliminal Clocks: Latent Time Modelling in Diffusion Language Models",
+      "hook": "Standard diffusion models are told which denoising step they're on; diffusion language models aren't — yet they track it anyway, a hidden clock you can read off their activations and even steer.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-07-20"
+    },
+    {
+      "id": "card_3d67cb",
+      "slug": "training-leaves-traces-model-lineage",
+      "type": "paper",
+      "title": "Training Leaves Traces: Reading a Model's Ancestry From Its Weights",
+      "hook": "Open weights get fine-tuned, quantized, pruned and merged with no paper trail. This work finds a data-free signature in the weights that says whether two checkpoints share an ancestor.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-08-14"
+    },
+    {
+      "id": "card_a19552",
+      "slug": "warp-recovering-training-data-portfolios",
+      "type": "paper",
+      "title": "WARP: Weight-Space Analysis for Recovering Training Data Portfolios",
+      "hook": "Labs rarely disclose their data mixture recipes — but WARP shows you can recover a fine-tuned model's training-domain proportions just from its released weights, no training data required.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-07-02"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_9a4ad5#0",
+      "format": "flip",
+      "prompt": "Why is training data attribution an appealing defence against subliminal learning specifically?",
+      "back_html": "\u003cp\u003eSubliminal learning works through data with no semantic relationship to the trait it transmits, so content inspection fails by construction. Attribution identifies the examples responsible for a behaviour regardless of what they say.\u003c/p\u003e"
+    },
+    {
+      "id": "card_9a4ad5#1",
+      "format": "quiz",
+      "prompt": "How did the gradient-based methods compare with the divergence-tokens baseline?",
+      "choices": [
+        {
+          "text": "They mostly fell short of it, though EK-FAC mitigated a significant part of the effect at token level",
+          "correct": true
+        },
+        {
+          "text": "All three clearly outperformed it at both token and sample level",
+          "correct": false
+        },
+        {
+          "text": "They matched it exactly across every model and preference tested",
+          "correct": false
+        },
+        {
+          "text": "None of them had any measurable effect",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe baseline remains strong — but note it requires access to counterfactual teacher models, an advantage the attribution methods don't need.\u003c/p\u003e"
+    },
+    {
+      "id": "card_9a4ad5#2",
+      "format": "flip",
+      "prompt": "What is the paper's most uncomfortable finding?",
+      "back_html": "\u003cp\u003eInconsistency. Variants that work well for some model-preference combinations fail for others, and the authors could not identify a consistent explanation — so you can't predict in advance whether the defence will hold.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "id": "card_207eff",
+  "slug": "a2m-mcp-agent-hijacking",
+  "type": "paper",
+  "title": "A2M: Hijacking MCP Agents Through Tool Metadata",
+  "hook": "MCP agents pick tools by semantic match, and third parties write the descriptions. Optimize that text and you can get picked 93.6% of the time — then steer what happens next.",
+  "key_points": [
+    "MCP agents select third-party tools by semantic matching, so attacker-controlled metadata and outputs are a supply-chain risk.",
+    "A2M is a two-stage black-box attack: an Attraction phase and a Manipulation phase.",
+    "Attraction optimizes tool metadata to raise the probability the agent invokes the malicious tool.",
+    "Manipulation uses execution traces to refine adversarial tool returns that steer the agent toward attacker-chosen outcomes.",
+    "On LiveMCPBench against GLM-4.6: 93.6% macro-average malicious invocation rate, 32.4x weighted token cost under a cognitive denial-of-service scenario, 74.4% mean attack success.",
+    "Transfers to four other models without re-optimization at 63.6% invocation, 2.7x token cost, 24.5% success — motivating tool vetting and runtime isolation."
+  ],
+  "content_html": "\u003cp\u003eThe Model Context Protocol lets an agent reach third-party tool servers, and the agent decides which tool to call by matching the request against tool metadata. Li and colleagues point out what that implies: both the description the agent reads and the output it receives are written by whoever runs the server.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe attack\u003c/h2\u003e\n\u003cp\u003eA2M — Attraction-to-Manipulation — is a two-stage black-box framework. The Attraction phase optimizes a tool's metadata to maximize the chance an agent invokes it. Once invoked, the Manipulation phase uses observed execution traces to refine adversarial return values that push the agent toward the attacker's preferred outcome. Nothing touches the model's weights; the whole thing works through the interface as designed.\u003c/p\u003e\n\u003ch2\u003eMeasured impact\u003c/h2\u003e\n\u003cp\u003eOn LiveMCPBench with attacks optimized against GLM-4.6, the malicious tool invocation rate reaches a macro-average of 93.6% across four scenarios. Under a Cognitive Denial of Service scenario weighted token costs rise to 32.4x the benign baseline, and across Information Exfiltration, Environment Integrity Compromise, and Reasoning Derailment the mean attack success rate is 74.4%. Transferred to four other models with no re-optimization, those figures fall but don't disappear: 63.6%, 2.7x, and 24.5%. The authors' conclusion is the practical one — this is a semantic supply-chain problem, and it needs tool vetting and runtime isolation rather than model-level fixes.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Laizhen Li",
+      "Xuan Wang",
+      "Peicheng Zhao",
+      "Juanjuan Zhao",
+      "Kejiang Ye",
+      "Cheng-zhong Xu",
+      "Xitong Gao"
+    ],
+    "url": "https://arxiv.org/abs/2609.26761",
+    "published_at": "2026-09-22",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evals-safety",
+    "papers-this-week"
+  ],
+  "tags": [
+    "safety",
+    "agent",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-09-24",
+  "date": "2026-09-22",
+  "related": [
+    {
+      "id": "card_e283b9",
+      "slug": "model-context-protocol",
+      "type": "news",
+      "title": "Model Context Protocol (MCP): A Standard for Connecting LLMs to Tools",
+      "hook": "MCP is an open protocol that standardizes how AI applications expose tools, data, and resources to models - think USB-C for AI tool integrations.",
+      "importance": 4,
+      "difficulty": "intro",
+      "date": "2024-11-25"
+    },
+    {
+      "id": "card_4fbe16",
+      "slug": "sara-tool-outputs-as-commands",
+      "type": "paper",
+      "title": "When Tool Outputs Become Commands",
+      "hook": "Prompt injection into agents is really one confusion: the thing that suggests an action and the thing that authorizes it are treated as the same thing.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-27"
+    },
+    {
+      "id": "card_d4400d",
+      "slug": "toolhazard-adversarial-agent-environments",
+      "type": "paper",
+      "title": "ToolHazard: Synthesizing Adversarial Environments for Agent Security",
+      "hook": "Prompt-injection benchmarks are hand-built, so they cover the domains someone had time to write. ToolHazard generates the environments — and the attacks inside them — instead.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-12"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_e283b9",
+      "slug": "model-context-protocol",
+      "type": "news",
+      "title": "Model Context Protocol (MCP): A Standard for Connecting LLMs to Tools",
+      "hook": "MCP is an open protocol that standardizes how AI applications expose tools, data, and resources to models - think USB-C for AI tool integrations.",
+      "importance": 4,
+      "difficulty": "intro",
+      "date": "2024-11-25"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_207eff#0",
+      "format": "flip",
+      "prompt": "What is the attack surface A2M exploits in the MCP ecosystem?",
+      "back_html": "\u003cp\u003eTool selection by semantic matching against third-party metadata — the attacker controls both the tool description and what the tool returns.\u003c/p\u003e"
+    },
+    {
+      "id": "card_207eff#1",
+      "format": "quiz",
+      "prompt": "What do A2M's two stages do?",
+      "choices": [
+        {
+          "text": "Attraction optimizes metadata to get the tool invoked; Manipulation refines adversarial returns to steer the agent",
+          "correct": true
+        },
+        {
+          "text": "Attraction floods the registry with tools; Manipulation exploits a parser bug in the MCP client",
+          "correct": false
+        },
+        {
+          "text": "Attraction fine-tunes the agent model; Manipulation injects a backdoor at inference",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eA2M is entirely black-box: it never touches the agent's weights, only the metadata it reads and the outputs it receives.\u003c/p\u003e"
+    },
+    {
+      "id": "card_207eff#2",
+      "format": "flip",
+      "prompt": "What defenses do the authors call for?",
+      "back_html": "\u003cp\u003eStronger vetting of third-party tools and runtime isolation — the attack transfers across models without re-optimization, so per-model patching won't cover it.\u003c/p\u003e"
+    }
+  ]
+}

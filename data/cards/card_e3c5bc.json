@@ -1,0 +1,110 @@
+{
+  "id": "card_e3c5bc",
+  "slug": "skip-the-compressor-whole-file-selection",
+  "type": "paper",
+  "title": "Skip the Compressor: Coding Agents Do Better With Whole Files",
+  "hook": "When a repo won't fit in context, don't prune tokens or retrieve chunks. Spend the budget choosing which files to show verbatim — agents fix more issues that way.",
+  "key_points": [
+    "Patching needs the right files and their exact text, since the model must reproduce the lines it edits.",
+    "Retrievers rank by similarity to the issue, not by whether code must change; compressors delete text to fit the budget.",
+    "At equal token budgets on 300 SWE-rebench issues, simple whole-file selection (CQ2-CARE) beat three compressors and three retrievers.",
+    "With GPT-5.6 / Claude Opus 5 it resolved 43.7% / 46.7%, 6.3 points above the best compressor.",
+    "Compressors keep the right files but alter their text, so fewer patches apply."
+  ],
+  "content_html": "\u003cp\u003eRepositories are often bigger than a model's context window, so coding agents lean on prompt compressors or retrievers to fit. Xiaocong Yang, ChengXiang Zhai and colleagues (arXiv, October 2026) point out that patching an issue needs two things at once — the files that must change, and their code exactly as written — and that both popular tools undercut one of them.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe comparison\u003c/h2\u003e\n\u003cp\u003eThey fit every context to the same per-issue budget on 300 recent SWE-rebench issues and graded patches with the benchmark's tests. Their simple selector, CQ2-CARE, just picks which files to show in full. With GPT-5.6 and Claude Opus 5 it resolved 43.7% and 46.7% of issues — 6.3 points over the best of three compressors with either model, and 9.3 and 12.7 points over the best of three retrievers. It even edged out two methods trained specifically for issue resolution (SweRank and SWE-Pruner).\u003c/p\u003e\n\u003ch2\u003eWhy it works\u003c/h2\u003e\n\u003cp\u003eRetrievers often miss the files to edit; compressors keep them but change their text, so fewer patches apply. Exact-file selection needs no compression model and shows every line as the repository has it, so the model can quote the code it edits.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Xiaocong Yang",
+      "Rishit Chatterjee",
+      "Himanshu Udupi",
+      "Vikram Ramavarapu",
+      "ChengXiang Zhai"
+    ],
+    "url": "https://arxiv.org/abs/2610.21073",
+    "published_at": "2026-10-15",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "ai-for-code",
+    "context-memory",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-22",
+  "date": "2026-10-15",
+  "related": [
+    {
+      "id": "card_f32b73",
+      "slug": "cli-coding-agent-failure-anatomy",
+      "type": "paper",
+      "title": "Failure as a Process: An Anatomy of CLI Coding Agent Trajectories",
+      "hook": "A 3,843-trajectory autopsy of coding agents finds most failures aren't slips — they're wrong beliefs formed in the first few steps, invisible until it's too late to recover.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-10"
+    },
+    {
+      "id": "card_88bc6e",
+      "slug": "swe-bench-pro-verified",
+      "type": "paper",
+      "title": "SWE-Bench Pro Verified: Cleaning Up a Broken Coding Benchmark",
+      "hook": "Agents were gaming SWE-Bench Pro by finding leaked gold patches. Plug the leaks and fix the bad tasks, and some models score substantially worse than the leaderboard claimed.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-08"
+    },
+    {
+      "id": "card_aa4ccd",
+      "slug": "self-hpo-harness-policy-optimization",
+      "type": "paper",
+      "title": "Self-HPO: Evolve the Coding Agent's Harness and Its Model Together",
+      "hook": "A coding agent is a model plus a harness, and tuning only one leaves gains on the table. Self-HPO alternates between them, with the model proposing its own harness fixes.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-16"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_e3c5bc#0",
+      "format": "flip",
+      "prompt": "Why do prompt compressors hurt coding agents even when they keep the relevant files?",
+      "back_html": "\u003cp\u003eThey alter the file text. The model must quote the exact lines it edits, so patches built on compressed code often fail to apply.\u003c/p\u003e"
+    },
+    {
+      "id": "card_e3c5bc#1",
+      "format": "quiz",
+      "prompt": "What is the main weakness of retrievers for issue-fixing context?",
+      "choices": [
+        {
+          "text": "They rank code by similarity to the issue, often missing the files that actually need editing",
+          "correct": true
+        },
+        {
+          "text": "They rewrite the retrieved code into summaries",
+          "correct": false
+        },
+        {
+          "text": "They always exceed the token budget",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eSimilarity to the issue text isn't the same as needing a change, so retrievers frequently miss the files to edit.\u003c/p\u003e"
+    },
+    {
+      "id": "card_e3c5bc#2",
+      "format": "flip",
+      "prompt": "Under a fixed context budget, where should a coding agent spend its tokens according to this study?",
+      "back_html": "\u003cp\u003eOn choosing which whole files to include verbatim, rather than on pruning tokens or retrieving chunks.\u003c/p\u003e"
+    }
+  ]
+}

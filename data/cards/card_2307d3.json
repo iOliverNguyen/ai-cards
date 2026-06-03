@@ -1,0 +1,118 @@
+{
+  "id": "card_2307d3",
+  "slug": "asymmetric-deference-static-analysis-evidence",
+  "type": "paper",
+  "title": "LLM Auditors Believe a Tool's Reassurances More Than Its Alarms",
+  "hook": "Feed an LLM vulnerability auditor a fake 'this check exists' note and it misses real bugs. Feed it a fake alarm and it pushes back. The deference is lopsided — in the dangerous direction.",
+  "key_points": [
+    "LLMs auditing C/C++ functions got static-analysis notes that were true, false assurances, or false alarms.",
+    "True evidence barely helped: accuracy rose by only about 0.02.",
+    "False assurances cut detection of real vulnerabilities by up to 19 points; false alarms never significantly hurt accuracy.",
+    "A preregistered replication on seven new models confirmed the asymmetry.",
+    "Prompt instructions didn't reliably fix it; verifying each claim in a separate call helped under false assurances."
+  ],
+  "content_html": "\u003cp\u003eSecurity pipelines increasingly hand an LLM the output of a static analyser as evidence. Liu and Gao (arXiv, October 2026) ask whether the model actually checks that evidence — and whether its scrutiny depends on what the evidence claims. Answer: it mostly doesn't check, and it is far more credulous toward claims that code is safe.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThey built an intraprocedural C/C++ analyser that emits proof obligations, then had models audit vulnerable and patched functions from PrimeVul under six evidence conditions that differ only in the notes — including fabricated assurances that a missing check exists and fabricated alarms that an added check is missing. The study spans 916 function pairs, eleven model configurations from four vendors and over 16,000 audits.\u003c/p\u003e\n\u003cp\u003eTrue notes barely helped. False notes acted asymmetrically: false assurances dragged real-vulnerability detection down by up to 19 points, while false alarms didn't significantly hurt and were challenged far more often. A preregistered replication on seven new models confirmed the skew. Telling the model in the prompt to be skeptical didn't reliably work; a separate verification call per claim, surfacing refuted claims, recovered about 12 points for one model (smaller and non-significant for a second). The authors' takeaway: verify the tool's guarantees before the model leans on them.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "ZhiHong Liu",
+      "Shuyao Gao"
+    ],
+    "url": "https://arxiv.org/abs/2610.32876",
+    "published_at": "2026-10-23",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evals-safety",
+    "ai-for-code",
+    "papers-this-week"
+  ],
+  "tags": [
+    "safety",
+    "agent",
+    "benchmark",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-10-26",
+  "date": "2026-10-23",
+  "related": [
+    {
+      "id": "card_88397a",
+      "slug": "fabricated-evidence-agent-commitment",
+      "type": "paper",
+      "title": "A Fake Dashboard Is Enough to Make an Agent Commit",
+      "hook": "Show an agent a professional-looking market panel and it will make a directional call on a provably unpredictable question — just as readily when every number on the panel is invented.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-27"
+    },
+    {
+      "id": "card_2dec2e",
+      "slug": "authority-bias-verified-source",
+      "type": "paper",
+      "title": "Authority Bias: LLMs Resist a Pushy User but Believe a 'Verified Source'",
+      "hook": "A model that holds firm when you insist it's wrong may fold when the same wrong claim is labeled a 'verified source'. Sycophancy evals that only pressure through the user miss this.",
+      "importance": 3,
+      "difficulty": "intro",
+      "date": "2026-10-01"
+    },
+    {
+      "id": "card_a7527c",
+      "slug": "checkerbench-static-analysis-agents",
+      "type": "paper",
+      "title": "CheckerBench: Can Coding Agents Build Static-Analysis Checkers?",
+      "hook": "Writing a patch is one thing. Building a static-analysis checker that catches a whole class of bugs is harder: the best agent setup passes only 45% of the time.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-06"
+    },
+    {
+      "id": "card_4fbe16",
+      "slug": "sara-tool-outputs-as-commands",
+      "type": "paper",
+      "title": "When Tool Outputs Become Commands",
+      "hook": "Prompt injection into agents is really one confusion: the thing that suggests an action and the thing that authorizes it are treated as the same thing.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-27"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_2307d3#0",
+      "format": "quiz",
+      "prompt": "Which kind of false static-analysis evidence most hurt LLM vulnerability detection?",
+      "choices": [
+        {
+          "text": "False assurances that a missing safety check exists",
+          "correct": true
+        },
+        {
+          "text": "False alarms that an added check is missing",
+          "correct": false
+        },
+        {
+          "text": "Both hurt equally",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eFalse assurances lowered real-vulnerability detection by up to 19 points; false alarms never significantly lowered accuracy and were disputed far more often.\u003c/p\u003e"
+    },
+    {
+      "id": "card_2307d3#1",
+      "format": "flip",
+      "prompt": "What intervention helped auditors resist false assurances, where prompt instructions did not?",
+      "back_html": "\u003cp\u003eVerifying each tool claim in a separate call and showing the model which claims were refuted — about +12 points under false assurances for one model, with no loss under true evidence.\u003c/p\u003e"
+    },
+    {
+      "id": "card_2307d3#2",
+      "format": "flip",
+      "prompt": "What's the design lesson for LLM + tool pipelines?",
+      "back_html": "\u003cp\u003eVerify a tool's guarantees before the model relies on them — and measure deference direction-aware, since models accept \u0026quot;it's safe\u0026quot; far more readily than \u0026quot;it's broken\u0026quot;.\u003c/p\u003e"
+    }
+  ]
+}

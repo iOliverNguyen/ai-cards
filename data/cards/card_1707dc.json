@@ -1,0 +1,145 @@
+{
+  "id": "card_1707dc",
+  "slug": "specguard-backdoor-detection",
+  "type": "paper",
+  "title": "SpecGuard: Backdoor Detection Riding Along With Speculative Decoding",
+  "hook": "Runtime backdoor detectors usually cost an extra forward pass. SpecGuard reads the signal that speculative decoding was already producing — for zero added model computation.",
+  "key_points": [
+    "Downloaded or third-party fine-tuned models can carry backdoors: normal on benign input, attacker-controlled when a secret trigger appears.",
+    "Pre-deployment auditing helps, but frequently updated models need runtime monitoring too.",
+    "Existing inference-time detectors either assume a trigger form (failing on stealthy attacks) or need extra computation such as input perturbation or a second generation pass.",
+    "Speculative decoding already has a small draft model propose tokens and the target model verify them.",
+    "When a backdoor fires, the target model shifts toward attacker behavior while the clean draft model does not — changing the draft-token acceptance rate.",
+    "SpecGuard formalizes when that acceptance-rate shift is detectable, at zero added model-computation cost."
+  ],
+  "content_html": "\u003cp\u003eIf you fine-tune, share, or download models from third parties, you're accepting a risk: the weights might carry a backdoor that behaves perfectly until a secret trigger shows up in the input. You can audit before deployment, but models that get updated often need monitoring at runtime too — and runtime is where serving latency lives, so most detectors are unaffordable. The ones that don't cost an extra pass instead make assumptions about what triggers look like, which is exactly what a stealthy attacker defeats.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eRui Wen, Mark Russinovich and colleagues at Microsoft found a detector hiding in an optimization that's already there. Speculative decoding speeds up inference by having a small draft model propose tokens and the large target model verify them; a natural byproduct is the \u003cem\u003eacceptance rate\u003c/em\u003e, how often the target agrees with the draft. When a backdoor triggers, the target model swings toward the attacker's behavior — and the clean draft model, which has no backdoor, doesn't follow. The acceptance rate moves.\u003c/p\u003e\n\u003cp\u003eSpecGuard formalizes when that shift is reliably detectable and turns it into an inference-time detector at zero added model-computation cost. It's a nice instance of a broader pattern worth internalizing: serving systems generate a lot of incidental statistics, and some of them are security signals if you bother to look. Wen and colleagues, arXiv 2026.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Rui Wen",
+      "Ahmed Salem",
+      "Andrew Paverd",
+      "Mark Russinovich",
+      "Zheng Li"
+    ],
+    "url": "https://arxiv.org/abs/2609.11799",
+    "published_at": "2026-09-10",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evals-safety",
+    "inference",
+    "papers-this-week"
+  ],
+  "tags": [
+    "safety",
+    "inference",
+    "paper",
+    "efficiency"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-09-14",
+  "date": "2026-09-10",
+  "related": [
+    {
+      "id": "card_951958",
+      "slug": "speculative-decoding",
+      "type": "paper",
+      "title": "Speculative Decoding",
+      "hook": "Let a small, fast model guess the next few words, then have the big model check them all in one shot. Same output, fewer slow steps.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2022-11-30"
+    },
+    {
+      "id": "card_419bc4",
+      "slug": "propensity-aware-memorization",
+      "type": "paper",
+      "title": "Can vs. Will: Propensity-Aware Memorization in LLMs",
+      "hook": "Most memorization tests ask whether you can force a model to spit out training data. This one asks a sharper question: does it leak under ordinary use? The two answers are very different.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-06-04"
+    },
+    {
+      "id": "card_4bdc1f",
+      "slug": "layered-llm-defenses-ensemble",
+      "type": "paper",
+      "title": "Stacked Defenses Only Multiply If They Fail Independently",
+      "hook": "A seven-layer defense stack refuses four in five benign prompts and is statistically indistinguishable from its single best layer — because the layers all fail on the same inputs.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-08-28"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_951958",
+      "slug": "speculative-decoding",
+      "type": "paper",
+      "title": "Speculative Decoding",
+      "hook": "Let a small, fast model guess the next few words, then have the big model check them all in one shot. Same output, fewer slow steps.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2022-11-30"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_1707dc#0",
+      "format": "flip",
+      "prompt": "What signal does SpecGuard exploit to detect a triggered backdoor?",
+      "back_html": "\u003cp\u003eThe draft-token acceptance rate. When a backdoor fires, the target model shifts toward the attacker's behavior but the clean draft model doesn't predict that shift, so acceptance changes.\u003c/p\u003e"
+    },
+    {
+      "id": "card_1707dc#1",
+      "format": "quiz",
+      "prompt": "Why is SpecGuard described as detection 'for free'?",
+      "choices": [
+        {
+          "text": "It reuses speculative decoding's existing verification step, adding no model computation",
+          "correct": true
+        },
+        {
+          "text": "It runs offline before deployment rather than at inference",
+          "correct": false
+        },
+        {
+          "text": "It replaces the target model with a smaller one",
+          "correct": false
+        },
+        {
+          "text": "It is released under a permissive license",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe draft-and-verify machinery is already running for speed. SpecGuard just reads a statistic it was producing anyway.\u003c/p\u003e"
+    },
+    {
+      "id": "card_1707dc#2",
+      "format": "quiz",
+      "prompt": "What limitation of prior inference-time backdoor detectors motivates this work?",
+      "choices": [
+        {
+          "text": "They either assume a trigger form — failing on stealthy attacks — or require extra computation like input perturbation or a second generation pass",
+          "correct": true
+        },
+        {
+          "text": "They only work on vision models",
+          "correct": false
+        },
+        {
+          "text": "They require access to the training data",
+          "correct": false
+        },
+        {
+          "text": "They cannot be applied to fine-tuned models",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eLLM serving is latency-sensitive, so a detector that needs another pass is often unaffordable — and trigger-shape assumptions break on stealthy backdoors.\u003c/p\u003e"
+    }
+  ]
+}

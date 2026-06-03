@@ -1,0 +1,114 @@
+{
+  "id": "card_433b06",
+  "slug": "temporary-weight-decay-delayed-effects",
+  "type": "paper",
+  "title": "Temporary Weight Decay in Muon Pays Off Long After It Ends",
+  "hook": "Switch weight decay on for a while, then off: loss looks worse at that moment, but the model can finish ahead. Judge schedules at the final budget, not when they end.",
+  "key_points": [
+    "In Muon-trained Transformers (162M–3.4B), a temporary weight-decay window can raise loss when it ends yet lower final loss.",
+    "Up to 1.4B parameters, moving the same decay window from early to late training reverses its final effect.",
+    "A schedule tuned at 162M and moved to 1.4B was 0.26 nats worse at removal, overtook no-decay after 73% of training, and finished 0.028 nats better.",
+    "Mechanism: early decay leaves smaller weight norms, so later updates stay relatively larger for a long time.",
+    "Norm-reset experiments show the smaller end-of-window norms explain most of the final gain at 162M and 405M."
+  ],
+  "content_html": "\u003cp\u003eArefin et al. (arXiv, November 2026) show that a temporary optimization tweak can look harmful when it ends and still win by the end of training. They test temporary weight decay in decoder-only Transformers trained with the Muon optimizer, at 162M, 405M, 1.4B and 3.4B parameters.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe delayed payoff\u003c/h2\u003e\n\u003cp\u003eFor models up to 1.4B, moving a fixed-length decay window from early to late training flips its final effect. The starkest case: a schedule picked at 162M and transferred unchanged to 1.4B is 0.26 nats \u003cem\u003eworse\u003c/em\u003e than no decay at the moment it's removed. It overtakes the baseline only after 73% of training and finishes 0.028 nats better, also beating the best constant-decay setting they sampled.\u003c/p\u003e\n\u003ch2\u003eWhy\u003c/h2\u003e\n\u003cp\u003eEarly decay shrinks weight norms, and that deficit persists. With smaller weights, each later update is relatively larger. A simple norm-dynamics recurrence captures how slowly these relative steps settle, and replaying training at the measured norms reproduces the ranking. At smaller scales, norm-reset experiments attribute most of the gain to the smaller norms at the end of the window.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eHyperparameter sweeps often compare runs at intermediate checkpoints. This work says temporary schedules should be evaluated at the intended final budget, because their effects can surface long after they're gone.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Md Rifat Arefin",
+      "Ravid Shwartz-Ziv",
+      "Ernie Chang",
+      "Chinnadhurai Sankar",
+      "Rylan Conway",
+      "Aristide Baratin",
+      "Irina Rish",
+      "Adithya Sagar",
+      "Patrick Huber"
+    ],
+    "url": "https://arxiv.org/abs/2611.17876",
+    "published_at": "2026-11-13",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "optimization",
+    "pretraining",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-11-16",
+  "date": "2026-11-13",
+  "related": [
+    {
+      "id": "card_f399a5",
+      "slug": "muon-optimizer",
+      "type": "blog",
+      "title": "Muon: An Optimizer for Hidden Layers",
+      "hook": "Muon orthogonalizes each gradient update before applying it — and trained networks faster than AdamW, the first serious challenger to Adam's reign in years.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2024-12-08"
+    },
+    {
+      "id": "card_224653",
+      "slug": "muon-adamw-finetuning-reversal",
+      "type": "paper",
+      "title": "More Pretraining Data Flips the Muon vs. AdamW Fine-Tuning Result",
+      "hook": "Muon reaches a lower pretraining loss faster than AdamW. But with a large enough pretraining data budget, AdamW models come out ahead after fine-tuning.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-11-02"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_f399a5",
+      "slug": "muon-optimizer",
+      "type": "blog",
+      "title": "Muon: An Optimizer for Hidden Layers",
+      "hook": "Muon orthogonalizes each gradient update before applying it — and trained networks faster than AdamW, the first serious challenger to Adam's reign in years.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2024-12-08"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_433b06#0",
+      "format": "quiz",
+      "prompt": "A temporary weight-decay window raises validation loss right when it ends. What should you conclude?",
+      "choices": [
+        {
+          "text": "Nothing yet; evaluate at the intended final training budget",
+          "correct": true
+        },
+        {
+          "text": "The schedule hurts and should be discarded",
+          "correct": false
+        },
+        {
+          "text": "The decay window was too short to matter",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe paper shows such schedules can be worse at removal yet finish better, so they must be judged at the final budget.\u003c/p\u003e"
+    },
+    {
+      "id": "card_433b06#1",
+      "format": "flip",
+      "prompt": "Why does early weight decay keep helping after it's switched off?",
+      "back_html": "\u003cp\u003eIt leaves a persistent weight-norm deficit. Smaller weights make each later update relatively larger, and those relative steps converge back only slowly.\u003c/p\u003e"
+    },
+    {
+      "id": "card_433b06#2",
+      "format": "flip",
+      "prompt": "What happened when the decay window was moved from early to late training (up to 1.4B)?",
+      "back_html": "\u003cp\u003eIts effect on final loss reversed. The timing of a temporary intervention matters, not just its total strength.\u003c/p\u003e"
+    }
+  ]
+}

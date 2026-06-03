@@ -1,0 +1,128 @@
+{
+  "id": "card_9499d1",
+  "slug": "id-balancing-pid-moe-load-control",
+  "type": "paper",
+  "title": "ID Balancing: Stable Training of Extremely Sparse MoE via PID-Based Load Control",
+  "hook": "MoE load balancing is a control problem. Seen as PID controllers, DeepSeek's and Kimi's loss-free balancers are each missing a term — add them back and very sparse MoEs stay balanced.",
+  "key_points": [
+    "Sparser routing (fewer active experts out of many) makes expert load imbalance worse, hurting utilization and stability.",
+    "DeepSeek's auxiliary-loss-free balancing acts as a fixed-step integral controller; Kimi K3's Quantile Balancing as a proportional one.",
+    "ID Balancing is an integral-derivative controller: integral step scales with load error; derivative fires only when imbalance worsens.",
+    "With Top-3 of 768 experts it cut worst-case MaxVio by over 50% versus the best baselines.",
+    "Scaling 18.9B to 69.9B params, its worst-case MaxVio stayed nearly flat while language-modeling quality stayed competitive."
+  ],
+  "content_html": "\u003cp\u003eMixture-of-Experts models grow parameters while keeping per-token compute nearly flat — but pushing to extreme sparsity makes some experts overloaded and others idle. Jin et al. (arXiv, September 2026) reframe the existing auxiliary-loss-free fixes through control theory and find each is an incomplete PID controller.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe control-theory lens\u003c/h2\u003e\n\u003cp\u003eDeepSeek's loss-free method adjusts expert biases by a fixed step — an integral controller. Kimi K3's Quantile Balancing behaves like a generalized proportional controller. ID Balancing combines an integral term whose step scales with the current load error and a derivative term that switches on only when imbalance is worsening, so it corrects hard when things go wrong and gently near balance.\u003c/p\u003e\n\u003ch2\u003eResults\u003c/h2\u003e\n\u003cp\u003eAcross Top-10, Top-5, and Top-3 routing over 768 experts, ID Balancing reduced worst-case MaxVio by over 50% (and training-average MinVio by 12%) versus the best baselines at Top-3. Scaling total parameters from 18.9B to 69.9B, its worst-case MaxVio barely moved and stayed about 90% below an auxiliary-loss baseline, with competitive language-modeling and downstream scores. The authors report the advantage grows with sparsity.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Peng Jin",
+      "Zihan Qiu",
+      "Zekun Wang",
+      "Bo Zheng",
+      "Yang Xu",
+      "Tian Xie",
+      "Xiao Li",
+      "Huaqing Zhang",
+      "Haoran Lian",
+      "Rui Men",
+      "Dayiheng Liu"
+    ],
+    "url": "https://arxiv.org/abs/2609.39137",
+    "published_at": "2026-09-30",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "moe",
+    "pretraining",
+    "papers-this-week"
+  ],
+  "tags": [
+    "architecture",
+    "training",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-01",
+  "date": "2026-09-30",
+  "related": [
+    {
+      "id": "card_4fc64b",
+      "slug": "what-is-mixture-of-experts",
+      "type": "concept",
+      "title": "What Is a Mixture of Experts?",
+      "hook": "Instead of running every input through one big network, route each token to a few specialist sub-networks - total capacity grows without proportional compute.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2017-01-23"
+    },
+    {
+      "id": "card_de5399",
+      "slug": "deepseek-v3",
+      "type": "paper",
+      "title": "DeepSeek-V3 Technical Report",
+      "hook": "DeepSeek-V3 trained a frontier-class MoE model for a fraction of the cost of comparable closed models, using FP8 training and a novel load-balancing scheme to make efficiency the headline result.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2024-12-27"
+    },
+    {
+      "id": "card_bf9cd2",
+      "slug": "switch-transformer",
+      "type": "paper",
+      "title": "Switch Transformer: Scaling to Trillion-Parameter Models",
+      "hook": "Route every token to exactly one expert instead of many - this single simplification made trillion-parameter MoE models stable enough to train at scale.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2021-01-11"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_4fc64b",
+      "slug": "what-is-mixture-of-experts",
+      "type": "concept",
+      "title": "What Is a Mixture of Experts?",
+      "hook": "Instead of running every input through one big network, route each token to a few specialist sub-networks - total capacity grows without proportional compute.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2017-01-23"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_9499d1#0",
+      "format": "flip",
+      "prompt": "Why does load balancing get harder as MoE routing gets sparser?",
+      "back_html": "\u003cp\u003eWith fewer experts active per token out of a larger pool, expert load imbalance becomes more severe — wasting parameters, slowing training, and threatening stability.\u003c/p\u003e"
+    },
+    {
+      "id": "card_9499d1#1",
+      "format": "quiz",
+      "prompt": "In the PID view, what kind of controller is DeepSeek's auxiliary-loss-free balancing?",
+      "choices": [
+        {
+          "text": "A fixed-step integral controller",
+          "correct": true
+        },
+        {
+          "text": "A proportional controller",
+          "correct": false
+        },
+        {
+          "text": "A full PID controller with a derivative term",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eIt nudges per-expert biases by a fixed step each update, accumulating correction like an integral term; Kimi K3's Quantile Balancing is the proportional one.\u003c/p\u003e"
+    },
+    {
+      "id": "card_9499d1#2",
+      "format": "flip",
+      "prompt": "When does ID Balancing's derivative term activate, and why?",
+      "back_html": "\u003cp\u003eOnly when imbalance is getting worse — giving stronger corrections for large or worsening errors while keeping updates small near balance.\u003c/p\u003e"
+    }
+  ]
+}

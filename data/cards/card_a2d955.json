@@ -1,0 +1,100 @@
+{
+  "id": "card_a2d955",
+  "slug": "top-nsigma-high-temperature-sampling",
+  "type": "paper",
+  "title": "Long-Context Generation Is a Sampling Problem",
+  "hook": "Open models falling apart over long generations may be less about the model than the sampler. At high temperature, a sampler that keeps its candidate pool small keeps agents working.",
+  "key_points": [
+    "Tests 29 open models (1B–122B) on coding agents, long CoT, long-form writing, structured output and 1M-token retrieval.",
+    "At temperature 2, agents on top-p, top-k or Top-H resolved 0 of 100 GitHub issues; on top-nsigma they resolved 46–62.",
+    "Across benchmarks, top-nsigma kept a median 100% of its temperature-1 score; top-p kept 26%.",
+    "Why: from temp 1 to 2, top-p's candidate pool in one example grew from 4 tokens to 51,845; top-nsigma's stayed at 3.",
+    "Typical pool size predicts output quality (Spearman -0.77 across 133 sampler/temperature settings).",
+    "Fix for other samplers: choose the pool at temperature 1, then apply temperature. At temperature 1, samplers roughly tie."
+  ],
+  "content_html": "\u003cp\u003eOpen-weight models often get worse the longer they generate, and the usual fix is more training. Allen Roush and colleagues argue that at high temperature, the sampler (the rule that picks the next token from the model's probabilities) decides whether long and agentic generation survives. They tested 29 open models from 1B to 122B parameters on coding agents (SWE-bench Verified), long chain-of-thought, long-form writing, structured output, and needle retrieval out to a million tokens.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe split is stark. At temperature 2, coding agents on three Qwen3.5 models using top-p, top-k or Top-H resolved 0 of 100 GitHub issues, while top-nsigma resolved 46 to 62. Across all benchmarks, top-nsigma kept a median 100% of its temperature-1 score, against 26% for top-p.\u003c/p\u003e\n\u003cp\u003eCounting candidate tokens explains it. Raising temperature flattens the distribution, so samplers defined by cumulative probability let in huge numbers of junk tokens: in one Llama-3.1-8B story, top-p's pool grew from 4 to 51,845 tokens, while top-nsigma's stayed at 3. Pool size tracked quality closely. Choosing the pool at temperature 1 and applying temperature afterward rescued min-p, Top-H and p-less. At the default temperature of 1, most samplers performed about the same. Code and data are public.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Allen G. Roush",
+      "Minh Nhat Nguyen",
+      "Ravid Shwartz-Ziv",
+      "Judah Goldfeder",
+      "Sanjay Basu"
+    ],
+    "url": "https://arxiv.org/abs/2611.22148",
+    "published_at": "2026-11-17",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "inference",
+    "papers-this-week"
+  ],
+  "tags": [
+    "inference",
+    "generative",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-11-19",
+  "date": "2026-11-17",
+  "related": [
+    {
+      "id": "card_55a23f",
+      "slug": "tilted-temperature-optimal-decoder",
+      "type": "paper",
+      "title": "The Optimal Decoder Is Tilted Temperature",
+      "hook": "Practitioners raise the temperature when they sample more attempts. This paper proves why, and shows ordinary temperature sampling is a special case of a provably optimal decoder.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-10-10"
+    },
+    {
+      "id": "card_6de86f",
+      "slug": "greedy-decoding-precision-divergence",
+      "type": "paper",
+      "title": "Greedy Decoding Is Not Precision-Invariant",
+      "hook": "Same model, same prompt, same greedy decode, same GPU — but BF16 and FP16 give different text. One flipped token cascades into a different answer.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-22"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_a2d955#0",
+      "format": "flip",
+      "prompt": "Why does top-p collapse at high temperature while top-nsigma doesn't?",
+      "back_html": "\u003cp\u003eHigher temperature flattens the distribution, so top-p's nucleus balloons to admit thousands of low-probability tokens. Top-nsigma keeps its candidate pool small and steady.\u003c/p\u003e"
+    },
+    {
+      "id": "card_a2d955#1",
+      "format": "quiz",
+      "prompt": "What single quantity best predicted output quality across sampler and temperature settings?",
+      "choices": [
+        {
+          "text": "The typical size of the candidate token pool",
+          "correct": true
+        },
+        {
+          "text": "The model's parameter count",
+          "correct": false
+        },
+        {
+          "text": "The length of the prompt",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eAcross 133 combinations, larger pools meant worse judged quality (Spearman -0.77).\u003c/p\u003e"
+    },
+    {
+      "id": "card_a2d955#2",
+      "format": "flip",
+      "prompt": "How can samplers like min-p or Top-H be made robust to high temperature?",
+      "back_html": "\u003cp\u003eSelect the candidate pool at temperature 1 first, and only apply the temperature afterwards. The paper reports they then stop collapsing.\u003c/p\u003e"
+    }
+  ]
+}

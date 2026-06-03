@@ -1,0 +1,134 @@
+{
+  "id": "card_174dad",
+  "slug": "label-free-bias-only-ttrl",
+  "type": "paper",
+  "title": "Label-free steering: Compressing test-time reinforcement learning into bias-only subspaces",
+  "hook": "Test-time RL usually retrains a big chunk of the model. This paper freezes the backbone, tunes only ~100K bias terms on majority-vote rewards, and still gets real reasoning gains.",
+  "key_points": [
+    "Test-time RL (TTRL) improves reasoning without labels by rewarding agreement with the majority vote over rollouts.",
+    "Here only ~100K bias parameters are trained; the pretrained weights stay frozen, 76,000x fewer than full-parameter TTRL.",
+    "Qwen2.5-7B hits 76.67% on MATH-500, slightly above the authors' own labeled bias-steering baseline.",
+    "The same recipe helps on vision-language and audio reasoning benchmarks (MathVista, AI2D, LogicVista, MMAU).",
+    "Learned steering vectors transfer to 4,500 held-out MATH problems, so it isn't just fitting the test set.",
+    "Why it works: majority votes get more reliable as rollouts agree, and bias subspaces with more gradient energy train better."
+  ],
+  "content_html": "\u003cp\u003eTest-time reinforcement learning lets a model get better at reasoning on unlabeled problems: it\nsamples several answers, treats the majority vote as a pseudolabel, and rewards rollouts that agree\nwith it. Naveen Vakada, Mingyuan Li, and Shaoxiong Ji (arXiv, September 2026) ask how far you can\nshrink that process. Their answer is to freeze the whole pretrained backbone and train only about\n100K bias parameters. On MATH-500 with Qwen2.5-7B that reaches 76.67%, while touching 76,000x fewer\nparameters than full-parameter TTRL.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe authors report that the same procedure carries over to vision-language and audio reasoning\n(MathVista, AI2D, LogicVista, MMAU). The learned bias \u0026quot;steering vectors\u0026quot; also improve 4,500 held-out\nMATH problems, so the adaptation isn't limited to the questions it was optimized on.\u003c/p\u003e\n\u003cp\u003eThey also explain why such a tight setup can work. The majority vote becomes a more reliable\npseudolabel as rollouts reach consensus, and bias subspaces with more accessible gradient energy\nturn out to be more trainable. Together with single-layer RL work, the\nresults suggest that RL-style reasoning gains live in a surprisingly small part of the model.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Naveen Vakada",
+      "Mingyuan Li",
+      "Shaoxiong Ji"
+    ],
+    "url": "https://arxiv.org/abs/2609.18587",
+    "published_at": "2026-09-28",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "rlhf",
+    "finetuning",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "reasoning",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-01",
+  "date": "2026-09-28",
+  "related": [
+    {
+      "id": "card_3f7554",
+      "slug": "ttpo-test-time-policy-optimization",
+      "type": "paper",
+      "title": "TTPO: Training at Test Time Without Labels",
+      "hook": "Majority voting is a fragile teacher — one bad vote poisons every token. TTPO exploits an asymmetry: rollouts that disagree with the vote are usually wrong even when the vote is too.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-08-27"
+    },
+    {
+      "id": "card_b7dfd5",
+      "slug": "single-transformer-layer-rl",
+      "type": "paper",
+      "title": "Is One Layer Enough? Training A Single Transformer Layer Can Match Full-Parameter RL Training",
+      "hook": "Full-parameter RL post-training updates every layer — but this study finds that training just ONE middle layer alone often recovers all the gains, and sometimes more.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-02"
+    },
+    {
+      "id": "card_812537",
+      "slug": "self-consistency",
+      "type": "paper",
+      "title": "Self-Consistency Improves Chain-of-Thought Reasoning",
+      "hook": "Sample the model many times, let each run reason its own way, then take the majority answer - diverse reasoning paths vote out individual errors.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2022-03-21"
+    },
+    {
+      "id": "card_cae140",
+      "slug": "lora",
+      "type": "paper",
+      "title": "LoRA: Low-Rank Adaptation",
+      "hook": "Why retrain billions of weights when you can freeze them all and train tiny add-on matrices instead? LoRA tunes under ~1% of the parameters with near-full-fine-tune quality.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2021-06-17"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_174dad#0",
+      "format": "quiz",
+      "prompt": "Where does the reward come from in label-free test-time RL?",
+      "choices": [
+        {
+          "text": "Agreement with the majority-vote answer across the model's own rollouts",
+          "correct": true
+        },
+        {
+          "text": "A separately trained reward model scoring each answer",
+          "correct": false
+        },
+        {
+          "text": "Ground-truth answers held out from the test set",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe majority vote over sampled rollouts serves as a pseudolabel, so no labeled data is needed.\u003c/p\u003e"
+    },
+    {
+      "id": "card_174dad#1",
+      "format": "flip",
+      "prompt": "What does bias-only TTRL actually train, and what stays fixed?",
+      "back_html": "\u003cp\u003eOnly ~100K bias parameters (acting as steering vectors) are optimized; the pretrained backbone weights stay frozen.\u003c/p\u003e"
+    },
+    {
+      "id": "card_174dad#2",
+      "format": "quiz",
+      "prompt": "What evidence suggests the bias-only adaptation is more than memorizing the test problems?",
+      "choices": [
+        {
+          "text": "The learned steering vectors transfer to 4,500 held-out MATH problems",
+          "correct": true
+        },
+        {
+          "text": "It beats full-parameter TTRL on every benchmark",
+          "correct": false
+        },
+        {
+          "text": "Its accuracy stays the same no matter how many rollouts are sampled",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe vectors improve problems never seen during test-time optimization, so the adaptation generalizes.\u003c/p\u003e"
+    }
+  ]
+}

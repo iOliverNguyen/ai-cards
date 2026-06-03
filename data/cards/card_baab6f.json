@@ -1,0 +1,137 @@
+{
+  "id": "card_baab6f",
+  "slug": "d-opcd-harness-into-diffusion-weights",
+  "type": "paper",
+  "title": "D-OPCD: Distilling an Agent Harness Into a Diffusion Model's Weights",
+  "hook": "Agent harnesses make image models better, but only while the harness runs. D-OPCD bakes part of that gain into the generator itself, so a plain prompt gets better images.",
+  "key_points": [
+    "Agentic T2I harnesses (memory, skills, verification, refinement) rewrite prompts to get better images, but the gain lives outside the model.",
+    "D-OPCD treats the agent-improved prompt as privileged context and distills it into the diffusion model's weights.",
+    "After distillation the model, given only the original query, raised its average direct-generation score from 60.52 to 65.09 on four benchmarks.",
+    "Once absorbed, the harness can drop saturated skills and evolve again: a second round beat a skill-free harness by 1.83 points.",
+    "The pitch is co-evolution: harness and model take turns improving each other."
+  ],
+  "content_html": "\u003cp\u003eWrapping an image generator in an agent harness works: memory, reusable skills, workflow orchestration, result checking, and iterative prompt revision all coax better images out of the same model. The catch, as Wenxuan Wang and colleagues point out, is that none of that improvement lives in the diffusion model. Turn the harness off and you're back where you started.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eHow it works\u003c/h2\u003e\n\u003cp\u003eDiffusion On-Policy Context Distillation (D-OPCD) treats the harness's improved prompt as privileged context — information the model sees during training but not at deployment — and distills the behavior it elicits into the generator's weights. The harness itself uses the authors' Auto Skill Evolver (ASE) to grow its skills. After distillation, the model conditioned on the raw user query alone scored 65.09 on average across four benchmarks, up from 60.52.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eThe interesting move is the loop. Once a skill's benefit is in the weights, the harness can retire it and look for new ones; the authors report a second ASE round on the updated model beat a skill-free harness by another 1.83 points. It's the same idea as context distillation for LLMs — make the scaffold's help permanent — applied to image generation, with the harness and model taking turns improving each other.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Wenxuan Wang",
+      "Zekai Liu",
+      "Weinan Zhang",
+      "Yu Cheng",
+      "Yang Yang"
+    ],
+    "url": "https://arxiv.org/abs/2610.07250",
+    "published_at": "2026-10-05",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "text-to-image",
+    "distillation",
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "generative",
+    "agent",
+    "training",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-08",
+  "date": "2026-10-05",
+  "related": [
+    {
+      "id": "card_c2a6f7",
+      "slug": "test-time-harness-transfer",
+      "type": "paper",
+      "title": "Distillation Without Training: Let a Strong Model Build the Weak One a Harness",
+      "hook": "A strong model writes the scaffolding — code, routing, format rules — and a weak model runs inside it. Average performance nearly doubled, 0.49 to 0.91, with no parameter updates at all.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-12"
+    },
+    {
+      "id": "card_2739a1",
+      "slug": "oasis-verified-scaffolds-self-distillation",
+      "type": "paper",
+      "title": "Overcoming Scaling Limits in On-Policy Self-Distillation for LLM Reasoning",
+      "hook": "On-policy self-distillation's gains nearly vanish by 8B. The fix isn't a better teacher context — it's supervising rollouts that actually got the answer right.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-29"
+    },
+    {
+      "id": "card_c24f1d",
+      "slug": "harness-handbook",
+      "type": "paper",
+      "title": "Harness Handbook: Making Evolving Agent Harnesses Readable, Navigable, and Editable",
+      "hook": "An agent is only as good as its harness — the code that builds prompts, manages state, calls tools. The real bottleneck isn't editing that code, it's finding where a behavior lives in a huge codebase.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-14"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_c31cb7",
+      "slug": "knowledge-distillation",
+      "type": "paper",
+      "title": "Distilling the Knowledge in a Neural Network",
+      "hook": "A big model's softened probabilities say more than hard labels - they reveal how classes relate, so training a small model to mimic them transfers knowledge a one-hot target never could.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2015-03-09"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_baab6f#0",
+      "format": "flip",
+      "prompt": "What problem with agentic text-to-image harnesses does D-OPCD target?",
+      "back_html": "\u003cp\u003eTheir gains are external: the better images appear only while the full harness runs. The diffusion model itself, given the raw query, doesn't improve.\u003c/p\u003e"
+    },
+    {
+      "id": "card_baab6f#1",
+      "format": "quiz",
+      "prompt": "In D-OPCD, what plays the role of the privileged context being distilled?",
+      "choices": [
+        {
+          "text": "The prompt the agent harness rewrote and improved",
+          "correct": true
+        },
+        {
+          "text": "The logits of a larger teacher diffusion model",
+          "correct": false
+        },
+        {
+          "text": "Human preference labels on generated images",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe agent-improved prompt is the privileged context; distillation teaches the model to act as if it had seen it when conditioned on the original query alone.\u003c/p\u003e"
+    },
+    {
+      "id": "card_baab6f#2",
+      "format": "quiz",
+      "prompt": "Why does distilling into the weights help the harness keep improving?",
+      "choices": [
+        {
+          "text": "Saturated skills are now in the model, so the harness can shed them and evolve new ones",
+          "correct": true
+        },
+        {
+          "text": "The harness no longer needs a verification step at all",
+          "correct": false
+        },
+        {
+          "text": "The distilled model can generate its own harness code",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eWith that knowledge absorbed, the harness drops saturated skills and resumes evolving; a second round beat a skill-free harness by 1.83 points.\u003c/p\u003e"
+    }
+  ]
+}

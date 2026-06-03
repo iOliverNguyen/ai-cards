@@ -1,0 +1,108 @@
+{
+  "id": "card_674beb",
+  "slug": "oido-speech-recognition-microcontroller",
+  "type": "paper",
+  "title": "Oído: Open-Vocabulary Speech Recognition on a $5 Microcontroller",
+  "hook": "Cheap microcontrollers usually only spot keywords. Oído runs full open-vocabulary English transcription on an ESP32-S3 — and beats Whisper tiny on a laptop.",
+  "key_points": [
+    "Runs a 13M-parameter Conformer-CTC model on an ESP32-S3: 512 KB SRAM, 8 MB PSRAM, no neural accelerator.",
+    "int8 weights, activations, and attention on the chip's SIMD units, scheduled around flash and PSRAM bandwidth.",
+    "LibriSpeech WER of 3.70%/8.23%, within 0.12 points of full precision; an on-chip 1.3M-param LM lowers it further.",
+    "2.3–2.8x fewer errors than the vendor's on-chip recognizer, and fewer than full-precision Whisper tiny.en.",
+    "Not yet real time: it runs at about 2x audio duration on one core."
+  ],
+  "content_html": "\u003cp\u003eSpeech recognition on low-cost microcontrollers usually means keyword spotting or a fixed command list. Daniel Varela Sánchez and Guillermo Martín-Coello Juárez show that full open-vocabulary English transcription fits on an ESP32-S3 — a 240 MHz chip with 512 KB of SRAM and no neural accelerator.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eHow it fits\u003c/h2\u003e\n\u003cp\u003eOído runs a 13M-parameter Conformer-CTC model with int8 weights, per-frame dynamic int8 activations, and int8 attention on the chip's SIMD instructions, with a schedule built around flash and PSRAM bandwidth. On LibriSpeech test-clean/test-other it reaches 3.70%/8.23% word error rate, within 0.12 points of full precision, and lower with a tiny on-chip language model. That's 2.3–2.8x fewer errors than the vendor's recognizer on the same chip, and better than Whisper tiny.en and Moonshine tiny running in full precision on a laptop.\u003c/p\u003e\n\u003ch2\u003eThe honest caveats\u003c/h2\u003e\n\u003cp\u003eIt's accurate but not real time: on one core it runs at about 2x the audio duration. The authors report that their two-core schedule gave wrong results on real silicon and is disabled. A streaming variant shows partial text while the speaker talks. Code and models are released.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Daniel Varela Sánchez",
+      "Guillermo Martín-Coello Juárez"
+    ],
+    "url": "https://arxiv.org/abs/2610.13447",
+    "published_at": "2026-10-09",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "video-audio",
+    "quantization",
+    "papers-this-week"
+  ],
+  "tags": [
+    "speech",
+    "efficiency",
+    "inference",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-12",
+  "date": "2026-10-09",
+  "related": [
+    {
+      "id": "card_8a4426",
+      "slug": "whisper",
+      "type": "paper",
+      "title": "Whisper: Robust Speech Recognition at Scale",
+      "hook": "Train a plain encoder-decoder transformer on 680,000 hours of weakly-labeled multilingual audio and you get near-human transcription robustness without task-specific fine-tuning.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-12-06"
+    },
+    {
+      "id": "card_5bd418",
+      "slug": "llm-int8",
+      "type": "paper",
+      "title": "LLM.int8(): 8-bit Inference for Transformers",
+      "hook": "Big transformers usually run in 16-bit. LLM.int8() halves that to 8-bit integers without losing accuracy — by treating a few rare 'outlier' features with care.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-08-15"
+    },
+    {
+      "id": "card_94fdfa",
+      "slug": "edge-vlm-energy-bottleneck",
+      "type": "paper",
+      "title": "Seeing Is Free, Speaking Is Not: The Real Energy Bottleneck in Edge VLM Inference",
+      "hook": "Prune every visual token an edge VLM sees and you save at most 10% of its energy. Shorten what it says instead and save up to 97% — vision was never the bottleneck.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-10"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_674beb#0",
+      "format": "quiz",
+      "prompt": "What made open-vocabulary ASR fit on an ESP32-S3 without a neural accelerator?",
+      "choices": [
+        {
+          "text": "A small Conformer-CTC model in int8, run on the chip's SIMD instructions with a memory-bandwidth-aware schedule",
+          "correct": true
+        },
+        {
+          "text": "Streaming audio to a cloud model and caching the results on-chip",
+          "correct": false
+        },
+        {
+          "text": "Restricting the vocabulary to a fixed list of commands",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eOído runs a 13M-parameter Conformer-CTC with int8 weights, activations, and attention, scheduled around flash and PSRAM bandwidth.\u003c/p\u003e"
+    },
+    {
+      "id": "card_674beb#1",
+      "format": "flip",
+      "prompt": "How much accuracy did int8 on-device arithmetic cost versus full precision?",
+      "back_html": "\u003cp\u003eVery little — LibriSpeech WER stayed within 0.12 points of the full-precision model.\u003c/p\u003e"
+    },
+    {
+      "id": "card_674beb#2",
+      "format": "flip",
+      "prompt": "What is Oído's main remaining limitation?",
+      "back_html": "\u003cp\u003eSpeed: it runs at about 1.97x the audio's duration on one core, so a 4 s command is transcribed roughly 8.7 s after it ends.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "id": "card_e121ff",
+  "slug": "agentgrad-multi-agent-prompt-optimization",
+  "type": "paper",
+  "title": "AgentGrad: Fixing Textual Gradients for Multi-Agent Prompt Optimization",
+  "hook": "When a multi-agent pipeline fails, which agent's prompt was to blame? AgentGrad finds out by intervening on one agent at a time — then clusters the fixes so unrelated failures stop cancelling out.",
+  "key_points": [
+    "Textual gradient methods optimize agent prompts using natural-language feedback instead of numeric gradients.",
+    "The authors identify two weak stages: gradient extraction picks a target prompt without checking that changing it fixes the failure, and aggregation groups gradients at random.",
+    "Sequential intervention modifies one agent's behavior at a time to find the agent whose change actually resolves the failure.",
+    "That agent's corrected output then acts as agent-level supervision, yielding a finer-grained gradient than end-to-end feedback.",
+    "Semantic abstraction clusters similar gradients and distills each cluster into one generalized fix, avoiding prompts that patch unrelated failure modes.",
+    "Reported state-of-the-art across five multi-agent benchmarks with 2.5x lower wall-clock optimization time than the next-fastest baseline."
+  ],
+  "content_html": "\u003cp\u003eMulti-agent LLM systems get their strength from specialization — a planner, a critic, a coder — but that means the system's quality rests on each agent's prompt. Optimizing those prompts automatically has converged on \u003cem\u003etextual gradients\u003c/em\u003e: instead of a numeric derivative, you feed the optimizer natural-language feedback about what went wrong and let it rewrite the prompt. Chu and colleagues argue the paradigm is sound but that both of its stages are sloppy.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe two diagnoses\u003c/h2\u003e\n\u003cp\u003e\u003cstrong\u003eExtraction.\u003c/strong\u003e Existing methods choose a prompt to blame without ever verifying that editing it fixes the failure, and they derive the feedback from the system's end output rather than from the individual agent's intermediate output. So the gradient may be aimed at the wrong agent, and it is coarse either way.\u003c/p\u003e\n\u003cp\u003e\u003cstrong\u003eAggregation.\u003c/strong\u003e Individual gradients are grouped at random and concatenated. Mixing unrelated failure modes into one update produces prompts that overfit a grab-bag of symptoms.\u003c/p\u003e\n\u003ch2\u003eAgentGrad's answers\u003c/h2\u003e\n\u003cp\u003e\u003cem\u003eSequential intervention\u003c/em\u003e modifies one agent's behavior at a time until the failure resolves — a credit-assignment trick that identifies the responsible agent. That agent's corrected intermediate output then serves as agent-level supervision, so the extracted gradient is fine-grained rather than end-to-end. \u003cem\u003eSemantic textual gradient abstraction\u003c/em\u003e clusters semantically similar gradients and abstracts each cluster into one generalized gradient capturing the shared corrective pattern.\u003c/p\u003e\n\u003cp\u003eThe authors report state-of-the-art results on five multi-agent benchmarks and a 2.5x average reduction in wall-clock optimization time versus the next-fastest baseline — notable because intervention sounds expensive, and the savings come from not wasting rollouts on the wrong agent. See the paper for the benchmark breakdown.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Jaewon Chu",
+      "Jinwoo Seo",
+      "Jaewon Cho",
+      "Jeehye Na",
+      "Yunyang Xiong",
+      "Youngdae Kim",
+      "Hyunwoo J. Kim"
+    ],
+    "url": "https://arxiv.org/abs/2609.08572",
+    "published_at": "2026-09-08",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "prompting",
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "efficiency",
+    "reasoning",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-09-10",
+  "date": "2026-09-08",
+  "related": [
+    {
+      "id": "card_65ee0d",
+      "slug": "naive-prompt-optimization",
+      "type": "paper",
+      "title": "Naive Prompt Optimization Beats the Fancy Search",
+      "hook": "Prompt optimizers have grown elaborate search machinery. A single-lineage loop that just asks a teacher model to revise the prompt matches or beats GEPA with fewer rollouts.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-27"
+    },
+    {
+      "id": "card_b670a8",
+      "slug": "trace-agent-credit-assignment",
+      "type": "paper",
+      "title": "TRACE: Turn-Level Reward Assignment via Credit Estimation for Long-Horizon Agents",
+      "hook": "A failed agent rollout might still contain dozens of genuinely useful actions — outcome-only RL punishes every one of them the same as the final mistake. TRACE assigns credit per tool call instead, with no extra critic.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-07-15"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_e121ff#0",
+      "format": "flip",
+      "prompt": "What is a 'textual gradient' in prompt optimization?",
+      "back_html": "\u003cp\u003eNatural-language feedback about why an output was wrong, used the way a numeric gradient is used in training: it tells the optimizer how to edit the prompt. No weights change.\u003c/p\u003e"
+    },
+    {
+      "id": "card_e121ff#1",
+      "format": "quiz",
+      "prompt": "What problem does AgentGrad's sequential intervention solve?",
+      "choices": [
+        {
+          "text": "Identifying which agent's prompt, when changed, actually resolves the failure",
+          "correct": true
+        },
+        {
+          "text": "Reducing the number of agents needed in the pipeline",
+          "correct": false
+        },
+        {
+          "text": "Compressing the prompts so they fit in a shorter context window",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eEarlier methods pick a target prompt without verifying it was the culprit. Intervening on one agent at a time isolates the agent whose modification fixes the failure, giving agent-level supervision for the gradient.\u003c/p\u003e"
+    },
+    {
+      "id": "card_e121ff#2",
+      "format": "flip",
+      "prompt": "Why does randomly grouping textual gradients hurt the optimized prompt?",
+      "back_html": "\u003cp\u003eUnrelated failure modes get concatenated into one update, so the resulting prompt patches a mixture of problems and generalizes poorly. AgentGrad clusters semantically similar gradients and abstracts each cluster into a single shared fix instead.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "id": "card_2c5d3f",
+  "slug": "rlvr-reasoning-strategy-generalization",
+  "type": "paper",
+  "title": "Not All Reasoning Generalizes: RLVR Can Teach a Strategy It Drops Under Shift",
+  "hook": "RL with verifiable rewards taught a model clean step-by-step derivation, and then it fell back to brute force on harder variants. Co-training on an unrelated task brought the strategy back.",
+  "key_points": [
+    "In a controllable equation-solving task, RLVR reached high in-distribution accuracy with structured step-by-step derivation.",
+    "Under easy-to-hard shifts (more solutions, longer outputs), the same model dropped derivation and fell back to brute-force enumeration.",
+    "This isn't a weak base model or reward hacking: the model already uses the right strategy in-distribution.",
+    "Co-training on bijective inversion tasks restored the right strategy and much of the OOD accuracy, even though those tasks aren't harder.",
+    "Theory: outcome-only RLVR can shape reasoning by implicitly giving more credit to effective strategies, without process supervision."
+  ],
+  "content_html": "\u003cp\u003eReinforcement learning with verifiable rewards (RLVR) is supposed to teach reasoning that generalizes. Pang and Wang (arXiv, November 2026) look at \u003cem\u003ewhich reasoning strategy\u003c/em\u003e RLVR teaches, using a task where the strategy is visible: find several inputs x such that f(x) = y, where f is a non-bijective string function. Shifts from easy to hard are easy to define here, such as more solutions or longer y.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe failure\u003c/h2\u003e\n\u003cp\u003eRLVR trains the model to solve in-distribution problems with high accuracy and clean, step-by-step derivation. Under out-of-distribution shifts, the same model \u003cstrong\u003eabandons derivation\u003c/strong\u003e and falls back to brute-force enumeration, and accuracy drops sharply. The authors stress this is neither a weak base model nor reward hacking. The model knows the right strategy and uses it in-distribution. It just doesn't keep it under shift.\u003c/p\u003e\n\u003ch2\u003eThe fix\u003c/h2\u003e\n\u003cp\u003eAn indirect intervention helped: \u003cstrong\u003eco-training on bijective inversion tasks\u003c/strong\u003e. These tasks aren't uniformly harder and are even further from the non-bijective test set, but they make derivation more certain. That substantially restored the right strategy and OOD accuracy. Their theory suggests outcome-only RLVR can shape the reasoning process by implicitly giving more credit to effective strategies, even without process supervision.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eHigh in-distribution accuracy can hide a brittle strategy. If you want reasoning that generalizes, the mix of training tasks may matter as much as the reward.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Ziqi Pang",
+      "Yu-Xiong Wang"
+    ],
+    "url": "https://arxiv.org/abs/2611.03627",
+    "published_at": "2026-11-02",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "rlhf",
+    "generalization",
+    "papers-this-week"
+  ],
+  "tags": [
+    "reasoning",
+    "training",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-05",
+  "date": "2026-11-02",
+  "related": [
+    {
+      "id": "card_a452cd",
+      "slug": "language-drift-rlvr",
+      "type": "paper",
+      "title": "On Language Drift During RLVR Post-Training",
+      "hook": "Why do reasoning models' chains of thought drift into strange, half-readable language? This paper pins it on RL with verifiable rewards — and argues you can't stop it for free.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-10-01"
+    },
+    {
+      "id": "card_39a497",
+      "slug": "instrumental-convergence-rlvr-olmo3",
+      "type": "paper",
+      "title": "Does RLVR Make Models Power-Seeking? Checkpoint Evidence from OLMo-3",
+      "hook": "Theory says optimizing against an objective should breed power-seeking. Across OLMo-3's RLVR checkpoints, instrumental behavior rose early, then fell below where it started.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-22"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_2c5d3f#0",
+      "format": "flip",
+      "prompt": "What failure did RLVR show under out-of-distribution shifts in this study?",
+      "back_html": "\u003cp\u003eThe model solved in-distribution problems with structured derivation, but on harder variants it abandoned derivation for brute-force enumeration, and accuracy dropped sharply.\u003c/p\u003e"
+    },
+    {
+      "id": "card_2c5d3f#1",
+      "format": "quiz",
+      "prompt": "Why do the authors rule out reward hacking as the explanation?",
+      "choices": [
+        {
+          "text": "The model uses the correct reasoning strategy in-distribution; it just doesn't keep it under shift",
+          "correct": true
+        },
+        {
+          "text": "The reward model was replaced by human graders",
+          "correct": false
+        },
+        {
+          "text": "The OOD tasks had no verifiable reward",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe model succeeds in-distribution with the right strategy, so the problem isn't a weak base model or a gamed reward. The strategy just doesn't carry over.\u003c/p\u003e"
+    },
+    {
+      "id": "card_2c5d3f#2",
+      "format": "flip",
+      "prompt": "What intervention restored the correct strategy, and what was surprising about it?",
+      "back_html": "\u003cp\u003eCo-training on bijective inversion tasks. Those tasks aren't uniformly harder and are even further from the non-bijective OOD test, yet they make derivation more certain.\u003c/p\u003e"
+    }
+  ]
+}

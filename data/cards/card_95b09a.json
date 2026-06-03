@@ -1,0 +1,108 @@
+{
+  "id": "card_95b09a",
+  "slug": "byte-models-distilled-token-ceiling",
+  "type": "paper",
+  "title": "Byte Models Start Worse, but Token Models Hit a Ceiling",
+  "hook": "Meta trained ~1B models to read raw bytes instead of tokens. They lose early, but with more compute they overtake token models and keep improving after token models plateau.",
+  "key_points": [
+    "Compares ~1B decoder-only transformers on tokens, raw bytes, and bytes plus an end-of-token marker, on up to 1T bytes.",
+    "Token models win at low compute but plateau; byte models start behind and reach a higher ceiling.",
+    "Distilling from a token teacher into a byte student needs token logits converted to byte logits; two methods are proposed.",
+    "Distilled byte models matched the distilled token model with one-sixth of the training data.",
+    "A 256-symbol vocabulary makes teacher logits cheap to store: no top-k truncation, about 5x less storage."
+  ],
+  "content_html": "\u003cp\u003eTokenizers are a fixed, hand-built compression step, and they cause many quirks, like miscounted letters. \u0026quot;Breaking the Token Ceiling\u0026quot; (Marathe, Pagnoni, Iyer, Zettlemoyer, Lewis and colleagues, \u003ca href=\"https://arxiv.org/abs/2609.12303\"\u003earXiv 2609.12303\u003c/a\u003e) asks what happens if small models read raw bytes instead. The authors trained ~1B-parameter models on tokens, on bytes, and on bytes with an explicit end-of-token marker, using either plain cross-entropy or distillation from a larger token-based teacher.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe headline is a crossover. With little training the token models clearly win, but they plateau, while the byte models keep improving and reach a higher ceiling. Distillation helps here: distilled byte models matched the distilled token model with a sixth of the data. To make distillation work, the paper adds two ways to convert a token teacher's predictions into byte predictions, an approximate one (Marginalize-It) and an exact one (End-Of-Token).\u003c/p\u003e\n\u003cp\u003eBe careful with the bigger numbers. The claims that the byte model will eventually beat the token model by up to 4%, and beat Llama 3.2-1B and Gemma-class 1B models, come from extrapolated scaling laws, not measured runs. The direction is still notable: at enough compute, fixed tokenization may be what holds small models back.\u003c/p\u003e",
+  "source": {
+    "name": "Reddit r/LocalLLaMA",
+    "authors": [
+      "/u/DotaMate"
+    ],
+    "url": "https://reddit.com/r/LocalLLaMA/comments/1xe88ja/meta_trained_small_ai_models_to_read_raw_bytes",
+    "published_at": "2026-10-24",
+    "license": "Reddit post (link-out)"
+  },
+  "topic_ids": [
+    "tokenization",
+    "distillation",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "nlp",
+    "training",
+    "efficiency"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-10-29",
+  "date": "2026-10-24",
+  "related": [
+    {
+      "id": "card_13e146",
+      "slug": "cross-tokenizer-byte-prefix-distillation",
+      "type": "paper",
+      "title": "Distilling Across Different Tokenizers",
+      "hook": "On-policy distillation usually assumes teacher and student share a tokenizer. Map both into byte space and you can finally distil from a teacher whose vocabulary is nothing like yours.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-07-24"
+    },
+    {
+      "id": "card_7bdd52",
+      "slug": "rate-utility-tokens-bytes-pixels",
+      "type": "paper",
+      "title": "Rate-Utility Frontiers for Language Encodings: Comparing Tokens, Bytes, and Pixels",
+      "hook": "Tokens, bytes, or pixels — which encodes language best? A controlled head-to-head across 13 languages finds no single winner: each encoding trades off differently by task.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-17"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_a2690e",
+      "slug": "byte-pair-encoding",
+      "type": "paper",
+      "title": "Subword Tokenization with Byte-Pair Encoding",
+      "hook": "Whole words make a giant vocabulary; single characters make long sequences. Subwords split the difference — and let models read words they've never seen.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2015-08-31"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_95b09a#0",
+      "format": "flip",
+      "prompt": "How do byte-level and token-level models compare as training compute grows?",
+      "back_html": "\u003cp\u003eToken models win at low compute but plateau. Byte models start worse, then overtake them and reach a higher ceiling.\u003c/p\u003e"
+    },
+    {
+      "id": "card_95b09a#1",
+      "format": "quiz",
+      "prompt": "What makes distilling a token-based teacher into a byte-based student tricky?",
+      "choices": [
+        {
+          "text": "The teacher predicts tokens while the student predicts bytes, so logits must be converted",
+          "correct": true
+        },
+        {
+          "text": "Byte models cannot be trained with cross-entropy",
+          "correct": false
+        },
+        {
+          "text": "The teacher must be smaller than the student",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe teacher's distribution is over ~100K tokens and the student's over 256 bytes. The paper proposes an approximate and an exact way to map one to the other.\u003c/p\u003e"
+    },
+    {
+      "id": "card_95b09a#2",
+      "format": "flip",
+      "prompt": "Why is storing teacher logits cheaper for a byte-level student?",
+      "back_html": "\u003cp\u003eWith only 256 possible bytes, you can store the full distribution instead of truncating to top-k, at about one-fifth the storage.\u003c/p\u003e"
+    }
+  ]
+}

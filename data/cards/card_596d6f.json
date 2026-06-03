@@ -1,0 +1,110 @@
+{
+  "id": "card_596d6f",
+  "slug": "memorytax-agent-memory",
+  "type": "paper",
+  "title": "MemoryTax: Does Designed Agent Memory Still Help Once the Model Can Search?",
+  "hook": "Mem0 and Zep decide what to remember before any question arrives. With a strong model, a coding agent grepping the raw history won on both accuracy and cost.",
+  "key_points": [
+    "Compares designed memory (BM25, Mem0, Zep, full context) with coding agents that search raw history using their own tools.",
+    "Mem0 beat full context only with the weakest model, GPT-4o-mini, and building it cost more than a whole full-context run.",
+    "Memory has a ceiling set by its writer: a stronger reader cannot recover what a weaker writer left out.",
+    "With Claude Opus 5.5, the Pi coding agent scored 99% at under half the cost of full context.",
+    "Small study: one LoCoMo conversation, one run per cell, so treat it as a strong hint, not a verdict."
+  ],
+  "content_html": "\u003cp\u003eAgent memory products like Mem0 and Zep pre-digest a conversation into stored facts, while coding agents such as Claude Code just keep the raw log and search it when needed. Zedong Peng (arXiv, October 2026) asks whether the designed approach still earns its cost once the model is strong enough to search for itself. On this small test, it mostly didn't.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe setup\u003c/h2\u003e\n\u003cp\u003eOne long LoCoMo conversation (419 turns, 152 questions) was run through four memory methods (full context, BM25, Mem0, Zep) and three coding agents (Pi, Codex, Claude Code), each with three models of very different strength. The study also logged what every run cost.\u003c/p\u003e\n\u003ch2\u003eWhat it found\u003c/h2\u003e\n\u003cp\u003eMem0 helped only with the weakest model, and building its store already cost more than a full-context run. Memory also hits a ceiling: a strong reader can't recover facts a weak writer never stored. With Claude Opus 5.5, Pi scored 99% (its one miss traced to a wrong answer key) for less than half the cost of full context. The author is upfront about the caveats. It is one conversation with one run per cell, and part of the agents' lead came from photo captions that only they could read. On questions with no photo evidence, Pi and full context differed by one answer. It fits the just-in-time memory argument: store losslessly, and spend compute when the question is known.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Zedong Peng"
+    ],
+    "url": "https://arxiv.org/abs/2610.29823",
+    "published_at": "2026-10-21",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "context-memory",
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "rag",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-22",
+  "date": "2026-10-21",
+  "related": [
+    {
+      "id": "card_c5b9fb",
+      "slug": "just-in-time-memory-agents",
+      "type": "paper",
+      "title": "Just-in-Time Memory: Curate Agent Memory When You Read It, Not When You Write It",
+      "hook": "Most agent memory decides what to keep before it knows the next task. JitMem stores raw trajectories and summarizes them only once the new task is in hand.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-09-23"
+    },
+    {
+      "id": "card_5ba78b",
+      "slug": "agent-memory-dosing",
+      "type": "blog",
+      "title": "Agent Memory Is a Dose, Not a Switch",
+      "hook": "IBM Research tested how much extracted guideline memory to give an agent. The right amount depends on the model: strong ones absorb everything, weaker ones do better with curated retrieval.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-18"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_596d6f#0",
+      "format": "flip",
+      "prompt": "What is the key design difference between Mem0/Zep-style memory and how coding agents handle history?",
+      "back_html": "\u003cp\u003eMem0 and Zep decide what to keep before any question arrives. Coding agents keep the raw history and let the model search it with its own tools when a question comes in.\u003c/p\u003e"
+    },
+    {
+      "id": "card_596d6f#1",
+      "format": "quiz",
+      "prompt": "Why can't a stronger reader model fix a memory store built by a weaker model?",
+      "choices": [
+        {
+          "text": "Information the writer dropped is gone; the reader can only use what was stored",
+          "correct": true
+        },
+        {
+          "text": "Stronger models are worse at reading compressed summaries",
+          "correct": false
+        },
+        {
+          "text": "The memory store's format is tied to the writer's tokenizer",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eDesigned memory filters at write time. Whatever the writer left out never reaches the reader, so the writer's quality sets a ceiling on accuracy.\u003c/p\u003e"
+    },
+    {
+      "id": "card_596d6f#2",
+      "format": "quiz",
+      "prompt": "In this study, when did Mem0 actually beat simply putting the full history in context?",
+      "choices": [
+        {
+          "text": "Only with the weakest model, GPT-4o-mini",
+          "correct": true
+        },
+        {
+          "text": "Only with the strongest model, Claude Opus 5.5",
+          "correct": false
+        },
+        {
+          "text": "With every model, though at higher cost",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe author calls agent memory \u0026quot;a costly patch for a weak model\u0026quot;: its advantage disappeared as the model got stronger, and its build cost alone exceeded a full-context rollout.\u003c/p\u003e"
+    }
+  ]
+}

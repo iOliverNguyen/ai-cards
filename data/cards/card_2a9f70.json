@@ -1,0 +1,99 @@
+{
+  "id": "card_2a9f70",
+  "slug": "ma-bench-operational-planning",
+  "type": "paper",
+  "title": "MA-Bench: Measuring Operational Planning in Language Models",
+  "hook": "Hand a model a stack of messy, contradictory documents and ask it to state the problem. The best of 20 models meets 62% of expert requirements, and most misses are omissions.",
+  "key_points": [
+    "Built on military mission analysis: read a messy situation and state the problem before anyone proposes a solution.",
+    "10 expert scenarios, each a packet of 10–12 synthetic documents, graded against 1,257 expert pass/fail requirements.",
+    "Best of 20 frontier and open-weights models: 62% of rubric items. Models score 58% on facts stated in the documents but 33% on inferred judgments.",
+    "Six failures in ten are omissions rather than errors: models leave out what they should have concluded.",
+    "The judge never sees the documents and grades like a fifth expert planner. A second provider's judge reproduces the ranking (Spearman 0.94)."
+  ],
+  "content_html": "\u003cp\u003eMost benchmarks have one right answer. \u003cstrong\u003eMA-Bench\u003c/strong\u003e asks something harder and more realistic: given a large, incomplete, partly contradictory set of documents, can a model work out what the actual problem is? The authors (arXiv, October 2026) base it on mission analysis, the first step of military operational planning.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe setup\u003c/h2\u003e\n\u003cp\u003eEach of the 10 expert-built scenarios gives the model a packet of ten to twelve synthetic documents. The model writes a brief, which is graded against expert-written pass/fail requirements (1,257 in total), each tagged with its source, question type, and importance. A reasoning-model judge grades the briefs without seeing the documents. The authors validate it two ways: it behaves like a fifth credentialed planner, and a judge from a different provider produces nearly the same ranking.\u003c/p\u003e\n\u003ch2\u003eWhat it finds\u003c/h2\u003e\n\u003cp\u003eAcross twenty frontier and open-weights models, the best meets 62% of rubric items. The gap between stated facts (58%) and inferred judgments (33%) is the main lesson, and so is the failure mode: most misses are conclusions the model never drew, not wrong ones. If you build document-synthesis or planning agents, test for what's missing from the output, not only for what's wrong in it. The packets, rubrics, prompts, scorer, and graded briefs are all released.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Rodney Lafuente-Mercado",
+      "Robert Sincero",
+      "Phil Sage",
+      "Yuan Xue"
+    ],
+    "url": "https://arxiv.org/abs/2610.19138",
+    "published_at": "2026-10-13",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evaluation",
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "benchmark",
+    "reasoning",
+    "paper"
+  ],
+  "importance": 2,
+  "difficulty": "core",
+  "created_at": "2026-10-15",
+  "date": "2026-10-13",
+  "related": [
+    {
+      "id": "card_797f34",
+      "slug": "rubric-clarification-judge-consensus",
+      "type": "paper",
+      "title": "Agreement Without Alignment: Fixing Rubrics Makes LLM Judges Agree, Not Match Humans",
+      "hook": "When an LLM judge panel disagrees, rewriting the contested rubric clauses makes the judges agree more. It doesn't make them any closer to human experts.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-09"
+    },
+    {
+      "id": "card_f4c3e0",
+      "slug": "docops-document-operations-benchmark",
+      "type": "paper",
+      "title": "DocOps: Benchmarking Agents That Edit Real Documents",
+      "hook": "Even frontier agents can't reliably edit complex documents: a verifiable benchmark pins the failures on three modes — state-tracking collapse, shallow verification, and destructive metadata edits.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-22"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_2a9f70#0",
+      "format": "quiz",
+      "prompt": "On MA-Bench, where do models do worst?",
+      "choices": [
+        {
+          "text": "Judgments that have to be inferred from the documents",
+          "correct": true
+        },
+        {
+          "text": "Facts stated directly in the documents",
+          "correct": false
+        },
+        {
+          "text": "Writing fluent, well-structured prose",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eModels get 58% on facts the documents state but only 33% on inferred judgments. The benchmark grades determinations, not prose.\u003c/p\u003e"
+    },
+    {
+      "id": "card_2a9f70#1",
+      "format": "flip",
+      "prompt": "What kind of mistake dominates model failures on MA-Bench?",
+      "back_html": "\u003cp\u003eOmissions. Six failures in ten are things the brief should have concluded but left out, not false statements.\u003c/p\u003e"
+    },
+    {
+      "id": "card_2a9f70#2",
+      "format": "flip",
+      "prompt": "How did the authors check that their LLM judge could be trusted?",
+      "back_html": "\u003cp\u003eAdding the judge to a four-planner panel left the panel's agreement essentially unchanged (Fleiss κ 0.42 → 0.41), so it grades like another expert. A judge from a second provider reproduced the model ranking (Spearman 0.94).\u003c/p\u003e"
+    }
+  ]
+}

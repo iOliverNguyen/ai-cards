@@ -1,0 +1,115 @@
+{
+  "id": "card_098766",
+  "slug": "210m-dit-single-gpu",
+  "type": "blog",
+  "title": "Training a 210M Text-to-Image DiT on One GPU",
+  "hook": "3.5 days, one RTX PRO 6000, 4.2M images at 256². The samples aren't the point — the measurements from inside the model are.",
+  "key_points": [
+    "A 210M-parameter text-to-image diffusion transformer trained from scratch to understand the recipe end to end.",
+    "Setup: 3.5 days on a single RTX PRO 6000, 4.2 million images at 256x256 resolution.",
+    "The model carries 16 register tokens in the image stream plus 2 learned key/value slots appended to every cross-attention.",
+    "At mid-noise in a middle block, those 2 learned null slots absorb roughly 90% of the cross-attention mass — they become the attention sink.",
+    "Posted as measurements rather than sample grids, which is the unusual and useful part."
+  ],
+  "content_html": "\u003cp\u003eMost \u0026quot;I trained a model\u0026quot; posts lead with sample grids. This one, from r/MachineLearning, deliberately doesn't. The author trained a 210M-parameter text-to-image diffusion transformer from scratch — 3.5 days on a single RTX PRO 6000, 4.2 million images at 256x256 — mainly to understand the recipe end to end, and then posted the measurements instead of the pictures.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe measurement worth carrying away concerns attention sinks. Following the register-token idea, the model has 16 register tokens in the image stream plus 2 learned key/value slots appended to every cross-attention. Those two learned null slots turn out to become the sink: at mid-noise in a middle block, they receive roughly 90% of the cross-attention mass. That is the same phenomenon language models show with their first token or dedicated registers — attention needs somewhere to dump probability when no real key is a good match, and if you give it a designated place, it will take it enthusiastically.\u003c/p\u003e\n\u003cp\u003eThis is an individual's experiment write-up rather than a peer-reviewed result, and the numbers are from one training run at one scale. Read it as a data point about what small-scale diffusion transformers actually do internally, which is exactly the kind of thing that rarely gets written down.\u003c/p\u003e",
+  "source": {
+    "name": "r/MachineLearning",
+    "authors": [
+      "/u/IvanMikhnenkov"
+    ],
+    "url": "https://reddit.com/r/MachineLearning/comments/1wdfmvq/training_a_210m_texttoimage_dit_from_scratch_on",
+    "published_at": "2026-09-11",
+    "license": "Reddit user post"
+  },
+  "topic_ids": [
+    "text-to-image",
+    "diffusion"
+  ],
+  "tags": [
+    "generative",
+    "training",
+    "attention",
+    "news"
+  ],
+  "importance": 2,
+  "difficulty": "deep",
+  "created_at": "2026-09-14",
+  "date": "2026-09-11",
+  "related": [
+    {
+      "id": "card_dd86b0",
+      "slug": "sdxl",
+      "type": "paper",
+      "title": "SDXL: Improving Latent Diffusion for High-Resolution Synthesis",
+      "hook": "A larger UNet, two text encoders, and a refinement diffusion stage gave open-source Stable Diffusion a major quality leap - now the workhorse of community image generation.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2023-07-04"
+    },
+    {
+      "id": "card_ac2918",
+      "slug": "flux-1",
+      "type": "news",
+      "title": "FLUX.1",
+      "hook": "FLUX.1 became the leading open-weight image model — from the Black Forest Labs team that built Stable Diffusion, now shipping a frontier-quality model you can run yourself.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2024-08-01"
+    },
+    {
+      "id": "card_c9a4a9",
+      "slug": "controlnet",
+      "type": "paper",
+      "title": "ControlNet: Adding Conditional Control to Diffusion Models",
+      "hook": "Lock a diffusion model's weights, attach a trainable copy of its encoder fed with spatial signals like edges or pose, and gain precise compositional control without touching the original model.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2023-02-10"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_c9a4a9",
+      "slug": "controlnet",
+      "type": "paper",
+      "title": "ControlNet: Adding Conditional Control to Diffusion Models",
+      "hook": "Lock a diffusion model's weights, attach a trainable copy of its encoder fed with spatial signals like edges or pose, and gain precise compositional control without touching the original model.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2023-02-10"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_098766#0",
+      "format": "quiz",
+      "prompt": "What happened to the two learned null key/value slots in cross-attention?",
+      "choices": [
+        {
+          "text": "They became the attention sink, absorbing ~90% of cross-attention mass at mid-noise in a middle block",
+          "correct": true
+        },
+        {
+          "text": "They were pruned away because their gradients vanished",
+          "correct": false
+        },
+        {
+          "text": "They specialized into style and content channels",
+          "correct": false
+        },
+        {
+          "text": "They received no attention at all and could be removed",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eFollowing the register-token idea, the author appended 2 learned KV slots to every cross-attention — and they ended up soaking up nearly all the attention mass.\u003c/p\u003e"
+    },
+    {
+      "id": "card_098766#1",
+      "format": "flip",
+      "prompt": "What was the training budget for this model?",
+      "back_html": "\u003cp\u003e3.5 days on a single RTX PRO 6000, over 4.2 million images at 256x256, for a 210M-parameter diffusion transformer.\u003c/p\u003e"
+    }
+  ]
+}

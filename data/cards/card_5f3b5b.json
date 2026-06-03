@@ -1,0 +1,100 @@
+{
+  "id": "card_5f3b5b",
+  "slug": "spurious-forgetting-mechanics",
+  "type": "paper",
+  "title": "When Forgetting Is Not Catastrophic: The Mechanics of Spurious Forgetting",
+  "hook": "When fine-tuning seems to wipe old facts, they're often just hidden: shifted along one shared direction that can be undone. Only a slower, fact-by-fact erosion is truly lost.",
+  "key_points": [
+    "Spurious forgetting: knowledge that seems lost after fine-tuning is often still stored and recoverable.",
+    "Recall of old facts can collapse, recover as training continues on new facts, and only later erode for good.",
+    "A minimal associative memory reproduces this with shared key structure, concentrated new values and normalization.",
+    "Fine-tuning shifts all old representations along a common direction, hiding facts while keeping their geometry.",
+    "Removing one direction from each weight update restored old facts in a pretrained language model."
+  ],
+  "content_html": "\u003cp\u003ePalit, Draye, Zucchet, Jin and Schölkopf (arXiv, October 2026) study spurious forgetting: knowledge a language model seems to lose during fine-tuning but that is still stored and can be recovered. The dynamics can be odd. Fine-tuning on new facts makes recall of old ones collapse, then recover as training continues on new facts alone, and only later erode for good.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe mechanism\u003c/h2\u003e\n\u003cp\u003eA minimal associative memory reproduces this with three ingredients: keys that share structure, concentrated new values, and normalization in the network. Fine-tuning moves all old representations along a common direction. That hides the old facts but keeps their relative geometry intact. Once the new facts are learned, normalization withdraws the shift. Fact-specific changes, by contrast, accumulate and cause the permanent erosion.\u003c/p\u003e\n\u003ch2\u003eEvidence it's real\u003c/h2\u003e\n\u003cp\u003eSubtracting the common shift eliminated the collapse in a transformer trained on synthetic data. In a pretrained language model, removing a single direction from each weight update restored old facts. The takeaway: whether forgetting is catastrophic depends on whether new data moves old memories together or apart.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Vedant Palit",
+      "Florent Draye",
+      "Nicolas Zucchet",
+      "Zhijing Jin",
+      "Bernhard Schölkopf"
+    ],
+    "url": "https://arxiv.org/abs/2610.08718",
+    "published_at": "2026-10-06",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "finetuning",
+    "generalization",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "interpretability",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-08",
+  "date": "2026-10-06",
+  "related": [
+    {
+      "id": "card_c3ffdb",
+      "slug": "opsd-collapse-three-levers",
+      "type": "paper",
+      "title": "One Symptom, Three Levers: A Critical Review of On-Policy Self-Distillation",
+      "hook": "Self-distillation drops the costly teacher by letting a model teach itself with privileged information. The asymmetry that creates the signal also biases it — into collapse.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-26"
+    },
+    {
+      "id": "card_3211c3",
+      "slug": "on-policy-vs-off-policy-distillation-dynamics",
+      "type": "paper",
+      "title": "On-Policy or Off-Policy Learning? A Systematic Study of Distillation Dynamics",
+      "hook": "Is on-policy data the secret to better distillation? A controlled study says the KL direction and learning rate matter more than whose rollouts you train on.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-28"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_5f3b5b#0",
+      "format": "flip",
+      "prompt": "What are the two components of forgetting the paper separates?",
+      "back_html": "\u003cp\u003eA shared, reversible loss of access (all old memories shifted along one direction) and a slow erosion of individual facts. Only the erosion is catastrophic.\u003c/p\u003e"
+    },
+    {
+      "id": "card_5f3b5b#1",
+      "format": "quiz",
+      "prompt": "Why can the collapse in old-fact recall undo itself as fine-tuning continues?",
+      "choices": [
+        {
+          "text": "Normalization withdraws the common shift once the new facts are learned",
+          "correct": true
+        },
+        {
+          "text": "The optimizer replays old training data in the background",
+          "correct": false
+        },
+        {
+          "text": "Weight decay gradually restores the original weights",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eFine-tuning moves old representations together along one direction, preserving their relative geometry. Normalization pulls that shift back once the new facts are in.\u003c/p\u003e"
+    },
+    {
+      "id": "card_5f3b5b#2",
+      "format": "flip",
+      "prompt": "Which property of the new data decides whether forgetting is reversible?",
+      "back_html": "\u003cp\u003eWhether the new data moves old memories together (shared, reversible shift) or apart (fact-specific changes that accumulate into real erosion).\u003c/p\u003e"
+    }
+  ]
+}

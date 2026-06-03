@@ -1,0 +1,97 @@
+{
+  "id": "card_8ba67b",
+  "slug": "activation-probes-few-positives",
+  "type": "paper",
+  "title": "Activation Probes Work With Only a Handful of Bad Examples",
+  "hook": "Rare misbehavior means few examples to learn from. Probes trained on 1-10 positives plus thousands of negatives still work, and get better on bigger models.",
+  "key_points": [
+    "Monitoring for rare misalignment faces a \"few vs. thousands\" data problem: lots of aligned examples, few misaligned.",
+    "With 1-10 positives, training on many negatives beats balanced training on average.",
+    "LLM-upsampling the positives gives a boost worth roughly doubling the real positive count.",
+    "Too much upsampling hurts performance.",
+    "Larger models are more positive-sample-efficient to probe."
+  ],
+  "content_html": "\u003cp\u003eActivation probes are small classifiers that read a model's internal activations to flag a behavior like deception. The catch for safety work: you have thousands of examples of normal behavior but only a few of the misbehavior you care about. Riya Tyagi and Stefan Heimersheim test probes in that \u0026quot;few vs. thousands\u0026quot; regime on spam and honesty detection.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eTheir main finding is to use the negatives instead of throwing them away to balance the classes. With 1-10 positives, training on many negatives was on average more efficient than balanced training. Using an LLM to generate extra positives helped about as much as doubling the real positive count, though overdoing it hurt. Probing also got more sample-efficient as models got larger, which is encouraging for monitoring frontier systems. The results cover the authors' tasks, so treat them as a promising recipe, not a guarantee.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Riya Tyagi",
+      "Stefan Heimersheim"
+    ],
+    "url": "https://arxiv.org/abs/2610.39766",
+    "published_at": "2026-10-29",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "interpretability",
+    "ai-safety",
+    "papers-this-week"
+  ],
+  "tags": [
+    "interpretability",
+    "safety",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-02",
+  "date": "2026-10-29",
+  "related": [
+    {
+      "id": "card_6e175b",
+      "slug": "internal-state-probes-misalignment-monitoring",
+      "type": "paper",
+      "title": "Internal-State Probes Read the Situation, Not the Action",
+      "hook": "Probes that seem to detect an LLM's harmful intent before it acts mostly just detect the prompt's topic — three careful tests find they don't predict future misbehavior.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-06-29"
+    },
+    {
+      "id": "card_b70412",
+      "slug": "deception-probes-sabotage-fibs",
+      "type": "paper",
+      "title": "Caught in the Act: Probes Detect Sabotage and Unverbalized Deception",
+      "hook": "Reading a model's activations can catch lies its transcript never reveals. Scaled-up deception probes beat a frontier text monitor at spotting agent sabotage.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-10-08"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_8ba67b#0",
+      "format": "quiz",
+      "prompt": "With only 1-10 positive examples, how should you train an activation probe, according to this study?",
+      "choices": [
+        {
+          "text": "Keep many negative examples instead of balancing the classes",
+          "correct": true
+        },
+        {
+          "text": "Downsample negatives to match the number of positives",
+          "correct": false
+        },
+        {
+          "text": "Skip probes and rely only on output-level classifiers",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eOn their tasks, training with many negatives was on average more positive-sample-efficient than balanced training.\u003c/p\u003e"
+    },
+    {
+      "id": "card_8ba67b#1",
+      "format": "flip",
+      "prompt": "How much does LLM upsampling of positive examples help a probe?",
+      "back_html": "\u003cp\u003eAbout as much as doubling the number of real positives, but excessive upsampling hurts.\u003c/p\u003e"
+    },
+    {
+      "id": "card_8ba67b#2",
+      "format": "flip",
+      "prompt": "Why does this matter for AI safety monitoring?",
+      "back_html": "\u003cp\u003eReal misalignment examples are rare. If probes work from a handful of them plus abundant aligned data, monitors become practical before many incidents pile up.\u003c/p\u003e"
+    }
+  ]
+}

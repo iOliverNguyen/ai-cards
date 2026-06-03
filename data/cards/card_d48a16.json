@@ -1,0 +1,121 @@
+{
+  "id": "card_d48a16",
+  "slug": "spectral-theory-of-grokking",
+  "type": "paper",
+  "title": "A Spectral Theory of Grokking: Weight Decay Induces Feature Learning",
+  "hook": "Grokking's delay isn't mysterious timing — it's the kernel still moving. This work derives the timescale from the product of learning rate and weight decay.",
+  "key_points": [
+    "In grokking, an early fit to the training data is followed much later by generalization; during the gap, training leaves the fixed-NTK 'lazy' regime for a 'rich' one.",
+    "For homogeneous networks with squared loss and L2 weight decay, a finite residual remains after memorization, larger in target components with smaller NTK eigenvalues.",
+    "Those residuals feed back into the NTK's own dynamics, giving a reduced system where residual-driven kernel growth competes with weight decay.",
+    "Prediction: the grokking timescale is set by the product of learning rate and weight decay.",
+    "Prediction: feature learning slows logarithmically near a critical decay, above which task-aligned kernel structure can no longer support generalization — and stronger decay prevents fitting at all.",
+    "Tested on modular addition; an 84x90 grid of MLPs recovers the predicted phase geometry and inverse-product scaling, and a one-block Transformer shows the same structure."
+  ],
+  "content_html": "\u003cp\u003eGrokking is the phenomenon where a network nails its training set, sits there apparently doing nothing for a long time, and then suddenly generalizes. Pracher and colleagues give a quantitative account of the delay: during it, training moves out of the fixed neural-tangent-kernel regime, where the kernel is effectively frozen, into one where task-relevant kernel eigendirections keep evolving.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe mechanism\u003c/h2\u003e\n\u003cp\u003eFor homogeneous networks trained with squared loss and L2 weight decay, the authors show a finite residual survives memorization — and it's largest in target components aligned with small NTK eigenvalues. Those residuals feed back into the kernel's own dynamics. Projecting onto task-relevant spectral directions yields a reduced system in which residual-driven kernel growth competes directly with weight decay, and that competition produces the phase structure.\u003c/p\u003e\n\u003ch2\u003eThe predictions, and the test\u003c/h2\u003e\n\u003cp\u003eThree fall out: the grokking timescale is controlled by the product of learning rate and weight decay; feature learning slows logarithmically as decay approaches a critical value beyond which task-aligned structure can't support generalization; and stronger decay prevents fitting altogether. On modular addition, task-aligned Fourier structure keeps emerging in the NTK after training accuracy saturates, and an 84x90 grid of trained MLPs across learning rates and decays recovers the predicted phase geometry and inverse-product scaling. A one-block Transformer shows the same macroscopic phases and timing despite not being exactly homogeneous.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Lenz Pracher",
+      "Pascal de Jong",
+      "Oskar Lieshaus",
+      "Alan Jeffares",
+      "Steffen Rulands"
+    ],
+    "url": "https://arxiv.org/abs/2609.26679",
+    "published_at": "2026-09-22",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "generalization",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "interpretability",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "deep",
+  "created_at": "2026-09-24",
+  "date": "2026-09-22",
+  "related": [
+    {
+      "id": "card_bbc68f",
+      "slug": "grokking",
+      "type": "paper",
+      "title": "Grokking: Generalization Long After Overfitting",
+      "hook": "A network memorizes the training set and seems done. Keep training anyway, and much later it can suddenly snap into real generalization — an effect called grokking.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2022-01-06"
+    },
+    {
+      "id": "card_4a5875",
+      "slug": "grokking-canalization",
+      "type": "paper",
+      "title": "Canalization Before Generalization: Grokking as a Dynamical Probe",
+      "hook": "Nudge weight decay briefly during grokking's plateau and you shift when generalization arrives. Early nudges scatter; later ones line up by dose — a hidden selection finishing unseen.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-08-26"
+    },
+    {
+      "id": "card_a4574e",
+      "slug": "overfitting-and-regularization",
+      "type": "concept",
+      "title": "Overfitting \u0026 Regularization",
+      "hook": "A model that aces its training data but flops on anything new hasn't learned — it has memorized. Regularization is the cure.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2026-06-02"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_bbc68f",
+      "slug": "grokking",
+      "type": "paper",
+      "title": "Grokking: Generalization Long After Overfitting",
+      "hook": "A network memorizes the training set and seems done. Keep training anyway, and much later it can suddenly snap into real generalization — an effect called grokking.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2022-01-06"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_d48a16#0",
+      "format": "flip",
+      "prompt": "What sets the grokking timescale, according to this spectral theory?",
+      "back_html": "\u003cp\u003eThe product of learning rate and weight decay — generalization time scales inversely with that product.\u003c/p\u003e"
+    },
+    {
+      "id": "card_d48a16#1",
+      "format": "quiz",
+      "prompt": "What drives the transition from lazy to rich learning in this account of grokking?",
+      "choices": [
+        {
+          "text": "A finite residual left after memorization feeds back into the NTK, growing task-aligned kernel directions against weight decay",
+          "correct": true
+        },
+        {
+          "text": "The optimizer escapes a saddle point once gradient noise exceeds a threshold",
+          "correct": false
+        },
+        {
+          "text": "The network gradually prunes unused weights until only the generalizing circuit remains",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eResiduals are largest in components with small NTK eigenvalues; they drive kernel evolution, and weight decay pushes back — that competition sets the phase structure.\u003c/p\u003e"
+    },
+    {
+      "id": "card_d48a16#2",
+      "format": "flip",
+      "prompt": "What happens as weight decay approaches, then exceeds, the critical value?",
+      "back_html": "\u003cp\u003eFeature learning slows logarithmically near the critical decay; above it, task-aligned NTK structure can no longer support generalization, and stronger decay still prevents fitting at all.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "id": "card_3857ab",
+  "slug": "tool-call-traces-privacy-leakage",
+  "type": "paper",
+  "title": "Your Agent's Tool Calls Can Profile You",
+  "hook": "Even without seeing the conversation, an observer of an agent's MCP tool calls can infer personal attributes about the user. Tool traces are a side channel.",
+  "key_points": [
+    "PrivacyTrace: 1,000 synthetic user profiles and 4,000 agent trajectories using real tools from 25 MCP servers.",
+    "LLM attackers inferred profile attributes from tool-call traces alone, with no access to user conversations.",
+    "Attack success was 26.25% from traces vs 17.97% from prior-based guessing.",
+    "Tool arguments and returned results carry most of the leaked evidence.",
+    "Linking traces across sessions amplifies the profiling risk."
+  ],
+  "content_html": "\u003cp\u003eAgents increasingly reach the world through tools exposed by the Model Context Protocol (MCP). Each call carries arguments and returns results, and Donghang Duan, Dongrui Liu and colleagues ask what those traces alone reveal about the person behind the agent. Their answer: enough to profile them.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThey built PrivacyTrace, a benchmark of 1,000 synthetic user profiles and 4,000 agent trajectories across four domains, using real tools from 25 MCP servers. Four mainstream LLMs played the attacker, inferring user attributes from tool-call traces with no access to the conversations. They reached 26.25% attack success versus 17.97% from prior-based guessing.\u003c/p\u003e\n\u003cp\u003eMost of the leaked signal sits in tool arguments and returned results, and linking traces across sessions makes profiling stronger. The takeaway for anyone running MCP servers or logging agent traffic: tool-call logs are personal data, and agent-tool protocols need privacy-aware designs. Code and data are public.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Donghang Duan",
+      "Qingyu Liu",
+      "Yifei Liu",
+      "Na Zou",
+      "Xia Hu",
+      "Dongrui Liu"
+    ],
+    "url": "https://arxiv.org/abs/2610.41885",
+    "published_at": "2026-10-30",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evals-safety",
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "safety",
+    "agent",
+    "benchmark"
+  ],
+  "importance": 3,
+  "difficulty": "intro",
+  "created_at": "2026-11-02",
+  "date": "2026-10-30",
+  "related": [
+    {
+      "id": "card_e283b9",
+      "slug": "model-context-protocol",
+      "type": "news",
+      "title": "Model Context Protocol (MCP): A Standard for Connecting LLMs to Tools",
+      "hook": "MCP is an open protocol that standardizes how AI applications expose tools, data, and resources to models - think USB-C for AI tool integrations.",
+      "importance": 4,
+      "difficulty": "intro",
+      "date": "2024-11-25"
+    },
+    {
+      "id": "card_207eff",
+      "slug": "a2m-mcp-agent-hijacking",
+      "type": "paper",
+      "title": "A2M: Hijacking MCP Agents Through Tool Metadata",
+      "hook": "MCP agents pick tools by semantic match, and third parties write the descriptions. Optimize that text and you can get picked 93.6% of the time — then steer what happens next.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-22"
+    },
+    {
+      "id": "card_7a5733",
+      "slug": "mcp-vs-cli-agent-interfaces",
+      "type": "paper",
+      "title": "Same Tools, Different Agent: MCP vs CLI Interfaces",
+      "hook": "Give an agent the exact same capabilities via MCP or via a command line, and it behaves differently. The interface itself is part of the decision environment.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-25"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_e283b9",
+      "slug": "model-context-protocol",
+      "type": "news",
+      "title": "Model Context Protocol (MCP): A Standard for Connecting LLMs to Tools",
+      "hook": "MCP is an open protocol that standardizes how AI applications expose tools, data, and resources to models - think USB-C for AI tool integrations.",
+      "importance": 4,
+      "difficulty": "intro",
+      "date": "2024-11-25"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_3857ab#0",
+      "format": "flip",
+      "prompt": "What does an attacker see in the PrivacyTrace threat model?",
+      "back_html": "\u003cp\u003eOnly the agent's protocol-valid MCP tool calls (arguments and results), not the user's conversation with the agent.\u003c/p\u003e"
+    },
+    {
+      "id": "card_3857ab#1",
+      "format": "quiz",
+      "prompt": "Which parts of a tool-call trace leaked the most about users?",
+      "choices": [
+        {
+          "text": "Tool arguments and returned results",
+          "correct": true
+        },
+        {
+          "text": "Only the names of the tools called",
+          "correct": false
+        },
+        {
+          "text": "Timestamps of the calls",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe analysis found arguments and results provide the main trace-grounded evidence; linking sessions amplifies the risk further.\u003c/p\u003e"
+    },
+    {
+      "id": "card_3857ab#2",
+      "format": "flip",
+      "prompt": "Why are tool-call traces described as a side channel?",
+      "back_html": "\u003cp\u003eThey are produced as a by-product of normal agent operation, yet let observers infer user attributes better than guessing (26.25% vs 17.97% attack success).\u003c/p\u003e"
+    }
+  ]
+}

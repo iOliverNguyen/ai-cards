@@ -1,0 +1,100 @@
+{
+  "id": "card_7480c5",
+  "slug": "objects-as-addresses-vit-binding",
+  "type": "paper",
+  "title": "Objects as Addresses: How Vision Transformers Keep Two Identical Things Apart",
+  "hook": "ViTs tell objects apart less by what patches contain than by where they look. Patches of one object read from a shared 'attention address', and editing it moves the object.",
+  "key_points": [
+    "Across eight pretrained ViTs, instance separation shows up more in attention routing than in token content.",
+    "Patches of one object tend to attend to a common image region, which the authors call its attention address.",
+    "Different-looking parts of one person share an address; identical duplicate objects get separate ones.",
+    "Editing the query component at a selected head redirects the address to another object (DINOv2 and most others).",
+    "Grouping patches by that component scores .615 FG-ARI vs. .289 for final-layer features, which merge instances."
+  ],
+  "content_html": "\u003cp\u003eHumans see scenes as separate objects, not scattered features, and cognitive science calls this binding. Pretrained Vision Transformers appear to learn it too, but how self-attention keeps two instances of the same thing apart was unclear. Sabri et al. (12 November 2026) study eight pretrained ViTs and find the answer lies in where patches look rather than what they contain.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eSelected query-key relations separate individual objects more reliably than value similarity or residual representations. Inside a head, patches of one individual read from a shared image region, their \u0026quot;attention address\u0026quot;. Visually different parts of one person share an address, while identical duplicates get separate, movable ones. The addresses come partly from how queries interact with the spatial structure of keys.\u003c/p\u003e\n\u003cp\u003eIt is causal: in DINOv2 and most other backbones tested, editing the query component at the selected head moves the attention address to another individual. Clustering patches by that component separates same-category instances at .615 FG-ARI, against .289 for final-layer features, which tend to blur instances together.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Khalil Sabri",
+      "Guillaume-Alexandre Bilodeau",
+      "Nicolas Saunier",
+      "Wassim Bouachir"
+    ],
+    "url": "https://arxiv.org/abs/2611.17240",
+    "published_at": "2026-11-12",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "interpretability",
+    "vision-transformers",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "interpretability",
+    "vision",
+    "attention"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-11-16",
+  "date": "2026-11-12",
+  "related": [
+    {
+      "id": "card_87bd41",
+      "slug": "vla-mechanistic-study-coordinate-binding",
+      "type": "paper",
+      "title": "Not All Features Are Created Equal: What VLA Robot Policies Actually Compute",
+      "hook": "Move the basket five centimeters and a fine-tuned robot policy drops the soup. Looking inside explains why: the motor program is bound to fixed coordinates, not the scene.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-10-20"
+    },
+    {
+      "id": "card_3470da",
+      "slug": "pathways-of-visual-information-flow",
+      "type": "paper",
+      "title": "Pathways of Visual Information Flow in VLMs",
+      "hook": "Vision-language models don't have one route from pixels to answer — this paper finds two, and shows the model switches between them depending on the task, even falling back when one is blocked.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-07-03"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_7480c5#0",
+      "format": "flip",
+      "prompt": "What is an 'attention address' in a vision transformer?",
+      "back_html": "\u003cp\u003eThe common image region that all patches of one object instance attend to inside a head. It marks which patches belong to the same individual.\u003c/p\u003e"
+    },
+    {
+      "id": "card_7480c5#1",
+      "format": "quiz",
+      "prompt": "Where is instance separation most strongly expressed in pretrained ViTs, per this study?",
+      "choices": [
+        {
+          "text": "In query-key attention routing",
+          "correct": true
+        },
+        {
+          "text": "In the value vectors' similarity",
+          "correct": false
+        },
+        {
+          "text": "In final-layer residual features",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eQuery-key relations distinguished individual objects more reliably than value similarity or residual representations. Final-layer features tend to merge same-category instances.\u003c/p\u003e"
+    },
+    {
+      "id": "card_7480c5#2",
+      "format": "flip",
+      "prompt": "What evidence shows the address mechanism is causal, not just correlational?",
+      "back_html": "\u003cp\u003eEditing the query component at the selected head redirects that head's attention address toward another individual object.\u003c/p\u003e"
+    }
+  ]
+}

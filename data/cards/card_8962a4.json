@@ -1,0 +1,126 @@
+{
+  "id": "card_8962a4",
+  "slug": "sas-end-to-end-context-ranking",
+  "type": "paper",
+  "title": "SAS: Learning What to Attend To, End-to-End",
+  "hook": "Trainable sparse attention usually teaches its selector to imitate dense attention weights. SAS trains it on the thing that actually matters — the prediction loss.",
+  "key_points": [
+    "Post-training sparsification cuts attention cost by picking a small budget of context units (tokens or blocks) per query.",
+    "Hard Top-K selection blocks gradients, so prior trainable methods fall back to distilling the original model's layer-wise dense attention.",
+    "That proxy is misaligned: ranking by dense attention weight is not ranking by impact on the prediction under a fixed budget.",
+    "SAS injects the selector's continuous scores into the attention logits during training, so the language modeling loss updates the selector by ordinary backprop.",
+    "Design details the authors find crucial: gate inside the softmax in log form, normalized softmax gates calibrating past context against the always-kept current block, and keeping scores continuous.",
+    "A memory-efficient Triton kernel folds SAS into FlashAttention-style computation; gains over trainable baselines are largest under tight budgets."
+  ],
+  "content_html": "\u003cp\u003eSparse attention is the standard trick for making a pretrained transformer cheaper on long context: for each query, attend to only a small budget of context units instead of everything. The hard part is the selector that decides which units make the cut. Because Top-K selection is non-differentiable, most trainable approaches train the selector to imitate the original model's dense attention weights — a proxy for what you actually want.\u003c/p\u003e\n\u003cp\u003eSAS, from Zhiwei Li and colleagues (arXiv, September 2026), argues that proxy is subtly wrong. Ranking context units by how much dense attention they received is not the same as ranking them by how much they change the prediction when your budget is tight, so the budget gets spent on units that looked important but weren't.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe fix is disarmingly simple: feed the selector's continuous scores into the attention logits during training as a gate, and the language modeling loss can update the selector through ordinary backpropagation — no straight-through estimator, no separate distillation objective.\u003c/p\u003e\n\u003cp\u003eThe authors report that the simplicity hides several choices that matter in practice: the gate belongs inside the attention softmax in log form; normalized softmax gates are needed to calibrate historical context against the current block, which is always retained; and the selector's scores must stay continuous so the model learns relative priorities rather than only hard picks. They implement it as a memory-efficient Triton kernel inside FlashAttention-style computation to make long-sequence training feasible, and report consistent gains over trainable sparse-attention baselines on reasoning, long-context, and agentic tasks — with the largest margins under the tightest attention budgets. See the paper for the numbers.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Zhiwei Li",
+      "Lei Zhu",
+      "Hao Gu",
+      "Xiang Hu",
+      "Yan Wang",
+      "Haitao Mi",
+      "Sirui Han",
+      "Leo Liang",
+      "Zhijiang Guo"
+    ],
+    "url": "https://arxiv.org/abs/2609.13141",
+    "published_at": "2026-09-11",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "attention-mechanisms",
+    "context-memory",
+    "papers-this-week"
+  ],
+  "tags": [
+    "attention",
+    "efficiency",
+    "training",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-09-14",
+  "date": "2026-09-11",
+  "related": [
+    {
+      "id": "card_cf6cda",
+      "slug": "minimax-sparse-attention",
+      "type": "paper",
+      "title": "MiniMax Sparse Attention (MSA)",
+      "hook": "Quadratic attention chokes at a million tokens. MiniMax runs exact attention over only a Top-k of key-value blocks per query group — cutting per-token attention compute ~28x at 1M context.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-06-11"
+    },
+    {
+      "id": "card_4088cd",
+      "slug": "sparsepr-training-free-sparse-attention",
+      "type": "paper",
+      "title": "SparsePR: Training-Free Sparse Attention for Video Generation",
+      "hook": "Skipping attention blocks in a video model is cheap; knowing what you threw away is the hard part. SparsePR partitions queries by response and then reconstructs the missing residual.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-08-19"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_8962a4#0",
+      "format": "flip",
+      "prompt": "Why do trainable sparse-attention methods usually end up distilling dense attention distributions?",
+      "back_html": "\u003cp\u003eBecause hard Top-K selection is non-differentiable: it blocks gradients from the language modeling loss, so the selector has to be trained against a proxy target — the original model's dense attention weights.\u003c/p\u003e"
+    },
+    {
+      "id": "card_8962a4#1",
+      "format": "quiz",
+      "prompt": "What is the misalignment SAS argues against in attention-distillation-based selectors?",
+      "choices": [
+        {
+          "text": "Ranking by dense attention weight is not the same as ranking by impact on the prediction under a fixed budget",
+          "correct": true
+        },
+        {
+          "text": "Dense attention weights are too expensive to compute during training",
+          "correct": false
+        },
+        {
+          "text": "The selector sees a different tokenizer than the base model",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe selector learns to reproduce dense attention ordering, but under a tight budget what matters is which units most change the output — so budget can be spent on units that scored high yet contribute little.\u003c/p\u003e"
+    },
+    {
+      "id": "card_8962a4#2",
+      "format": "flip",
+      "prompt": "How does SAS get a gradient into the selector at all?",
+      "back_html": "\u003cp\u003eIt injects the selector's continuous scores into the attention logits during training (a gate inside the softmax, in log form), so the language modeling loss reaches the selector through standard backpropagation.\u003c/p\u003e"
+    },
+    {
+      "id": "card_8962a4#3",
+      "format": "quiz",
+      "prompt": "Why does SAS preserve continuous selector scores rather than only hard selections?",
+      "choices": [
+        {
+          "text": "So the model learns relative priorities among context units, not just a binary keep/drop",
+          "correct": true
+        },
+        {
+          "text": "So the selector can be quantized to int8 at inference time",
+          "correct": false
+        },
+        {
+          "text": "So attention stays exactly equivalent to the dense model",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eContinuous scores carry an ordering. Collapsing them to hard picks throws away the relative priority signal the loss is meant to shape.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "id": "card_50201f",
+  "slug": "naive-rag-vs-agentic-memory",
+  "type": "paper",
+  "title": "Is Complex Agentic Memory Always Needed? Naive RAG Is Stronger Than We Thought",
+  "hook": "Plain dense retrieval plus reranking over the raw chat history beat elaborate agentic memory systems on most long-conversation benchmarks. Keeping the raw text is the reason.",
+  "key_points": [
+    "Raw-RAG retrieves over the untouched chat history with dense retrieval plus reranking, then hands the evidence to a reader LLM.",
+    "It ranked first in six of seven benchmark-model settings across LoCoMo, LongMemEval, MEME and MemoryAgentBench.",
+    "Why it wins: it covers more of the needed evidence, which makes up for using that evidence less efficiently.",
+    "Even full access to a transformed memory store left an accuracy gap compared with raw evidence.",
+    "Takeaway: treat naive RAG as a required baseline before building complex memory."
+  ],
+  "content_html": "\u003cp\u003eAgentic memory systems rewrite, restructure and selectively store conversation history so an LLM can answer questions about it later. Zhengye Bao and colleagues (arXiv, October 2026) ask whether that complexity pays off. Their baseline, Raw-RAG, keeps the history untouched, retrieves from it with dense search plus reranking, and passes the hits to a reader model.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eRaw-RAG came first in six of seven benchmark-model settings across LoCoMo, LongMemEval, MEME and MemoryAgentBench. It beat the strongest agentic memory system by 0.13 to 5.53 points. The authors' explanation is coverage: answers often depend on relations and chains of facts, not just a stored value, and raw text keeps those intact. Even giving the reader full access to a transformed memory store didn't close the gap. The claim is limited to the conversation tasks they tested, but it agrees with other recent work: store everything losslessly and do the work once the question is known.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Zhengye Bao",
+      "Shengtao Zhang",
+      "Haokai Zhang",
+      "Shiqi Lou",
+      "Muning Wen",
+      "Minnan Luo"
+    ],
+    "url": "https://arxiv.org/abs/2610.30755",
+    "published_at": "2026-10-22",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "context-memory",
+    "rag",
+    "papers-this-week"
+  ],
+  "tags": [
+    "rag",
+    "agent",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-10-26",
+  "date": "2026-10-22",
+  "related": [
+    {
+      "id": "card_596d6f",
+      "slug": "memorytax-agent-memory",
+      "type": "paper",
+      "title": "MemoryTax: Does Designed Agent Memory Still Help Once the Model Can Search?",
+      "hook": "Mem0 and Zep decide what to remember before any question arrives. With a strong model, a coding agent grepping the raw history won on both accuracy and cost.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-21"
+    },
+    {
+      "id": "card_c5b9fb",
+      "slug": "just-in-time-memory-agents",
+      "type": "paper",
+      "title": "Just-in-Time Memory: Curate Agent Memory When You Read It, Not When You Write It",
+      "hook": "Most agent memory decides what to keep before it knows the next task. JitMem stores raw trajectories and summarizes them only once the new task is in hand.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-09-23"
+    },
+    {
+      "id": "card_02ad74",
+      "slug": "retrieval-augmented-generation",
+      "type": "paper",
+      "title": "Retrieval-Augmented Generation (RAG)",
+      "hook": "Why force a model to memorize everything? RAG lets it look things up — fetch relevant documents, then answer from that evidence instead of frozen weights alone.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2020-05-22"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_02ad74",
+      "slug": "retrieval-augmented-generation",
+      "type": "paper",
+      "title": "Retrieval-Augmented Generation (RAG)",
+      "hook": "Why force a model to memorize everything? RAG lets it look things up — fetch relevant documents, then answer from that evidence instead of frozen weights alone.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2020-05-22"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_50201f#0",
+      "format": "flip",
+      "prompt": "Why does raw-history retrieval stay competitive with agentic memory systems?",
+      "back_html": "\u003cp\u003eIt covers more of the evidence a question needs, including the relations and dependency paths behind the answer. That outweighs its lower utilization of what it retrieves.\u003c/p\u003e"
+    },
+    {
+      "id": "card_50201f#1",
+      "format": "quiz",
+      "prompt": "What happened when the reader got complete access to a transformed memory store?",
+      "choices": [
+        {
+          "text": "It still trailed raw evidence, because the transformation had already lost information",
+          "correct": true
+        },
+        {
+          "text": "It beat Raw-RAG, since the memory was better organized",
+          "correct": false
+        },
+        {
+          "text": "It matched Raw-RAG exactly",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eEven perfect access to processed memory left an accuracy gap. Rewriting history into memory throws away information you can't get back.\u003c/p\u003e"
+    }
+  ]
+}

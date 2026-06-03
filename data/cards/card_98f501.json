@@ -1,0 +1,112 @@
+{
+  "id": "card_98f501",
+  "slug": "hope-higher-order-expert-pruning",
+  "type": "paper",
+  "title": "Experts Cooperate — So Prune Them Together",
+  "hook": "Every MoE pruning method scores experts one at a time, assuming their contributions just add up. They don't. Keeping the interaction terms is worth up to +6.1% on agentic coding.",
+  "key_points": [
+    "MoE models are memory-bound by parameter count; expert pruning is the most direct way to cut it.",
+    "Existing methods score each expert independently and assume contributions are purely additive — but expert usage is cooperative.",
+    "HOPE is a second-order pruning objective that provably minimizes an upper bound on the error caused by pruning.",
+    "REAP, the prior state of the art, is shown to be the special case of HOPE with interaction terms dropped.",
+    "Cheap to run: one calibration pass, then a small quadratic program solved in about 1–2 seconds per layer.",
+    "At 50% pruning HOPE averages rank 1.58 of 5 methods (REAP: 2.42), with gains up to +6.1% on agentic coding."
+  ],
+  "content_html": "\u003cp\u003eA Mixture-of-Experts model buys capacity with parameters it mostly doesn't use per token, which is\ngreat for FLOPs and terrible for memory. Expert pruning attacks the memory bill directly: drop the\nexperts you can most afford to lose. The catch is how you decide which those are.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eExisting methods score each expert on its own and implicitly assume the experts' contributions add\nup independently. Tseng and colleagues at AWS argue that is the wrong model of an MoE — routing is\ncooperative, and which experts get invoked together is part of what the model has learned. They\nderive \u003cstrong\u003eHOPE\u003c/strong\u003e (Higher-Order Pruning of Experts), a second-order objective that provably minimizes\nan upper bound on the error introduced by pruning, and show that REAP — the prior state of the art\n— falls out as the special case where the interaction terms are thrown away.\u003c/p\u003e\n\u003cp\u003eEmpirically they test three frontier MoE models up to 122B parameters, two calibration sets, and\nbenchmarks spanning math, instruction following, coding, and an agentic suite. At 50% pruning HOPE\ntakes an average rank of 1.58 out of five methods against 2.42 for REAP, with gains reaching +6.1%\non agentic coding, and it wins on average rank across all conditions. The advantage widens exactly\nwhere you'd predict from the theory: aggressive pruning rates and long agentic tasks that call on\nmany expert combinations. Paper on \u003ca href=\"https://arxiv.org/abs/2609.18916\"\u003earXiv\u003c/a\u003e.\u003c/p\u003e\n\u003cp\u003eIn a \u003ca href=\"https://huggingface.co/blog/amazon/higher-order-pruning-experts\"\u003efollow-up post on the Hugging Face blog\u003c/a\u003e\n(Nov 2026), the authors make the mechanics concrete. One calibration pass records which experts fire,\ntheir gate weights, and how often pairs co-activate. These numbers form a matrix whose diagonal is\nindividual importance and whose off-diagonal entries measure cooperation. The diagonal alone ranks\nexperts almost exactly like REAP, so the gains come from the pair terms. The post's standout example:\nQwen3.5-35B-A3B pruned by half scored 42.3 on SWE-Bench Pro with HOPE, slightly above the unpruned\nmodel's 41.8, while REAP fell to 36.2. The caveats are real. The edge narrows at light pruning\n(10–20%), layers are pruned independently, and only pairwise interactions are modeled. The code is\nopen (\u003ca href=\"https://github.com/awslabs/HOPE\"\u003eawslabs/HOPE\u003c/a\u003e) and outputs a standard Hugging Face checkpoint,\nso serving stacks like vLLM need no changes.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Alex M. Tseng",
+      "Prannay Kaul",
+      "Luca Zancato",
+      "Wei Xia",
+      "Stefano Soatto"
+    ],
+    "url": "https://arxiv.org/abs/2609.18916",
+    "published_at": "2026-09-16",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "moe",
+    "quantization",
+    "papers-this-week"
+  ],
+  "tags": [
+    "architecture",
+    "efficiency",
+    "inference",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-09-17",
+  "date": "2026-09-16",
+  "related": [
+    {
+      "id": "card_4fc64b",
+      "slug": "what-is-mixture-of-experts",
+      "type": "concept",
+      "title": "What Is a Mixture of Experts?",
+      "hook": "Instead of running every input through one big network, route each token to a few specialist sub-networks - total capacity grows without proportional compute.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2017-01-23"
+    },
+    {
+      "id": "card_31ff4e",
+      "slug": "mixtral",
+      "type": "paper",
+      "title": "Mixtral of Experts",
+      "hook": "Mixtral packs 8 experts per layer but routes each token through only 2, so you get the capacity of a ~47B model at the compute cost of a ~13B one - open weights included.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2024-01-08"
+    },
+    {
+      "id": "card_e83622",
+      "slug": "seqmoe-predictive-expert-offloading",
+      "type": "paper",
+      "title": "Offloading MoE Experts Without Paying for It",
+      "hook": "Only a few experts fire per token, so most weights could live off-GPU — if you could predict which ones you'll need. SeqMoE treats that as a sequence modeling problem.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-11"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_98f501#0",
+      "format": "flip",
+      "prompt": "What assumption do first-order expert-pruning methods make, and why is it wrong?",
+      "back_html": "\u003cp\u003eThat each expert's contribution is independent and purely additive, so experts can be scored one at a time. In practice expert usage is cooperative — combinations matter, not just individuals.\u003c/p\u003e"
+    },
+    {
+      "id": "card_98f501#1",
+      "format": "quiz",
+      "prompt": "What is the relationship between HOPE and REAP?",
+      "choices": [
+        {
+          "text": "REAP is the special case of HOPE obtained by ignoring the interaction terms",
+          "correct": true
+        },
+        {
+          "text": "HOPE runs REAP first and then fine-tunes the surviving experts",
+          "correct": false
+        },
+        {
+          "text": "They optimize unrelated objectives and are not comparable",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eFraming the prior state of the art as a first-order truncation of your own second-order objective is a clean way to show exactly what the extra terms are buying.\u003c/p\u003e"
+    },
+    {
+      "id": "card_98f501#2",
+      "format": "flip",
+      "prompt": "Where is HOPE's advantage most pronounced?",
+      "back_html": "\u003cp\u003eAt high pruning rates and on challenging agentic workloads — the settings where long sequences invoke many diverse expert combinations, so cooperative structure matters most.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "id": "card_bc757b",
+  "slug": "act3d-learning-to-explore-3d",
+  "type": "paper",
+  "title": "ACT3D: Teaching a VLM to Walk Around Before It Answers",
+  "hook": "Instead of feeding a vision-language model many views of a scene, let it move and look. Rewarded only for right answers, it learns on its own when and where to explore.",
+  "key_points": [
+    "The VLM sees one first-person image at a time and can act (move, turn) in a 3D environment before answering a visual question.",
+    "Training: supervised finetuning on trajectories, then RL rewarded mainly by final-answer correctness — no supervision on which views to visit.",
+    "Across six 3D benchmarks ACT3D averages 53.2%, 22.0 points above its base Qwen model, and beats Gemini 3.6 Flash.",
+    "Uses 50–70% fewer input frames than other open-source 3D methods.",
+    "Gains grow with how much exploration a question needs: +0.6% when the first view suffices, +16.3% when lots of exploring is required."
+  ],
+  "content_html": "\u003cp\u003eMost 3D vision-language systems hand the model a pile of views — multi-view images, video, or a 3D representation — and ask it to reason. Yijiang Li, Bingyang Wang and Nuno Vasconcelos (arXiv, October 2026) flip that around: keep the VLM's native single-image input and let it \u003cem\u003eact\u003c/em\u003e. Starting from one first-person view and a question, the model can reason, move, and turn before committing to an answer.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eHow it learns to look\u003c/h2\u003e\n\u003cp\u003eAfter supervised finetuning on example trajectories, the model is trained with reinforcement learning whose reward comes mostly from whether the final answer is right. Nothing tells it which viewpoints matter; it has to discover that exploring pays off. The resulting model, ACT3D, averages 53.2% across six 3D benchmarks — 22.0 points over its base Qwen model and above Gemini 3.6 Flash — while using 50–70% fewer frames than other open-source 3D methods, and it generalizes to unseen domains (+5.9% on average over its supervised start).\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eThe behavior looks purposeful: it searches for occluded targets, skips exploration when the first view is enough, and gathers complementary views for spatial comparisons. The authors' takeaway is that outcome-based RL can teach a model not just to reason over visual evidence, but to decide when and how to go get it.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Yijiang Li",
+      "Bingyang Wang",
+      "Nuno Vasconcelos"
+    ],
+    "url": "https://arxiv.org/abs/2610.21783",
+    "published_at": "2026-10-15",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "vlms",
+    "robotics",
+    "papers-this-week"
+  ],
+  "tags": [
+    "multimodal",
+    "agent",
+    "reasoning",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-10-22",
+  "date": "2026-10-15",
+  "related": [
+    {
+      "id": "card_e24d52",
+      "slug": "soft-spatial-reasoning",
+      "type": "paper",
+      "title": "Soft Spatial Reasoning: Letting VLMs Think in Blended Tokens",
+      "hook": "Chain-of-thought forces a model to commit to one token per step, even when it is unsure which way is left. This paper lets each step stay a weighted mix — and learns how much.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-30"
+    },
+    {
+      "id": "card_46ca0b",
+      "slug": "spatial-memory-agent",
+      "type": "paper",
+      "title": "Spatial Memory Agent: Self-Improvement Without Touching the Weights",
+      "hook": "A frozen VLM gets better at spatial reasoning by writing itself notes — verified lessons, scored by how well they transfer, retrieved at inference time.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-13"
+    },
+    {
+      "id": "card_9e170d",
+      "slug": "spatialclaw",
+      "type": "paper",
+      "title": "SpatialClaw: Code as the Action Interface for Spatial Reasoning",
+      "hook": "Give a vision-language agent a live Python kernel instead of a fixed tool menu, and let it write one cell at a time. That flexibility lifts 3D/4D spatial reasoning by 11 points.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-06-11"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_bc757b#0",
+      "format": "flip",
+      "prompt": "How does ACT3D give a VLM access to a 3D scene without multi-view images or 3D inputs?",
+      "back_html": "\u003cp\u003eIt treats the 3D scene as an environment: the model sees one rendered first-person image at a time and takes actions (move, turn) to get new views before answering.\u003c/p\u003e"
+    },
+    {
+      "id": "card_bc757b#1",
+      "format": "quiz",
+      "prompt": "What signal teaches ACT3D which viewpoints to visit?",
+      "choices": [
+        {
+          "text": "Only whether its final answer is correct, via RL",
+          "correct": true
+        },
+        {
+          "text": "Human-labeled optimal camera paths for every question",
+          "correct": false
+        },
+        {
+          "text": "A separate model that predicts the best next view",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eAfter an initial supervised warm-up, RL rewards mainly answer correctness; the exploration policy emerges because useful looking improves answers.\u003c/p\u003e"
+    },
+    {
+      "id": "card_bc757b#2",
+      "format": "flip",
+      "prompt": "Where do ACT3D's gains over its base model concentrate?",
+      "back_html": "\u003cp\u003eOn questions that need real exploration (+16.3%), versus almost nothing (+0.6%) on questions answerable from the starting view — evidence that it explores adaptively.\u003c/p\u003e"
+    }
+  ]
+}

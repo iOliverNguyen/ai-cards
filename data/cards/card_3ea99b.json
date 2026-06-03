@@ -1,0 +1,125 @@
+{
+  "id": "card_3ea99b",
+  "slug": "thinking-inertia-no-think-controls",
+  "type": "paper",
+  "title": "Thinking Inertia: Telling a Model Not to Think Doesn't Stop It",
+  "hook": "Switch off a reasoning model's thinking mode and it often keeps reasoning anyway, just out loud. Answering without inference turns out to be a skill you have to test for.",
+  "key_points": [
+    "Disabled thinking modes can still emit reasoning, and long traces can be filler, so neither is a reliable proxy for no-thinking.",
+    "The authors split each response into a pre-answer trace and a final answer, then score it at three levels.",
+    "The levels: strict answer-only compliance, relevance of the pre-answer text, and an LLM judge for visible inference.",
+    "Across six prompting interventions and six LLMs, explicit no-think controls never reliably removed visible inference.",
+    "Inference persists more as the answer space opens: Boolean \u003c multiple-choice \u003c open-ended questions.",
+    "Supplying candidate answers makes answer-only responses easier to produce."
+  ],
+  "content_html": "\u003cp\u003eMany LLMs now ship with a \u0026quot;thinking\u0026quot; switch, but its opposite gets little scrutiny. Dianqiao Lei, James Zou and colleagues (arXiv, October 2026) ask whether models can actually \u003cem\u003enot\u003c/em\u003e think when told to. Mostly they can't: explicit reasoning leaks into the answer even under strict controls. The authors call this \u003cstrong\u003eThinking Inertia\u003c/strong\u003e.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe paper's main contribution is measurement. Each response is normalized into a pre-answer trace and a final answer, then scored three ways: an Empty-Thinking Rate (pure answer-only output), the relevance of the pre-answer text to the question, and an LLM-as-judge rate of visible explicit inference. Together these separate a bare answer, relevant but non-inferential text, and real reasoning.\u003c/p\u003e\n\u003cp\u003eAcross six prompting interventions on six models, no control reliably stopped visible inference. Accuracy held steady on Boolean and multiple-choice tasks. On open-ended ones, forcing answer-only output came at a cost. The practical lesson: if latency or format depends on a model not reasoning, test it directly. Settings and instructions alone aren't enough.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Dianqiao Lei",
+      "Kevin Qinghong Lin",
+      "Pan Lu",
+      "Philip Torr",
+      "James Zou"
+    ],
+    "url": "https://arxiv.org/abs/2610.11765",
+    "published_at": "2026-10-08",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "prompting",
+    "papers-this-week"
+  ],
+  "tags": [
+    "reasoning",
+    "benchmark",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-15",
+  "date": "2026-10-08",
+  "related": [
+    {
+      "id": "card_7d42a1",
+      "slug": "chain-of-thought",
+      "type": "paper",
+      "title": "Chain-of-Thought Prompting",
+      "hook": "Ask a big model to 'think step by step' and its math and logic scores jump. Reasoning was there all along — you just had to ask it to show its work.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2022-01-28"
+    },
+    {
+      "id": "card_bda4f6",
+      "slug": "when2think-difficulty-aware-reasoning",
+      "type": "paper",
+      "title": "When2Think: Teaching a Model to Skip Thinking on Easy Problems",
+      "hook": "Reasoning models overthink easy questions and underthink hard ones. Shaping the reward with per-instance difficulty gets both directions at once — more accuracy, fewer tokens.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-09-17"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_7d42a1",
+      "slug": "chain-of-thought",
+      "type": "paper",
+      "title": "Chain-of-Thought Prompting",
+      "hook": "Ask a big model to 'think step by step' and its math and logic scores jump. Reasoning was there all along — you just had to ask it to show its work.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2022-01-28"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_3ea99b#0",
+      "format": "flip",
+      "prompt": "Why is a disabled thinking mode a poor test of whether a model has stopped reasoning?",
+      "back_html": "\u003cp\u003eThe model can still write reasoning into its visible answer. Equally, a long trace can be filler rather than real inference, so you have to inspect what the text before the answer actually does.\u003c/p\u003e"
+    },
+    {
+      "id": "card_3ea99b#1",
+      "format": "quiz",
+      "prompt": "In the Thinking Inertia study, which question type made visible reasoning most persistent under no-think instructions?",
+      "choices": [
+        {
+          "text": "Open-ended questions",
+          "correct": true
+        },
+        {
+          "text": "Boolean yes/no questions",
+          "correct": false
+        },
+        {
+          "text": "Multiple-choice questions",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eExplicit inference became more common as the answer space opened. Open-ended tasks also showed a trade-off between answer-only compliance and accuracy.\u003c/p\u003e"
+    },
+    {
+      "id": "card_3ea99b#2",
+      "format": "quiz",
+      "prompt": "What made answer-only responses easier to produce when the authors rewrote the same questions?",
+      "choices": [
+        {
+          "text": "Supplying candidate answers",
+          "correct": true
+        },
+        {
+          "text": "Making the no-think instruction more forceful",
+          "correct": false
+        },
+        {
+          "text": "Switching to a bigger model",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eRewriting a question so the options are given (e.g. as multiple choice) narrows the answer space, and models then find it easier to answer without visible inference.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "id": "card_fbc7bb",
+  "slug": "one-shot-on-policy-distillation",
+  "type": "paper",
+  "title": "On-Policy Distillation on Eight Examples",
+  "hook": "Training a student on a single example works. Pick eight hard ones and you match a 17,000-example dataset — because what you're buying is long chains of thought, not data volume.",
+  "key_points": [
+    "1-shot OPD is consistently effective across every sampled training example tested.",
+    "Harder examples yield larger gains than easy ones, which inverts the usual curriculum instinct.",
+    "The driver is not high token entropy but the longer CoT paths that hard problems naturally produce.",
+    "Long CoT keeps the student aligned with the teacher over a long horizon and teaches reflection patterns like 'Alternatively'.",
+    "Selecting only hard examples, 8 of them matched a 17K-example baseline across four models from 1.5B to 7B."
+  ],
+  "content_html": "\u003cp\u003eOn-policy distillation has become a standard post-training move for reasoning models, but the data side of it has gone mostly unexamined. Hou and colleagues push it to an extreme: what happens if you distill on exactly one example?\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eWhat they find\u003c/h2\u003e\n\u003cp\u003e1-shot OPD works — consistently, across every training example they sampled. And harder examples give bigger gains than easy ones, which is the opposite of the usual \u0026quot;start simple\u0026quot; intuition.\u003c/p\u003e\n\u003cp\u003eThe diagnosis is what makes this useful. The improvement is \u003cem\u003enot\u003c/em\u003e explained by high token entropy, the usual suspect. It comes from \u003cstrong\u003elength\u003c/strong\u003e: hard problems make the teacher produce long chains of thought, and long CoT does two things a short trace cannot. It keeps the student aligned with the teacher over a long reasoning horizon, and it exposes critical thinking patterns — reflection markers like \u0026quot;Alternatively\u0026quot; — that short answers never contain.\u003c/p\u003e\n\u003cp\u003eThe practical consequence is a very cheap selection rule: take only hard examples, including ones that \u0026quot;completely exceed the teacher's capability,\u0026quot; since the value is in the trajectory rather than the answer. Across four models from 1.5B to 7B, \u003cstrong\u003eeight\u003c/strong\u003e selected hard examples matched a 17K-example baseline.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eIt reframes distillation data curation from a volume problem into a shape problem. If what transfers is long-horizon reasoning structure, you want a handful of examples that force the teacher to think for a long time — not a large corpus of things it answers immediately.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Zhinan Hou",
+      "Jiaqi Zhang",
+      "Xunliang Cai",
+      "Keyou You"
+    ],
+    "url": "https://arxiv.org/abs/2609.05198",
+    "published_at": "2026-09-04",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "distillation",
+    "synthetic-data",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "reasoning",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-09-07",
+  "date": "2026-09-04",
+  "related": [
+    {
+      "id": "card_26ca99",
+      "slug": "opd-then-rl-sequential",
+      "type": "paper",
+      "title": "Distill First, Then RL",
+      "hook": "Fusing on-policy distillation into the RL objective makes both signals worse. Run them as two stages and the same ingredients beat every joint recipe tested.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-03"
+    },
+    {
+      "id": "card_63a204",
+      "slug": "direct-on-policy-distillation",
+      "type": "paper",
+      "title": "Weak-to-Strong Generalization via Direct On-Policy Distillation",
+      "hook": "RL post-training gets pricier as models scale, since it needs the strong model's own rollouts. Direct-OPD reuses a cheap RL run on a small model instead, transferring the direction RL moved it.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-07-06"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_fbc7bb#0",
+      "format": "quiz",
+      "prompt": "What actually drives the student's improvement in on-policy distillation, per this study?",
+      "choices": [
+        {
+          "text": "The longer chains of thought that hard problems naturally generate",
+          "correct": true
+        },
+        {
+          "text": "High token entropy in the teacher's output distribution",
+          "correct": false
+        },
+        {
+          "text": "Diversity across many distinct problem domains",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe authors explicitly rule out token entropy. Long CoT keeps the student aligned with the teacher over a long reasoning horizon and carries patterns — like reflection cues such as \u0026quot;Alternatively\u0026quot; — that short traces never contain.\u003c/p\u003e"
+    },
+    {
+      "id": "card_fbc7bb#1",
+      "format": "flip",
+      "prompt": "Why can an 'unsolvable' example still be useful training data here?",
+      "back_html": "\u003cp\u003eBecause the value is in the teacher's long reasoning trajectory, not in reaching the right answer — so examples beyond the teacher's capability still supply usable long-horizon supervision.\u003c/p\u003e"
+    },
+    {
+      "id": "card_fbc7bb#2",
+      "format": "flip",
+      "prompt": "How much data did the hard-example selection need to match the full baseline?",
+      "back_html": "\u003cp\u003eEight selected hard examples matched a 17K-example dataset, across four models from 1.5B to 7B.\u003c/p\u003e"
+    }
+  ]
+}

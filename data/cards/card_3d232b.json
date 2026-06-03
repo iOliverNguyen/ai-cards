@@ -1,0 +1,137 @@
+{
+  "id": "card_3d232b",
+  "slug": "embeddings-vs-grep-code-search",
+  "type": "paper",
+  "title": "Embeddings vs. Grep: Rethinking the Dense Advantage in Code Search",
+  "hook": "Benchmarks say dense embeddings crush keyword search for code, yet coding agents thrive on grep. A fairer benchmark shows much of that gap was the benchmark.",
+  "key_points": [
+    "Repo-Premium ranks files in real repos across six languages, using PRs from 2022–2026 and a preregistered test pool.",
+    "Much of dense retrieval's lead came from evaluation choices, like chunking files for BM25 and counting edited tests as relevant.",
+    "The rest came from queries missing the code's rare identifiers — exactly what lexical search needs.",
+    "Generate-then-grep: having an LLM add likely identifiers to the query lets BM25 match dense retrieval on every Python pool.",
+    "No method predicted which retriever wins per query, so the authors recommend fusing dense and BM25."
+  ],
+  "content_html": "\u003cp\u003eCode-search benchmarks show dense encoders well ahead of BM25 keyword search, yet coding agents get a lot done with plain grep. Siqiao Xue and colleagues built Repo-Premium — a realistic, repository-level benchmark across Python, JavaScript, TypeScript, Go, Rust and Java, with a preregistered test pool over 91 repos — to find out what that dense advantage actually measures.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThey trace it to two sources. First, evaluation choices that tilt the field: chunking files for BM25, and counting edited tests as relevant. Second, queries that simply lack the rare identifiers the code uses. Expanding the query with LLM-written identifiers (\u0026quot;generate-then-grep\u0026quot;) helps BM25 far more than dense retrieval, letting it match dense on every Python pool — even on pull requests opened after the LLM's release. Since no method predicted which retriever would win on a given query, their guidance is pragmatic: compare against a fair lexical baseline, fuse dense with BM25, and put the code's words into queries that lack them.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Siqiao Xue",
+      "Ziyin Zhang",
+      "Zihan Liao",
+      "Jin Qin",
+      "Yixiang Mu",
+      "Hang Yu"
+    ],
+    "url": "https://arxiv.org/abs/2611.20455",
+    "published_at": "2026-11-16",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "rag",
+    "ai-for-code",
+    "papers-this-week"
+  ],
+  "tags": [
+    "rag",
+    "benchmark",
+    "agent",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-11-23",
+  "date": "2026-11-16",
+  "related": [
+    {
+      "id": "card_80b7d9",
+      "slug": "tf-idf-bm25-kl-divergence",
+      "type": "paper",
+      "title": "TF-IDF and BM25 Are Exact KL Divergences",
+      "hook": "Two of the most-used retrieval scores in history were essentially heuristics with good empirical manners. This paper shows each is exactly a KL divergence between two probability models.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-12"
+    },
+    {
+      "id": "card_667a26",
+      "slug": "dense-passage-retrieval",
+      "type": "paper",
+      "title": "Dense Passage Retrieval (DPR)",
+      "hook": "Keyword search misses answers that use different words. DPR embeds questions and passages into one vector space and retrieves by meaning — the backbone of modern vector search.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2020-04-10"
+    },
+    {
+      "id": "card_096b24",
+      "slug": "bm25-tool-selection",
+      "type": "blog",
+      "title": "Why One Engineer Dropped Embeddings for BM25 in Tool Selection",
+      "hook": "An engineer running an agent with ~140 tools dropped embedding-based tool selection for plain BM25 — cosine similarity over short tool descriptions was dangerous in production.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-06-08"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_80b7d9",
+      "slug": "tf-idf-bm25-kl-divergence",
+      "type": "paper",
+      "title": "TF-IDF and BM25 Are Exact KL Divergences",
+      "hook": "Two of the most-used retrieval scores in history were essentially heuristics with good empirical manners. This paper shows each is exactly a KL divergence between two probability models.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-12"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_3d232b#0",
+      "format": "flip",
+      "prompt": "What is 'generate-then-grep' and why does it help BM25 so much?",
+      "back_html": "\u003cp\u003eAn LLM expands the query with identifiers the code likely uses. BM25 depends on exact rare words, so supplying them closes most of its gap to dense retrieval.\u003c/p\u003e"
+    },
+    {
+      "id": "card_3d232b#1",
+      "format": "quiz",
+      "prompt": "Which evaluation choice inflated dense retrieval's advantage in older code-search benchmarks?",
+      "choices": [
+        {
+          "text": "Splitting files into chunks for BM25",
+          "correct": true
+        },
+        {
+          "text": "Using too few programming languages",
+          "correct": false
+        },
+        {
+          "text": "Testing on code written after the encoder was trained",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eChunking handicapped BM25, and counting edited tests as relevant also favored dense retrieval.\u003c/p\u003e"
+    },
+    {
+      "id": "card_3d232b#2",
+      "format": "quiz",
+      "prompt": "What do the authors recommend for practical code retrieval?",
+      "choices": [
+        {
+          "text": "Fuse dense retrieval with BM25 and add code words to queries that lack them",
+          "correct": true
+        },
+        {
+          "text": "Drop BM25 entirely in favor of a stronger encoder",
+          "correct": false
+        },
+        {
+          "text": "Pick the retriever per query with a learned predictor",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eNo method they tried could predict the winning retriever per query, so fusing both is the robust choice.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "id": "card_e47828",
+  "slug": "fleet-entropy-trajectory-memory-sampling",
+  "type": "paper",
+  "title": "FLEET: Giving Repeated Sampling a Memory",
+  "hook": "Draw enough samples from an LLM and you mostly get the same answer again. FLEET remembers where past generations went and steers new ones elsewhere — matching accuracy about 3x faster.",
+  "key_points": [
+    "Plain temperature sampling is memoryless, so more samples yield a growing share of semantically duplicate answers.",
+    "FLEET records each generation as a sparse trajectory of only its high-entropy states — the real decision points.",
+    "Those trajectories yield per-token utility scores that adjust the logits of later generations.",
+    "Reported: same accuracy as a repeated-sampling baseline with a 3x speedup.",
+    "On LiveCodeBench, Pass@32 rises from 59.9% to 66.2% under the same budget.",
+    "In greedy mode it is deterministic, needs one calibration pass, and slots into existing pipelines."
+  ],
+  "content_html": "\u003cp\u003eSelf-consistency and pass@k both lean on drawing many samples from an LLM and aggregating them. The catch, argue Oleksii Streltsov and Oleksandra Vitko, is that temperature sampling is memoryless: sample 20 knows nothing about samples 1–19, so as you draw more, an increasing share are semantic duplicates. FLEET adds a memory so that each new generation is informed by the ones before it.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe trick is to remember only what matters. FLEET represents each generation as a sparse trajectory through the states whose token-level entropy exceeds a threshold — the forks where the model could plausibly have gone several ways. From these trajectories it infers per-token utility scores and uses them to adjust the logits of subsequent generations, pushing exploration toward branches not yet taken.\u003c/p\u003e\n\u003cp\u003eThe authors report matching the accuracy of a repeated-sampling baseline with a 3x speedup, and on complex coding tasks a jump in LiveCodeBench Pass@32 from 59.9% to 66.2% at equal budget. In the greedy-decoding configuration they evaluate, the method is deterministic and derives its main hyperparameters from a single calibration pass. The broader lesson echoes other test-time-scaling work: sample \u003cem\u003ediversity\u003c/em\u003e, not sample count, is what buys you accuracy. Source: arXiv, September 2026.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Oleksii Streltsov",
+      "Oleksandra Vitko"
+    ],
+    "url": "https://arxiv.org/abs/2609.27657",
+    "published_at": "2026-09-23",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "prompting",
+    "papers-this-week"
+  ],
+  "tags": [
+    "inference",
+    "reasoning",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-09-24",
+  "date": "2026-09-23",
+  "related": [
+    {
+      "id": "card_812537",
+      "slug": "self-consistency",
+      "type": "paper",
+      "title": "Self-Consistency Improves Chain-of-Thought Reasoning",
+      "hook": "Sample the model many times, let each run reason its own way, then take the majority answer - diverse reasoning paths vote out individual errors.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2022-03-21"
+    },
+    {
+      "id": "card_1f00c3",
+      "slug": "test-time-compute-scaling",
+      "type": "paper",
+      "title": "Scaling LLM Test-Time Compute",
+      "hook": "A new scaling axis: instead of a bigger model, let a model think longer at inference — often a better use of compute, and the principle behind o1 and R1.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2024-08-06"
+    },
+    {
+      "id": "card_6845d0",
+      "slug": "power-sampling-coverage-mismatch",
+      "type": "paper",
+      "title": "More Correct Mass, Worse Answers: Where Power Sampling Breaks",
+      "hook": "Sharpening a model's distribution can push more probability onto correct reasoning paths and still make the final answer worse — by up to 18.5 points. The culprit is coverage, not correctness.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-08-14"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_812537",
+      "slug": "self-consistency",
+      "type": "paper",
+      "title": "Self-Consistency Improves Chain-of-Thought Reasoning",
+      "hook": "Sample the model many times, let each run reason its own way, then take the majority answer - diverse reasoning paths vote out individual errors.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2022-03-21"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_e47828#0",
+      "format": "flip",
+      "prompt": "Why does drawing more temperature samples give diminishing returns?",
+      "back_html": "\u003cp\u003eEach sample is drawn independently with no memory of earlier ones, so a growing share of new samples are semantic duplicates of answers you already have.\u003c/p\u003e"
+    },
+    {
+      "id": "card_e47828#1",
+      "format": "quiz",
+      "prompt": "What does FLEET store about each past generation?",
+      "choices": [
+        {
+          "text": "A sparse trajectory of the states whose entropy exceeds a threshold",
+          "correct": true
+        },
+        {
+          "text": "The full token sequence plus its final reward",
+          "correct": false
+        },
+        {
+          "text": "Only the final answer, for majority voting",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eFLEET keeps only the high-entropy states — the points where the model was genuinely uncertain — and uses them to derive per-token utility scores.\u003c/p\u003e"
+    },
+    {
+      "id": "card_e47828#2",
+      "format": "flip",
+      "prompt": "How does FLEET actually change the next generation?",
+      "back_html": "\u003cp\u003eIt turns stored trajectories into per-token utility scores and uses them to adjust the logits, nudging later generations away from paths already explored.\u003c/p\u003e"
+    }
+  ]
+}

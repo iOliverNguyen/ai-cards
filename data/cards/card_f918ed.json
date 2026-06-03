@@ -1,0 +1,137 @@
+{
+  "id": "card_f918ed",
+  "slug": "relative-policy-difference-transfer",
+  "type": "paper",
+  "title": "Rethinking Relative Policy Differences Transfer of On-Policy Distillation",
+  "hook": "You can distill the gap between an expert and a reference model instead of the expert itself. Which gaps are worth transferring? A stronger expert is not automatically a better one.",
+  "key_points": [
+    "The log-prob ratio between a proxy expert and a proxy reference acts as an implicit reward for KL-regularized policy optimization.",
+    "That view recovers standard on-policy distillation as a special case and allows any-to-any transfer across scale, training stage, or generation.",
+    "Differences created by task-specific training (RL or SFT) transfer consistently; differences from model scale alone transfer weakly or not at all.",
+    "The expert supplies the capability, and the reference filters out shared behavior so only the relevant residual remains.",
+    "Raw policy distance doesn't predict transfer; a well-chosen reference can rescue a transfer that otherwise fails."
+  ],
+  "content_html": "\u003cp\u003eStandard on-policy distillation (OPD) needs a teacher much stronger than the student. A newer variant transfers the \u003cem\u003edifference\u003c/em\u003e between an expert and a reference policy instead. Wu et al. (arXiv, October 2026) ask which differences actually carry useful supervision, and which targets can benefit from them.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eA unified view\u003c/h2\u003e\n\u003cp\u003eThe authors treat the log-probability ratio between a proxy expert and a proxy reference as an implicit reward for KL-regularized policy optimization. That gives the target an on-policy update and includes conventional OPD as a special case. It also lets you transfer between any pair of models that differ in scale, training stage, or generation.\u003c/p\u003e\n\u003ch2\u003eWhat transfers\u003c/h2\u003e\n\u003cp\u003eTheir experiments report three findings. First, a stronger expert isn't necessarily a better source: gaps created by RL or SFT transfer consistently, while gaps that come only from scale barely transfer. Second, the two models play complementary roles. The expert brings the capability, and the reference strips out shared behavior. Third, even a useful gap doesn't help every target. The induced update has to move the target toward the expert and generalize beyond the sampled rollouts. According to the authors, raw policy distance doesn't predict any of this, but picking the right reference can save a transfer that would otherwise fail. This fits with delta-style methods such as On-Policy Delta Distillation (OPD²), which distill only what reasoning tuning changed.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Rong Wu",
+      "Daocheng Fu",
+      "Yu Yang",
+      "Xuemeng Yang",
+      "Siqi Li",
+      "Shu Zou",
+      "Yao Zhu",
+      "Botian Shi",
+      "Bo Zhang",
+      "Cong Zhang",
+      "Pinlong Cai",
+      "Jianbiao Mei"
+    ],
+    "url": "https://arxiv.org/abs/2610.13205",
+    "published_at": "2026-10-09",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "distillation",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "reasoning",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-12",
+  "date": "2026-10-09",
+  "related": [
+    {
+      "id": "card_ee028a",
+      "slug": "on-policy-delta-distillation",
+      "type": "paper",
+      "title": "On-Policy Delta Distillation",
+      "hook": "Instead of copying a teacher's raw outputs, this method distills only the *change* reasoning-tuning made — a sharper signal that beats standard on-policy distillation across math, science, and code.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-07-16"
+    },
+    {
+      "id": "card_3beadd",
+      "slug": "ride-rl-direction-extrapolation",
+      "type": "paper",
+      "title": "The Teacher Is a Direction, Not a Destination (RIDE)",
+      "hook": "To let a distilled student beat its RL-trained teacher, RIDE pushes the student past the teacher along the direction RL moved its hidden states, working in representation space instead of logits.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-29"
+    },
+    {
+      "id": "card_d2f29c",
+      "slug": "opd-teacher-as-implicit-reward",
+      "type": "paper",
+      "title": "Gains and Collapse in On-Policy Distillation: A Reinforcement Learning Perspective",
+      "hook": "On-policy distillation can lift a student or send it into endless repetition. Read the teacher as a reward model and both outcomes make sense — the collapse is reward hacking.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-02"
+    },
+    {
+      "id": "card_583f5a",
+      "slug": "opd-teaches-skills-not-knowledge",
+      "type": "paper",
+      "title": "On-Policy Distillation Teaches New Skills but Not New Knowledge",
+      "hook": "On-policy distillation makes students reason better — but a controlled study finds it barely moves new facts. It teaches models to compose what they already know.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-10-07"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_c31cb7",
+      "slug": "knowledge-distillation",
+      "type": "paper",
+      "title": "Distilling the Knowledge in a Neural Network",
+      "hook": "A big model's softened probabilities say more than hard labels - they reveal how classes relate, so training a small model to mimic them transfers knowledge a one-hot target never could.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2015-03-09"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_f918ed#0",
+      "format": "quiz",
+      "prompt": "Which kind of expert-vs-reference difference transferred most reliably to a target model?",
+      "choices": [
+        {
+          "text": "Differences from task-specific training such as RL or SFT",
+          "correct": true
+        },
+        {
+          "text": "Differences from model scale alone",
+          "correct": false
+        },
+        {
+          "text": "Whichever difference has the largest raw policy distance",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eTraining-induced differences transferred consistently. Scale-only differences transferred weakly or not at all, and raw policy distance didn't predict success.\u003c/p\u003e"
+    },
+    {
+      "id": "card_f918ed#1",
+      "format": "flip",
+      "prompt": "In relative-difference distillation, what job does the reference model do?",
+      "back_html": "\u003cp\u003eIt filters out behavior the expert and reference share, so the update carries only the residual that reflects the expert's extra capability.\u003c/p\u003e"
+    },
+    {
+      "id": "card_f918ed#2",
+      "format": "flip",
+      "prompt": "How does this framework recover conventional on-policy distillation?",
+      "back_html": "\u003cp\u003eIt treats the expert/reference log-prob ratio as an implicit reward for KL-regularized optimization. Standard OPD falls out as a special case of that update.\u003c/p\u003e"
+    }
+  ]
+}

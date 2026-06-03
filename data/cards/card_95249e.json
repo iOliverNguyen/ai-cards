@@ -1,0 +1,129 @@
+{
+  "id": "card_95249e",
+  "slug": "ego-proactive-single-token-intervention",
+  "type": "paper",
+  "title": "When Should a Wearable Assistant Speak Up?",
+  "hook": "Asking a model to emit 'yes' or 'no' and reading the renormalised token probabilities beat letting it generate the answer freely — by 0.249 macro-F1 on when to interrupt.",
+  "key_points": [
+    "The task: after every eight-second segment of egocentric video, decide whether a wearable assistant should intervene or stay silent.",
+    "Intervention timing is reframed as single-token classification — the model predicts yes or no, and the decision comes from those two tokens' renormalised probabilities.",
+    "That reformulation improved macro-F1 by 0.249 and G-mean by 0.30 over free-form generation of an interrupt utterance.",
+    "Labelled data was limited to the released validation set, so extra supervision was synthesised by a tool-calling video agent that assigns intervention timestamps.",
+    "A narration-only supervision source was 4x larger and 10x cheaper — but transferred worse than supervision from an unrelated real corpus.",
+    "The authors read this as visual grounding mattering more than annotation volume for this task."
+  ],
+  "content_html": "\u003cp\u003eA wearable assistant that watches what you see has to answer an awkward question several times a minute: is now the moment to say something, or should it keep quiet? Umapathi's submission to the EgoProactive track of the ECCV 2026 Wearable AI Challenge — first in the large-model division, second in the \u0026lt;=2B division — treats that timing decision as the whole problem.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eWhat's new\u003c/h2\u003e\n\u003cp\u003eThe task gives the model an eight-second segment of egocentric video and asks it to intervene or remain silent. Instead of having the model generate either an interrupt utterance or the word \u0026quot;silent\u0026quot;, the author constrains it to a single token — yes or no — and derives the decision from the renormalised probabilities of those two tokens. That change alone improved macro-F1 by 0.249 and G-mean by 0.30 over free-form generation (Umapathi, 2026, arXiv).\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eThe second finding is about data. With labels limited to the released validation set, extra supervision was synthesised by a tool-calling video agent that inspects each clip and assigns intervention timestamps. A narration-only alternative was four times larger and ten times cheaper — and transferred worse than supervision drawn from an unrelated real corpus. The author's reading: for deciding \u003cem\u003ewhen\u003c/em\u003e something is worth mentioning, supervision that is actually grounded in the video beats more of the cheap kind. Both lessons generalise past wearables — constrain the output when the answer is binary, and check whether your synthetic labels ever looked at the input.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Logesh Kumar Umapathi"
+    ],
+    "url": "https://arxiv.org/abs/2609.07099",
+    "published_at": "2026-09-10",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "vlms",
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "multimodal",
+    "agent"
+  ],
+  "importance": 2,
+  "difficulty": "core",
+  "created_at": "2026-09-14",
+  "date": "2026-09-10",
+  "related": [
+    {
+      "id": "card_8f6cf9",
+      "slug": "ego-longqa-2b-distillation",
+      "type": "paper",
+      "title": "Distilling a Long-Video Agent's Perception into a Sub-2B Model",
+      "hook": "Don't distill the agent — distill the part of it that actually sees. A 2B student kept 89% of an agentic pipeline's long-video accuracy on 1.1% of its parameters.",
+      "importance": 2,
+      "difficulty": "core",
+      "date": "2026-09-10"
+    },
+    {
+      "id": "card_c10ab5",
+      "slug": "video-ifbench",
+      "type": "paper",
+      "title": "Video-IFBench: Can a Video Model Follow the Instruction, Not Just Watch?",
+      "hook": "Video benchmarks mostly ask whether the model got the answer right. This one asks whether it did what you told it to — and more than 20 recent multimodal LLMs still struggle.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-26"
+    },
+    {
+      "id": "card_a763c5",
+      "slug": "activevision-benchmark",
+      "type": "paper",
+      "title": "An Exam for Active Observers",
+      "hook": "Human vision is a loop — look, form a hypothesis, look again. A new benchmark for that loop leaves frontier MLLMs scoring single digits, while humans average 96%.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-17"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_95249e#0",
+      "format": "quiz",
+      "prompt": "How did the authors turn the interrupt-or-stay-silent decision into a classification problem?",
+      "choices": [
+        {
+          "text": "The model predicts yes or no, and the decision comes from the renormalised probabilities of those two tokens",
+          "correct": true
+        },
+        {
+          "text": "A separate classifier head is trained on frozen video embeddings",
+          "correct": false
+        },
+        {
+          "text": "The generated utterance is scored by a reward model",
+          "correct": false
+        },
+        {
+          "text": "The model outputs a timestamp, thresholded against the segment boundary",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eConstraining the output to two tokens gives a calibrated score you can threshold, instead of a free-form generation you have to parse.\u003c/p\u003e"
+    },
+    {
+      "id": "card_95249e#1",
+      "format": "flip",
+      "prompt": "How much did the single-token reformulation help over free-form generation?",
+      "back_html": "\u003cp\u003eMacro-F1 improved by 0.249 and G-mean by 0.30 — a large gain from changing the output format alone, not the model.\u003c/p\u003e"
+    },
+    {
+      "id": "card_95249e#2",
+      "format": "quiz",
+      "prompt": "What did the comparison of supervision sources suggest?",
+      "choices": [
+        {
+          "text": "Visually grounded supervision mattered more than sheer annotation volume",
+          "correct": true
+        },
+        {
+          "text": "More annotations always won, regardless of how they were produced",
+          "correct": false
+        },
+        {
+          "text": "Narration-only labels were both cheapest and most effective",
+          "correct": false
+        },
+        {
+          "text": "Supervision from an unrelated corpus was useless",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe narration-only set was 4x larger and 10x cheaper yet transferred worse than supervision from an unrelated real corpus — volume did not compensate for missing visual grounding.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "id": "card_08cd06",
+  "slug": "data-filtering-only-delays-capabilities",
+  "type": "paper",
+  "title": "Filtering Training Data Delays a Capability, It Doesn't Remove It",
+  "hook": "Withhold a skill's data and a model still gets most of the way there from general progress, then picks up the rest from a small fraction of the data.",
+  "key_points": [
+    "Developers withhold data to keep models from learning misusable skills; this study measures how long that actually works.",
+    "Skills were withheld in models of chess, Othello, molecular strings, bracket languages and web text.",
+    "A chess model never trained to respond to check ranked legal responses almost as well as one that was.",
+    "Relearning took a small fraction of the data needed from scratch, and that fraction shrank as models progressed.",
+    "A control rule of equal difficulty was learned much more slowly, so prior progress specifically helps the withheld skill.",
+    "The delay in larger models was predictable from smaller ones; a withheld programming language was regained the same way at 7B."
+  ],
+  "content_html": "\u003cp\u003eA common safety lever is to keep dangerous material out of the training data. Mark Marosi and Peter Antal (arXiv, November 2026) measure how long that actually holds a capability back. Their finding: the general progress a model makes on everything else substitutes for the data you withheld.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe authors withheld the training signal for individual skills across small domains (chess, Othello, molecular strings, bracket languages) and in web text. A chess model never explicitly trained to respond to check still ranked legal responses almost as well as one that was. When the withheld data was later supplied, models learned the skill from a small fraction of what training from initialization required, and that fraction shrank as the models improved. A control rule of matched difficulty was learned much more slowly. The pattern scaled: delays in larger models were predictable from smaller ones, and a 7B model regained a withheld programming language the same way.\u003c/p\u003e\n\u003cp\u003eThe practical takeaway is in the authors' own conclusion: data filtering delays a capability, and the cost of regaining it falls as models get better. Filtering is a speed bump, not a wall, and it needs pairing with other safeguards.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Mark Marosi",
+      "Peter Antal"
+    ],
+    "url": "https://arxiv.org/abs/2611.24844",
+    "published_at": "2026-11-18",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "ai-safety",
+    "data",
+    "papers-this-week"
+  ],
+  "tags": [
+    "safety",
+    "training",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-11-19",
+  "date": "2026-11-18",
+  "related": [
+    {
+      "id": "card_b693a6",
+      "slug": "provably-hidden-capabilities",
+      "type": "paper",
+      "title": "AI Models Can Provably Hide Arbitrary Capabilities",
+      "hook": "Capability evals assume a hidden skill can be coaxed out. This paper hides an entire encrypted network inside a model's weights — and proves you can't.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-10-09"
+    },
+    {
+      "id": "card_85f66a",
+      "slug": "scaling-laws",
+      "type": "paper",
+      "title": "Scaling Laws for Neural Language Models",
+      "hook": "Loss doesn't drop randomly as models grow — it follows a smooth power law in size, data, and compute. That predictability is what made betting on bigger models rational.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2020-01-23"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_08cd06#0",
+      "format": "flip",
+      "prompt": "According to this study, what does filtering a skill's data out of pretraining actually buy you?",
+      "back_html": "\u003cp\u003eA delay, not a removal. General progress on the remaining data substitutes for the withheld data, and the skill can later be acquired from a small fraction of the data needed from scratch.\u003c/p\u003e"
+    },
+    {
+      "id": "card_08cd06#1",
+      "format": "quiz",
+      "prompt": "Why did the authors compare against a control rule of equal difficulty?",
+      "choices": [
+        {
+          "text": "To show general progress helps the withheld skill specifically, not any new rule",
+          "correct": true
+        },
+        {
+          "text": "To prove the withheld skill was harder than average",
+          "correct": false
+        },
+        {
+          "text": "To measure how much compute the filtering pipeline cost",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe control rule was learned much more slowly than the withheld skill, so the speed-up comes from the model's related general progress, not from fine-tuning being easy in general.\u003c/p\u003e"
+    },
+    {
+      "id": "card_08cd06#2",
+      "format": "quiz",
+      "prompt": "How does the data needed to regain a withheld skill change as a model trains longer?",
+      "choices": [
+        {
+          "text": "It decreases",
+          "correct": true
+        },
+        {
+          "text": "It increases, because the model's habits harden",
+          "correct": false
+        },
+        {
+          "text": "It stays constant regardless of progress",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe fraction of data needed to acquire the skill fell as the models progressed. That makes filtering a weaker safeguard for more capable models.\u003c/p\u003e"
+    }
+  ]
+}

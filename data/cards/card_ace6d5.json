@@ -1,0 +1,110 @@
+{
+  "id": "card_ace6d5",
+  "slug": "correcting-llm-judge-metrics-assurance",
+  "type": "paper",
+  "title": "From Judge Scores to Assurance Evidence: Correcting and Reporting LLM-as-a-Judge Metrics",
+  "hook": "A raw LLM-judge pass rate measures the judge as much as the system. Correct for the judge's errors, and JailbreakBench's 34% attack success rate for GPT-4 becomes 27%, with a far wider interval.",
+  "key_points": [
+    "Raw judge pass rates are biased in a direction you can't know without calibrating the judge's error rates.",
+    "Standard confidence intervals treat the judge as error-free, omitting what often dominates uncertainty.",
+    "In a worked example, the correction pushes a result across a deployment threshold and widens the CI nearly sixfold.",
+    "Most of seven sampled published judge evaluations omit the per-class error rates needed to correct them.",
+    "Proposes a six-element minimum reporting standard for judge-based metrics."
+  ],
+  "content_html": "\u003cp\u003eMany AI evaluations, including those meant to back third-party assurance claims, use an LLM as the grader because human review doesn't scale. Max Rizzuto and colleagues (arXiv, December 2026) point out a statistical gap: reports usually give the judge's raw pass rate with a confidence interval that assumes the judge never errs. That rate is biased in an unknown direction, and the interval ignores uncertainty about the judge's own error rates.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eWhat correction does\u003c/h2\u003e\n\u003cp\u003eThe authors restate an established correction that uses the judge's per-class error rates, measured on calibration data. In a worked example, correcting moves a result across a deployment threshold and widens the confidence interval nearly sixfold. Reanalyzing JailbreakBench, the judge-reported 34.0% attack success rate for GPT-4 corrects to 27.0% (95% CI 15.1%–39.0%). Using only the judge's overall agreement rate, the true value could have been anywhere from 22.6% to 45.6%.\u003c/p\u003e\n\u003ch2\u003eThe reporting gap\u003c/h2\u003e\n\u003cp\u003eOf seven published judge-based evaluations they examined, most did not report the per-class error rates needed to reproduce the correction. The paper proposes a six-element minimum reporting standard and recommends treating judge metrics without it as insufficient evidence about a system's behavior.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Max Rizzuto",
+      "Dinah Rabe",
+      "Khoa Lam",
+      "Benjamin Lange",
+      "Shea Brown"
+    ],
+    "url": "https://arxiv.org/abs/2612.25066",
+    "published_at": "2026-12-15",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evaluation",
+    "evals-safety",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "benchmark",
+    "safety"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-12-17",
+  "date": "2026-12-15",
+  "related": [
+    {
+      "id": "card_7b3ea2",
+      "slug": "llm-judge-length-position-bias",
+      "type": "paper",
+      "title": "LLM Judges: Control Length First, Then Position Bias Takes Over",
+      "hook": "Ask an LLM which summary is better and the longer one wins 74% of the time. Hold length fixed and answer order starts deciding the verdict instead.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-11-27"
+    },
+    {
+      "id": "card_69173c",
+      "slug": "llm-judges-too-generous-without-reference",
+      "type": "paper",
+      "title": "LLM Judges Can Be Too Generous When There's No Reference Answer",
+      "hook": "Grade without an answer key and an LLM judge tends to wave wrong answers through — hand it the reference, and up to 85% of those verdicts flip to incorrect.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-14"
+    },
+    {
+      "id": "card_2e794c",
+      "slug": "can-llms-judge-better-than-generate",
+      "type": "paper",
+      "title": "Can LLMs Judge Better Than They Generate?",
+      "hook": "LLM-as-a-Judge assumes evaluation is easier than generation — a controlled test finds the opposite on 3 of 4 benchmarks, and attention analysis shows why.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-06-26"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_ace6d5#0",
+      "format": "flip",
+      "prompt": "Why is a raw LLM-judge pass rate a biased estimate of system behavior?",
+      "back_html": "\u003cp\u003eThe judge misclassifies some outputs, so the rate mixes system behavior with judge error. Which way it's biased is unknown until you calibrate the judge's per-class error rates.\u003c/p\u003e"
+    },
+    {
+      "id": "card_ace6d5#1",
+      "format": "quiz",
+      "prompt": "What do typical confidence intervals on judge-based metrics leave out?",
+      "choices": [
+        {
+          "text": "Uncertainty in estimating the judge's own error rates",
+          "correct": true
+        },
+        {
+          "text": "Sampling variation across test prompts",
+          "correct": false
+        },
+        {
+          "text": "The effect of temperature on the system under test",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThey treat the judge as error-free. When calibration data are scarce, judge-error uncertainty dominates, as in the nearly sixfold wider CI in the worked example.\u003c/p\u003e"
+    },
+    {
+      "id": "card_ace6d5#2",
+      "format": "flip",
+      "prompt": "Why isn't an overall judge agreement rate enough to correct a metric?",
+      "back_html": "\u003cp\u003eCorrection needs per-class error rates (false positives and false negatives separately). With agreement alone, JailbreakBench's GPT-4 result was consistent with anything from 22.6% to 45.6%.\u003c/p\u003e"
+    }
+  ]
+}

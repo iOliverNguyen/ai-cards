@@ -1,0 +1,109 @@
+{
+  "id": "card_f40056",
+  "slug": "torchtitan-1t-moe-gh200",
+  "type": "blog",
+  "title": "Training a 1T-Parameter MoE on TorchTitan: A 14x Speedup Story",
+  "hook": "A team pushed TorchTitan on the JUPITER supercomputer's GH200 GPUs until a ~1T-parameter MoE trained at ~1,300 tokens/s per GPU, 14x faster than where they started.",
+  "key_points": [
+    "Target: train a ~1T-parameter mixture-of-experts on 384 GH200 GPUs in the JUPITER supercomputer.",
+    "End result: ~1,300 tokens/s per GPU, which the authors say is 14x their (humbling) starting point.",
+    "Done with the open-source TorchTitan stack, working alongside TorchTitan and PyTorch maintainers.",
+    "The write-up is a tour of practical lessons, including the out-of-memory errors familiar to anyone at scale."
+  ],
+  "content_html": "\u003cp\u003eA research team shared on r/MachineLearning (13 November 2026) how far they could push GH200 GPUs, the chips inside the JUPITER supercomputer, for large-scale training with PyTorch's open-source TorchTitan stack. After months of work with the TorchTitan and PyTorch maintainers, they trained a roughly 1T-parameter mixture-of-experts at about 1,300 tokens per second per GPU on 384 GPUs.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe authors say that is 14x faster than their starting point. The post walks through the lessons they collected along the way, including the inevitable CUDA out-of-memory errors, and links to a longer write-up with plots. It is a useful reminder that at trillion-parameter scale, throughput depends on systems engineering as much as on the hardware.\u003c/p\u003e",
+  "source": {
+    "name": "r/MachineLearning",
+    "authors": [
+      "/u/f14-bertolotti"
+    ],
+    "url": "https://reddit.com/r/MachineLearning/comments/1xvce5h/scaling_to_1t_moe_on_torchtitan_p",
+    "published_at": "2026-11-13",
+    "license": "Reddit (community post)"
+  },
+  "topic_ids": [
+    "distributed-training",
+    "moe"
+  ],
+  "tags": [
+    "training",
+    "efficiency",
+    "open-source"
+  ],
+  "importance": 2,
+  "difficulty": "core",
+  "created_at": "2026-11-16",
+  "date": "2026-11-13",
+  "related": [
+    {
+      "id": "card_7141d6",
+      "slug": "moe-training-handbook",
+      "type": "resource",
+      "title": "The Ultimate MoE Training Handbook (Hugging Face)",
+      "hook": "Trained a dense model and want to try Mixture-of-Experts next? Hugging Face's handbook walks through it in Megatron-LM, setting by setting, from a dense baseline to a first MoE.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-11-05"
+    },
+    {
+      "id": "card_f525d3",
+      "slug": "flattening-moe-memory-peaks",
+      "type": "paper",
+      "title": "Flattening Every Memory Peak in Long-Context MoE Training",
+      "hook": "Training blows up when any single component exceeds device memory — so shaving the biggest peak just promotes the next one. This paper bounds all four at once.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-13"
+    },
+    {
+      "id": "card_09b3a2",
+      "slug": "megatron-lm",
+      "type": "paper",
+      "title": "Megatron-LM: Training LLMs with Model Parallelism",
+      "hook": "Split the big matrices inside attention and MLP layers across GPUs, add a few communication ops, and you can train an 8.3B model on 512 GPUs — no custom compiler needed.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2019-09-17"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_4fc64b",
+      "slug": "what-is-mixture-of-experts",
+      "type": "concept",
+      "title": "What Is a Mixture of Experts?",
+      "hook": "Instead of running every input through one big network, route each token to a few specialist sub-networks - total capacity grows without proportional compute.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2017-01-23"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_f40056#0",
+      "format": "flip",
+      "prompt": "What throughput did the team reach training a ~1T MoE with TorchTitan, and on what hardware?",
+      "back_html": "\u003cp\u003eAbout 1,300 tokens/s per GPU across 384 GH200 GPUs in the JUPITER supercomputer, roughly 14x their starting point.\u003c/p\u003e"
+    },
+    {
+      "id": "card_f40056#1",
+      "format": "quiz",
+      "prompt": "What is the main lesson of a 14x speedup on the same hardware?",
+      "choices": [
+        {
+          "text": "Systems tuning of the training stack can matter as much as buying more GPUs",
+          "correct": true
+        },
+        {
+          "text": "MoE models need fewer GPUs than dense models of the same size",
+          "correct": false
+        },
+        {
+          "text": "GH200 GPUs cannot train trillion-parameter models without custom kernels",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe GPUs stayed the same; the gain came from months of work on the TorchTitan/PyTorch setup with the maintainers.\u003c/p\u003e"
+    }
+  ]
+}

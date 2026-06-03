@@ -1,0 +1,110 @@
+{
+  "id": "card_f0d730",
+  "slug": "dragstrip-gpu-speed-beyond-pass-rate",
+  "type": "paper",
+  "title": "Dragstrip: Measuring GPU Optimization by Coding Agents as Pass Rates Approach Saturation",
+  "hook": "The top coding agents all pass 95–97% of CUDA porting tasks. Measure whether their code is actually fast, and one agent hits a 10x speedup twice as often as another.",
+  "key_points": [
+    "258 tasks: port OpenMP C++ programs to CUDA, checked on hidden inputs and timed end to end on an H100.",
+    "Speedup coverage counts tasks an agent both solves and runs above a target speedup, unlike plain pass rate.",
+    "Four configurations solve 95–97% of tasks, yet their 10x coverage ranges from 29% to 59%.",
+    "One agent passed one fewer task than a rival but beat 10x on 153 tasks versus 74.",
+    "Lesson: once pass rates saturate, a benchmark needs a second axis, such as performance, to separate systems."
+  ],
+  "content_html": "\u003cp\u003eWhen every strong agent clears a benchmark, the benchmark stops telling them apart. Mingzhe Du and colleagues (arXiv, December 2026) built Dragstrip to show what pass rate hides in GPU programming: agents port 258 OpenMP C++ programs to CUDA, a grader checks outputs on hidden inputs, and each submission is timed against a straightforward CUDA port on an NVIDIA H100. The timing covers the whole program, including host work and data transfers.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eWhat pass rate missed\u003c/h2\u003e\n\u003cp\u003eAcross fifteen model-agent configurations, the four best solved 95–97% of tasks, but the share where they also beat a 10x speedup ranged from 29% to 59%. In one pairing, the agent with one fewer pass cleared 10x on 153 tasks against its rival's 74, and was faster on 232 of the 246 tasks both solved. Every task has some passing submission, but only 169 have one that clears 10x, so headroom remains.\u003c/p\u003e\n\u003ch2\u003eThe general point\u003c/h2\u003e\n\u003cp\u003eCorrectness is a floor, not the goal, for performance engineering. When a benchmark saturates, add the axis practitioners actually care about rather than adding harder correctness tests.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv (Hugging Face Daily Papers)",
+    "authors": [
+      "Mingzhe Du",
+      "Anh Tuan Luu",
+      "Dong Huang",
+      "See-Kiong Ng"
+    ],
+    "url": "https://arxiv.org/abs/2612.21036",
+    "published_at": "2026-12-13",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "ai-for-code",
+    "evaluation",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "benchmark",
+    "agent",
+    "efficiency"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-12-17",
+  "date": "2026-12-13",
+  "related": [
+    {
+      "id": "card_8043e8",
+      "slug": "compoundingkernel-gpu-kernel-search",
+      "type": "paper",
+      "title": "CompoundingKernel: Self-Improving GPU Kernel Search from Zero",
+      "hook": "A thousand parallel agents, an archive of every correct kernel, and checks outside the model took #1 on a B200 kernel leaderboard — and revealed what really limits search.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-11-14"
+    },
+    {
+      "id": "card_3e4a5d",
+      "slug": "swe-bench",
+      "type": "paper",
+      "title": "SWE-bench: Can Language Models Resolve Real GitHub Issues?",
+      "hook": "Test a coding agent on real GitHub issues with real test suites - not toy problems - and the bar turns out to be much harder than HumanEval suggested.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2023-10-10"
+    },
+    {
+      "id": "card_b49f06",
+      "slug": "benchmark-gains-vs-merged-prs",
+      "type": "paper",
+      "title": "Higher-Scoring Coding Models Did Not Get More Work Done",
+      "hook": "When a 19-day export ban forced developers off a top coding model, their merged-PR rate barely moved. That's a natural experiment, and it says benchmark gains may not show up as real output.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-11-17"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_f0d730#0",
+      "format": "flip",
+      "prompt": "What is 'speedup coverage' and why does Dragstrip report it?",
+      "back_html": "\u003cp\u003eThe fraction of tasks where an agent both passes and exceeds a target speedup. With pass rates near saturation, it separates agents that pass rate alone cannot.\u003c/p\u003e"
+    },
+    {
+      "id": "card_f0d730#1",
+      "format": "quiz",
+      "prompt": "The top four agents pass 95–97% of tasks. What did their 10x speedup coverage show?",
+      "choices": [
+        {
+          "text": "It ranged widely, from 29% to 59%",
+          "correct": true
+        },
+        {
+          "text": "It was nearly identical, tracking pass rate closely",
+          "correct": false
+        },
+        {
+          "text": "None of them reached 10x on any task",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eNear-identical pass rates hid large performance differences: one agent can more than double another's count of fast programs.\u003c/p\u003e"
+    },
+    {
+      "id": "card_f0d730#2",
+      "format": "flip",
+      "prompt": "Why does Dragstrip time the whole program, not just the GPU kernel?",
+      "back_html": "\u003cp\u003eHost computation and data transfers are part of real runtime. Timing the full program keeps an agent from looking fast by optimizing only the kernel.\u003c/p\u003e"
+    }
+  ]
+}

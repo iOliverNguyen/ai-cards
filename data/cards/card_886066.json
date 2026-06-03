@@ -1,0 +1,122 @@
+{
+  "id": "card_886066",
+  "slug": "synthself-small-model-continual-post-training",
+  "type": "paper",
+  "title": "SynthSelf: Continual Post-Training for Small Models via a Same-Family Aligner",
+  "hook": "Self-distillation fights forgetting by keeping training data in the model's own distribution — but small models can't rewrite their own data. SynthSelf borrows a slightly bigger sibling to do it.",
+  "key_points": [
+    "Continual post-training has two jobs at once: acquire new capabilities and retain old ones.",
+    "Self-Distillation Fine-Tuning (SDFT) rewrites targets in-distribution via in-context demos, but needs strong ICL — so it fails on small models.",
+    "The authors find poor acquisition and forgetting both correlate linearly with how far post-training shifts the model's distribution.",
+    "SynthSelf outsources the in-distribution rewrite to a minimally larger model from the same family, plus off-policy supervision and rejection sampling.",
+    "Across 3 small-model scales, 4 acquisition datasets and 14 retention benchmarks, it beats 6 baselines, including on- and off-policy distillation."
+  ],
+  "content_html": "\u003cp\u003eTeaching a model something new without making it forget what it knew is the core tension of continual post-training. Koh and colleagues (arXiv, October 2026) focus on the small, on-device-sized models where existing fixes stop working.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eWhy self-distillation stalls at small scale\u003c/h2\u003e\n\u003cp\u003eSelf-Distillation Fine-Tuning (SDFT) keeps new training data close to the model's own distribution by having the model rewrite targets using in-context demonstrations. That works when the model is good at in-context learning and following instructions; small models aren't, so SDFT fails on them. The authors trace the failure to distribution shift: both how poorly the model learns the new task and how much it forgets scale linearly with how far post-training pushes its distribution.\u003c/p\u003e\n\u003ch2\u003eBorrowing a sibling\u003c/h2\u003e\n\u003cp\u003eSynthSelf keeps the in-distribution idea but outsources the rewrite to a slightly larger model from the same family, whose outputs stay close to the small model's distribution. Off-policy supervision and rejection sampling filter the results. The authors report it consistently outperforms six alternatives, including off- and on-policy distillation, across three small-model scales, four acquisition datasets, and fourteen retention benchmarks.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Woosung Koh",
+      "Hyunsoo Lee",
+      "Kyungjae Lee",
+      "Haeju Park",
+      "Dahyun Lee",
+      "Dasol Hwang",
+      "Moontae Lee"
+    ],
+    "url": "https://arxiv.org/abs/2610.13113",
+    "published_at": "2026-10-09",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "distillation",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-12",
+  "date": "2026-10-09",
+  "related": [
+    {
+      "id": "card_948b0a",
+      "slug": "denser-is-not-better-self-distillation-limits",
+      "type": "paper",
+      "title": "Denser ≠ Better: Limits of On-Policy Self-Distillation for Continual Post-Training",
+      "hook": "On-policy self-distillation was supposed to fight forgetting in continual post-training — instead, denser self-distillation can drift further off course and collapse outright.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-07-02"
+    },
+    {
+      "id": "card_037239",
+      "slug": "continual-learning-in-transition",
+      "type": "paper",
+      "title": "Continual Learning Has Quietly Moved Outside the Weights",
+      "hook": "Classical continual learning was about updating weights without forgetting. This survey argues the field has moved to system-level adaptation — memory, skill libraries, harnesses.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-06"
+    },
+    {
+      "id": "card_3211c3",
+      "slug": "on-policy-vs-off-policy-distillation-dynamics",
+      "type": "paper",
+      "title": "On-Policy or Off-Policy Learning? A Systematic Study of Distillation Dynamics",
+      "hook": "Is on-policy data the secret to better distillation? A controlled study says the KL direction and learning rate matter more than whose rollouts you train on.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-28"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_c31cb7",
+      "slug": "knowledge-distillation",
+      "type": "paper",
+      "title": "Distilling the Knowledge in a Neural Network",
+      "hook": "A big model's softened probabilities say more than hard labels - they reveal how classes relate, so training a small model to mimic them transfers knowledge a one-hot target never could.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2015-03-09"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_886066#0",
+      "format": "flip",
+      "prompt": "Why does Self-Distillation Fine-Tuning (SDFT) break down on small models?",
+      "back_html": "\u003cp\u003eSDFT has the model rewrite its own training targets using in-context demonstrations, which requires strong in-context learning and instruction following — abilities small models lack.\u003c/p\u003e"
+    },
+    {
+      "id": "card_886066#1",
+      "format": "quiz",
+      "prompt": "What did the authors find drives both poor acquisition and forgetting in continual post-training?",
+      "choices": [
+        {
+          "text": "How far post-training shifts the model's output distribution",
+          "correct": true
+        },
+        {
+          "text": "The number of retention benchmarks included in training",
+          "correct": false
+        },
+        {
+          "text": "Using off-policy instead of on-policy supervision",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eBoth failures correlate linearly with the post-trained model's distribution shift — which is why the fix is to keep learning in-distribution.\u003c/p\u003e"
+    },
+    {
+      "id": "card_886066#2",
+      "format": "flip",
+      "prompt": "How does SynthSelf get in-distribution training targets for a small model?",
+      "back_html": "\u003cp\u003eIt hands the rewrite to a minimally larger aligner from the \u003cstrong\u003esame model family\u003c/strong\u003e, then adds off-policy supervision and rejection sampling to keep the targets high-quality without breaking the small model's distribution.\u003c/p\u003e"
+    }
+  ]
+}

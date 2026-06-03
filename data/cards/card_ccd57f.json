@@ -1,0 +1,119 @@
+{
+  "id": "card_ccd57f",
+  "slug": "reasoning-history-compaction",
+  "type": "paper",
+  "title": "Why Pay for Long Reasoning When Rewrite Do Trick? Reasoning History Compaction",
+  "hook": "A model's past thoughts shape how verbose its next ones are. Rewrite earlier reasoning into compact notes, and open-weight models tend to think shorter afterwards, with no retraining.",
+  "key_points": [
+    "Intervention: rewrite a model's prior reasoning into compact 'state records' before the next tool result arrives.",
+    "Compares continuations from the original vs. compacted history to measure the causal effect on future reasoning.",
+    "Across tested open-weight models, accepted compact histories usually shortened later reasoning.",
+    "Coding case study: less repeated verification after a shared candidate solution was already on the table.",
+    "In software-agent runs, compaction can cut total spend, but quality and rewrite-inclusive time depend on model and compressor."
+  ],
+  "content_html": "\u003cp\u003eReasoning models get better answers by thinking longer, and that gets expensive. Anton Hristov (arXiv, November 2026) asks whether you can make open-weight models reason less verbosely \u003cstrong\u003ewithout retraining\u003c/strong\u003e, just by changing what their earlier thoughts look like in context.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe intervention\u003c/h2\u003e\n\u003cp\u003eBefore a pending tool result is revealed, the earlier reasoning gets rewritten into compact \u0026quot;state records\u0026quot; that keep the useful analysis and drop the repetition. The model then continues from either the original or the compacted history, and the two continuations are compared. That setup turns \u0026quot;does compaction help?\u0026quot; into a causal question about the effect of history on future generation.\u003c/p\u003e\n\u003ch2\u003eWhat they found\u003c/h2\u003e\n\u003cp\u003eAcross the tested models, accepted compact histories usually led to shorter future reasoning. In a coding case study, models did less repeated verification once a shared candidate solution was already in place. In software-agent deployments, compaction \u003cem\u003ecan\u003c/em\u003e reduce total cost, but the author is careful to say that task quality and the end-to-end time (including the rewrite step) depend on the target model and the compressor. The takeaway is that reasoning history is a lever on future token use, and compaction policies should be tuned per model and judged on retained capability as well as savings. This is training-free and complements approaches like CompactionRL, which trains summarization into the agent.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Anton Hristov"
+    ],
+    "url": "https://arxiv.org/abs/2611.03852",
+    "published_at": "2026-11-02",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "context-memory",
+    "agents",
+    "inference",
+    "papers-this-week"
+  ],
+  "tags": [
+    "reasoning",
+    "efficiency",
+    "agent",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-05",
+  "date": "2026-11-02",
+  "related": [
+    {
+      "id": "card_ce3099",
+      "slug": "compactionrl-context-compaction",
+      "type": "paper",
+      "title": "CompactionRL: Reinforcement Learning with Context Compaction for Long-Horizon Agents",
+      "hook": "Long-running coding agents eventually run out of context before finishing the job. CompactionRL trains them to summarize their own history mid-task, as part of the RL objective itself.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-06"
+    },
+    {
+      "id": "card_42f624",
+      "slug": "agent-token-budget-overruns",
+      "type": "paper",
+      "title": "Token Budgets: When Agents Burn Money",
+      "hook": "A single retry loop can spend thousands of dollars before anyone notices. This paper catalogs 63 real budget-overrun incidents — and asks the type system to make over-spending a compile error.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-06-02"
+    },
+    {
+      "id": "card_f184ec",
+      "slug": "learning-when-to-think",
+      "type": "paper",
+      "title": "Learning When to Think: Adaptive Test-Time Compute",
+      "hook": "Let the model pick its own thinking budget with its very first token. On MATH500 that cut response length 41% while accuracy barely moved.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-20"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_7d42a1",
+      "slug": "chain-of-thought",
+      "type": "paper",
+      "title": "Chain-of-Thought Prompting",
+      "hook": "Ask a big model to 'think step by step' and its math and logic scores jump. Reasoning was there all along — you just had to ask it to show its work.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2022-01-28"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_ccd57f#0",
+      "format": "flip",
+      "prompt": "What is the core claim about a model's earlier reasoning and its future reasoning?",
+      "back_html": "\u003cp\u003eThe \u003cem\u003eform\u003c/em\u003e of prior reasoning in context affects how verbose the model is next. Rewriting it into compact state records usually shortens the reasoning that follows.\u003c/p\u003e"
+    },
+    {
+      "id": "card_ccd57f#1",
+      "format": "quiz",
+      "prompt": "How does this approach differ from CompactionRL?",
+      "choices": [
+        {
+          "text": "It needs no retraining; it just rewrites the existing history and compares continuations",
+          "correct": true
+        },
+        {
+          "text": "It trains the agent with RL to write its own summaries mid-task",
+          "correct": false
+        },
+        {
+          "text": "It deletes old reasoning entirely instead of summarizing it",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eCompactionRL trains summarization into the policy. This paper is a training-free intervention that rewrites past thoughts into compact records.\u003c/p\u003e"
+    },
+    {
+      "id": "card_ccd57f#2",
+      "format": "flip",
+      "prompt": "Why isn't history compaction a free win for software agents?",
+      "back_html": "\u003cp\u003eIt can lower total spend, but task quality and the time including the rewrite step depend on which target model and which compressor you use.\u003c/p\u003e"
+    }
+  ]
+}

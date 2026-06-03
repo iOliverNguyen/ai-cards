@@ -1,0 +1,110 @@
+{
+  "id": "card_681330",
+  "slug": "mintact",
+  "type": "paper",
+  "title": "MintAct: One Visual Agent for Mobile, Desktop, and Web",
+  "hook": "UI grounding, cross-platform navigation, and visual tool use usually need three specialist models. MintAct matches all three specialists with one, at 2B to 8B.",
+  "key_points": [
+    "A family of vision-language models unifying UI grounding, multi-step navigation across mobile/desktop/web, and visual tool use.",
+    "Trained at 2B, 4B, and 8B scales; each matches per-domain specialists rather than trading capability for coverage.",
+    "The enabling work is infrastructure: hundreds of concurrent environment instances across heterogeneous per-domain backends.",
+    "The same environments serve both trajectory collection and online RL.",
+    "An asynchronous RL framework keeps explicit control of the cross-domain training mixture.",
+    "It stays stable under noisy environment feedback and off-policy drift; 48.9 on OSWorld-Verified at comparable model size."
+  ],
+  "content_html": "\u003cp\u003eThe usual way to get a good computer-use agent is to specialize: one model tuned for Android, another for desktop, another for grounding UI elements to coordinates. MintAct asks whether one vision-language model can cover all of it without giving anything up. Trained at 2B, 4B, and 8B parameters, the reported answer is yes — the unified models match per-domain specialists across UI grounding, multi-step navigation on mobile, desktop and web, and visual tool use.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eInfrastructure is the paper\u003c/h2\u003e\n\u003cp\u003eWhat makes the result possible isn't a new architecture, and the authors are direct about that: it's environments, data, and training recipes. On the environment side they host hundreds of concurrent instances across heterogeneous per-domain backends, and the same pool serves both offline trajectory collection and online RL. On the training side, an asynchronous RL framework keeps explicit control over the cross-domain training distribution — which matters because an agent learning five platforms at once can quietly over-fit to whichever one produces episodes fastest. The framework is reported stable under noisy environment feedback and off-policy drift, two failure modes that make online RL on real software painful.\u003c/p\u003e\n\u003ch2\u003eWhere it lands\u003c/h2\u003e\n\u003cp\u003e48.9 on OSWorld-Verified, described as state of the art among comparably sized models, with strong showings across a range of other benchmarks. The broader signal is the same one showing up across computer-use research this season: the bottleneck has shifted from model capability to the machinery that generates verified experience.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Mingfei Gao",
+      "Rui Tian",
+      "Kaixin Ma",
+      "Roman Bachmann",
+      "Afshin Dehghan"
+    ],
+    "url": "https://arxiv.org/abs/2609.22083",
+    "published_at": "2026-09-18",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "agents",
+    "vlms",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "multimodal",
+    "paper",
+    "training"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-09-21",
+  "date": "2026-09-18",
+  "related": [
+    {
+      "id": "card_ad83d3",
+      "slug": "recreationworld",
+      "type": "paper",
+      "title": "RecreationWorld: Agents That Click, Code, and Check Their Own Work",
+      "hook": "Real digital work interleaves GUI clicking with writing code. RecreationWorld trains agents on a task that forces both: watch a running app, then rebuild it.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-18"
+    },
+    {
+      "id": "card_3a0d83",
+      "slug": "gui-vs-cli-computer-use-agents",
+      "type": "paper",
+      "title": "GUI vs. CLI: Where Computer-Use Agents Get Stuck",
+      "hook": "Should an agent click buttons or type commands? A matched benchmark giving both the same 440 tasks finds GUI agents win by default — but CLI agents leap ahead once their skill library is filled in.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-06-22"
+    },
+    {
+      "id": "card_72286a",
+      "slug": "gemini-3-5-flash-computer-use",
+      "type": "news",
+      "title": "Computer Use in Gemini 3.5 Flash",
+      "hook": "DeepMind put computer-use agents — reading the screen, then clicking, typing, and scrolling through real UIs — into its fast, low-cost Flash tier.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-06-24"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_681330#0",
+      "format": "flip",
+      "prompt": "What three capabilities does MintAct unify in one model?",
+      "back_html": "\u003cp\u003eUI grounding, multi-step navigation across mobile, desktop and web, and visual tool use — each normally handled by a per-domain specialist.\u003c/p\u003e"
+    },
+    {
+      "id": "card_681330#1",
+      "format": "quiz",
+      "prompt": "What does the paper identify as the enabler for training one cross-domain agent?",
+      "choices": [
+        {
+          "text": "Environment and RL infrastructure — hundreds of concurrent instances plus an asynchronous framework controlling the training mixture",
+          "correct": true
+        },
+        {
+          "text": "A new attention variant designed for screenshots",
+          "correct": false
+        },
+        {
+          "text": "Scaling the model past 8B parameters",
+          "correct": false
+        },
+        {
+          "text": "Replacing reinforcement learning with supervised imitation of human demonstrations",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe paper credits careful design of environments, data and training recipes — with concurrent heterogeneous backends and asynchronous RL keeping the cross-domain distribution under explicit control.\u003c/p\u003e"
+    }
+  ]
+}

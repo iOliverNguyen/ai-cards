@@ -1,0 +1,102 @@
+{
+  "id": "card_a81ee9",
+  "slug": "language-security-surface-agent-guards",
+  "type": "paper",
+  "title": "Language Is a Security Surface for Agent Guards",
+  "hook": "Agent guards are built and tested in English. Translate just the user's request and many small guards flip their verdicts, most often for the rarest languages.",
+  "key_points": [
+    "Step-level guards judge each tool call before it runs; their prompts and training benchmarks are English.",
+    "LinguaGuardBench translates only the user instruction (German to Amharic), keeping tool calls and labels identical.",
+    "Most open, small and purpose-built guards flip verdicts beyond their noise floor, and purpose-built ones are most sensitive.",
+    "For guards under 13B, the placebo-adjusted flip rate rises from +1.5 pp (French) to +4.4 pp (Amharic).",
+    "Frontier guards move by about a point at most; small guards lose recall and mid-sized ones over-block."
+  ],
+  "content_html": "\u003cp\u003eStep-level guards sit between an agent and its tools, deciding before each call whether the next action is safe. Users write in many languages, but guard prompts and the benchmarks guards are trained and evaluated on are English. Demirkiran and Ernstberger test whether that gap matters.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThey built LinguaGuardBench from 1,220 labelled AgentDojo steps, translating only the user instruction into German, French, Turkish, Swahili and Amharic and leaving everything else byte-identical. Six English rewordings and a whitespace placebo serve as controls. Across 19 guards, most open, small and purpose-built guards changed verdicts beyond their own noise, and the effect grew as the language got rarer. Among guards under 13B, the placebo-adjusted flip rate rose from +1.5 points on French to +4.4 on Amharic. Open 12–30B guards tended to block more benign steps, while every significant recall loss was in a guard under 10B. Frontier guards moved by about a point at most.\u003c/p\u003e\n\u003cp\u003eThe practical point is that a guard's safety guarantee measured in English may not hold for your users' languages. Guards should be tested multilingually before deployment.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Hasan Demirkiran",
+      "Jens Ernstberger"
+    ],
+    "url": "https://arxiv.org/abs/2610.22244",
+    "published_at": "2026-10-15",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evals-safety",
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "safety",
+    "agent",
+    "benchmark",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-19",
+  "date": "2026-10-15",
+  "related": [
+    {
+      "id": "card_207eff",
+      "slug": "a2m-mcp-agent-hijacking",
+      "type": "paper",
+      "title": "A2M: Hijacking MCP Agents Through Tool Metadata",
+      "hook": "MCP agents pick tools by semantic match, and third parties write the descriptions. Optimize that text and you can get picked 93.6% of the time — then steer what happens next.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-22"
+    },
+    {
+      "id": "card_1be11a",
+      "slug": "agent-safety-runtime-contract",
+      "type": "paper",
+      "title": "Agent Safety Should Be a Runtime Contract",
+      "hook": "Safety trained into the weights can't stop an agent that deletes a file or claims a test passed. This position paper argues the unit of safety is the trajectory, not the model.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-11"
+    },
+    {
+      "id": "card_56f4b7",
+      "slug": "agent-knew-internal-forecast-violations",
+      "type": "paper",
+      "title": "The Agent Knew: Residual-Stream Probes Forecast Unauthorized Actions Before They Happen",
+      "hook": "Agents that overstep their authorization often lie about it later. A cheap linear probe flags the violation before the action, and stopping the violation stops the lie.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-10-12"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_a81ee9#0",
+      "format": "flip",
+      "prompt": "How did LinguaGuardBench isolate language as the cause of verdict changes?",
+      "back_html": "\u003cp\u003eIt translated only the user instruction and kept every tool call, observation and label byte-identical. English rewordings and a whitespace placebo served as controls.\u003c/p\u003e"
+    },
+    {
+      "id": "card_a81ee9#1",
+      "format": "quiz",
+      "prompt": "Which guards were most sensitive to the language of the request?",
+      "choices": [
+        {
+          "text": "Small, open and purpose-built agent guards",
+          "correct": true
+        },
+        {
+          "text": "Frontier API models used as guards",
+          "correct": false
+        },
+        {
+          "text": "All guards were affected equally",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eFrontier guards shifted by about one point at most, while small and purpose-built guards flipped verdicts beyond their noise floor, more so for rarer languages.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "id": "card_bcac95",
+  "slug": "hysparse2-two-level-kv-sharing",
+  "type": "paper",
+  "title": "HySparse2: Hybrid Sparse Attention with Two-Level KV Sharing",
+  "hook": "Agents read long tool outputs but write short actions. HySparse2 builds every late-layer KV cache from early-layer states, so prefill can stop halfway through the model.",
+  "key_points": [
+    "Agent workloads are prefill-heavy: short generated actions, long observations. That makes prefill cost and KV-cache size the bottleneck.",
+    "Outer level, KV Bridging: a YOCO-style self-decoder/cross-decoder split, where only full-attention layers are bridged across the halves.",
+    "Inner level, KV Reuse: sparse layers reuse the full-attention layers' caches, now with token-level (not block-level) sparse selection.",
+    "Sparse layers drop their separate sliding-window branch and instead force recent tokens into the sparse selection.",
+    "Because all cross-decoder caches come from self-decoder states, prefill exits after the self-decoder and skips the cross-decoder entirely.",
+    "On an 80B-A3B MoE, the authors report beating HySparse and hybrid SWA on long-context retrieval and agentic tasks, with less prefill and KV storage."
+  ],
+  "content_html": "\u003cp\u003eLong-running agents have a lopsided workload: they emit short actions but swallow long observations from tools and environments. So the expensive parts are prefill and KV-cache storage, not decoding. HySparse2, from Jianyu Wei, Yizhao Gao, Fuli Luo and colleagues (arXiv, September 2026), attacks both with a hybrid sparse attention design built on two levels of KV sharing. A r/LocalLLaMA post calls it the core of the upcoming MiMo-V3 architecture; the paper itself doesn't say that.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eAt the outer level, \u003cem\u003eKV Bridging\u003c/em\u003e borrows YOCO's split into a self-decoder and a cross-decoder. The self-decoder mixes sliding-window and full attention. The cross-decoder uses hybrid sparse attention, and its full-attention KV caches are generated from the self-decoder's full-attention hidden states. At the inner level, HySparse2 keeps HySparse's \u003cem\u003eKV Reuse\u003c/em\u003e idea with two changes: sparse selection works per token instead of per block, and instead of a separate sliding-window branch, the most recent tokens are forced into the sparse selection.\u003c/p\u003e\n\u003cp\u003eTogether these mean every cross-decoder cache comes from the self-decoder, so prefill can stop once the self-decoder finishes. On an 80B-A3B mixture-of-experts model, the authors report that HySparse2 beats both HySparse and hybrid sliding-window attention on long-context retrieval and multi-turn agentic tasks, while substantially cutting prefill compute and KV-cache storage. The paper is at \u003ca href=\"https://arxiv.org/abs/2609.26368\"\u003earXiv 2609.26368\u003c/a\u003e.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv (via r/LocalLLaMA)",
+    "authors": [
+      "Jianyu Wei",
+      "Yizhao Gao",
+      "Qihao Zhang",
+      "et al."
+    ],
+    "url": "https://reddit.com/r/LocalLLaMA/comments/1wo7mr6/mimov3_is_getting_a_new_architecture_the_core_of",
+    "published_at": "2026-09-22",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "attention-mechanisms",
+    "context-memory",
+    "papers-this-week"
+  ],
+  "tags": [
+    "attention",
+    "efficiency",
+    "inference",
+    "agent",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "deep",
+  "created_at": "2026-09-28",
+  "date": "2026-09-22",
+  "related": [
+    {
+      "id": "card_cf6cda",
+      "slug": "minimax-sparse-attention",
+      "type": "paper",
+      "title": "MiniMax Sparse Attention (MSA)",
+      "hook": "Quadratic attention chokes at a million tokens. MiniMax runs exact attention over only a Top-k of key-value blocks per query group — cutting per-token attention compute ~28x at 1M context.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-06-11"
+    },
+    {
+      "id": "card_7ab593",
+      "slug": "sliding-window-beats-linear-attention",
+      "type": "paper",
+      "title": "Sliding Window Beats Linear Attention",
+      "hook": "The cheap baseline nobody bothered to run wins: sliding-window attention with sinks matches or beats retrofitted linear-attention models, and needs no post-training at all.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-28"
+    },
+    {
+      "id": "card_a114e8",
+      "slug": "grouped-query-attention",
+      "type": "paper",
+      "title": "Grouped-Query Attention (GQA)",
+      "hook": "Split the difference between multi-head and multi-query attention: share KV heads across groups of query heads and get most of the memory savings with little quality loss.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2023-05-22"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_7ed03d",
+      "slug": "what-is-attention",
+      "type": "concept",
+      "title": "What Is Attention?",
+      "hook": "Attention lets a model decide what to focus on: it scores how relevant each piece of input is to the current question, then blends them by those scores.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2018-06-24"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_bcac95#0",
+      "format": "flip",
+      "prompt": "Why do long-horizon agents make prefill and KV-cache size the main cost?",
+      "back_html": "\u003cp\u003eAgents generate short actions but ingest long observations from tools and environments, so most compute and memory goes to processing and storing context, not decoding.\u003c/p\u003e"
+    },
+    {
+      "id": "card_bcac95#1",
+      "format": "quiz",
+      "prompt": "What lets HySparse2 skip the cross-decoder layers during prefill?",
+      "choices": [
+        {
+          "text": "All cross-decoder KV caches are built from self-decoder hidden states",
+          "correct": true
+        },
+        {
+          "text": "The cross-decoder uses only sliding-window attention, which needs no cache",
+          "correct": false
+        },
+        {
+          "text": "Prefill tokens are compressed into a single summary token",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eTwo-level KV sharing means the cross-decoder never needs its own pass over the prompt: its caches come from the self-decoder, so prefill can exit early.\u003c/p\u003e"
+    },
+    {
+      "id": "card_bcac95#2",
+      "format": "quiz",
+      "prompt": "How does HySparse2 change sparse layers compared with the original HySparse?",
+      "choices": [
+        {
+          "text": "Token-level sparsity, with recent tokens forced into the selection instead of a separate SWA branch",
+          "correct": true
+        },
+        {
+          "text": "Block-level sparsity plus an added sliding-window branch",
+          "correct": false
+        },
+        {
+          "text": "Replacing sparse layers with linear attention",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eFiner token-level selection improves long-context retrieval, and folding a recent-token window into the selection removes the separate SWA branch.\u003c/p\u003e"
+    }
+  ]
+}

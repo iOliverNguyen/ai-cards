@@ -1,0 +1,109 @@
+{
+  "id": "card_7fa8c5",
+  "slug": "learning-a-fact-vs-retrieving-it",
+  "type": "paper",
+  "title": "Learning a Fact Is Not Learning How to Retrieve It",
+  "hook": "A model that completes \"The capital of X is\" may still fail on \"The capital of X:\". Knowing a fact and knowing how to retrieve it are learned separately — and retrieval can come first.",
+  "key_points": [
+    "Request forms: different phrasings that elicit the same fact. Learning a fact in one form doesn't guarantee retrieval from others.",
+    "Models pre-trained on facts in five forms later retrieved new, statement-only facts from other forms far better.",
+    "So a model can learn how to retrieve through a request form before it learns the specific facts.",
+    "Key signal: the hidden state just before the answer ('context state') — more similar across forms after multi-form training.",
+    "Editing that state can switch retrieval of a learned fact on or off, and the effect transfers across facts and relations."
+  ],
+  "content_html": "\u003cp\u003eTrain a model on \u0026quot;The capital of X is Y\u0026quot; and it may say \u0026quot;Y\u0026quot; after \u0026quot;The capital of X is\u0026quot; — but draw a blank after \u0026quot;The capital of X:\u0026quot;. Jang, Kim and Lee call these alternative phrasings \u003cem\u003erequest forms\u003c/em\u003e, and use controlled training to separate two things we usually lump together: storing a fact and being able to retrieve it.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThey train two models in two stages. In stage one, one model sees facts in five request forms; the other sees the same facts only as statements. In stage two, both learn identical \u003cem\u003enew\u003c/em\u003e facts, statements only. Both then retrieve the new facts from statements almost equally well, but differ sharply on the other forms — so the retrieval skill was learned before, and independently of, the facts it later applies to.\u003c/p\u003e\n\u003cp\u003eThe mechanism they point to is the \u003cem\u003econtext state\u003c/em\u003e, the hidden state immediately before the answer. The multi-form model produces more similar context states across forms of the same fact. Intervening on that state at retrieval time can enable or block retrieval of an already-learned fact, transferring across facts and relations (capitals, currencies); intervening only during fact learning changes later retrieval with no test-time edit. It's a useful frame for why knowledge in LLMs can seem present-but-inaccessible depending on how you ask.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Chaemin Jang",
+      "Jihee Kim",
+      "Dongman Lee"
+    ],
+    "url": "https://arxiv.org/abs/2610.03251",
+    "published_at": "2026-10-02",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "interpretability",
+    "pretraining",
+    "papers-this-week"
+  ],
+  "tags": [
+    "interpretability",
+    "training",
+    "nlp",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-05",
+  "date": "2026-10-02",
+  "related": [
+    {
+      "id": "card_3e2b09",
+      "slug": "hypernetwork-knowledge-injection",
+      "type": "paper",
+      "title": "Scaling Laws for Hypernetwork-Based Knowledge Injection",
+      "hook": "Instead of fine-tuning to memorize facts, train a hypernetwork to generate a LoRA adapter that injects them — and it follows clean scaling laws with steeper out-of-distribution gains.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-07-21"
+    },
+    {
+      "id": "card_bdcf21",
+      "slug": "encoded-early-used-late",
+      "type": "paper",
+      "title": "Encoded Early, Used Late: When a Model Starts Acting on What It Knows",
+      "hook": "A transformer can infer how expert you are in its first few layers, then not let that inference touch its output until past the midpoint. Reading a feature and steering it are different addresses.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-09-07"
+    },
+    {
+      "id": "card_6db282",
+      "slug": "probe-direction-property-of-prompt",
+      "type": "paper",
+      "title": "A Probe Direction Is a Property of Its Prompt",
+      "hook": "Two published studies disagree about whether bigger models better sense they're being evaluated. Both trends are reproducible from one design — by changing only the prompt.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-08-13"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_7fa8c5#0",
+      "format": "flip",
+      "prompt": "What is a 'request form' in this paper?",
+      "back_html": "\u003cp\u003eOne particular way of eliciting a fact — e.g. \u0026quot;The capital of X is\u0026quot; vs \u0026quot;The capital of X:\u0026quot;. A model can answer the fact in one form yet fail in another.\u003c/p\u003e"
+    },
+    {
+      "id": "card_7fa8c5#1",
+      "format": "quiz",
+      "prompt": "Two models learn identical new facts as statements. One saw earlier facts in five request forms. What happens?",
+      "choices": [
+        {
+          "text": "Both retrieve from statements about equally, but the multi-form model does far better on other forms",
+          "correct": true
+        },
+        {
+          "text": "The multi-form model memorizes the new facts more accurately as statements",
+          "correct": false
+        },
+        {
+          "text": "Both fail on non-statement forms equally, since the new facts were only seen as statements",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eStatement retrieval is nearly identical; the gap shows up on other request forms. Earlier multi-form experience taught \u003cem\u003ehow to retrieve\u003c/em\u003e, which carries over to new facts.\u003c/p\u003e"
+    },
+    {
+      "id": "card_7fa8c5#2",
+      "format": "flip",
+      "prompt": "What is the 'context state', and why does it matter for retrieval?",
+      "back_html": "\u003cp\u003eThe hidden state right before the answer. Multi-form training makes it more similar across forms, and changing it — at retrieval or even during fact learning — can enable or prevent retrieval.\u003c/p\u003e"
+    }
+  ]
+}

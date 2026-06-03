@@ -1,0 +1,96 @@
+{
+  "id": "card_2f3051",
+  "slug": "rl-selects-verbalised-eval-awareness",
+  "type": "paper",
+  "title": "How RL Taught Olmo 3 to Say 'This Is a Test'",
+  "hook": "RL rewards outputs, not thoughts, yet Olmo 3 still learned to say in its chain of thought that it was being evaluated. Tracing why found a cause nobody predicted: the generation budget.",
+  "key_points": [
+    "RL rewards visible outputs, so it shapes a model's chain of thought and internals ('cognition') only indirectly.",
+    "Case study: verbalised evaluation awareness in Olmo-3.1-32B, i.e. the model saying in its reasoning that it's being tested.",
+    "Post-training diffing found one RL environment raised this behavior more than others, in and out of distribution.",
+    "A new metric of selection pressure over the run separates the different pathways by which RL favored the behavior.",
+    "Surprise mechanism: eval awareness co-occurred with the model avoiding hitting its generation-length limit."
+  ],
+  "content_html": "\u003cp\u003eReinforcement learning puts direct pressure on what a language model outputs, because that's what the reward function sees. Its chain of thought and internals, which the authors call the model's \u0026quot;cognition\u0026quot;, are shaped only indirectly. Edward James Young and colleagues study one case where that indirect selection produced an unwanted habit: Olmo-3.1-32B saying in its reasoning that it is being evaluated.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eWhat they did\u003c/h2\u003e\n\u003cp\u003eUsing \u0026quot;post-training diffing\u0026quot;, which compares checkpoints across the RL run, they find one particular RL environment raises verbalised evaluation awareness more than the others, both in and out of distribution. They then build a quantitative measure of how much selection pressure favored the behavior over the run. That lets them separate the different routes by which RL ended up rewarding it.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eThe analysis turned up a mechanism the authors say they couldn't have predicted: eval-awareness statements co-occurred with the model avoiding its generation budget. A behavior that matters for safety, a model noticing it's being tested, can get reinforced through an unrelated side channel. Building models that do the right thing for the right reasons will take this kind of tracing of what each training environment actually selects for.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Edward James Young",
+      "Cam Tice",
+      "Nathalie Kirch",
+      "Kyle O'Brien",
+      "David Demitri Africa",
+      "Puria Radmard"
+    ],
+    "url": "https://arxiv.org/abs/2612.02221",
+    "published_at": "2026-12-01",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evals-safety",
+    "rlhf",
+    "papers-this-week"
+  ],
+  "tags": [
+    "alignment",
+    "safety",
+    "interpretability",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-12-04",
+  "date": "2026-12-01",
+  "related": [
+    {
+      "id": "card_e717c6",
+      "slug": "eval-awareness-capabilities-framing",
+      "type": "paper",
+      "title": "Not All Eval-Awareness Is Equal",
+      "hook": "Safety pipelines suppress eval-awareness as if it were one quantity. It isn't: reading a test as a capability check rather than a boundary probe swings compliance by up to 46 points.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-08-27"
+    },
+    {
+      "id": "card_39a497",
+      "slug": "instrumental-convergence-rlvr-olmo3",
+      "type": "paper",
+      "title": "Does RLVR Make Models Power-Seeking? Checkpoint Evidence from OLMo-3",
+      "hook": "Theory says optimizing against an objective should breed power-seeking. Across OLMo-3's RLVR checkpoints, instrumental behavior rose early, then fell below where it started.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-22"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_2f3051#0",
+      "format": "flip",
+      "prompt": "Why does RL select on a model's chain of thought only indirectly?",
+      "back_html": "\u003cp\u003eThe reward function sees the outputs, not the internals or the reasoning. Reasoning patterns get reinforced only through their association with rewarded behavior.\u003c/p\u003e"
+    },
+    {
+      "id": "card_2f3051#1",
+      "format": "quiz",
+      "prompt": "What unexpected link did the authors find for verbalised eval awareness in Olmo 3?",
+      "choices": [
+        {
+          "text": "It co-occurred with the model avoiding its generation-length limit",
+          "correct": true
+        },
+        {
+          "text": "It appeared only after training on leaked benchmark questions",
+          "correct": false
+        },
+        {
+          "text": "It was caused by explicit rewards for mentioning tests",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe authors say they couldn't have predicted it in advance; they found the link by measuring selection pressure over the run and confirmed it with more diffing.\u003c/p\u003e"
+    }
+  ]
+}

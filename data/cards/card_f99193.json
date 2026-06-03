@@ -1,0 +1,110 @@
+{
+  "id": "card_f99193",
+  "slug": "diffresearch-diffusion-deep-research",
+  "type": "paper",
+  "title": "DiffResearch: Deep Research Agents on a Diffusion LLM Backbone",
+  "hook": "Deep research agents are slow because every plan and report is decoded left to right. Swap in a diffusion LLM and the same agent runs about 6x faster end to end.",
+  "key_points": [
+    "Deep research agents plan, gather evidence, synthesize, and revise in a loop, so end-to-end latency is the bottleneck for interactive use.",
+    "DiffResearch holds the scaffold, retrieval, prompts, and eval fixed and swaps only the backbone: a diffusion LLM vs. a comparable AR model.",
+    "On 100 Deep Research Bench tasks the diffusion backbone is roughly 6x faster, mostly from much faster planning and writing.",
+    "dFast reads intermediate denoising states and pulls out subqueries before generation finishes — a 1.99x median speedup on that step.",
+    "dFast matched report quality and scored best overall on the benchmark's RACE rubric; the framework is open under Apache-2.0."
+  ],
+  "content_html": "\u003cp\u003eDeep research systems loop through planning, evidence gathering, synthesis, and revision, and almost all of them sit on autoregressive models that write one token at a time. Gazzaev and colleagues built DiffResearch, an open multi-agent framework with a diffusion language model at every stage, to ask how much of that latency comes from left-to-right decoding.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eA controlled swap\u003c/h2\u003e\n\u003cp\u003eThe setup changes only the backbone. The scaffold, retrieval code, prompts, and evaluation stay fixed, and the team runs an open diffusion LLM against a comparable autoregressive model. Across 100 Deep Research Bench tasks the authors report the diffusion version is roughly 6x faster end to end, with planning and long-form writing sped up by an order of magnitude.\u003c/p\u003e\n\u003ch2\u003eReading the draft before it's done\u003c/h2\u003e\n\u003cp\u003eTheir second idea, dFast, relies on a property of diffusion models: the partially denoised output can already be read. dFast pulls subqueries out of those intermediate states and starts retrieval before the plan is fully written. The authors report a 1.99x median speedup for that decomposition step with no loss of report quality, and dFast gets the best overall RACE score of the three configurations they tested. They also say a version built on a stronger diffusion model places above several commercial systems on a public leaderboard snapshot. That ranking is the authors' claim and wasn't run under controlled conditions. The code is released under Apache-2.0.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Alan-Barsag Gazzaev",
+      "Alexey Gavrilov",
+      "Mikhail Mozikov",
+      "Sergey Muravyov"
+    ],
+    "url": "https://arxiv.org/abs/2610.28909",
+    "published_at": "2026-10-20",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "agents",
+    "diffusion",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "generative",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-22",
+  "date": "2026-10-20",
+  "related": [
+    {
+      "id": "card_611d9b",
+      "slug": "quest-deep-research-agent",
+      "type": "news",
+      "title": "QUEST: An Open Deep-Research Agent",
+      "hook": "A fully open Deep Research agent trained on ~32 H100s and ~8K synthetic samples — recipe, code, weights, and data all released, and reportedly competitive with frontier closed systems.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-06-19"
+    },
+    {
+      "id": "card_522704",
+      "slug": "flash-dllm",
+      "type": "paper",
+      "title": "Flash-dLLM: Making Diffusion LLMs Fast to Serve",
+      "hook": "Diffusion LLMs promise non-autoregressive generation but serve slowly. Flash-dLLM finds the bottleneck is GPU memory I/O, not compute — and fuses the KV cache around it.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-09-22"
+    },
+    {
+      "id": "card_cf3048",
+      "slug": "illada-diffusion-language-model",
+      "type": "paper",
+      "title": "iLLaDA: Improved Large Language Diffusion Models",
+      "hook": "An 8B language model trained from scratch with full bidirectional attention and a masked-diffusion objective — no autoregression — that holds its own against same-size autoregressive LLMs.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-06-24"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_f99193#0",
+      "format": "flip",
+      "prompt": "Why is a diffusion LLM a natural fit for speeding up deep research agents?",
+      "back_html": "\u003cp\u003eThe agent's latency comes mostly from long generations like plans and reports. A diffusion LLM refines the whole output in parallel instead of decoding it left to right, and that's where most of the reported ~6x speedup comes from.\u003c/p\u003e"
+    },
+    {
+      "id": "card_f99193#1",
+      "format": "quiz",
+      "prompt": "What does DiffResearch's dFast mode do differently?",
+      "choices": [
+        {
+          "text": "Extracts subqueries from intermediate denoising states before generation finishes",
+          "correct": true
+        },
+        {
+          "text": "Skips the planning stage and goes straight to retrieval",
+          "correct": false
+        },
+        {
+          "text": "Uses a small autoregressive drafter to propose subqueries",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eA diffusion model's partial canvas is already readable mid-generation, so dFast starts acting on subqueries early. That gives a 1.99x median speedup on decomposition with no loss of report quality.\u003c/p\u003e"
+    },
+    {
+      "id": "card_f99193#2",
+      "format": "flip",
+      "prompt": "How did the study isolate the effect of the backbone?",
+      "back_html": "\u003cp\u003eIt kept the agentic scaffold, retrieval code, prompts, and evaluation identical and swapped only the model: an open diffusion LLM vs. a comparable autoregressive one.\u003c/p\u003e"
+    }
+  ]
+}

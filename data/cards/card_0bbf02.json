@@ -1,0 +1,161 @@
+{
+  "id": "card_0bbf02",
+  "slug": "what-makes-recurrence-effective-looped-lms",
+  "type": "paper",
+  "title": "What Makes Recurrence Effective in Looped Language Models?",
+  "hook": "Looping a model's layers more at inference can sharpen reasoning past what it was trained for, while quietly eroding what it knows. A controlled study maps when extra loops help and when they hurt.",
+  "key_points": [
+    "Extra recurrence can improve reasoning beyond the training horizon but degrades knowledge-task performance.",
+    "Harder reasoning instances do not consistently benefit more from extra loops.",
+    "Effective depth alone doesn't predict behavior: how distinct layers and loop iterations are allocated matters.",
+    "Non-recurrent output layers make the model more robust to running fewer loops than it was trained on.",
+    "Standard initial-state injection copes poorly with varying loop depth; the authors propose history-state injection.",
+    "Channel-wise history-state injection plus timestep conditioning is a cheap design that better preserves knowledge when unrolled longer."
+  ],
+  "content_html": "\u003cp\u003eLooped language models reuse a block of shared layers several times, so they can spend more compute at inference without adding parameters. What has been missing is a clear account of \u003cem\u003ewhen\u003c/em\u003e extra loops actually help. Zhuang, Wang, Razzak, and Liu (September 2026) run controlled experiments across inference budgets below, within, and beyond what the model saw in training, on both knowledge and reasoning tasks.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eWhen recurrence helps\u003c/h2\u003e\n\u003cp\u003eThe headline is a trade-off. Unrolling past the training horizon can keep improving reasoning, but it degrades knowledge performance, which fits the broader intuition that looping aids reasoning more than memorization. The authors also report that harder reasoning instances don't consistently gain more from extra loops, so \u0026quot;think longer on hard problems\u0026quot; doesn't hold up automatically.\u003c/p\u003e\n\u003ch2\u003eWhere and how to loop\u003c/h2\u003e\n\u003cp\u003eEffective depth alone doesn't predict behavior. What matters is how the model splits its depth between distinct layers and recurrent iterations. Keeping the output layers out of the loop makes the model more robust when it runs fewer loops than it was trained with. The best placement of input and output layers, though, depends on the inference budget.\u003c/p\u003e\n\u003cp\u003eThe conventional trick of re-injecting the initial input state at each loop step holds up poorly when loop depth varies. The authors propose \u003cem\u003ehistory-state injection\u003c/em\u003e instead, and report that a channel-wise version combined with timestep conditioning is a low-cost design that better preserves knowledge under long unrolling and stays more robust across budgets. The paper ends with practical guidelines for designing looped LMs that will run at variable depth.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Xinlin Zhuang",
+      "Siyuan Wang",
+      "Imran Razzak",
+      "Weiyang Liu"
+    ],
+    "url": "https://arxiv.org/abs/2609.36636",
+    "published_at": "2026-09-29",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "transformers",
+    "papers-this-week"
+  ],
+  "tags": [
+    "architecture",
+    "reasoning",
+    "inference",
+    "paper"
+  ],
+  "importance": 2,
+  "difficulty": "deep",
+  "created_at": "2026-10-01",
+  "date": "2026-09-29",
+  "related": [
+    {
+      "id": "card_4ef1fa",
+      "slug": "looped-transformers-hidden-reasoning",
+      "type": "blog",
+      "title": "Looped Transformers and the Hidden-Reasoning Worry",
+      "hook": "Reusing the same transformer blocks buys depth without buying parameters. Raschka walks through the designs — and argues shorter reasoning traces are competence, not concealment.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-09"
+    },
+    {
+      "id": "card_058e15",
+      "slug": "loopie",
+      "type": "paper",
+      "title": "Loop the Loopies!",
+      "hook": "Looping a Transformer instead of growing it usually loses to just adding more parameters — Loopie is the looped MoE model that finally breaks that pattern, with IMO/IPhO gold-level reasoning.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-17"
+    },
+    {
+      "id": "card_03fd4a",
+      "slug": "continuous-depth-batching-looped-lms",
+      "type": "paper",
+      "title": "Continuous Depth Batching for Looped Language Models",
+      "hook": "Looped LMs promise less compute for easy tokens and more for hard ones, but standard batching can't serve tokens that loop different numbers of times. CDB rebatches between loop steps to fix that.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-25"
+    },
+    {
+      "id": "card_e3a47f",
+      "slug": "thinking-with-looped-flows",
+      "type": "paper",
+      "title": "Thinking With Looped Flows",
+      "hook": "Looped models think longer by updating a hidden state again and again — but training only backprops through a few updates. Looped flows train the recurrence with local denoising instead.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-10"
+    },
+    {
+      "id": "card_1361df",
+      "slug": "elastic-latent-recurrence",
+      "type": "paper",
+      "title": "One Model to Loop Them All: Elastic Latent Recurrence",
+      "hook": "Looped language models let you buy accuracy with extra passes, but at one pass they usually trail an ordinary model. ELR removes that tax, so one checkpoint serves both the fast and the slow path.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-10-08"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_4ef1fa",
+      "slug": "looped-transformers-hidden-reasoning",
+      "type": "blog",
+      "title": "Looped Transformers and the Hidden-Reasoning Worry",
+      "hook": "Reusing the same transformer blocks buys depth without buying parameters. Raschka walks through the designs — and argues shorter reasoning traces are competence, not concealment.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-09"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_0bbf02#0",
+      "format": "quiz",
+      "prompt": "What did the study find happens when a looped LM runs more recurrence than it was trained with?",
+      "choices": [
+        {
+          "text": "Reasoning can improve, but knowledge-task performance degrades",
+          "correct": true
+        },
+        {
+          "text": "Both reasoning and knowledge improve steadily with more loops",
+          "correct": false
+        },
+        {
+          "text": "Performance collapses on all tasks once past the training horizon",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eExtra loops traded off: reasoning could keep improving beyond the training horizon, while knowledge performance dropped.\u003c/p\u003e"
+    },
+    {
+      "id": "card_0bbf02#1",
+      "format": "flip",
+      "prompt": "Why isn't effective depth (layers × loops) enough to predict how a looped LM behaves?",
+      "back_html": "\u003cp\u003eTwo models with the same effective depth can split it differently between distinct layers and recurrent iterations, and that allocation changes performance.\u003c/p\u003e"
+    },
+    {
+      "id": "card_0bbf02#2",
+      "format": "quiz",
+      "prompt": "Which design choice made looped LMs more robust to running fewer loops than trained on?",
+      "choices": [
+        {
+          "text": "Keeping the output layers outside the recurrent loop",
+          "correct": true
+        },
+        {
+          "text": "Injecting only the initial input state at every loop step",
+          "correct": false
+        },
+        {
+          "text": "Looping every layer, including the output layers",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eNon-recurrent output layers improved robustness to under-unrolling. Initial-state injection was the conventional choice the authors found lacking.\u003c/p\u003e"
+    },
+    {
+      "id": "card_0bbf02#3",
+      "format": "flip",
+      "prompt": "What did the authors propose instead of conventional initial-state injection, and why?",
+      "back_html": "\u003cp\u003eHistory-state injection (channel-wise, with timestep conditioning): initial-state injection handled varying loop depth poorly, and the new design better preserved knowledge under extended unrolling.\u003c/p\u003e"
+    }
+  ]
+}

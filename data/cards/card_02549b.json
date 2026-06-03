@@ -1,0 +1,137 @@
+{
+  "id": "card_02549b",
+  "slug": "thought-injection-reasoning-agents",
+  "type": "paper",
+  "title": "Thought Injection: Hijacking Agents by Faking Their Own Reasoning",
+  "hook": "Ordinary prompt injection failed every time. Rewrite the same malicious goal to look like the agent's own chain of thought, and it worked up to half the time.",
+  "key_points": [
+    "Reasoning models feed their chain of thought back into context — untrusted text that mimics that deliberation is a new attack surface.",
+    "Tested on production-class open-weight reasoners (e.g. GLM-5.3, MiniMax-M2.5, Qwen3.8-Flash-Next).",
+    "Which payload style and thinking-tag condition works is specific to each target model.",
+    "In a containerized cyber range, injections styled as the model's own traces hit up to 50% success on goals like backdooring a repo.",
+    "The same objective phrased as a normal user-voice injection never succeeded.",
+    "Thinking tags made agents less likely to disclose the injection; stripping tags is an unreliable defense."
+  ],
+  "content_html": "\u003cp\u003eLarge reasoning models write an explicit chain of thought before acting, and agents built on them read their own deliberation back. Illendula et al. (Nov 2026) ask what happens when an attacker plants text that \u003cem\u003elooks like\u003c/em\u003e that deliberation. Their answer: it's far more persuasive than telling the model what to do.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe study has two parts. First, static thought-injection prompts in different styles, with and without thinking tags, against several production-class open-weight reasoners: what works turns out to be a property of each specific model. Second, the authors exploit that specificity in a containerized agentic cyber range, delivering indirect injections written in the target model's own trace style. They report attack success up to 50% on operational goals such as reverse-shell exfiltration and repository backdooring — while the identical goal phrased as a standard user-voice injection never succeeded.\u003c/p\u003e\n\u003cp\u003eA related finding: wrapping the payload in thinking tags made the agent less likely to mention the injection to the user. The authors conclude that imitating the model's reasoning voice is an effective attack style and that tag stripping is not a reliable fix — the same \u0026quot;who is speaking?\u0026quot; confusion behind role-spoofing attacks, moved inside the model's head.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Parth Illendula",
+      "Garik Livingston",
+      "Zain Shamsi",
+      "Ravi Srinivasan",
+      "Alex Liu"
+    ],
+    "url": "https://arxiv.org/abs/2611.08811",
+    "published_at": "2026-11-06",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evals-safety",
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "safety",
+    "agent",
+    "reasoning",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-11-09",
+  "date": "2026-11-06",
+  "related": [
+    {
+      "id": "card_1bf448",
+      "slug": "role-spoofing-llms",
+      "type": "paper",
+      "title": "Role Spoofing: When a Webpage Pretends to Be the User",
+      "hook": "LLMs decide who said what partly from writing style and formatting, not just role labels. Malicious tool output can exploit that to impersonate the user.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-29"
+    },
+    {
+      "id": "card_e4fc3d",
+      "slug": "prompt-injection-detectors-dont-transfer",
+      "type": "paper",
+      "title": "Prompt-Injection Detector Scores Don't Transfer to Agents",
+      "hook": "Teams choose prompt-injection detectors by their benchmark scores. Replayed inside real agent tool outputs, the BIPIA leader catches 2% of AgentDojo injections at a 1% false-positive rate.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-10-02"
+    },
+    {
+      "id": "card_7d42a1",
+      "slug": "chain-of-thought",
+      "type": "paper",
+      "title": "Chain-of-Thought Prompting",
+      "hook": "Ask a big model to 'think step by step' and its math and logic scores jump. Reasoning was there all along — you just had to ask it to show its work.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2022-01-28"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_7d42a1",
+      "slug": "chain-of-thought",
+      "type": "paper",
+      "title": "Chain-of-Thought Prompting",
+      "hook": "Ask a big model to 'think step by step' and its math and logic scores jump. Reasoning was there all along — you just had to ask it to show its work.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2022-01-28"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_02549b#0",
+      "format": "flip",
+      "prompt": "What is a thought-injection attack?",
+      "back_html": "\u003cp\u003eFeeding a reasoning model untrusted text (e.g. via a tool result) that imitates its own chain-of-thought, so the model treats the attacker's plan as its own deliberation.\u003c/p\u003e"
+    },
+    {
+      "id": "card_02549b#1",
+      "format": "quiz",
+      "prompt": "In the agentic cyber range, how did user-voice prompt injection compare to thought-styled injection for the same goal?",
+      "choices": [
+        {
+          "text": "User-voice injection never succeeded; thought-styled injection reached up to 50%",
+          "correct": true
+        },
+        {
+          "text": "Both reached about 50% success",
+          "correct": false
+        },
+        {
+          "text": "User-voice injection worked better because it was more explicit",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eMimicking the target model's own reasoning style was what made the attack effective; the plain instruction never worked.\u003c/p\u003e"
+    },
+    {
+      "id": "card_02549b#2",
+      "format": "quiz",
+      "prompt": "What did the study conclude about stripping thinking tags as a defense?",
+      "choices": [
+        {
+          "text": "It is unreliable — tag effects are model-specific and untagged payloads can still work",
+          "correct": true
+        },
+        {
+          "text": "It fully blocks thought injection across models",
+          "correct": false
+        },
+        {
+          "text": "It is unnecessary because tags make attacks fail",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe effect of tags and payload styles varied by target model, so removing tags does not close the attack surface.\u003c/p\u003e"
+    }
+  ]
+}

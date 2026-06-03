@@ -1,0 +1,108 @@
+{
+  "id": "card_3bef3e",
+  "slug": "reflex-reactive-humanoid-catching",
+  "type": "paper",
+  "title": "Reflex: Visually Grounded Reactive Humanoid Control",
+  "hook": "Catching a thrown box requires whole-body control, fast physics prediction and vision all within a second. Reflex learns them one stage at a time, and a real Unitree G1 catches boxes thrown by people.",
+  "key_points": [
+    "Visual reactive whole-body control needs three capabilities at once: full-body coordination, real-time object dynamics, egocentric vision.",
+    "Stage 1: an RL policy learns whole-body catching from privileged box state.",
+    "Stage 2: the policy learns to infer box dynamics from delayed, incomplete observations via a compact dynamics representation.",
+    "Stage 3: an egocentric RGB-D encoder learns to predict that representation while the controller stays frozen.",
+    "In simulation: 85.7% catch success from vision vs 87.9% with privileged box state; dropping visual history costs 35+ points.",
+    "Real robot: 65% and 40% success at 2.5 m and 5 m, reaching 76% and 59% of human catchers' rates."
+  ],
+  "content_html": "\u003cp\u003ePeople react to moving objects without thinking: they catch a falling cup or a box tossed from a truck. A humanoid robot doing the same has to coordinate its whole body, predict where the object is going in real time, and see it all from its own head-mounted camera. Existing systems cover only parts of this, relying on simple grippers, motion capture or marked objects. Reflex, from Taoyang Jia, Ranjay Krishna and colleagues (arXiv, October 2026), uses catching thrown boxes as a test that needs all three.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eLearn it in stages\u003c/h2\u003e\n\u003cp\u003eReflex splits the problem into three stages, joined by a compact representation of the box's dynamics. First, a policy that is given the box's exact state learns whole-body catching through reinforcement learning. Next, it learns to infer the box's dynamics from delayed, incomplete observations. Finally, an egocentric RGB-D encoder learns to recover that same dynamics representation from pixels while the controller stays frozen. Each stage gets a direct training signal, which the authors say makes the visual learning much more scalable. It's a familiar pattern in robot learning: train with privileged information first, then distill it down to what the sensors can actually see.\u003c/p\u003e\n\u003ch2\u003eResults\u003c/h2\u003e\n\u003cp\u003eIn simulation, Reflex catches 85.7% of throws from egocentric RGB-D, close to the 87.9% it achieves when given the box's true state. Temporal history matters: without it, success drops by 35.6 points on centered throws and 39.8 points on laterally offset ones. On a real Unitree G1, it catches boxes thrown by people 65% of the time at 2.5 m and 40% at 5 m. That's 76% and 59% of the success rate of human catchers at the same distances.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Taoyang Jia",
+      "Weikai Huang",
+      "Linxin Song",
+      "Jared Darlington",
+      "Jieyu Zhao",
+      "Yue Wang",
+      "Jiafei Duan",
+      "Zhongzheng Ren",
+      "Ranjay Krishna"
+    ],
+    "url": "https://arxiv.org/abs/2610.12772",
+    "published_at": "2026-10-08",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "robotics",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "vision",
+    "training"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-12",
+  "date": "2026-10-08",
+  "related": [
+    {
+      "id": "card_220570",
+      "slug": "codance-human-humanoid-partner-dancing",
+      "type": "paper",
+      "title": "CoDance: Learning Reactive and Compliant Human-Humanoid Interaction from Video",
+      "hook": "Video shows how dancers move, never how hard they push. CoDance fills in the missing forces synthetically, teaching a humanoid to dance hand-in-hand with a real person.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-04"
+    },
+    {
+      "id": "card_fc8066",
+      "slug": "humanoid-gpt",
+      "type": "paper",
+      "title": "Humanoid-GPT: Scaling Data and Structure for Zero-Shot Motion Tracking",
+      "hook": "What happens when you train whole-body humanoid control like a language model? A GPT-style transformer on 2 billion frames of motion that tracks new moves it never saw in training.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-06-02"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_3bef3e#0",
+      "format": "flip",
+      "prompt": "Why does Reflex train its vision encoder last, with the whole-body controller frozen?",
+      "back_html": "\u003cp\u003eEach stage gets a direct training signal: the encoder only has to recover the compact box-dynamics representation the controller already uses. That makes visual learning far more scalable than training vision and control end to end.\u003c/p\u003e"
+    },
+    {
+      "id": "card_3bef3e#1",
+      "format": "quiz",
+      "prompt": "What links Reflex's three training stages together?",
+      "choices": [
+        {
+          "text": "A compact representation of the moving object's dynamics",
+          "correct": true
+        },
+        {
+          "text": "A shared motion-capture marker set on the box",
+          "correct": false
+        },
+        {
+          "text": "A language instruction describing each throw",
+          "correct": false
+        },
+        {
+          "text": "A single end-to-end reward optimized jointly across stages",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe controller learns to act on a dynamics representation, then learns to infer it from partial observations, then a vision encoder learns to produce it from RGB-D, so the stages plug together.\u003c/p\u003e"
+    },
+    {
+      "id": "card_3bef3e#2",
+      "format": "flip",
+      "prompt": "What did the ablation show about temporal visual history in Reflex?",
+      "back_html": "\u003cp\u003eIt is critical: removing it cut simulated catch success by roughly 35 to 40 points, since one frame can't reveal where a moving box is heading.\u003c/p\u003e"
+    }
+  ]
+}

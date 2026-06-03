@@ -1,0 +1,111 @@
+{
+  "id": "card_616477",
+  "slug": "ecos-exploration-calibrated-self-distillation",
+  "type": "paper",
+  "title": "ECOS: Exploration-Calibrated On-Policy Self-Distillation",
+  "hook": "Amplifying the teacher-student gap sharpens on-policy self-distillation, until a run suddenly collapses. ECOS spots the warning sign, an entropy crash, and reins in the targets that cause it.",
+  "key_points": [
+    "On-policy self-distillation (OPSD) gives dense token-level targets on the student's own rollouts.",
+    "Reward extrapolation amplifies teacher-student log-prob gaps for sharper targets, but makes training unstable across seeds.",
+    "Collapse signature: student entropy drops abruptly, sampling turns near-deterministic, outputs become short and degenerate.",
+    "ECOS estimates each extrapolated target's effect on entropy and recalibrates the ones that cut it more than the teacher would.",
+    "Across fifteen task-scale settings, the authors report better performance and better cross-seed stability."
+  ],
+  "content_html": "\u003cp\u003eOn-policy self-distillation trains a model on its own rollouts, with a teacher (often the same model given privileged context) scoring each token. A popular boost is reward extrapolation: push the student further in the direction of the teacher-student log-probability gap, making targets sharper. Huang and colleagues found that this boost has a cost. Training becomes fragile across random seeds, and some runs collapse within a handful of steps.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eLooking at the failed runs, they saw the same pattern each time: the student's generation entropy fell off a cliff, sampling became almost deterministic, and outputs turned short and degenerate. In other words, the extrapolated targets were killing exploration.\u003c/p\u003e\n\u003cp\u003eECOS (Exploration-Calibrated On-policy Self-distillation) targets that mechanism directly. For each extrapolated target it estimates the effect on generation entropy. Targets whose entropy reduction is in line with what the teacher itself implies are kept; ones that would squeeze entropy too hard are recalibrated. Across fifteen task and model-scale settings, the authors report higher task performance and more consistent results across seeds. The general lesson: when sharpening a training signal, watch entropy, because a collapsing policy can look like confident learning right up to the point it fails.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Chengxiang Huang",
+      "Haopeng Zhang",
+      "Rui Dai",
+      "Kaikui Liu",
+      "Xiangxiang Chu",
+      "Piotr Koniusz"
+    ],
+    "url": "https://arxiv.org/abs/2612.09310",
+    "published_at": "2026-12-06",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "distillation",
+    "rlhf",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "reasoning",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-12-10",
+  "date": "2026-12-06",
+  "related": [
+    {
+      "id": "card_c3ffdb",
+      "slug": "opsd-collapse-three-levers",
+      "type": "paper",
+      "title": "One Symptom, Three Levers: A Critical Review of On-Policy Self-Distillation",
+      "hook": "Self-distillation drops the costly teacher by letting a model teach itself with privileged information. The asymmetry that creates the signal also biases it — into collapse.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-26"
+    },
+    {
+      "id": "card_2fc097",
+      "slug": "divergence-controls-entropy-distillation",
+      "type": "paper",
+      "title": "Divergence Controls Entropy in Distillation",
+      "hook": "Picking forward vs. reverse KL for distillation isn't a detail. It quietly sets how uncertain the student ends up: forward KL provably inflates entropy, reverse KL deflates it.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-10-02"
+    },
+    {
+      "id": "card_faa6a6",
+      "slug": "unsupervised-on-policy-self-distillation",
+      "type": "paper",
+      "title": "On-Policy Self-Distillation without Any Supervision",
+      "hook": "Self-distillation that finally deserves the name: no ground truth, no bigger teacher — just a model voting against itself and fixing where it was confidently wrong.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-09"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_616477#0",
+      "format": "flip",
+      "prompt": "What trade-off does reward extrapolation introduce in on-policy self-distillation?",
+      "back_html": "\u003cp\u003eAmplifying teacher-student log-prob gaps gives more discriminative, useful targets, but training becomes unstable, with some seeds collapsing within a few steps.\u003c/p\u003e"
+    },
+    {
+      "id": "card_616477#1",
+      "format": "quiz",
+      "prompt": "Which signature did the ECOS authors find consistently preceded collapse?",
+      "choices": [
+        {
+          "text": "An abrupt drop in the student's generation entropy",
+          "correct": true
+        },
+        {
+          "text": "A steady rise in the teacher's loss",
+          "correct": false
+        },
+        {
+          "text": "Gradually longer and more verbose outputs",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eFailing runs showed entropy crashing, near-deterministic sampling and short degenerate outputs, so ECOS monitors entropy effects directly.\u003c/p\u003e"
+    },
+    {
+      "id": "card_616477#2",
+      "format": "flip",
+      "prompt": "How does ECOS stabilize training without dropping extrapolation entirely?",
+      "back_html": "\u003cp\u003eIt keeps extrapolated targets whose entropy reduction stays consistent with the teacher and recalibrates only those that would reduce entropy too aggressively.\u003c/p\u003e"
+    }
+  ]
+}

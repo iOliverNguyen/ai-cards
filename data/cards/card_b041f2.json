@@ -1,0 +1,127 @@
+{
+  "id": "card_b041f2",
+  "slug": "negative-self-distillation",
+  "type": "paper",
+  "title": "Negative Self-Distillation: Learn by Avoiding Your Own Bad Reasoning",
+  "hook": "Self-distillation from a confident, answer-conditioned teacher teaches a model to sound sure and stop exploring. NSD flips the sign: push away from a deliberately careless version of yourself.",
+  "key_points": [
+    "On-Policy Self-Distillation lets a model teach itself using privileged information such as ground-truth solutions.",
+    "Recent findings show OPSD can badly degrade performance on complex reasoning tasks.",
+    "The cause: imitating an artificially confident trace conditioned on the answer suppresses expressions of uncertainty and penalizes self-corrective exploration.",
+    "NSD instead generates a question-specific negative condition — e.g. prompting the model to act as a 'careless reasoner' — and pushes the student away from it.",
+    "No ground-truth answers or external supervision are required.",
+    "Naive unlearning objectives don't work here, because flawed reasoning tokens are confounded with ordinary ones."
+  ],
+  "content_html": "\u003cp\u003eOn-policy self-distillation has become a popular self-improvement recipe: let the model act as its own teacher by conditioning on privileged information — typically the ground-truth solution — and then train the student to match those traces. Recent results have shown it can go badly wrong on hard reasoning tasks, and Rongcan Pei, Yu Meng and colleagues put a clear mechanism on why.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eA trace generated while already knowing the answer is artificially confident. It doesn't hesitate, doesn't backtrack, doesn't say \u0026quot;wait, that's wrong.\u0026quot; Training a student to imitate it therefore suppresses expressions of uncertainty and actively penalizes the exploratory, self-corrective behavior that solving a genuinely hard problem requires. The teacher isn't wrong, it's just a performance of knowing.\u003c/p\u003e\n\u003cp\u003eNegative Self-Distillation inverts the target. Instead of imitating a privileged solution, the model generates a question-specific \u003cem\u003enegative\u003c/em\u003e condition — for instance by being prompted to act as a careless reasoner — and the student is optimized to diverge from that self-generated negative teacher. No ground truth and no external supervision are needed. The implementation detail the authors flag is that naive unlearning objectives won't do: flawed reasoning tokens are entangled with perfectly ordinary ones, so pushing away indiscriminately damages the shared machinery. Pei and colleagues, arXiv 2026.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Rongcan Pei",
+      "Zhepei Wei",
+      "Shuyao Xu",
+      "Xinyu Zhu",
+      "Wei-Lin Chen",
+      "Yu Meng"
+    ],
+    "url": "https://arxiv.org/abs/2609.11699",
+    "published_at": "2026-09-10",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "distillation",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "reasoning",
+    "paper",
+    "alignment"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-09-14",
+  "date": "2026-09-10",
+  "related": [
+    {
+      "id": "card_c3ffdb",
+      "slug": "opsd-collapse-three-levers",
+      "type": "paper",
+      "title": "One Symptom, Three Levers: A Critical Review of On-Policy Self-Distillation",
+      "hook": "Self-distillation drops the costly teacher by letting a model teach itself with privileged information. The asymmetry that creates the signal also biases it — into collapse.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-26"
+    },
+    {
+      "id": "card_3dde74",
+      "slug": "rethinking-on-policy-self-distillation-thinking-models",
+      "type": "paper",
+      "title": "Rethinking On-Policy Self-Distillation for Thinking Models",
+      "hook": "Giving a model the answer as privileged context sounds like it should only help. For thinking models on long reasoning traces, it backfires — accuracy drops up to 17%, and this explains why.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-06"
+    },
+    {
+      "id": "card_faa6a6",
+      "slug": "unsupervised-on-policy-self-distillation",
+      "type": "paper",
+      "title": "On-Policy Self-Distillation without Any Supervision",
+      "hook": "Self-distillation that finally deserves the name: no ground truth, no bigger teacher — just a model voting against itself and fixing where it was confidently wrong.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-09"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_c31cb7",
+      "slug": "knowledge-distillation",
+      "type": "paper",
+      "title": "Distilling the Knowledge in a Neural Network",
+      "hook": "A big model's softened probabilities say more than hard labels - they reveal how classes relate, so training a small model to mimic them transfers knowledge a one-hot target never could.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2015-03-09"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_b041f2#0",
+      "format": "quiz",
+      "prompt": "Why can on-policy self-distillation hurt complex reasoning?",
+      "choices": [
+        {
+          "text": "The teacher trace is conditioned on the answer, so it is artificially confident — imitating it suppresses uncertainty and self-correction",
+          "correct": true
+        },
+        {
+          "text": "The student has fewer parameters than the teacher",
+          "correct": false
+        },
+        {
+          "text": "It requires more compute than the model can afford",
+          "correct": false
+        },
+        {
+          "text": "Ground-truth solutions are usually wrong",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003ePrivileged information makes the teacher look like it knew all along. A student trained to match that learns to skip the exploratory, self-corrective behavior hard problems need.\u003c/p\u003e"
+    },
+    {
+      "id": "card_b041f2#1",
+      "format": "flip",
+      "prompt": "What is the 'negative teacher' in NSD?",
+      "back_html": "\u003cp\u003eThe model itself, prompted with a question-specific negative condition such as acting as a careless reasoner. The student's distribution is pushed \u003cem\u003eaway\u003c/em\u003e from it.\u003c/p\u003e"
+    },
+    {
+      "id": "card_b041f2#2",
+      "format": "flip",
+      "prompt": "Why can't you just apply a standard unlearning objective to diverge from flawed reasoning?",
+      "back_html": "\u003cp\u003eFlawed-reasoning tokens are confounded with ordinary ones — naively unlearning the negative trace damages the shared, correct machinery too.\u003c/p\u003e"
+    }
+  ]
+}

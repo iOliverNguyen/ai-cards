@@ -1,0 +1,129 @@
+{
+  "id": "card_2ea82a",
+  "slug": "eos-token-mismatch-length-inflation",
+  "type": "paper",
+  "title": "When EOS Tokens Disagree: A Cause of Runaway Student Length",
+  "hook": "Students in on-policy distillation sometimes ramble until the budget runs out. One culprit: teacher and student put their stopping probability on different end-of-sequence tokens.",
+  "key_points": [
+    "In on-policy distillation, student responses can inflate in length and exhaust the generation budget.",
+    "Base students and post-trained teachers can place stopping probability on different EOS tokens even when their declared stopping sets match.",
+    "The mismatch suppresses the student's preferred way to stop without reliably transferring the teacher's.",
+    "Aligning the decoding stopping set alone doesn't fix it; treating equivalent EOS tokens as one shared semantic stopping action largely does.",
+    "The effect and the fix hold across Qwen3, Llama and Gemma — but a second, separate inflation appears late in training."
+  ],
+  "content_html": "\u003cp\u003eOn-policy distillation has a nagging failure mode: the student's responses grow longer and longer, sometimes until they exhaust the generation budget outright. Yang and colleagues trace a concrete mechanism behind part of it, and it is almost mundane — the teacher and the student don't agree on how to stop.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eAcross Qwen3, Llama and Gemma, base students and post-trained teachers can place their stopping probability on different end-of-sequence tokens \u003cem\u003eeven when the two models declare identical stopping sets\u003c/em\u003e. Distillation then pushes down the student's preferred termination action without reliably installing the teacher's, so nothing confidently ends the sequence. Crucially, the authors show that simply aligning the decoding stopping set is not enough; what works is treating functionally equivalent EOS tokens as a single shared semantic stopping action, which substantially mitigates the inflation in all three model families.\u003c/p\u003e\n\u003cp\u003eThey also run the analysis across training stages, which keeps the result honest: termination preferences shift a lot during training, and a distinct late-run length inflation persists beyond anything termination alignment fixes. Mismatch is an important source of the problem, not the whole of it. An implementation with the termination-handling corrections is released alongside.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Yuxiao Yang",
+      "Tianrun Yu",
+      "Shangzhe Li",
+      "Kaixiang Zhao",
+      "Xuchao Zhang",
+      "Chetan Bansal",
+      "Huaxiu Yao",
+      "Taylor W. Killian",
+      "Weitong Zhang"
+    ],
+    "url": "https://arxiv.org/abs/2609.20511",
+    "published_at": "2026-09-17",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "distillation",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "efficiency",
+    "reasoning",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-09-21",
+  "date": "2026-09-17",
+  "related": [
+    {
+      "id": "card_63a204",
+      "slug": "direct-on-policy-distillation",
+      "type": "paper",
+      "title": "Weak-to-Strong Generalization via Direct On-Policy Distillation",
+      "hook": "RL post-training gets pricier as models scale, since it needs the strong model's own rollouts. Direct-OPD reuses a cheap RL run on a small model instead, transferring the direction RL moved it.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-07-06"
+    },
+    {
+      "id": "card_c3ffdb",
+      "slug": "opsd-collapse-three-levers",
+      "type": "paper",
+      "title": "One Symptom, Three Levers: A Critical Review of On-Policy Self-Distillation",
+      "hook": "Self-distillation drops the costly teacher by letting a model teach itself with privileged information. The asymmetry that creates the signal also biases it — into collapse.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-26"
+    },
+    {
+      "id": "card_822dbf",
+      "slug": "geometry-of-on-policy-distillation",
+      "type": "paper",
+      "title": "On the Geometry of On-Policy Distillation",
+      "hook": "On-policy distillation isn't a midpoint between fine-tuning and RL — it carves its own narrow path through parameter space, locking into a low-dimensional subspace early in training.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-06-05"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_c31cb7",
+      "slug": "knowledge-distillation",
+      "type": "paper",
+      "title": "Distilling the Knowledge in a Neural Network",
+      "hook": "A big model's softened probabilities say more than hard labels - they reveal how classes relate, so training a small model to mimic them transfers knowledge a one-hot target never could.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2015-03-09"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_2ea82a#0",
+      "format": "flip",
+      "prompt": "What is termination-token mismatch?",
+      "back_html": "\u003cp\u003eTeacher and student concentrating their stopping probability on \u003cem\u003edifferent\u003c/em\u003e EOS tokens, even when the two models declare identical stopping sets. The student's preferred way to stop gets suppressed without the teacher's being reliably transferred.\u003c/p\u003e"
+    },
+    {
+      "id": "card_2ea82a#1",
+      "format": "quiz",
+      "prompt": "What fix did the authors find effective for mismatch-induced length inflation?",
+      "choices": [
+        {
+          "text": "Treating functionally equivalent EOS tokens as one shared semantic stopping action",
+          "correct": true
+        },
+        {
+          "text": "Aligning the decoding stopping sets of teacher and student",
+          "correct": false
+        },
+        {
+          "text": "Adding a length penalty to the distillation loss",
+          "correct": false
+        },
+        {
+          "text": "Truncating every student response at the teacher's median length",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe paper explicitly tests aligning the stopping set and reports it insufficient — the tokens need to be treated as the same action, not merely declared members of the same set.\u003c/p\u003e"
+    },
+    {
+      "id": "card_2ea82a#2",
+      "format": "flip",
+      "prompt": "Does fixing termination mismatch fully explain length inflation in on-policy distillation?",
+      "back_html": "\u003cp\u003eNo. A stage-wise analysis shows termination preferences shift substantially during training, and a distinct late-run length inflation persists even after termination alignment.\u003c/p\u003e"
+    }
+  ]
+}

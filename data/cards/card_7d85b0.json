@@ -1,0 +1,126 @@
+{
+  "id": "card_7d85b0",
+  "slug": "dc-sae-high-compression-semantic-autoencoder",
+  "type": "paper",
+  "title": "DC-SAE: Deep Compression Semantic Autoencoder for Faster Diffusion Convergence",
+  "hook": "Squeeze images too hard and diffusion training slows down; lean on semantic encoders and you lose pixel detail. DC-SAE splits the job between two encoders to get both.",
+  "key_points": [
+    "High-compression tokenizers make latent diffusion cheaper, but heavily compressed latents are harder for diffusion models to learn, so training converges slowly.",
+    "Representation autoencoders speed training up with pretrained semantic encoders, but usually only at moderate compression and with lost pixel detail.",
+    "DC-SAE decouples the two: a semantic-encoder path enables high compression, and a separate pixel-level encoder keeps low-level detail.",
+    "On ImageNet 512x512 at 32x spatial compression, the authors report 29.79 PSNR and 3.37 gFID, beating the DC-AE baseline by 13.5% and 54.9%.",
+    "Throughput stays comparable to DC-AE while diffusion training converges faster; a 1.6B DiT on DC-SAE also does 1024px text-to-image."
+  ],
+  "content_html": "\u003cp\u003eLatent diffusion models train on compressed image latents, and squeezing those latents harder makes generation cheaper. But aggressive compression makes the latent harder for the diffusion model to learn, so training converges slowly. Representation autoencoders ease that by building the latent from a pretrained semantic encoder, but they usually stop at moderate compression and lose fine pixel detail.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eDC-SAE, from Xu Huang, Daquan Zhou and colleagues (arXiv, September 2026), splits the work in two. A semantic-encoder path at the macro level allows much higher compression, and a separate pixel-level encoder keeps the low-level detail needed for faithful reconstruction. On ImageNet at 512x512 with 32x spatial compression, the authors report 29.79 PSNR and 3.37 gFID, improving on the high-compression DC-AE baseline by 13.5% and 54.9% respectively. They say throughput is comparable and diffusion training converges faster. A 1.6B-parameter DiT built on DC-SAE also handles 1024x1024 text-to-image generation. The broader point is that semantic quality and pixel fidelity can come from separate encoders, so you don't have to give up one for the other.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Xu Huang",
+      "Ye Huang",
+      "Zijun Liao",
+      "Yuwei Niu",
+      "Xiaojie Li",
+      "Menghan Zhou",
+      "De Wen Soh",
+      "Xiaotong Li",
+      "Daquan Zhou"
+    ],
+    "url": "https://arxiv.org/abs/2609.39222",
+    "published_at": "2026-09-30",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "text-to-image",
+    "diffusion",
+    "papers-this-week"
+  ],
+  "tags": [
+    "generative",
+    "vision",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-01",
+  "date": "2026-09-30",
+  "related": [
+    {
+      "id": "card_af90de",
+      "slug": "fusereg-layer-fusion-rae",
+      "type": "paper",
+      "title": "FuseReg: Regularizing Layer Fusion Mitigates the Reconstruction-Generation Gap in Representation Autoencoders",
+      "hook": "Shallow encoder layers reconstruct better; deep layers generate better. FuseReg trains the decoder on random layer subsets, and one decoder ends up good at both.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-25"
+    },
+    {
+      "id": "card_7e3221",
+      "slug": "latent-diffusion-models",
+      "type": "paper",
+      "title": "High-Resolution Image Synthesis with Latent Diffusion (Stable Diffusion)",
+      "hook": "Running diffusion on raw pixels is brutally expensive. Do it in a compressed latent space instead, and high-res text-to-image becomes cheap enough to run on a consumer GPU.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2021-12-20"
+    },
+    {
+      "id": "card_c7e0bc",
+      "slug": "variational-autoencoder",
+      "type": "paper",
+      "title": "VAE: Auto-Encoding Variational Bayes",
+      "hook": "Don't just compress data to a point — compress it to a distribution. That gives a smooth latent space you can sample from to generate genuinely new data.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2013-12-20"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_7e3221",
+      "slug": "latent-diffusion-models",
+      "type": "paper",
+      "title": "High-Resolution Image Synthesis with Latent Diffusion (Stable Diffusion)",
+      "hook": "Running diffusion on raw pixels is brutally expensive. Do it in a compressed latent space instead, and high-res text-to-image becomes cheap enough to run on a consumer GPU.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2021-12-20"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_7d85b0#0",
+      "format": "flip",
+      "prompt": "Why does aggressive latent compression tend to slow down diffusion training?",
+      "back_html": "\u003cp\u003eHighly compressed latents are harder for the diffusion model to learn, so the more you compress, the slower training converges, even though each step gets cheaper.\u003c/p\u003e"
+    },
+    {
+      "id": "card_7d85b0#1",
+      "format": "quiz",
+      "prompt": "How does DC-SAE get high compression without losing reconstruction fidelity?",
+      "choices": [
+        {
+          "text": "It pairs a semantic-encoder path for compression with a separate pixel-level encoder for fine detail",
+          "correct": true
+        },
+        {
+          "text": "It swaps the VAE encoder for a pretrained semantic encoder and drops the pixel path",
+          "correct": false
+        },
+        {
+          "text": "It keeps compression moderate and makes the diffusion model larger instead",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003ePlain representation autoencoders use only a semantic encoder and lose pixel detail. DC-SAE adds a dedicated pixel-level encoder, so the semantic path can compress hard.\u003c/p\u003e"
+    },
+    {
+      "id": "card_7d85b0#2",
+      "format": "flip",
+      "prompt": "What trade-off do representation autoencoders face that DC-SAE targets?",
+      "back_html": "\u003cp\u003ePretrained semantic encoders make latents easier to learn and speed up diffusion training, but they usually work only at moderate compression and drop pixel-level detail needed for faithful reconstruction.\u003c/p\u003e"
+    }
+  ]
+}

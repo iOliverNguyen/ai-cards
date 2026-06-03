@@ -1,0 +1,140 @@
+{
+  "id": "card_8ec111",
+  "slug": "unievo-vl-self-critique-distillation",
+  "type": "paper",
+  "title": "UniEvo-VL: Self-Distillation From Your Own Critiques",
+  "hook": "A unified multimodal model can both draw and judge. UniEvo-VL turns that into a training loop: the model critiques its own images, then learns to get it right without the critique.",
+  "key_points": [
+    "One model plays teacher and student: the student sees only the prompt, the teacher also sees the model's own critique of its output.",
+    "The self-critique acts as privileged information, so no separate, larger teacher model is needed.",
+    "Training minimizes per-step divergence between the two denoising distributions, along the student's own sampling trajectories (on-policy).",
+    "On Qwen-Image-2512 the authors report GenEval rising from 0.747 to 0.808, with gains on GenEval2 Soft-TIFA too.",
+    "Stronger external critics raise the ceiling, so judge quality bounds how far self-evolution goes.",
+    "Gains aren't uniform: text-rendering results were mixed."
+  ],
+  "content_html": "\u003cp\u003eUnified multimodal models handle both understanding and generation, so they can look at an image they just made and say what's wrong with it. UniEvo-VL, from Wu et al. (with Jure Leskovec and Yejin Choi among the authors), uses that ability as a training signal. A single model acts as both teacher and student. The teacher conditions on its own critique, and the student has to match the teacher's behavior from the bare prompt alone.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eMechanically it's on-policy self-distillation carried over to diffusion. The student samples its own denoising trajectories. At each state, training minimizes the divergence between the student's denoising distribution and that of the teacher, which also sees the critique. The critique works as privileged information, the same role that reference answers play in text-side self-distillation, so no bigger teacher is needed.\u003c/p\u003e\n\u003cp\u003eBuilt on the open Qwen-Image-2512, the authors report GenEval rising from 0.747 to 0.808 and GenEval2 Soft-TIFA from 32.97 to 35.53, while the model stays responsive to extra reflection at inference. Swapping in stronger external critics raised the ceiling further, which suggests the judge sets the limit. They also flag that text rendering showed mixed results, so self-improvement didn't help every task equally. September 2026, arXiv.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Fang Wu",
+      "Da Xing",
+      "Yanjie Huang",
+      "Junxi Wang",
+      "Ji Wang",
+      "Hejia Geng",
+      "Guancheng Wan",
+      "Bowen Zuo",
+      "Xiaomin Li",
+      "Shixiang Tang",
+      "Xinyu Xiang",
+      "Zehong Wang",
+      "Shiyi Du",
+      "Peng Xia",
+      "Shuangjia Zheng",
+      "Yining Hong",
+      "Li Erran Li",
+      "Jure Leskovec",
+      "Yejin Choi"
+    ],
+    "url": "https://arxiv.org/abs/2609.38721",
+    "published_at": "2026-09-30",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "distillation",
+    "text-to-image",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "training",
+    "generative",
+    "multimodal"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-01",
+  "date": "2026-09-30",
+  "related": [
+    {
+      "id": "card_b11089",
+      "slug": "self-supervised-visual-on-policy-distillation",
+      "type": "paper",
+      "title": "Self-Supervised Visual On-Policy Distillation",
+      "hook": "Distillation needs a teacher who knows more than the student. This paper gets that gap for free — not by informing the teacher, but by blinding the student.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-14"
+    },
+    {
+      "id": "card_3dde74",
+      "slug": "rethinking-on-policy-self-distillation-thinking-models",
+      "type": "paper",
+      "title": "Rethinking On-Policy Self-Distillation for Thinking Models",
+      "hook": "Giving a model the answer as privileged context sounds like it should only help. For thinking models on long reasoning traces, it backfires — accuracy drops up to 17%, and this explains why.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-06"
+    },
+    {
+      "id": "card_cdf4c8",
+      "slug": "qwen-image-2-rl",
+      "type": "paper",
+      "title": "Qwen-Image-2.0-RL: RLHF for a Diffusion Model",
+      "hook": "Qwen's team applied RLHF and on-policy distillation to a text-to-image diffusion model — the same post-training playbook that shaped chat models, now tuning image generation and editing.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-06-25"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_8ec111#0",
+      "format": "flip",
+      "prompt": "In UniEvo-VL, where does the teacher's extra knowledge come from if teacher and student are the same model?",
+      "back_html": "\u003cp\u003eFrom context: the teacher also sees the model's own critique of its image, used as privileged information. The student sees only the plain prompt.\u003c/p\u003e"
+    },
+    {
+      "id": "card_8ec111#1",
+      "format": "quiz",
+      "prompt": "What does UniEvo-VL's training objective align between teacher and student?",
+      "choices": [
+        {
+          "text": "Their denoising distributions at each step, along the student's own sampling trajectories",
+          "correct": true
+        },
+        {
+          "text": "Their final images, using a pixel-level reconstruction loss on teacher samples",
+          "correct": false
+        },
+        {
+          "text": "A scalar reward from the critique, optimized with policy-gradient RL",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eIt's on-policy distillation for diffusion: the student samples, and at each state it is pulled toward the critique-conditioned teacher's denoising distribution.\u003c/p\u003e"
+    },
+    {
+      "id": "card_8ec111#2",
+      "format": "quiz",
+      "prompt": "What did experiments with stronger external critics suggest?",
+      "choices": [
+        {
+          "text": "Better judging ability raises the ceiling on how far the model can self-improve",
+          "correct": true
+        },
+        {
+          "text": "External critics make self-critique unnecessary, so the method reduces to ordinary distillation",
+          "correct": false
+        },
+        {
+          "text": "Critic strength barely matters once training uses on-policy trajectories",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe authors read it this way: models with stronger judge capabilities can expect a higher self-evolving ceiling, so critique quality is a limit.\u003c/p\u003e"
+    }
+  ]
+}

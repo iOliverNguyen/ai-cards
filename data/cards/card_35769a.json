@@ -1,0 +1,106 @@
+{
+  "id": "card_35769a",
+  "slug": "host-aware-web-crawling",
+  "type": "paper",
+  "title": "Host-Aware Web Crawling: Where the Good Pretraining Data Hides",
+  "hook": "About half the variation in web-page quality is between sites, not pages. Sample a few pages per host, then crawl deeper where they score well.",
+  "key_points": [
+    "Roughly half the variation in quality-classifier scores occurs between hosts, not within them.",
+    "A few pages from a host give a useful estimate of the quality of the rest of its pages.",
+    "Common Crawl's harmonic-centrality ordering gives limited gains over random host selection.",
+    "Sample-then-deepen collects several times more high-quality pages per fetch than uniform or centrality-based depth.",
+    "Tens of millions of high-quality pages sit among known but uncrawled URLs, concentrated on few hosts."
+  ],
+  "content_html": "\u003cp\u003eWeb crawls are a main source of LLM pretraining data, yet selection pipelines throw most crawled pages away. Malte Ostendorff asks how a crawler should spend its budget — which hosts to visit, and how deeply — to collect more data worth keeping.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eQuality clusters by site\u003c/h2\u003e\n\u003cp\u003eCombining document-level quality-classifier scores, web-graph centrality, and Common Crawl's per-host coverage, the study finds that roughly half the variation in quality scores is between hosts. A handful of pages from a host is a useful estimate of the rest.\u003c/p\u003e\n\u003ch2\u003eWhat that means for crawling\u003c/h2\u003e\n\u003cp\u003eCommon Crawl uses harmonic centrality to guide allocation, but in simulation, choosing hosts by centrality gives limited gains over random ordering — and does worse for some classifiers. For depth, sampling a few pages and then fetching more from hosts with high-scoring samples collects several times more high-quality pages per fetch than uniform or centrality-based depth. Common Crawl's actual per-host coverage barely correlates with quality, and the author estimates tens of millions of high-quality pages remain among known-but-uncrawled URLs in each crawl examined.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Malte Ostendorff"
+    ],
+    "url": "https://arxiv.org/abs/2610.13321",
+    "published_at": "2026-10-09",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "data",
+    "pretraining",
+    "papers-this-week"
+  ],
+  "tags": [
+    "dataset",
+    "training",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-12",
+  "date": "2026-10-09",
+  "related": [
+    {
+      "id": "card_7a5e17",
+      "slug": "the-pile",
+      "type": "dataset",
+      "title": "The Pile: 800GB of Diverse Text",
+      "hook": "Web text alone leaves gaps. The Pile stitches together 22 curated sources — academic and professional — so a language model picks up knowledge plain web crawls miss.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2020-12-31"
+    },
+    {
+      "id": "card_9237d7",
+      "slug": "deduplicating-training-data",
+      "type": "paper",
+      "title": "Deduplicating Training Data Makes LMs Better",
+      "hook": "Training corpora are full of copies — one 61-word sentence shows up 60,000+ times in C4. Strip the duplicates and models memorize far less and evaluate more honestly.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2021-07-14"
+    },
+    {
+      "id": "card_e308b5",
+      "slug": "ultrax-pretraining-data-refinement",
+      "type": "paper",
+      "title": "UltraX: Refining Pre-Training Data at Scale with Adaptive Programmatic Editing",
+      "hook": "Rule-based data cleaning is too rigid; LLM rewrites are too slow at pretraining scale. UltraX teaches a model to emit structured, executable edit programs instead — insertions included.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-09"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_35769a#0",
+      "format": "quiz",
+      "prompt": "Which crawl-depth strategy collected the most high-quality pages per fetch?",
+      "choices": [
+        {
+          "text": "Sample a few pages per host, then fetch more from hosts whose samples score high",
+          "correct": true
+        },
+        {
+          "text": "Crawl every host to the same uniform depth",
+          "correct": false
+        },
+        {
+          "text": "Allocate depth by each host's web-graph centrality",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eBecause quality clusters by host and a few pages predict the rest, sample-then-deepen gathered several times more high-quality pages per fetch.\u003c/p\u003e"
+    },
+    {
+      "id": "card_35769a#1",
+      "format": "flip",
+      "prompt": "Why does it make sense to allocate crawl budget per host?",
+      "back_html": "\u003cp\u003eAbout half the variation in quality-classifier scores is between hosts, so a host's sampled pages are a good predictor of its other pages.\u003c/p\u003e"
+    },
+    {
+      "id": "card_35769a#2",
+      "format": "flip",
+      "prompt": "How well does Common Crawl's actual per-host coverage track page quality?",
+      "back_html": "\u003cp\u003ePoorly — its observed coverage has little correlation with the evaluated quality signals.\u003c/p\u003e"
+    }
+  ]
+}

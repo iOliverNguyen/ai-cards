@@ -1,0 +1,119 @@
+{
+  "id": "card_d55899",
+  "slug": "transformers-stop-thinking-too-early",
+  "type": "paper",
+  "title": "Transformers Stop Thinking Too Early, and a Tiny LoRA Fixes It",
+  "hook": "Base transformers can only follow 1–4 steps of a reference chain in one pass. A rank-8 LoRA on a single early layer, with every other weight frozen, pushes that to 50.",
+  "key_points": [
+    "Thirteen base models reliably follow only 1.4–3.6 lines of in-context reference chains; extra pretrained loops add little.",
+    "A task-trained rank-8 LoRA at one early layer lifts Qwen3-8B from 15.5% to 99% exact accuracy on 24-line chains.",
+    "The LoRA starts a 'relay': lines pass on their chain identity through a short range of middle layers.",
+    "Frozen heads then read progressively further up the chain; cutting parent-line attention stops the relay.",
+    "Takeaway: default answers understate how much computation a tiny edit can unlock."
+  ],
+  "content_html": "\u003cp\u003eGive a transformer a small program of chained references (\u0026quot;a = b\u0026quot;, \u0026quot;b = c\u0026quot;, …) and ask it to follow the chain, and base models give up fast. Zehao Jin, Ruixuan Deng and Junran Wang tested thirteen of them: they reliably follow only about 1.4–3.6 lines, and adding pretrained loops barely helps. Their claim is that the models aren't incapable — they stop thinking too early.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eWhat they found\u003c/h2\u003e\n\u003cp\u003eA rank-8 LoRA trained on the task and attached to a single early layer, with all other weights frozen, extends the computation dramatically: Qwen3-8B goes from 15.5% to 99% exact accuracy on 24-line chains, and a longer-trained LoRA reaches 50 lines. In the looped model Ouro-1.4B, it reaches 60 lines after four loops and at least 160 after eight. Mechanistically, the LoRA starts a relay: each line passes its chain identity through a short band of middle layers, and frozen heads read further up the chain step by step. Ablating parent-line attention breaks it. Task-specific LoRAs also helped on the multi-hop QA benchmark MuSiQue.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eMeasuring what a model does by default can badly understate what it \u003cem\u003ecan\u003c/em\u003e compute. Much of the machinery is already there; a tiny edit can switch it on.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Zehao Jin",
+      "Ruixuan Deng",
+      "Junran Wang"
+    ],
+    "url": "https://arxiv.org/abs/2609.36585",
+    "published_at": "2026-09-29",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "interpretability",
+    "finetuning",
+    "papers-this-week"
+  ],
+  "tags": [
+    "interpretability",
+    "reasoning",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-05",
+  "date": "2026-09-29",
+  "related": [
+    {
+      "id": "card_cae140",
+      "slug": "lora",
+      "type": "paper",
+      "title": "LoRA: Low-Rank Adaptation",
+      "hook": "Why retrain billions of weights when you can freeze them all and train tiny add-on matrices instead? LoRA tunes under ~1% of the parameters with near-full-fine-tune quality.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2021-06-17"
+    },
+    {
+      "id": "card_4ef1fa",
+      "slug": "looped-transformers-hidden-reasoning",
+      "type": "blog",
+      "title": "Looped Transformers and the Hidden-Reasoning Worry",
+      "hook": "Reusing the same transformer blocks buys depth without buying parameters. Raschka walks through the designs — and argues shorter reasoning traces are competence, not concealment.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-09"
+    },
+    {
+      "id": "card_0bbf02",
+      "slug": "what-makes-recurrence-effective-looped-lms",
+      "type": "paper",
+      "title": "What Makes Recurrence Effective in Looped Language Models?",
+      "hook": "Looping a model's layers more at inference can sharpen reasoning past what it was trained for, while quietly eroding what it knows. A controlled study maps when extra loops help and when they hurt.",
+      "importance": 2,
+      "difficulty": "deep",
+      "date": "2026-09-29"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_cae140",
+      "slug": "lora",
+      "type": "paper",
+      "title": "LoRA: Low-Rank Adaptation",
+      "hook": "Why retrain billions of weights when you can freeze them all and train tiny add-on matrices instead? LoRA tunes under ~1% of the parameters with near-full-fine-tune quality.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2021-06-17"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_d55899#0",
+      "format": "flip",
+      "prompt": "How far can pretrained base transformers reliably follow an in-context reference chain?",
+      "back_html": "\u003cp\u003eOnly about 1.4–3.6 lines across thirteen base models — they use little of their depth for this, and extra pretrained loops add little.\u003c/p\u003e"
+    },
+    {
+      "id": "card_d55899#1",
+      "format": "quiz",
+      "prompt": "What intervention extended Qwen3-8B's chain-following from 15.5% to 99% on 24-line chains?",
+      "choices": [
+        {
+          "text": "A task-trained rank-8 LoRA at one early layer, with all model weights frozen",
+          "correct": true
+        },
+        {
+          "text": "Full fine-tuning of all layers on chain-following data",
+          "correct": false
+        },
+        {
+          "text": "Adding extra recurrent loops at inference time",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eA tiny LoRA at a single early layer was enough — the rest of the frozen model already had the machinery to continue the computation.\u003c/p\u003e"
+    },
+    {
+      "id": "card_d55899#2",
+      "format": "flip",
+      "prompt": "What is the 'relay' mechanism the LoRA triggers?",
+      "back_html": "\u003cp\u003eProgram lines pass on their chain identity through a short range of middle layers, and frozen heads read progressively further up the chain. Removing parent-line attention stops the relay.\u003c/p\u003e"
+    }
+  ]
+}

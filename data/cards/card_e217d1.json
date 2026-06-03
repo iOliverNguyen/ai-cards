@@ -1,0 +1,132 @@
+{
+  "id": "card_e217d1",
+  "slug": "opd-masks-ood-forgetting",
+  "type": "paper",
+  "title": "On the Generalization Limitation of On-Policy Distillation for Post-RL Consolidation",
+  "hook": "Merging RL specialists with on-policy distillation looks nearly perfect on the training distribution. Step outside it and the student can fall below the base model it started from.",
+  "key_points": [
+    "Multi-teacher OPD (MOPD) folds several RL-trained specialists into one student; prior reports show near-perfect in-distribution scores.",
+    "On Qwen3 models, (M)OPD reaches roughly 96-103% of teachers' in-distribution scores, yet scores 2.45-16.25% below the base model out of distribution.",
+    "On composed tasks, MOPD stays 18-24% below the best teacher, so it doesn't fully combine its teachers' skills.",
+    "Teacher capability and data coverage are the bottlenecks; easing both removed OOD forgetting in the authors' experiments.",
+    "The authors propose geometry-based patching and base-preserving replay to recover OOD performance while keeping most in-distribution gains."
+  ],
+  "content_html": "\u003cp\u003eLabs increasingly train separate RL specialists (math, code, agents, long context) and then fold them into one model with multi-teacher on-policy distillation (MOPD): the student generates its own rollouts and each teacher scores them token by token. Earlier work reports near-perfect in-distribution results. Wang et al. (arXiv, November 2026) argue those scores hide gaps in what the student actually absorbed.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eWhat they found\u003c/h2\u003e\n\u003cp\u003eA synthetic reasoning study first shows that OPD doesn't fully pass on a teacher's ability to generalize. On real tasks with Qwen3 models, (M)OPD reaches about 96-103% of its teachers' in-distribution scores, but out-of-distribution scores land 2.45-16.25% below the \u003cem\u003ebase\u003c/em\u003e model's. On compositional tasks that combine skills from different teachers, MOPD beats the base model in distribution, but on the composed tasks it stays 18-24% below the best teacher.\u003c/p\u003e\n\u003ch2\u003eWhy, and what helps\u003c/h2\u003e\n\u003cp\u003eThe authors point to two bottlenecks: how capable the teacher is and how much of the input space the training data covers. Fixing both together removed OOD forgetting in their experiments and hints that a student could generalize beyond its teacher. (M)OPD also forgets less than RL baselines on average, with smaller, more spectrally concentrated weight updates. Building on that update geometry, they propose geometry-based patching and base-preserving replay, which recover OOD performance while keeping most of the in-distribution gains. The lesson: when you consolidate capabilities, evaluate outside the training distribution too.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Yichen Wang",
+      "Yufa Zhou",
+      "Siqi Zhu",
+      "Haozheng Luo",
+      "Jingzhi Bao",
+      "Zhichao Liu",
+      "Zijun Wei"
+    ],
+    "url": "https://arxiv.org/abs/2611.05609",
+    "published_at": "2026-11-03",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "distillation",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "reasoning",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-11-05",
+  "date": "2026-11-03",
+  "related": [
+    {
+      "id": "card_3e3b8d",
+      "slug": "domain-normalized-multi-teacher-opd",
+      "type": "paper",
+      "title": "Domain-Normalized Multi-Teacher On-Policy Distillation",
+      "hook": "Merging math, code, and instruction-following specialists into one student fails quietly: the loudest teacher wins. Normalizing each teacher's feedback fixes it.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-09-28"
+    },
+    {
+      "id": "card_78c27d",
+      "slug": "mopd-router-token-level-teacher-routing",
+      "type": "paper",
+      "title": "MOPD-Router: Pick the Teacher Per Token, Not Per Prompt",
+      "hook": "Multi-teacher distillation usually sends each prompt to one domain expert. MOPD-Router lets every teacher weigh in on every token — no domain labels needed.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-25"
+    },
+    {
+      "id": "card_822dbf",
+      "slug": "geometry-of-on-policy-distillation",
+      "type": "paper",
+      "title": "On the Geometry of On-Policy Distillation",
+      "hook": "On-policy distillation isn't a midpoint between fine-tuning and RL — it carves its own narrow path through parameter space, locking into a low-dimensional subspace early in training.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-06-05"
+    },
+    {
+      "id": "card_583f5a",
+      "slug": "opd-teaches-skills-not-knowledge",
+      "type": "paper",
+      "title": "On-Policy Distillation Teaches New Skills but Not New Knowledge",
+      "hook": "On-policy distillation makes students reason better — but a controlled study finds it barely moves new facts. It teaches models to compose what they already know.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-10-07"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_c31cb7",
+      "slug": "knowledge-distillation",
+      "type": "paper",
+      "title": "Distilling the Knowledge in a Neural Network",
+      "hook": "A big model's softened probabilities say more than hard labels - they reveal how classes relate, so training a small model to mimic them transfers knowledge a one-hot target never could.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2015-03-09"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_e217d1#0",
+      "format": "quiz",
+      "prompt": "Why can a near-perfect in-distribution score after multi-teacher OPD be misleading?",
+      "choices": [
+        {
+          "text": "It can hide out-of-distribution forgetting, sometimes below the base model",
+          "correct": true
+        },
+        {
+          "text": "It usually means the student overfit the teachers' formatting quirks",
+          "correct": false
+        },
+        {
+          "text": "It shows the student has surpassed every teacher on all tasks",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe paper finds (M)OPD matches teachers in distribution, yet its out-of-distribution scores land 2.45-16.25% below the base model's.\u003c/p\u003e"
+    },
+    {
+      "id": "card_e217d1#1",
+      "format": "flip",
+      "prompt": "Which two bottlenecks do the authors blame for OPD's generalization gap?",
+      "back_html": "\u003cp\u003eTeacher capability and data coverage. Easing both together removed OOD forgetting in their experiments.\u003c/p\u003e"
+    },
+    {
+      "id": "card_e217d1#2",
+      "format": "flip",
+      "prompt": "Compared with RL baselines, how do (M)OPD's weight updates differ?",
+      "back_html": "\u003cp\u003eOn average they are smaller and more spectrally concentrated, and MOPD's updates share more structure. (M)OPD also forgets less out of distribution than RL on average.\u003c/p\u003e"
+    }
+  ]
+}

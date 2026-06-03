@@ -1,0 +1,110 @@
+{
+  "id": "card_b06f80",
+  "slug": "skillseek-agent-skill-retrieval",
+  "type": "paper",
+  "title": "SkillSeek: Plain IR Matches LLM Loops for Picking Agent Skills",
+  "hook": "With 230,000+ open-source agent skills, picking the right one is the bottleneck. A BM25 + cross-encoder retriever matched an LLM-driven selection loop at roughly half the spend.",
+  "key_points": [
+    "Open-source Agent Skills collections (SKILL.md directories) have grown past 230,000, so selection, not authoring, is the bottleneck.",
+    "Prior work let the agent itself rewrite queries and refine candidates, spending LLM tokens on every task.",
+    "SkillSeek uses the standard IR recipe: a BGE-base bi-encoder feeding a small cross-encoder, exposed over MCP.",
+    "On SkillsBench, plain BM25 matched or beat the LLM-mediated loop in three of four settings; the cross-encoder closed the fourth.",
+    "Per-trial spend fell from $51.30 to $27.54, within fifty cents of running with no skills at all."
+  ],
+  "content_html": "\u003cp\u003eAnthropic's Agent Skills bundle procedural know-how into \u003ccode\u003eSKILL.md\u003c/code\u003e directories, and open-source collections now hold more than 230,000 of them. The usual approach to choosing among them has been to let the agent do it with an LLM loop that rewrites queries and refines candidates. In a new arXiv paper, Guanqun Yang and colleagues show that the classic search-engine recipe does the job just as well for much less money.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe setup\u003c/h2\u003e\n\u003cp\u003eSkillSeek is an open-source two-stage retriever. A BGE-base bi-encoder pulls candidates, a small cross-encoder reranks them, and the whole thing is exposed to the agent over MCP. The authors ran a 4 × 11 grid over skill pool, backbone model, and retrieval method on the 89-task SkillsBench benchmark, using the OpenHands harness.\u003c/p\u003e\n\u003ch2\u003eWhat they found\u003c/h2\u003e\n\u003cp\u003eThe results reached \u0026quot;observed parity\u0026quot; with the LLM-mediated loop of Liu et al. Plain BM25 matched or beat that loop's pass rate in three of four settings, and the cross-encoder made up the difference in the fourth. The authors attribute this to a first-stage recall ceiling. Total spend per trial dropped from $51.30 to $27.54, which is within fifty cents of the no-skill baseline.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eThis fits a pattern seen elsewhere, including with tool selection: well-tuned standard retrieval is a strong, cheap default, and LLM-in-the-loop selection should be saved for cases where deterministic methods fall short. The authors limit their claim to the SkillsBench tasks and the harness they tested.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Guanqun Yang",
+      "Wenlong Zhang",
+      "Tian Shi",
+      "Ping Wang"
+    ],
+    "url": "https://arxiv.org/abs/2609.38822",
+    "published_at": "2026-09-30",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "agents",
+    "rag",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "rag",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-01",
+  "date": "2026-09-30",
+  "related": [
+    {
+      "id": "card_2e50ab",
+      "slug": "claude-agent-skills",
+      "type": "news",
+      "title": "Claude Agent Skills",
+      "hook": "Agent Skills package instructions, scripts, and resources into folders an agent loads on demand — composable, portable expertise, later opened as a standard like MCP.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2025-10-16"
+    },
+    {
+      "id": "card_096b24",
+      "slug": "bm25-tool-selection",
+      "type": "blog",
+      "title": "Why One Engineer Dropped Embeddings for BM25 in Tool Selection",
+      "hook": "An engineer running an agent with ~140 tools dropped embedding-based tool selection for plain BM25 — cosine similarity over short tool descriptions was dangerous in production.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-06-08"
+    },
+    {
+      "id": "card_99ec55",
+      "slug": "agent-skill-regression-tax",
+      "type": "paper",
+      "title": "The Regression Tax on Agent Skills",
+      "hook": "Handing an agent a procedural skill doesn't only add wins — it also breaks tasks it used to solve. The best skills win by regressing less, not by gaining more.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-24"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_b06f80#0",
+      "format": "quiz",
+      "prompt": "On SkillsBench, how did plain BM25 compare to an LLM-mediated skill-selection loop?",
+      "choices": [
+        {
+          "text": "It matched or beat the loop in three of four settings",
+          "correct": true
+        },
+        {
+          "text": "It trailed badly and needed an LLM reranker everywhere",
+          "correct": false
+        },
+        {
+          "text": "It only worked once the skill pool was small",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eBM25 alone recorded a pass rate at or above the refined LLM loop on three of four settings; a small cross-encoder covered the remaining gap.\u003c/p\u003e"
+    },
+    {
+      "id": "card_b06f80#1",
+      "format": "flip",
+      "prompt": "Why is a deterministic retriever cheaper than letting the agent select skills itself?",
+      "back_html": "\u003cp\u003eThe LLM-mediated loop rewrites queries and refines candidates inside the agent, paying tokens on every task. An IR retriever skips that, cutting per-trial spend from $51.30 to $27.54.\u003c/p\u003e"
+    },
+    {
+      "id": "card_b06f80#2",
+      "format": "flip",
+      "prompt": "What do the authors give as the reason simple retrieval reaches parity?",
+      "back_html": "\u003cp\u003eA first-stage recall ceiling: once the first stage surfaces the right skill, extra LLM refinement adds little.\u003c/p\u003e"
+    }
+  ]
+}

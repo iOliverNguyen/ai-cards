@@ -1,0 +1,128 @@
+{
+  "id": "card_e3a47f",
+  "slug": "thinking-with-looped-flows",
+  "type": "paper",
+  "title": "Thinking With Looped Flows",
+  "hook": "Looped models think longer by updating a hidden state again and again — but training only backprops through a few updates. Looped flows train the recurrence with local denoising instead.",
+  "key_points": [
+    "Looped models spend more inference compute by recurrently updating a hidden state.",
+    "In practice training backpropagates through only one or a few updates, so early updates aren't trained to support later ones.",
+    "Looped flows sidestep this by training the recurrence with local denoising objectives.",
+    "Progressively decreasing noise levels and shared noise impose temporal association across those objectives.",
+    "Inference integrates the velocity of a probability flow parameterized by the learned denoiser, coupled with recurrent states.",
+    "Reports 58.8% on ARC-AGI-1 and 12.2% on ARC-AGI-2, outperforming prior looped models across six reasoning benchmarks."
+  ],
+  "content_html": "\u003cp\u003eSpending more compute on a harder problem is the oldest trick there is, and looped models implement it directly: run the same block over and over, updating a hidden state each time. The catch is training. Backpropagating through a long loop is expensive, so in practice you unroll one or a few updates — which means the early updates are never trained to set up the later ones.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eAyhan Suleymanzade and colleagues sidestep the problem rather than solving it head-on. Instead of one global objective at the end of the loop, looped flows train the recurrence with \u003cem\u003elocal\u003c/em\u003e denoising objectives at each step. Those objectives are tied together temporally by using progressively decreasing noise levels and shared noise, which gives the model a reason to learn recurrent states that transfer useful computation forward — even though gradients still only span a few updates.\u003c/p\u003e\n\u003cp\u003eAt inference, the formulation becomes a flow: integrate the velocity of a probability flow parameterized by the learned denoiser, coupled with the recurrent states. Two things fall out. Harder problems get more computation simply by using a finer temporal grid, and different initial noise samples yield multiple valid predictions — useful when a problem has more than one answer. Across six reasoning benchmarks, including two multi-solution ones, looped flows outperform prior state-of-the-art looped models overall, reaching 58.8% on ARC-AGI-1 and 12.2% on ARC-AGI-2. Suleymanzade and colleagues, arXiv 2026.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Ayhan Suleymanzade",
+      "Chanhyuk Lee",
+      "Floor Eijkelboom",
+      "Nicholas M. Boffi",
+      "İsmail İlkan Ceylan",
+      "Jinwoo Kim"
+    ],
+    "url": "https://arxiv.org/abs/2609.11801",
+    "published_at": "2026-09-10",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "transformers",
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "architecture",
+    "reasoning",
+    "paper",
+    "generative"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-09-14",
+  "date": "2026-09-10",
+  "related": [
+    {
+      "id": "card_4ef1fa",
+      "slug": "looped-transformers-hidden-reasoning",
+      "type": "blog",
+      "title": "Looped Transformers and the Hidden-Reasoning Worry",
+      "hook": "Reusing the same transformer blocks buys depth without buying parameters. Raschka walks through the designs — and argues shorter reasoning traces are competence, not concealment.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-09"
+    },
+    {
+      "id": "card_058e15",
+      "slug": "loopie",
+      "type": "paper",
+      "title": "Loop the Loopies!",
+      "hook": "Looping a Transformer instead of growing it usually loses to just adding more parameters — Loopie is the looped MoE model that finally breaks that pattern, with IMO/IPhO gold-level reasoning.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-17"
+    },
+    {
+      "id": "card_6857a8",
+      "slug": "t2mlr-temporal-middle-layer-recurrence",
+      "type": "paper",
+      "title": "T^2MLR: Transformer with Temporal Middle-Layer Recurrence",
+      "hook": "Decoding squeezes a transformer's thinking through token space each step. T2MLR pipes a cached middle-layer state into the next pass — recurring 20% of the network often beats looping it all.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-07-16"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_4ef1fa",
+      "slug": "looped-transformers-hidden-reasoning",
+      "type": "blog",
+      "title": "Looped Transformers and the Hidden-Reasoning Worry",
+      "hook": "Reusing the same transformer blocks buys depth without buying parameters. Raschka walks through the designs — and argues shorter reasoning traces are competence, not concealment.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-09"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_e3a47f#0",
+      "format": "quiz",
+      "prompt": "What training problem do looped models normally suffer from?",
+      "choices": [
+        {
+          "text": "Backpropagation covers only one or a few updates, so early updates aren't trained to support future ones",
+          "correct": true
+        },
+        {
+          "text": "The recurrence has no parameters to train",
+          "correct": false
+        },
+        {
+          "text": "They require a separate model per loop iteration",
+          "correct": false
+        },
+        {
+          "text": "Gradients vanish only at inference time",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eTruncated backprop through the loop means the credit for a late success never reaches the early updates that enabled it.\u003c/p\u003e"
+    },
+    {
+      "id": "card_e3a47f#1",
+      "format": "flip",
+      "prompt": "How do looped flows train the recurrence instead?",
+      "back_html": "\u003cp\u003eWith local denoising objectives, tied together temporally by progressively decreasing noise levels and shared noise, so recurrent states are pushed to carry useful computation forward.\u003c/p\u003e"
+    },
+    {
+      "id": "card_e3a47f#2",
+      "format": "flip",
+      "prompt": "What does spending more inference compute look like in this formulation?",
+      "back_html": "\u003cp\u003eIntegrating the probability flow on a finer temporal grid — and, because different initial noise samples are possible, you can also get multiple valid predictions.\u003c/p\u003e"
+    }
+  ]
+}

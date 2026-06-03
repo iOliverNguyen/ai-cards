@@ -1,0 +1,131 @@
+{
+  "id": "card_03b179",
+  "slug": "language-models-rewrite-own-weights",
+  "type": "paper",
+  "title": "Language Models Can Rewrite Their Own Weights",
+  "hook": "A 27B model read its own weights, diagnosed a failure, and edited itself to score better on unseen problems — no gradients, no training run, one GPU.",
+  "key_points": [
+    "Self-rewriting: given its weights, graded answers, and the ability to run itself, a model edits the weights behind its own failures.",
+    "A 27B model's own edit made it 6.6 points more accurate on 490 held-out problems, in a test fixed in advance.",
+    "Unlike test-time scaling, the gain lives in the weights, so it adds no cost per answer.",
+    "It only submits an edit its own tests support; over its first eight sessions accuracy only rose.",
+    "It repaired a corrupted copy of itself without reading the undamaged weights, lifting image benchmarks from 7% to 70%.",
+    "The ability emerges with scale: 2B made no edit, 4B and 9B broke themselves, only 27B succeeded."
+  ],
+  "content_html": "\u003cp\u003eLanguage models are usually frozen after training: improving one means another training run. Jiajun Fan, Ge Liu and colleagues ask whether a model can improve itself by editing its own weights through reasoning alone. Given its weights, graded answers and the ability to run itself, a 27B model diagnosed a failure and rewrote the weights behind it — gaining 6.6 points on 490 problems it never saw, in a test fixed in advance.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe model submits an edit only when its own tests support it, and each new edit replaces the last; over its first eight sessions accuracy only went up. In one demonstration it located a deliberately corrupted matrix in a damaged copy of itself and rewrote it from scratch — found using text math problems alone, the repair lifted the copy on six image benchmarks from 7% to 70%, 83% of the undamaged model. The catch is scale: in a four-size family, only the 27B model worked on itself productively, by contrasting hidden states on answers that finish versus run out of tokens. The authors' framing: improving a model may someday take a conversation, not a training run.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Jiajun Fan",
+      "Neil He",
+      "Changyi Yang",
+      "Andy Mao",
+      "Xi Zhu",
+      "Chaoran Cheng",
+      "Kaiqu Liang",
+      "Shuaike Shen",
+      "Zetian Li",
+      "Ruihan Guo",
+      "Ge Liu"
+    ],
+    "url": "https://arxiv.org/abs/2611.21885",
+    "published_at": "2026-11-16",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "finetuning",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "reasoning",
+    "interpretability",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-11-23",
+  "date": "2026-11-16",
+  "related": [
+    {
+      "id": "card_971f11",
+      "slug": "self-improving-agents-survey",
+      "type": "paper",
+      "title": "Self-Improvements in Modern Agentic Systems: A Survey",
+      "hook": "Self-improving agents are leaving the lab for production. This survey, co-authored by Jürgen Schmidhuber, gives the field a shared vocabulary for what an agent can update about itself, and what drives that update.",
+      "importance": 3,
+      "difficulty": "intro",
+      "date": "2026-07-14"
+    },
+    {
+      "id": "card_3e2b09",
+      "slug": "hypernetwork-knowledge-injection",
+      "type": "paper",
+      "title": "Scaling Laws for Hypernetwork-Based Knowledge Injection",
+      "hook": "Instead of fine-tuning to memorize facts, train a hypernetwork to generate a LoRA adapter that injects them — and it follows clean scaling laws with steeper out-of-distribution gains.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-07-21"
+    },
+    {
+      "id": "card_cae140",
+      "slug": "lora",
+      "type": "paper",
+      "title": "LoRA: Low-Rank Adaptation",
+      "hook": "Why retrain billions of weights when you can freeze them all and train tiny add-on matrices instead? LoRA tunes under ~1% of the parameters with near-full-fine-tune quality.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2021-06-17"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_03b179#0",
+      "format": "flip",
+      "prompt": "How does self-rewriting differ from test-time scaling?",
+      "back_html": "\u003cp\u003eTest-time scaling spends extra compute on every answer and the gain disappears after the task; a self-rewrite stores the gain in the weights, adding no per-answer cost.\u003c/p\u003e"
+    },
+    {
+      "id": "card_03b179#1",
+      "format": "quiz",
+      "prompt": "How did the 27B model decide what to change in its weights?",
+      "choices": [
+        {
+          "text": "It compared hidden states on answers that finished vs. ran out of tokens and weakened the separating direction",
+          "correct": true
+        },
+        {
+          "text": "It ran gradient descent on its graded answers",
+          "correct": false
+        },
+        {
+          "text": "It copied weights from a larger teacher model",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe edit is reasoned, not trained: the model found a direction separating finished from truncated answers and dampened it.\u003c/p\u003e"
+    },
+    {
+      "id": "card_03b179#2",
+      "format": "quiz",
+      "prompt": "What happened when smaller models in the same family tried self-rewriting?",
+      "choices": [
+        {
+          "text": "2B made no edit; 4B and 9B broke themselves",
+          "correct": true
+        },
+        {
+          "text": "All sizes improved, just by smaller margins",
+          "correct": false
+        },
+        {
+          "text": "Smaller models improved more because they had more headroom",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe capability emerged with scale — only the 27B model edited itself productively.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "id": "card_b0781d",
+  "slug": "olmicro-hybrid-small-models",
+  "type": "news",
+  "title": "Olmicro: Small, Fully Open Hybrid Models",
+  "hook": "Ai2's new small models mix 80% recurrent Gated DeltaNet layers with 20% attention. At 64K context they need about a fifth of the memory of an all-attention model.",
+  "key_points": [
+    "Five fully open base models, 275M to 2.7B parameters, framed as a successor to the Pythia research suite.",
+    "Hybrid stack: 80% Gated DeltaNet recurrent layers, 20% full attention, no positional encodings, 64K context.",
+    "At 65,536 tokens, the 2.7B needs 1.55 GiB of context memory vs. 7.50 GiB for an all-attention model.",
+    "Olmicro 2.7B roughly matches SmolLM3 3B on Ai2's base eval while training on under half the tokens.",
+    "Releases all models, 1,707 intermediate checkpoints, data, code and eval results."
+  ],
+  "content_html": "\u003cp\u003eAi2's Olmicro is a suite of five small base models, at 275M, 450M, 810M, 1.4B and 2.7B parameters, released fully in the open and framed as a successor to EleutherAI's Pythia research suite. The architecture is the news: it's a hybrid rather than a pure Transformer.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe design\u003c/h2\u003e\n\u003cp\u003e80% of the layers are Gated DeltaNet, a linear-recurrent layer with a fixed-size state; the other 20% are full attention. There are no positional encodings, and context reaches 64K. Because only the attention layers keep a growing KV cache, memory stays low: Ai2 reports 1.55 GiB of context memory for the 2.7B at 65,536 tokens, versus 7.50 GiB for an all-attention model. Olmicro 2.7B averages 56.5 on Ai2's base evaluation, close to SmolLM3 3B's 56.7, after 5.27T training tokens versus 11.2T.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eHybrid recurrent/attention stacks are becoming common in frontier models, but few are open enough to study. Olmicro releases every model, 1,707 intermediate checkpoints, the data, code and eval results. Ai2 also reports RL lifting the 2.7B's MATH-500 score from 37.4% to 77.3%.\u003c/p\u003e",
+  "source": {
+    "name": "Hugging Face Blog (Ai2)",
+    "authors": [
+      "Ai2"
+    ],
+    "url": "https://huggingface.co/blog/allenai/olmicro",
+    "published_at": "2026-11-30",
+    "license": "Hugging Face blog (link-out)"
+  },
+  "topic_ids": [
+    "ssm-mamba",
+    "releases"
+  ],
+  "tags": [
+    "architecture",
+    "efficiency",
+    "open-source",
+    "news"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-12-04",
+  "date": "2026-11-30",
+  "related": [
+    {
+      "id": "card_f9a402",
+      "slug": "stable-gated-deltanet-2",
+      "type": "paper",
+      "title": "Stable Gated DeltaNet-2: Why Linear-Attention State Blows Up",
+      "hook": "Gated DeltaNet-2 can diverge in long-context training even when it writes nothing new to memory. The cause is a lopsided erase step, and making the erase symmetric fixes it.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-11-25"
+    },
+    {
+      "id": "card_f92853",
+      "slug": "olmo-core-3",
+      "type": "news",
+      "title": "Olmo-core 3: Open Training Infrastructure for Trillion-Scale MoEs",
+      "hook": "Ai2 open-sourced the training stack behind its next Olmo models — and the big win came from keeping experts parked on GPUs and moving tokens to them instead.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-10-01"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_b0781d#0",
+      "format": "flip",
+      "prompt": "Why does Olmicro's hybrid design save memory at long context?",
+      "back_html": "\u003cp\u003eMost of its layers (80%) are Gated DeltaNet recurrent layers with fixed-size state, so only the 20% attention layers keep a KV cache that grows with context.\u003c/p\u003e"
+    },
+    {
+      "id": "card_b0781d#1",
+      "format": "quiz",
+      "prompt": "What makes Olmicro especially useful for research, beyond the models themselves?",
+      "choices": [
+        {
+          "text": "It releases 1,707 intermediate checkpoints plus data, code and evals",
+          "correct": true
+        },
+        {
+          "text": "It is the largest open hybrid model available",
+          "correct": false
+        },
+        {
+          "text": "It ships only instruction-tuned chat models",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eLike Pythia before it, the suite is built for studying training: checkpoints across sizes and the full data are open.\u003c/p\u003e"
+    }
+  ]
+}

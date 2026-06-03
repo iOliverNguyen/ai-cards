@@ -1,0 +1,139 @@
+{
+  "id": "card_da1a5e",
+  "slug": "multi-scale-pixel-diffusion-transformer",
+  "type": "paper",
+  "title": "Scale as a Modality: Multi-Scale Pixel-Space Diffusion Transformers",
+  "hook": "Skip the autoencoder, look at the noisy image at several patch sizes at once, and let the scales talk. The number of scales becomes a new knob for scaling diffusion models.",
+  "key_points": [
+    "Latent diffusion depends on a lossy pretrained autoencoder; pixel-space diffusion avoids that bottleneck.",
+    "MS-pDiT tokenizes the same noisy image at several patch sizes, each in its own transformer stream.",
+    "Streams exchange information through MM-DiT-style joint attention, with cost independent of the finest patch size.",
+    "Going from two to five scales on ImageNet 256 improved FID from 4.39 to 2.19.",
+    "Adding an intermediate scale beat adding depth at a comparable parameter budget.",
+    "Bidirectional cross-scale interaction and introducing fine-grained streams late both mattered."
+  ],
+  "content_html": "\u003cp\u003eMost image diffusion models run in the latent space of a pretrained autoencoder, which compresses away detail and fixes the spatial granularity. Chen et al. (Nov 2026) go back to pixels and ask what multi-scale processing buys if you take it seriously: MS-pDiT treats each spatial scale like a separate modality.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe model tokenizes the same noisy image at several patch sizes, runs each through a dedicated transformer stream, and lets the streams exchange information both ways through compacted MM-DiT-style joint attention — designed so attention cost doesn't depend on the finest patch size. That makes \u0026quot;number of scales\u0026quot; a new architectural scaling dimension.\u003c/p\u003e\n\u003cp\u003eOn ImageNet 256x256, going from two to five scales improved FID from 4.39 to 2.31, 2.26, then 2.19, and an added intermediate scale beat added depth at similar parameter counts. The full model reports FID 1.43 (256) and 1.44 (512), and extends to text-to-image (0.86 on GenEval). Ablations credit bidirectional cross-scale interaction and bringing in fine-grained streams late.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Ruibo Chen",
+      "Kaishen Wang",
+      "Tianyi Xiong",
+      "Chenxi Liu",
+      "Yanshuo Chen",
+      "Heng Huang",
+      "Jian Du"
+    ],
+    "url": "https://arxiv.org/abs/2611.08802",
+    "published_at": "2026-11-05",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "diffusion",
+    "text-to-image",
+    "papers-this-week"
+  ],
+  "tags": [
+    "generative",
+    "vision",
+    "architecture",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-11-09",
+  "date": "2026-11-05",
+  "related": [
+    {
+      "id": "card_7e3221",
+      "slug": "latent-diffusion-models",
+      "type": "paper",
+      "title": "High-Resolution Image Synthesis with Latent Diffusion (Stable Diffusion)",
+      "hook": "Running diffusion on raw pixels is brutally expensive. Do it in a compressed latent space instead, and high-res text-to-image becomes cheap enough to run on a consumer GPU.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2021-12-20"
+    },
+    {
+      "id": "card_8cd568",
+      "slug": "dit-long-skip-connections-features",
+      "type": "paper",
+      "title": "Why DiT Features Are Weak Without Long Skip Connections",
+      "hook": "Diffusion Transformers generate better images than U-Nets but give worse features. The missing piece: long skip connections that keep noise out of the backbone.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-10-09"
+    },
+    {
+      "id": "card_098766",
+      "slug": "210m-dit-single-gpu",
+      "type": "blog",
+      "title": "Training a 210M Text-to-Image DiT on One GPU",
+      "hook": "3.5 days, one RTX PRO 6000, 4.2M images at 256². The samples aren't the point — the measurements from inside the model are.",
+      "importance": 2,
+      "difficulty": "deep",
+      "date": "2026-09-11"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_7e3221",
+      "slug": "latent-diffusion-models",
+      "type": "paper",
+      "title": "High-Resolution Image Synthesis with Latent Diffusion (Stable Diffusion)",
+      "hook": "Running diffusion on raw pixels is brutally expensive. Do it in a compressed latent space instead, and high-res text-to-image becomes cheap enough to run on a consumer GPU.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2021-12-20"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_da1a5e#0",
+      "format": "flip",
+      "prompt": "What does it mean that MS-pDiT treats 'scale as a modality'?",
+      "back_html": "\u003cp\u003eThe same noisy image is tokenized at multiple patch sizes, each scale gets its own transformer stream, and streams interact via joint attention — like separate modalities in MM-DiT.\u003c/p\u003e"
+    },
+    {
+      "id": "card_da1a5e#1",
+      "format": "quiz",
+      "prompt": "What bottleneck does pixel-space diffusion avoid compared with latent diffusion?",
+      "choices": [
+        {
+          "text": "Lossy compression from a pretrained autoencoder",
+          "correct": true
+        },
+        {
+          "text": "The need for a noise schedule",
+          "correct": false
+        },
+        {
+          "text": "Quadratic attention cost over text tokens",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eLatent diffusion works in an autoencoder's compressed space, which loses detail and constrains spatial granularity; pixel-space models skip it.\u003c/p\u003e"
+    },
+    {
+      "id": "card_da1a5e#2",
+      "format": "quiz",
+      "prompt": "At a comparable parameter budget, what helped more in MS-pDiT experiments?",
+      "choices": [
+        {
+          "text": "Adding an intermediate scale stream",
+          "correct": true
+        },
+        {
+          "text": "Making the transformer deeper",
+          "correct": false
+        },
+        {
+          "text": "Removing cross-scale attention",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe authors report an extra intermediate scale substantially outperformed extra depth, and that bidirectional cross-scale interaction was important.\u003c/p\u003e"
+    }
+  ]
+}

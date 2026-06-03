@@ -1,0 +1,99 @@
+{
+  "id": "card_38643c",
+  "slug": "three-types-cost-aware-llm-routing",
+  "type": "paper",
+  "title": "Three Types of Cost-Aware LLM Routing",
+  "hook": "\"Cheaper routing\" depends on how you pay. This paper splits LLM routing into three economic problems, and shows methods with the same cost-quality curve can fit them very differently.",
+  "key_points": [
+    "Routing picks a model per query to trade quality against cost without changing any model weights.",
+    "Marginal-cost routing (MCR): is the quality gain from a pricier model worth the extra cost?",
+    "Individual-cost routing (ICR): get the best answer within each query's own budget.",
+    "Aggregate-cost routing (ACR): spread one shared budget across many queries for the best total quality.",
+    "Methods with similar quality-cost frontiers can differ substantially in how well they meet a specific cost objective."
+  ],
+  "content_html": "\u003cp\u003eLLM routing sends each query to one of several models, exploiting the fact that cheap models handle many requests fine while expensive ones are only worth it sometimes. It needs no retraining, which makes it one of the simplest levers on inference cost. Lai, Bian, Jiang and Ye argue the field has been blurring together problems that are economically different, then comparing methods with the same metrics as if they weren't.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThey separate three types based on how inference resources are valued and constrained. \u003cstrong\u003eMarginal-cost routing\u003c/strong\u003e asks whether a quality gain is worth its added price. \u003cstrong\u003eIndividual-cost routing\u003c/strong\u003e maximizes quality within a per-query budget. \u003cstrong\u003eAggregate-cost routing\u003c/strong\u003e distributes a shared budget across a whole workload for the best overall quality. The paper sets up an evaluation framework with metrics tailored to each type, using both dollar costs and estimated energy, and characterizes when the three are mathematically equivalent and how prediction errors distort routing decisions.\u003c/p\u003e\n\u003cp\u003eTesting eight routing methods, they find that two methods with near-identical quality-cost frontiers can perform quite differently once you fix which kind of cost objective you actually have. The practical advice: decide which budget problem you face first, then pick and evaluate a router for that problem.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Guannan Lai",
+      "Gelin Bian",
+      "Jun-Peng Jiang",
+      "Han-Jia Ye"
+    ],
+    "url": "https://arxiv.org/abs/2612.07500",
+    "published_at": "2026-12-04",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "inference",
+    "evaluation",
+    "papers-this-week"
+  ],
+  "tags": [
+    "inference",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-12-10",
+  "date": "2026-12-04",
+  "related": [
+    {
+      "id": "card_969cdf",
+      "slug": "model-routing-systems-optimization",
+      "type": "blog",
+      "title": "Model Routing Is Simple. Until It Isn't.",
+      "hook": "Picking the 'right' model per query looks like classification. IBM Research argues it's really a systems-optimization problem — and treating it as less costs money and speed.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-15"
+    },
+    {
+      "id": "card_7f92e0",
+      "slug": "budget-dependent-rankings",
+      "type": "paper",
+      "title": "Who Thinks Best Depends on How Long You Let Them",
+      "hook": "Change the token budget and the leaderboard changes with it. Model rankings reversed on every benchmark tested — which means a single-budget eval is measuring the budget as much as the model.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-12"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_38643c#0",
+      "format": "quiz",
+      "prompt": "A team has a fixed monthly LLM budget to spend across all user queries. Which routing type fits?",
+      "choices": [
+        {
+          "text": "Aggregate-cost routing (ACR)",
+          "correct": true
+        },
+        {
+          "text": "Individual-cost routing (ICR)",
+          "correct": false
+        },
+        {
+          "text": "Marginal-cost routing (MCR)",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eACR allocates a shared budget across queries to maximize overall quality. ICR caps each query separately; MCR weighs each quality gain against its extra cost.\u003c/p\u003e"
+    },
+    {
+      "id": "card_38643c#1",
+      "format": "flip",
+      "prompt": "Why isn't a quality-cost frontier enough to compare routing methods?",
+      "back_html": "\u003cp\u003eMethods with similar frontiers can differ a lot in meeting a specific cost objective (marginal, per-query or aggregate), so evaluation should match the economic setting.\u003c/p\u003e"
+    },
+    {
+      "id": "card_38643c#2",
+      "format": "flip",
+      "prompt": "What does marginal-cost routing decide for each query?",
+      "back_html": "\u003cp\u003eWhether the quality gain from a more expensive model justifies its additional cost.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "id": "card_280bf6",
+  "slug": "lfm2-5-vl-dspark",
+  "type": "blog",
+  "title": "LFM2.5-VL-DSpark: Speculative Decoding Comes to a Small Vision-Language Model",
+  "hook": "Liquid AI bolted a 280M-parameter DSpark drafter onto its 3B VLM and got up to 3.13x faster decoding on a laptop — with output identical to the target model.",
+  "key_points": [
+    "An open-weight DSpark draft model for LFM2.5-VL-3B: speculative decoding applied to a vision-language model, not just text.",
+    "The drafter reads hidden states tapped from the target; image patches and text tokens share one representation there, so it is modality-agnostic.",
+    "About 280M parameters (4 attention-only layers plus a projection and a 'Markov head') — roughly 8.9% on top of the 3B target.",
+    "Reported decode speedups up to 3.13x on an M5 Max (MLX) and 2.66x on H100; end-to-end up to 2.62x and 2.27x across six vision tasks.",
+    "Exact: the target verifies every drafted token, so greedy output matches the target running alone.",
+    "Caveat: only decode gets faster, not vision encoding or prefill, so prefill-heavy workloads see less end-to-end gain."
+  ],
+  "content_html": "\u003cp\u003eSpeculative decoding is usually framed as a trick for big text LLMs. Liquid AI's LFM2.5-VL-DSpark applies it to a small vision-language model: a roughly 280M-parameter draft model that sits beside LFM2.5-VL-3B, proposes blocks of tokens, and lets the 3B target verify them. Liquid AI reports up to 3.13x faster decoding on an M5 Max and 2.66x on an H100, with output identical to the target's.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eHow it works\u003c/h2\u003e\n\u003cp\u003eThe drafter follows the DSpark design from DeepSeek's paper (see the linked card) and reads hidden states tapped from a fixed set of the target's layers. By those layers, image patches and text tokens have already been projected into the same representation, so a single drafter works across both modalities. It is a simplified, attention-only stack with 4 layers, plus a hidden-state projection and a \u0026quot;Markov head\u0026quot;, and adds about 8.9% to the target's parameter count. Because the target checks every drafted token, greedy output is exactly what LFM2.5-VL-3B would have produced alone.\u003c/p\u003e\n\u003ch2\u003eResults and the catch\u003c/h2\u003e\n\u003cp\u003eAcross six vision tasks (VQA, text VQA, captioning, chart QA and others), the post reports decode speedups up to 3.13x on-device and 2.66x on H100, and end-to-end speedups up to 2.62x and 2.27x. The gap between those numbers is the catch Liquid AI flags: speculative decoding speeds up only decode, not vision encoding or prefill, so when prefill dominates wall time the overall win shrinks. Weights are available in Safetensors and GGUF, with day-one support in llama.cpp, MLX-VLM and SGLang. From Liquid AI on the Hugging Face blog, 2026-09-24.\u003c/p\u003e",
+  "source": {
+    "name": "Hugging Face Blog (Liquid AI)",
+    "authors": [
+      "Liquid AI"
+    ],
+    "url": "https://huggingface.co/blog/LiquidAI/lfm2-5-vl-dspark",
+    "published_at": "2026-09-24",
+    "license": "Hugging Face blog"
+  },
+  "topic_ids": [
+    "inference",
+    "vlms",
+    "releases"
+  ],
+  "tags": [
+    "efficiency",
+    "inference",
+    "multimodal",
+    "open-source",
+    "news"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-09-24",
+  "date": "2026-09-24",
+  "related": [
+    {
+      "id": "card_ad2c60",
+      "slug": "dspark-speculative-decoding",
+      "type": "paper",
+      "title": "DSpark: The Speculative Decoder Behind DeepSeek's Production Serving",
+      "hook": "Parallel drafters draft fast, but verifying all of it wastes capacity on likely rejects. DSpark schedules verification by confidence — and cut DeepSeek-V4's per-user latency 60-85% in production.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-07-06"
+    },
+    {
+      "id": "card_94fdfa",
+      "slug": "edge-vlm-energy-bottleneck",
+      "type": "paper",
+      "title": "Seeing Is Free, Speaking Is Not: The Real Energy Bottleneck in Edge VLM Inference",
+      "hook": "Prune every visual token an edge VLM sees and you save at most 10% of its energy. Shorten what it says instead and save up to 97% — vision was never the bottleneck.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-10"
+    },
+    {
+      "id": "card_f56fb1",
+      "slug": "quantization-aware-distillation-lfm25",
+      "type": "blog",
+      "title": "Quantization-Aware Distillation: Train the 4-bit Model, Don't Squash It",
+      "hook": "Liquid AI distilled BF16 teachers straight into Q4_0 students and recovered 97% of the accuracy that post-training quantization was throwing away.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-19"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_951958",
+      "slug": "speculative-decoding",
+      "type": "paper",
+      "title": "Speculative Decoding",
+      "hook": "Let a small, fast model guess the next few words, then have the big model check them all in one shot. Same output, fewer slow steps.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2022-11-30"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_280bf6#0",
+      "format": "flip",
+      "prompt": "Why can one DSpark drafter serve both image and text tokens in LFM2.5-VL?",
+      "back_html": "\u003cp\u003eIt drafts from hidden states tapped from the target model. By those layers, image patches and text tokens are already projected into a shared representation of the same size, so the drafter never deals with raw modalities.\u003c/p\u003e"
+    },
+    {
+      "id": "card_280bf6#1",
+      "format": "quiz",
+      "prompt": "Does adding the DSpark drafter change what LFM2.5-VL-3B outputs under greedy decoding?",
+      "choices": [
+        {
+          "text": "No: the target verifies every drafted token, so output matches the target alone",
+          "correct": true
+        },
+        {
+          "text": "Yes: the drafter's tokens are accepted without checking, trading a little quality for speed",
+          "correct": false
+        },
+        {
+          "text": "Only for image tokens, which the drafter generates on its own",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eSpeculative decoding is exact. The drafter proposes tokens and the target keeps only the ones it would have produced itself, so the speedup doesn't cost any quality.\u003c/p\u003e"
+    },
+    {
+      "id": "card_280bf6#2",
+      "format": "quiz",
+      "prompt": "Why are the end-to-end speedups (up to 2.62x) smaller than the decode speedups (up to 3.13x)?",
+      "choices": [
+        {
+          "text": "Speculative decoding speeds up only decode; vision encoding and prefill run at the same speed as before",
+          "correct": true
+        },
+        {
+          "text": "The drafter's extra 280M parameters slow down every decode step",
+          "correct": false
+        },
+        {
+          "text": "Rejected drafts force the whole image to be re-encoded",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eIt's Amdahl's law: the stages the drafter can't touch (vision encoding and prefill) cap the overall gain, especially when prefill takes up most of the wall time, as it often does on edge devices.\u003c/p\u003e"
+    }
+  ]
+}

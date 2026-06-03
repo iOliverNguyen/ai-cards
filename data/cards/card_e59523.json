@@ -1,0 +1,100 @@
+{
+  "id": "card_e59523",
+  "slug": "federated-learning-exact-text-theft",
+  "type": "paper",
+  "title": "One Malicious Client Can Recover Other Clients' Exact Text in Federated Learning",
+  "hook": "Averaging updates across clients was thought to blur any single sentence beyond exact recovery. Peeling recovered sentences off one at a time breaks that assumption.",
+  "key_points": [
+    "Gradient inversion attacks reconstruct private training data from the model updates shared in federated learning.",
+    "FedAvg mixes many clients' gradients together, which had kept exact text recovery by a malicious client out of reach.",
+    "The attack is iterative: subtract the gradient contribution of each sentence recovered exactly, then attack what remains.",
+    "It is the first to show exact sentence recovery, with 100% precision.",
+    "With aggregates up to 4x more tokens than the hidden dimension, it recovers up to 80.2% of client sentences exactly; prior attacks recover none."
+  ],
+  "content_html": "\u003cp\u003eFederated learning keeps raw data on each client and shares only model updates, which are averaged (FedAvg) before reaching anyone else. Omkar Shrikanth, Arnab K. Paul and colleagues (arXiv, November 2026) show that a malicious participant can still recover other clients' training sentences word for word.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eGradient inversion attacks already reconstruct data from shared updates. For text, though, averaging many clients' gradients had kept exact recovery out of reach. The new pipeline unwinds that mixing iteratively. Every sentence recovered exactly in one pass has its gradient contribution subtracted from the aggregate, which makes the remaining sentences easier to recover in the next.\u003c/p\u003e\n\u003cp\u003eThe authors report the first exact sentence recovery with 100% precision. On aggregates holding up to 4x more tokens than the model's hidden dimension, they recover up to 80.2% of client sentences exactly, a regime where existing attacks recover none. For anyone treating update averaging as a privacy layer, this is a strong argument for formal protections such as secure aggregation or differential privacy.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Omkar Shrikanth",
+      "Soham Dambalkar",
+      "Parag Jyoti Pal",
+      "Advik Raj Basani",
+      "Arnab K. Paul"
+    ],
+    "url": "https://arxiv.org/abs/2611.24689",
+    "published_at": "2026-11-18",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "risks-policy",
+    "distributed-training",
+    "papers-this-week"
+  ],
+  "tags": [
+    "safety",
+    "training",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-11-19",
+  "date": "2026-11-18",
+  "related": [
+    {
+      "id": "card_cb552b",
+      "slug": "hard-label-model-extraction",
+      "type": "paper",
+      "title": "Stealing a Network's Weights From Labels Alone",
+      "hook": "The hardest model-theft setting gives the attacker only the final label — 'dog', 'cat'. A new sign-recovery algorithm makes end-to-end extraction work in that setting.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-18"
+    },
+    {
+      "id": "card_3857ab",
+      "slug": "tool-call-traces-privacy-leakage",
+      "type": "paper",
+      "title": "Your Agent's Tool Calls Can Profile You",
+      "hook": "Even without seeing the conversation, an observer of an agent's MCP tool calls can infer personal attributes about the user. Tool traces are a side channel.",
+      "importance": 3,
+      "difficulty": "intro",
+      "date": "2026-10-30"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_e59523#0",
+      "format": "flip",
+      "prompt": "Why had FedAvg been thought to protect individual sentences from exact recovery by a malicious client?",
+      "back_html": "\u003cp\u003eFedAvg aggregates many clients' gradient contributions into one update, entangling them so the signal of any single sentence is obscured.\u003c/p\u003e"
+    },
+    {
+      "id": "card_e59523#1",
+      "format": "quiz",
+      "prompt": "What is the key trick that lets this attack untangle the aggregated update?",
+      "choices": [
+        {
+          "text": "Subtracting the gradient of each exactly-recovered sentence, then attacking the remainder",
+          "correct": true
+        },
+        {
+          "text": "Training a separate model to denoise the aggregated gradient",
+          "correct": false
+        },
+        {
+          "text": "Forcing every other client to drop out of the round",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eOnce a sentence is recovered exactly, its gradient contribution can be removed from the aggregate. That exposes the remaining sentences for the next iteration.\u003c/p\u003e"
+    },
+    {
+      "id": "card_e59523#2",
+      "format": "flip",
+      "prompt": "What does this attack imply about relying on gradient averaging for privacy in federated learning?",
+      "back_html": "\u003cp\u003eAveraging alone isn't a privacy guarantee for text: other clients' sentences can be recovered exactly, even from aggregates much larger than the model's hidden dimension.\u003c/p\u003e"
+    }
+  ]
+}

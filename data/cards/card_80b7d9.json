@@ -1,0 +1,104 @@
+{
+  "id": "card_80b7d9",
+  "slug": "tf-idf-bm25-kl-divergence",
+  "type": "paper",
+  "title": "TF-IDF and BM25 Are Exact KL Divergences",
+  "hook": "Two of the most-used retrieval scores in history were essentially heuristics with good empirical manners. This paper shows each is exactly a KL divergence between two probability models.",
+  "key_points": [
+    "TF-IDF and BM25 dominate lexical retrieval but have lacked a standard probabilistic derivation justifying them as statistical methods.",
+    "The paper shows both admit an exact interpretation as Kullback-Leibler divergences between two probability models.",
+    "It treats the practical BM25 variant — the one with the +1 correction in the IDF term — and also discusses the original form.",
+    "Result: a single theoretical basis shared by both scores, clarifying what quantity they actually measure.",
+    "Practical payoff is comparability: other IR methods can now be compared to them theoretically, not only by running experiments."
+  ],
+  "content_html": "\u003cp\u003eBM25 has been the default lexical retrieval baseline for three decades — the thing every dense retriever has to beat, and frequently doesn't. But if you ask \u003cem\u003ewhy\u003c/em\u003e the formula has the shape it does, the honest answer has mostly been that it works. This paper gives a cleaner one: TF-IDF and BM25 are each exactly a Kullback-Leibler divergence between two probability models.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe claim is exactness, not approximation or analogy. The author treats the BM25 variant actually used in practice — the one carrying the +1 correction inside the IDF term — and also discusses the original formulation without it, so the result covers the implementation people deploy rather than an idealized cousin. The value isn't a faster or more accurate ranker; it's a common theoretical basis for two methods that had been justified largely by empirical track record. That clarifies what the scores measure, and it makes it possible to compare them against other information-retrieval methods on theoretical grounds instead of only through experiments. A nice reminder that the oldest tools in a stack can still be missing their derivation. Ivan Silajev, arXiv 2026.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Ivan Silajev"
+    ],
+    "url": "https://arxiv.org/abs/2609.14016",
+    "published_at": "2026-09-12",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "rag",
+    "papers-this-week"
+  ],
+  "tags": [
+    "rag",
+    "foundational",
+    "nlp",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-09-17",
+  "date": "2026-09-12",
+  "related": [
+    {
+      "id": "card_667a26",
+      "slug": "dense-passage-retrieval",
+      "type": "paper",
+      "title": "Dense Passage Retrieval (DPR)",
+      "hook": "Keyword search misses answers that use different words. DPR embeds questions and passages into one vector space and retrieves by meaning — the backbone of modern vector search.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2020-04-10"
+    },
+    {
+      "id": "card_02ad74",
+      "slug": "retrieval-augmented-generation",
+      "type": "paper",
+      "title": "Retrieval-Augmented Generation (RAG)",
+      "hook": "Why force a model to memorize everything? RAG lets it look things up — fetch relevant documents, then answer from that evidence instead of frozen weights alone.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2020-05-22"
+    },
+    {
+      "id": "card_096b24",
+      "slug": "bm25-tool-selection",
+      "type": "blog",
+      "title": "Why One Engineer Dropped Embeddings for BM25 in Tool Selection",
+      "hook": "An engineer running an agent with ~140 tools dropped embedding-based tool selection for plain BM25 — cosine similarity over short tool descriptions was dangerous in production.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-06-08"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_80b7d9#0",
+      "format": "flip",
+      "prompt": "What gap in the theory of TF-IDF and BM25 does this paper close?",
+      "back_html": "\u003cp\u003eNeither had a standard probabilistic derivation justifying it as a statistical method within a unified framework. The paper shows both are exactly KL divergences between two probability models, giving them a common basis.\u003c/p\u003e"
+    },
+    {
+      "id": "card_80b7d9#1",
+      "format": "quiz",
+      "prompt": "Why does an exact KL-divergence interpretation matter in practice?",
+      "choices": [
+        {
+          "text": "It lets other retrieval methods be compared to BM25 theoretically, not only experimentally",
+          "correct": true
+        },
+        {
+          "text": "It makes BM25 faster to compute at query time",
+          "correct": false
+        },
+        {
+          "text": "It proves BM25 is optimal for relevance ranking",
+          "correct": false
+        },
+        {
+          "text": "It removes the need for the IDF term entirely",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eA shared probabilistic framework is a common yardstick. Without one, comparing scoring functions means running benchmarks; with one, you can reason about what each method measures and relate them directly.\u003c/p\u003e"
+    }
+  ]
+}

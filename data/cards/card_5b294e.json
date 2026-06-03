@@ -1,0 +1,138 @@
+{
+  "id": "card_5b294e",
+  "slug": "progagent-programmatic-tool-calling",
+  "type": "paper",
+  "title": "ProgAgent: Train Agents to Call Tools From Code, Not Chat",
+  "hook": "When an agent calls tools one message at a time, every result piles into its context until orchestration breaks. ProgAgent trains models to call tools from code and keep results in variables instead.",
+  "key_points": [
+    "Direct Tool Calling appends every tool response to context, causing context rot on long-horizon tasks.",
+    "Programmatic Tool Calling (PTC) invokes tools via executable code and stores intermediate results in runtime variables.",
+    "ProgAgent is a full PTC training stack: verifiable long-horizon task synthesis, a lightweight runtime, and a two-stage recipe.",
+    "Only 215 tasks, instantiated at four environment scales, beat comparably sized baselines on four benchmarks.",
+    "On LOCA-bench at a 64k-token environment state, ProgAgent-14B passes 30.7% where those baselines score zero.",
+    "PTC-trained models beat DTC-trained ones even when evaluated through the direct-calling interface."
+  ],
+  "content_html": "\u003cp\u003eLLM agents usually use Direct Tool Calling: invoke a tool, read the response in context, invoke the next. Over long tasks those responses accumulate until the context rots. Programmatic Tool Calling instead has the model write code that calls tools and holds results in variables. Li et al. ask whether training on PTC, not just prompting with it, pays off, and build ProgAgent to find out.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eProgAgent bundles a pipeline that synthesizes verifiable long-horizon tasks, a lightweight PTC runtime, and a two-stage training recipe. With just 215 tasks, each instantiated at four environment scales, the trained models beat comparably sized baselines on four benchmarks. The starkest gap is on LOCA-bench with a 64k-token environment state: ProgAgent-14B passes 30.7% of tasks where those baselines score zero. Cross-harness tests add a twist: PTC-trained models also beat DTC-trained ones when evaluated through plain direct calling, which the authors read as PTC training improving orchestration ability beyond the interface. Hao Li et al., arXiv 2026 (arxiv.org/abs/2610.14774).\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Hao Li",
+      "Keqing He",
+      "Longtao Zheng",
+      "Junlong Li",
+      "Weihao Zeng",
+      "Qian Liu",
+      "Yuzhen Huang"
+    ],
+    "url": "https://arxiv.org/abs/2610.14774",
+    "published_at": "2026-10-10",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "agents",
+    "context-memory",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "training",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-15",
+  "date": "2026-10-10",
+  "related": [
+    {
+      "id": "card_764730",
+      "slug": "react-agents",
+      "type": "paper",
+      "title": "ReAct: Reasoning + Acting",
+      "hook": "Thinking alone can drift; acting alone is blind. ReAct interleaves reasoning with tool calls so an LLM can plan, look things up, and correct course — the template for agents.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-10-06"
+    },
+    {
+      "id": "card_200002",
+      "slug": "toolformer",
+      "type": "paper",
+      "title": "Toolformer: Language Models That Use Tools",
+      "hook": "Instead of hand-scripting when to call a calculator or search, Toolformer lets the model teach itself — try API calls during training, keep the ones that actually help.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2023-02-09"
+    },
+    {
+      "id": "card_ce3099",
+      "slug": "compactionrl-context-compaction",
+      "type": "paper",
+      "title": "CompactionRL: Reinforcement Learning with Context Compaction for Long-Horizon Agents",
+      "hook": "Long-running coding agents eventually run out of context before finishing the job. CompactionRL trains them to summarize their own history mid-task, as part of the RL objective itself.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-06"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_764730",
+      "slug": "react-agents",
+      "type": "paper",
+      "title": "ReAct: Reasoning + Acting",
+      "hook": "Thinking alone can drift; acting alone is blind. ReAct interleaves reasoning with tool calls so an LLM can plan, look things up, and correct course — the template for agents.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-10-06"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_5b294e#0",
+      "format": "flip",
+      "prompt": "Why does Direct Tool Calling break down on long-horizon tasks?",
+      "back_html": "\u003cp\u003eEach tool response is appended to the model's context, so it fills with intermediate results, leading to context rot and orchestration breakdown.\u003c/p\u003e"
+    },
+    {
+      "id": "card_5b294e#1",
+      "format": "quiz",
+      "prompt": "Where does Programmatic Tool Calling keep intermediate tool results?",
+      "choices": [
+        {
+          "text": "In runtime variables of the executing code",
+          "correct": true
+        },
+        {
+          "text": "Appended to the model's context window",
+          "correct": false
+        },
+        {
+          "text": "In a retrieval index the model queries later",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003ePTC calls tools from executable code, so results live in program variables and only what the model needs reaches its context.\u003c/p\u003e"
+    },
+    {
+      "id": "card_5b294e#2",
+      "format": "quiz",
+      "prompt": "What did cross-harness experiments suggest about PTC training?",
+      "choices": [
+        {
+          "text": "PTC-trained models outperform DTC-trained ones under both interfaces",
+          "correct": true
+        },
+        {
+          "text": "PTC only helps when evaluated through the PTC interface",
+          "correct": false
+        },
+        {
+          "text": "PTC and DTC training perform the same once evaluated directly",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eBenefits held even under direct tool calling at evaluation, suggesting PTC training improves the model itself, not just the interface.\u003c/p\u003e"
+    }
+  ]
+}

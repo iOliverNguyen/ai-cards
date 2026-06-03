@@ -1,0 +1,103 @@
+{
+  "id": "card_1e283f",
+  "slug": "beneath-cot-reasoning-operations",
+  "type": "paper",
+  "title": "Chain-of-Thought Operations Have a Geometry",
+  "hook": "Problem formulation, goal decomposition, deduction — the functional moves inside a chain of thought turn out to be linearly separable in hidden space, peaking in the middle layers.",
+  "key_points": [
+    "Reasoning traces are chunked by functional operation (formulate, decompose, deduce), then probed in hidden representations.",
+    "Operations are separable on held-out representations, with separability strongest in middle layers.",
+    "The structure survives controls for lexical and positional confounds — it is not just surface wording or position in the trace.",
+    "Identical surface tokens are represented differently depending on which operation their surrounding chunk performs.",
+    "Across depth, operation alignment spreads from single tokens to whole spans.",
+    "Attention masking shows chunk-onset representations depend on the preceding reasoning context, not the chunk alone."
+  ],
+  "content_html": "\u003cp\u003eA chain of thought is not one undifferentiated blob of text: it formulates the problem, decomposes a goal, deduces a step. Those moves are obvious to a reader. Jeong and colleagues ask whether the model represents them as distinct things internally — and find that it does.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe probe\u003c/h2\u003e\n\u003cp\u003eReasoning traces are segmented into chunks by functional operation, and linear probes are trained to recover the operation from hidden representations. Operations come out separable on held-out data, with separability peaking in the middle layers — the familiar pattern where abstract structure lives in the middle of the stack rather than near the tokens.\u003c/p\u003e\n\u003cp\u003eThe obvious objection is that operations simply \u003cem\u003esound\u003c/em\u003e different, so a probe could be reading vocabulary. The authors control for lexical and positional confounds, and add a sharper piece of evidence: identical surface tokens sit in different places in representation space depending on the operation of the chunk they appear in. The signal tracks function, not spelling.\u003c/p\u003e\n\u003ch2\u003eContext does the work\u003c/h2\u003e\n\u003cp\u003eAcross layers, operation alignment migrates from individual tokens to whole spans. Masking attention to earlier context shows that the operation-aligned representation present at a chunk's \u003cem\u003eonset\u003c/em\u003e depends on the reasoning that preceded it — the model has been carrying the state of the trace forward, not classifying each chunk on its own.\u003c/p\u003e\n\u003cp\u003eThe takeaway the authors offer: models maintain a correspondence between the linguistic expressions of reasoning and internal geometric structure. That makes the functional steps of a chain of thought a legitimate handle for interpretability and, potentially, for intervention. Code and materials are at github.com/naver-ai/beneath-cot.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Seogyeong Jeong",
+      "Jaehui Hwang",
+      "Dongyoon Han",
+      "Geonmo Gu",
+      "Alice Oh",
+      "Taekyung Kim"
+    ],
+    "url": "https://arxiv.org/abs/2609.04753",
+    "published_at": "2026-09-04",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "interpretability",
+    "prompting",
+    "papers-this-week"
+  ],
+  "tags": [
+    "interpretability",
+    "reasoning",
+    "attention",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-09-07",
+  "date": "2026-09-04",
+  "related": [
+    {
+      "id": "card_b693b7",
+      "slug": "zero-shot-cot",
+      "type": "paper",
+      "title": "Large Language Models Are Zero-Shot Reasoners",
+      "hook": "Appending 'Let's think step by step' to a prompt unlocks multi-step reasoning with zero examples - chain-of-thought without the example-writing overhead.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-05-24"
+    },
+    {
+      "id": "card_d9c6e9",
+      "slug": "reading-between-the-dots",
+      "type": "paper",
+      "title": "Reading Between the Dots: Hidden Computation in Filler Tokens",
+      "hook": "Frontier models can solve multi-step problems while outputting nothing but dots — no visible reasoning at all. This paper shows that 'hidden' computation is still legible, just not in the output.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-07-03"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_1e283f#0",
+      "format": "flip",
+      "prompt": "Where in the network are chain-of-thought operations most separable?",
+      "back_html": "\u003cp\u003eIn the middle layers. Separability of operation types on held-out representations peaks there rather than at the input or output end.\u003c/p\u003e"
+    },
+    {
+      "id": "card_1e283f#1",
+      "format": "quiz",
+      "prompt": "Why isn't the separability just a lexical artifact of how each operation is worded?",
+      "choices": [
+        {
+          "text": "The authors control for lexical and positional confounds, and identical tokens are represented differently by surrounding operation",
+          "correct": true
+        },
+        {
+          "text": "The operations use completely disjoint vocabularies, so wording cannot confound",
+          "correct": false
+        },
+        {
+          "text": "The probes are trained on embeddings before any text is tokenized",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eSeparability holds after controlling for lexical and positional confounds, and the same surface token lands in different places depending on the operation of its chunk — the signal tracks function, not spelling.\u003c/p\u003e"
+    },
+    {
+      "id": "card_1e283f#2",
+      "format": "flip",
+      "prompt": "What did the attention-masking intervention reveal about where operation structure comes from?",
+      "back_html": "\u003cp\u003eOperation-aligned representations at the start of a chunk depend on the preceding reasoning context — mask it and the structure degrades. The model is tracking the trace, not labelling chunks in isolation.\u003c/p\u003e"
+    }
+  ]
+}

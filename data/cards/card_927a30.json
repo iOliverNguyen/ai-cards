@@ -1,0 +1,112 @@
+{
+  "id": "card_927a30",
+  "slug": "models-control-own-attention",
+  "type": "paper",
+  "title": "Ask the Model Which Tokens Matter",
+  "hook": "Sparse-attention methods bolt an external scorer onto the model to guess which context tokens matter. But the model already computes that — so why pay O(N) per step to re-derive it?",
+  "key_points": [
+    "Models attend to a small fraction of context, yet global attention layers still read the whole KV cache each step.",
+    "In a 1M-token conversation, answering one earlier detail means scanning everything, per generated token.",
+    "The dominant fix pre-selects tokens with lightweight proxy scores — extrinsic scoring that is still O(N) per step.",
+    "The paper argues for an intrinsic approach: let the model itself indicate which parts of context it needs.",
+    "The framing separates two costs usually conflated: reading the cache, and deciding what to read."
+  ],
+  "content_html": "\u003cp\u003eLanguage models spend most of their attention on a small fraction of the context. They nonetheless read the entire KV cache to find it. If a user asks about a detail from earlier in a million-token conversation, every global attention layer scans the full context — for every single token of the reply.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe framing\u003c/h2\u003e\n\u003cp\u003eThe standard mitigation is to pre-select: run a cheap proxy scorer over the cache, keep the tokens it likes, attend only to those. It works, but it does not remove the scaling problem, only relocate it. The scorer is \u003cstrong\u003eextrinsic\u003c/strong\u003e — a separate mechanism guessing at relevance — and it still has to look at every cached token, which keeps the per-step cost O(N) in the context length.\u003c/p\u003e\n\u003cp\u003eThe authors' question is deliberately naive: wouldn't the model already know which parts of the context are relevant? An \u003cstrong\u003eintrinsic\u003c/strong\u003e approach would take the selection signal from the model's own computation rather than reconstructing it from outside.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eThe useful idea here is separating two costs that sparse-attention work usually bundles: the cost of \u003cem\u003ereading\u003c/em\u003e the cache, and the cost of \u003cem\u003edeciding what to read\u003c/em\u003e. Most methods only attack the first, and the second quietly becomes the floor. It is worth reading alongside work showing that the selection signal in KV eviction contributes surprisingly little — both point at how much machinery gets built on top of an assumption nobody measured. Full method and results are in the linked write-up.\u003c/p\u003e",
+  "source": {
+    "name": "r/MachineLearning",
+    "authors": [
+      "/u/eigenlaplace"
+    ],
+    "url": "https://reddit.com/r/MachineLearning/comments/1w7sgf3/language_models_can_control_their_own_attention_r",
+    "published_at": "2026-09-05",
+    "license": "Reddit (community post)"
+  },
+  "topic_ids": [
+    "attention-mechanisms",
+    "context-memory",
+    "papers-this-week"
+  ],
+  "tags": [
+    "attention",
+    "efficiency",
+    "inference",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-09-07",
+  "date": "2026-09-05",
+  "related": [
+    {
+      "id": "card_1f7be3",
+      "slug": "random-attention-kv-eviction",
+      "type": "paper",
+      "title": "Random Attention: The KV Eviction Score Was Doing Nothing",
+      "hook": "Every KV cache evictor scores tokens to decide what to drop. Protect the prompt and evict the rest at random, and you match the best scorer — while serving 32–43% faster.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-03"
+    },
+    {
+      "id": "card_4088cd",
+      "slug": "sparsepr-training-free-sparse-attention",
+      "type": "paper",
+      "title": "SparsePR: Training-Free Sparse Attention for Video Generation",
+      "hook": "Skipping attention blocks in a video model is cheap; knowing what you threw away is the hard part. SparsePR partitions queries by response and then reconstructs the missing residual.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-08-19"
+    },
+    {
+      "id": "card_cf6cda",
+      "slug": "minimax-sparse-attention",
+      "type": "paper",
+      "title": "MiniMax Sparse Attention (MSA)",
+      "hook": "Quadratic attention chokes at a million tokens. MiniMax runs exact attention over only a Top-k of key-value blocks per query group — cutting per-token attention compute ~28x at 1M context.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-06-11"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_7ed03d",
+      "slug": "what-is-attention",
+      "type": "concept",
+      "title": "What Is Attention?",
+      "hook": "Attention lets a model decide what to focus on: it scores how relevant each piece of input is to the current question, then blends them by those scores.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2018-06-24"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_927a30#0",
+      "format": "quiz",
+      "prompt": "What is the cost problem with extrinsic proxy scoring for sparse attention?",
+      "choices": [
+        {
+          "text": "Scoring every cached token is still O(N) work per generated step",
+          "correct": true
+        },
+        {
+          "text": "Proxy scores require retraining the base model",
+          "correct": false
+        },
+        {
+          "text": "Proxy scores cannot be computed on GPU",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003ePre-selecting relevant tokens avoids the full attention computation, but you still have to touch every token to score it — so the per-step complexity in the context length does not actually go away.\u003c/p\u003e"
+    },
+    {
+      "id": "card_927a30#1",
+      "format": "flip",
+      "prompt": "What is the 'intrinsic' alternative this paper proposes?",
+      "back_html": "\u003cp\u003eGetting the selection signal from the model itself, on the premise that it already knows which parts of the context it needs — rather than training a separate scorer to guess.\u003c/p\u003e"
+    }
+  ]
+}

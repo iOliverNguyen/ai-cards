@@ -1,0 +1,110 @@
+{
+  "id": "card_1a1a68",
+  "slug": "tokeniser-objective-vs-search",
+  "type": "paper",
+  "title": "BPE vs. UnigramLM: It's the Search, Not the Objective",
+  "hook": "The two dominant tokenisers differ on two axes at once, so nobody knew which one mattered. Fill in the missing 2x2 and the answer is: how you search, not what you optimize.",
+  "key_points": [
+    "BPE and UnigramLM differ on two orthogonal axes — objective (compression vs. log-likelihood) and search (bottom-up merging vs. top-down pruning).",
+    "Existing comparisons confound the axes, so observed differences could not be attributed to either.",
+    "The authors add BottomUpLL (bottom-up, likelihood) and TopDownComp (top-down, compression) to complete the design space.",
+    "Language models were trained across each tokeniser, varying model size, vocabulary size, and English-only vs. multilingual.",
+    "On bits-per-byte, search dominates: bottom-up tokenisers achieve lower bits-per-byte in most settings.",
+    "On the BLiMP grammaticality task, no consistent relationship between design choice and performance appeared."
+  ],
+  "content_html": "\u003cp\u003eNearly every modern language model tokenises with byte-pair encoding or UnigramLM. They are usually\ncompared as wholes — but they differ in two independent ways at once: \u003cem\u003ewhat\u003c/em\u003e they optimise (raw\ncompression for BPE, corpus log-likelihood for UnigramLM) and \u003cem\u003ehow\u003c/em\u003e they search for a vocabulary\n(BPE merges pairs bottom-up, UnigramLM prunes a large candidate set top-down).\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eYavuz, Meister and Pimentel complete the 2x2. They introduce \u003cstrong\u003eBottomUpLL\u003c/strong\u003e (bottom-up search, a\nlikelihood objective) and \u003cstrong\u003eTopDownComp\u003c/strong\u003e (top-down search, a compression objective), then train\nlanguage models with all four tokenisers while varying model size, vocabulary size, and domain\n(English-only versus multilingual).\u003c/p\u003e\n\u003cp\u003eMeasured in bits-per-byte, the search procedure is the dominant factor: bottom-up tokenisers come\nout ahead in most settings, largely independent of what they were optimising. But the picture is\nnot uniformly tidy — on BLiMP, which probes grammatical knowledge, no consistent relationship\nbetween design choice and performance emerged. The practical upshot is a cleaner decomposition than\n\u0026quot;BPE vs. UnigramLM\u0026quot; for anyone constructing a tokeniser deliberately. Paper on\n\u003ca href=\"https://arxiv.org/abs/2609.19145\"\u003earXiv\u003c/a\u003e.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Ahmetcan Yavuz",
+      "Clara Meister",
+      "Tiago Pimentel"
+    ],
+    "url": "https://arxiv.org/abs/2609.19145",
+    "published_at": "2026-09-16",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "tokenization",
+    "pretraining",
+    "papers-this-week"
+  ],
+  "tags": [
+    "nlp",
+    "foundational",
+    "training",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-09-17",
+  "date": "2026-09-16",
+  "related": [
+    {
+      "id": "card_a2690e",
+      "slug": "byte-pair-encoding",
+      "type": "paper",
+      "title": "Subword Tokenization with Byte-Pair Encoding",
+      "hook": "Whole words make a giant vocabulary; single characters make long sequences. Subwords split the difference — and let models read words they've never seen.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2015-08-31"
+    },
+    {
+      "id": "card_9ff16f",
+      "slug": "sentencepiece",
+      "type": "paper",
+      "title": "SentencePiece: Language-Independent Tokenization",
+      "hook": "Most tokenizers assume you can split on spaces first. SentencePiece drops that assumption and tokenizes raw text directly — in any language.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2018-08-19"
+    },
+    {
+      "id": "card_7bdd52",
+      "slug": "rate-utility-tokens-bytes-pixels",
+      "type": "paper",
+      "title": "Rate-Utility Frontiers for Language Encodings: Comparing Tokens, Bytes, and Pixels",
+      "hook": "Tokens, bytes, or pixels — which encodes language best? A controlled head-to-head across 13 languages finds no single winner: each encoding trades off differently by task.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-17"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_1a1a68#0",
+      "format": "quiz",
+      "prompt": "On which two axes do BPE and UnigramLM differ?",
+      "choices": [
+        {
+          "text": "Optimisation objective (compression vs. log-likelihood) and search procedure (bottom-up merging vs. top-down pruning)",
+          "correct": true
+        },
+        {
+          "text": "Vocabulary size and whether whitespace is preserved",
+          "correct": false
+        },
+        {
+          "text": "Character-level vs. byte-level input and greedy vs. beam decoding",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eBecause the two algorithms differ on both axes simultaneously, any head-to-head comparison confounds them — which is exactly what the paper sets out to fix.\u003c/p\u003e"
+    },
+    {
+      "id": "card_1a1a68#1",
+      "format": "flip",
+      "prompt": "What is the paper's headline finding on bits-per-byte?",
+      "back_html": "\u003cp\u003eThe search procedure, not the objective, is the dominant factor — bottom-up tokenisers achieved lower bits-per-byte in most settings tested.\u003c/p\u003e"
+    },
+    {
+      "id": "card_1a1a68#2",
+      "format": "flip",
+      "prompt": "Why does the BLiMP result complicate the headline?",
+      "back_html": "\u003cp\u003eOn BLiMP the authors found no consistent relationship between tokeniser design choice and performance, so the bits-per-byte advantage does not straightforwardly transfer to downstream linguistic ability.\u003c/p\u003e"
+    }
+  ]
+}

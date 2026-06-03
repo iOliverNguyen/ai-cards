@@ -1,0 +1,132 @@
+{
+  "id": "card_2739a1",
+  "slug": "oasis-verified-scaffolds-self-distillation",
+  "type": "paper",
+  "title": "Overcoming Scaling Limits in On-Policy Self-Distillation for LLM Reasoning",
+  "hook": "On-policy self-distillation's gains nearly vanish by 8B. The fix isn't a better teacher context — it's supervising rollouts that actually got the answer right.",
+  "key_points": [
+    "OPSD has a model teach itself: a teacher copy sees privileged context (usually a reference solution) and scores the student's own rollouts.",
+    "A factorial study separates the two roles: whether the student's rollout (scaffold) is correct matters more than whether the teacher's context is.",
+    "On unverified rollouts the teacher leans on info the student lacks — an imitation gap. It shrinks with scale, yet OPSD keeps training mostly on such rollouts.",
+    "OASIS keeps the OPSD objective but supervises mostly label-verified rollouts, and swaps written solutions for unverified model attempts as teacher context.",
+    "Result: only final-answer labels are needed. On Qwen3 1.7B–8B, OPSD's gain falls from about 3 points to near zero, while OASIS holds at 3.2–3.8."
+  ],
+  "content_html": "\u003cp\u003eOn-policy self-distillation (OPSD) lets a model act as its own teacher: one copy sees privileged context, usually a reference solution, and gives token-level feedback on the rollouts the student samples itself. Md. Ismail Hossain, Humaira Kousar and Isidora Chara Tourni (arXiv, September 2026) report that this recipe stops working as models grow. On Qwen3, its average gain falls from about 3 points at 1.7B to almost nothing at 8B.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe authors pull apart two things standard OPSD mixes together: the \u003cem\u003escaffold\u003c/em\u003e (the student rollout being supervised) and the \u003cem\u003econtext\u003c/em\u003e (what the teacher gets to see). In their factorial analysis, a correct scaffold matters more than correct context. When the rollout is unverified, the teacher can lean on information the student never had. That imitation gap shrinks with scale, but OPSD keeps spending most of its supervision on unverified trajectories. Verified scaffolds, on the other hand, stay useful even when the teacher is conditioned on the student's own failed attempt.\u003c/p\u003e\n\u003cp\u003eOASIS turns this into a recipe. It keeps the OPSD objective, supervises mostly rollouts that pass a final-answer check, and gives the teacher model-generated attempts in place of written solutions, so the only labels it needs are final answers. Across Qwen3 1.7B, 4B and 8B on AIME 2024, AIME 2025 and HMMT 2025, the authors report average gains of 3.2–3.8 points over the base model, and a 3.05-point lead over OPSD at 8B. This fits other recent findings that the privileged-teacher setup is where self-distillation goes wrong.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Md. Ismail Hossain",
+      "Humaira Kousar",
+      "Isidora Chara Tourni"
+    ],
+    "url": "https://arxiv.org/abs/2609.37915",
+    "published_at": "2026-09-29",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "distillation",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "reasoning",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-01",
+  "date": "2026-09-29",
+  "related": [
+    {
+      "id": "card_c3ffdb",
+      "slug": "opsd-collapse-three-levers",
+      "type": "paper",
+      "title": "One Symptom, Three Levers: A Critical Review of On-Policy Self-Distillation",
+      "hook": "Self-distillation drops the costly teacher by letting a model teach itself with privileged information. The asymmetry that creates the signal also biases it — into collapse.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-26"
+    },
+    {
+      "id": "card_3dde74",
+      "slug": "rethinking-on-policy-self-distillation-thinking-models",
+      "type": "paper",
+      "title": "Rethinking On-Policy Self-Distillation for Thinking Models",
+      "hook": "Giving a model the answer as privileged context sounds like it should only help. For thinking models on long reasoning traces, it backfires — accuracy drops up to 17%, and this explains why.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-06"
+    },
+    {
+      "id": "card_faa6a6",
+      "slug": "unsupervised-on-policy-self-distillation",
+      "type": "paper",
+      "title": "On-Policy Self-Distillation without Any Supervision",
+      "hook": "Self-distillation that finally deserves the name: no ground truth, no bigger teacher — just a model voting against itself and fixing where it was confidently wrong.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-09"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_c31cb7",
+      "slug": "knowledge-distillation",
+      "type": "paper",
+      "title": "Distilling the Knowledge in a Neural Network",
+      "hook": "A big model's softened probabilities say more than hard labels - they reveal how classes relate, so training a small model to mimic them transfers knowledge a one-hot target never could.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2015-03-09"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_2739a1#0",
+      "format": "flip",
+      "prompt": "In on-policy self-distillation, what is the 'imitation gap' on an unverified rollout?",
+      "back_html": "\u003cp\u003eThe privileged teacher can use information the student doesn't have (like the reference solution), so the student is pushed to imitate reasoning it can't actually reproduce.\u003c/p\u003e"
+    },
+    {
+      "id": "card_2739a1#1",
+      "format": "quiz",
+      "prompt": "Separating the two roles in OPSD, which factor had the stronger effect on downstream accuracy?",
+      "choices": [
+        {
+          "text": "Whether the student's rollout (scaffold) is correct",
+          "correct": true
+        },
+        {
+          "text": "Whether the teacher's privileged context is correct",
+          "correct": false
+        },
+        {
+          "text": "How long the teacher's reference solution is",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eScaffold correctness mattered more than context correctness. Verified rollouts stayed effective even when the teacher was only shown the student's own failed attempt.\u003c/p\u003e"
+    },
+    {
+      "id": "card_2739a1#2",
+      "format": "quiz",
+      "prompt": "Why does OASIS need only final-answer labels instead of written solutions?",
+      "choices": [
+        {
+          "text": "It verifies rollouts by their final answer and uses model-generated attempts as teacher context",
+          "correct": true
+        },
+        {
+          "text": "It drops the teacher entirely and trains with plain RL on final answers",
+          "correct": false
+        },
+        {
+          "text": "It builds pseudo-solutions by majority vote, with no labels at all",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eFinal answers decide which rollouts count as verified, and unverified model attempts replace written solutions as the teacher's context, so no worked solutions are needed.\u003c/p\u003e"
+    }
+  ]
+}

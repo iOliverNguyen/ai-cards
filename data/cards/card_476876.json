@@ -1,0 +1,134 @@
+{
+  "id": "card_476876",
+  "slug": "mixture-of-loops-transformer",
+  "type": "paper",
+  "title": "Mixture-of-Loops Transformer: Passing Keys and Values Between Loops",
+  "hook": "Looped transformers reuse layers to get more depth for free, but pay in speed. MoLT asks what should flow between loops, and answers: the attention keys and values, used as memory.",
+  "key_points": [
+    "Looped transformers run the same shared layers several times, trading extra compute for expressivity without extra parameters.",
+    "MoLT's Mixture-of-Loops Attention lets each loop selectively read keys and values (KV) stored by other depths and loops.",
+    "The MoLT-KV variant restarts each loop from the embeddings and reads earlier loops' KV, removing same-position dependence between loops.",
+    "That enables parallel training (loop forcing) and decoding in a single traversal, even beyond the trained loop count.",
+    "In 400B-token pretraining, U-MoLT beat OLMo3 baselines, with 1.7x cross-entropy token efficiency at 700M parameters.",
+    "A hybrid decoding mode matched a non-looped baseline's latency on ~113M-parameter models."
+  ],
+  "content_html": "\u003cp\u003eLooped transformers run a shared block of layers several times, getting deeper computation without more parameters. The catch is speed: each extra loop is extra sequential work. Zhu, Bai and colleagues (HUST and collaborators) argue that the key design question is what gets passed from one loop to the next.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe idea\u003c/h2\u003e\n\u003cp\u003eTheir Mixture-of-Loops Attention treats the keys and values each loop computes as a memory other loops can read. In one variant (MoLT-R) the residual stream carries on and attention reads local KV across loops, favoring expressivity. In the other (MoLT-KV) each loop restarts from the token embeddings and reads the current loop's KV plus earlier loops' KV at earlier positions. Because a token no longer depends on its own previous-loop state, training can run loops in parallel and decoding can happen in a single pass. A U-shaped version separates building the memory from reading out predictions, so unused passes can be skipped without changing outputs.\u003c/p\u003e\n\u003ch2\u003eWhat they report\u003c/h2\u003e\n\u003cp\u003eIn 400B-token pretraining, U-MoLT outperformed OLMo3 baselines at 700M and 1.5B dense and 3B MoE scales, including 1.7x cross-entropy token efficiency at 700M. Adapting Qwen3.5-0.8B-Base with 100B tokens of continued pretraining lowered loss on all 11 domains tested. At small scale, a hybrid decoding mode matched the latency of a non-looped model. Code is released.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Lianghui Zhu",
+      "Shijie Wang",
+      "Xinggang Wang",
+      "Jinze Bai",
+      "Bo Wang",
+      "Xiang Bai"
+    ],
+    "url": "https://arxiv.org/abs/2611.34923",
+    "published_at": "2026-11-25",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "transformers",
+    "pretraining",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "architecture",
+    "attention",
+    "efficiency"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-11-26",
+  "date": "2026-11-25",
+  "related": [
+    {
+      "id": "card_4ef1fa",
+      "slug": "looped-transformers-hidden-reasoning",
+      "type": "blog",
+      "title": "Looped Transformers and the Hidden-Reasoning Worry",
+      "hook": "Reusing the same transformer blocks buys depth without buying parameters. Raschka walks through the designs — and argues shorter reasoning traces are competence, not concealment.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-09"
+    },
+    {
+      "id": "card_d96d86",
+      "slug": "recurrent-looped-transformer",
+      "type": "paper",
+      "title": "Recurrent Looped Transformer: Depth That Grows With the Sequence",
+      "hook": "A transformer gives every token the same fixed depth, so it can't keep a running tally. Feed each token's final state into the next and parity suddenly generalizes to 6x the training length.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-10-06"
+    },
+    {
+      "id": "card_fb5f91",
+      "slug": "looped-moe-scaling-laws",
+      "type": "paper",
+      "title": "Loop Scaling Laws: Recurrence and Sparsity, Modeled Together",
+      "hook": "Looping adds depth without parameters; MoE adds parameters without compute. The first scaling law to model both says they stack — a looped MoE matched one about twice its size on reasoning.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-30"
+    },
+    {
+      "id": "card_688904",
+      "slug": "kv-cache-and-batching",
+      "type": "concept",
+      "title": "The KV Cache \u0026 Continuous Batching",
+      "hook": "Generating one token reuses every prior key and value - that growing cache is why LLM inference is memory-bound, and continuous batching is how servers fight back.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-11-09"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_a7468c",
+      "slug": "attention-is-all-you-need",
+      "type": "paper",
+      "title": "Attention Is All You Need",
+      "hook": "Drop recurrence and convolution, keep only attention — and you get a model that trains in parallel and powers nearly every LLM since.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2017-06-12"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_476876#0",
+      "format": "flip",
+      "prompt": "What does MoLT pass between loops of a looped transformer?",
+      "back_html": "\u003cp\u003eAttention keys and values (KV), treated as a memory that later loops and depths can selectively read, rather than relying only on the residual stream.\u003c/p\u003e"
+    },
+    {
+      "id": "card_476876#1",
+      "format": "quiz",
+      "prompt": "Why does MoLT-KV restart each loop from the embeddings instead of the previous loop's residual stream?",
+      "choices": [
+        {
+          "text": "It removes same-position dependence between loops, enabling parallel training and single-traversal decoding",
+          "correct": true
+        },
+        {
+          "text": "It reduces the number of parameters in each layer",
+          "correct": false
+        },
+        {
+          "text": "It prevents the model from attending to earlier tokens",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eWithout the cross-loop dependence at the same position, loops can be trained in parallel (loop forcing) and decoded in one traversal, which is the efficiency win.\u003c/p\u003e"
+    },
+    {
+      "id": "card_476876#2",
+      "format": "flip",
+      "prompt": "What is the usual cost of looped transformers that MoLT tries to reduce?",
+      "back_html": "\u003cp\u003eEfficiency: reusing shared layers adds expressivity, but running them repeatedly makes training and inference slower.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "id": "card_f4c6de",
+  "slug": "opd-vs-grpo-compute-efficiency",
+  "type": "paper",
+  "title": "Is On-Policy Distillation Cheaper Than RL? It Depends on the Teacher",
+  "hook": "Dense teacher supervision should beat sparse RL rewards per FLOP — yet with an outside teacher, on-policy distillation usually loses to GRPO. Distill from your own RL checkpoint and it wins 50x.",
+  "key_points": [
+    "On-policy distillation (OPD) trains a student on its own rollouts with per-token feedback from a frozen teacher.",
+    "With an external post-trained teacher, OPD generally loses to GRPO on accuracy per training FLOP, and often inflates response length.",
+    "When the teacher is the student's own GRPO checkpoint, OPD recovers its math accuracy with ~50x fewer FLOPs than GRPO.",
+    "On a single domain that's pointless — you already have the checkpoint. The payoff is merging per-domain RL experts.",
+    "Multi-teacher OPD folds per-domain GRPO experts into one student for 5–8% of specialist training cost.",
+    "End to end, specialists + distillation matched joint GRPO on a 2-domain mix with 42% fewer FLOPs."
+  ],
+  "content_html": "\u003cp\u003eOn-policy distillation (OPD) lets a student generate its own rollouts while a frozen teacher grades every token — a much denser signal than RL's single reward. Liu et al. (Nov 2026) ask the obvious question: does that density actually buy you fewer training FLOPs than GRPO to reach the same accuracy? They sweep task difficulty, student and teacher size, domain, and optimization choices.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe answer is \u0026quot;it depends on the teacher.\u0026quot; With an external post-trained teacher, vanilla reverse-KL OPD generally loses to GRPO in accuracy per FLOP, even when that teacher is itself GRPO-trained, and it often inflates response lengths. But when the teacher is the student's \u003cem\u003eown\u003c/em\u003e GRPO checkpoint, OPD recovers that checkpoint's math accuracy with about 50x fewer distillation FLOPs than GRPO needed — and the effect held for a larger student, on code, and in a second model family.\u003c/p\u003e\n\u003cp\u003eThat's only useful when you have several checkpoints to combine. Separate GRPO runs learn different domains and no single one serves them all; multi-teacher OPD consolidates per-domain experts into one student that matches each, at 5–8% of the specialist training cost. Counting everything, that pipeline matched joint GRPO on a two-domain mix with 42% fewer total FLOPs.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Zeyu Leo Liu",
+      "Yang Li",
+      "Bo Pang",
+      "Emre Can Acikgoz",
+      "Xuan-Phi Nguyen",
+      "Anurag Koul",
+      "Srijan Bansal",
+      "Erik Nijkamp",
+      "Shafiq Joty",
+      "Semih Yavuz"
+    ],
+    "url": "https://arxiv.org/abs/2611.08453",
+    "published_at": "2026-11-05",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "distillation",
+    "rlhf",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "efficiency",
+    "reasoning",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "deep",
+  "created_at": "2026-11-09",
+  "date": "2026-11-05",
+  "related": [
+    {
+      "id": "card_3e3b8d",
+      "slug": "domain-normalized-multi-teacher-opd",
+      "type": "paper",
+      "title": "Domain-Normalized Multi-Teacher On-Policy Distillation",
+      "hook": "Merging math, code, and instruction-following specialists into one student fails quietly: the loudest teacher wins. Normalizing each teacher's feedback fixes it.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-09-28"
+    },
+    {
+      "id": "card_26ca99",
+      "slug": "opd-then-rl-sequential",
+      "type": "paper",
+      "title": "Distill First, Then RL",
+      "hook": "Fusing on-policy distillation into the RL objective makes both signals worse. Run them as two stages and the same ingredients beat every joint recipe tested.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-03"
+    },
+    {
+      "id": "card_583f5a",
+      "slug": "opd-teaches-skills-not-knowledge",
+      "type": "paper",
+      "title": "On-Policy Distillation Teaches New Skills but Not New Knowledge",
+      "hook": "On-policy distillation makes students reason better — but a controlled study finds it barely moves new facts. It teaches models to compose what they already know.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-10-07"
+    },
+    {
+      "id": "card_dc0a43",
+      "slug": "rlvr-domain-fusion-merge-mix-mopd",
+      "type": "paper",
+      "title": "Three Ways to Fuse Domain Experts, Compared",
+      "hook": "Merge task vectors, pool the RL data, or distil from multiple teachers? Average scores differ by 1.4 points — but on a single benchmark the gap hits 8.6.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-08-27"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_c31cb7",
+      "slug": "knowledge-distillation",
+      "type": "paper",
+      "title": "Distilling the Knowledge in a Neural Network",
+      "hook": "A big model's softened probabilities say more than hard labels - they reveal how classes relate, so training a small model to mimic them transfers knowledge a one-hot target never could.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2015-03-09"
+    },
+    {
+      "id": "card_3e0124",
+      "slug": "group-relative-policy-optimization",
+      "type": "paper",
+      "title": "GRPO: Group Relative Policy Optimization",
+      "hook": "GRPO dropped the value network from PPO and scored each answer against a group of sampled siblings — the cheap RL recipe that made DeepSeek-R1's reasoning trainable.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2024-02-05"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_f4c6de#0",
+      "format": "quiz",
+      "prompt": "In this study, when does on-policy distillation clearly beat GRPO on compute?",
+      "choices": [
+        {
+          "text": "When the teacher is the student's own GRPO-trained checkpoint",
+          "correct": true
+        },
+        {
+          "text": "When the teacher is a larger externally post-trained model",
+          "correct": false
+        },
+        {
+          "text": "Whenever the task is hard enough that rewards are sparse",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eWith its own RL checkpoint as teacher, OPD recovered that checkpoint's math accuracy with about 50x fewer FLOPs. With an external teacher it generally lost to GRPO per FLOP.\u003c/p\u003e"
+    },
+    {
+      "id": "card_f4c6de#1",
+      "format": "flip",
+      "prompt": "If distilling your own GRPO checkpoint is so cheap, why isn't it useful on a single domain?",
+      "back_html": "\u003cp\u003eBecause you already have the checkpoint — distilling it just adds compute. The value appears across domains, where OPD merges separate per-domain RL experts into one student.\u003c/p\u003e"
+    },
+    {
+      "id": "card_f4c6de#2",
+      "format": "flip",
+      "prompt": "What did the multi-teacher OPD pipeline save on a 2-domain mix?",
+      "back_html": "\u003cp\u003eTraining per-domain GRPO specialists and then distilling them into one student matched joint GRPO's performance with 42% fewer total FLOPs.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "id": "card_a17403",
+  "slug": "s-space-spatial-workspace-mllms",
+  "type": "paper",
+  "title": "S-Space: The Hidden Coordinate System Inside Multimodal LLMs",
+  "hook": "Multimodal LLMs quietly write object positions into a linear subspace, like x/y/depth coordinates. Reading it out shows where spatial reasoning actually breaks: not in seeing, but in rotating.",
+  "key_points": [
+    "S-Space is a linear subspace where object-token activations encode continuous horizontal, vertical, and distance coordinates.",
+    "It's intrinsic, not prompt-induced: the coordinates stay readable even when the question isn't about space.",
+    "Perception writes locations in; internal reasoning transforms them when the viewpoint changes; answers read them out.",
+    "Causal interventions on S-Space change spatial judgments while largely leaving non-spatial answers intact.",
+    "Direction-word readouts reveal cardinal directions (north/south) entangled with image-relative ones (up/down).",
+    "Bottleneck: models form good spatial representations but fail at the transformations needed across viewpoint changes."
+  ],
+  "content_html": "\u003cp\u003eWhen a multimodal LLM answers \u0026quot;is the cup left of the laptop?\u0026quot;, where does that knowledge live? This paper finds a linear subspace, S-Space, where object tokens carry continuous coordinates along horizontal, vertical, and distance axes, and argues it works as the model's internal spatial workspace.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe authors locate the axes by differentiating spatial-answer scores with respect to object-token activations, but show the subspace isn't an artifact of that method: coordinates remain readable even when the question has nothing to do with space. Perception writes object locations into S-Space, internal reasoning transforms them when the viewpoint changes, and verbal answers read from it selectively. Causal interventions on the subspace shift spatial judgments while mostly leaving non-spatial answers alone. Case studies show it also assigns locations to unseen entities and to the observer, and links physical directions to abstract word meanings.\u003c/p\u003e\n\u003cp\u003eUsed as a diagnostic, S-Space explains some failure modes. Direction-word readouts show cardinal directions systematically coupled with image-relative ones. A perception-versus-computation split shows the main bottleneck: models build good spatial representations, but struggle with the transformations needed to reason across viewpoint changes. Zhiyuan Shi, Jialong Wu and colleagues, arXiv, October 2026.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Zhiyuan Shi",
+      "Xiang Li",
+      "Xingzhuo Guo",
+      "Shangchen Miao",
+      "Weiliang Chen",
+      "Qiyu Dai",
+      "Jinshan Ren",
+      "Jiangran Lyu",
+      "Fangfu Liu",
+      "Mingsheng Long",
+      "Jialong Wu"
+    ],
+    "url": "https://arxiv.org/abs/2610.13527",
+    "published_at": "2026-10-09",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "interpretability",
+    "vlms",
+    "papers-this-week"
+  ],
+  "tags": [
+    "interpretability",
+    "multimodal",
+    "reasoning",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-12",
+  "date": "2026-10-09",
+  "related": [
+    {
+      "id": "card_3470da",
+      "slug": "pathways-of-visual-information-flow",
+      "type": "paper",
+      "title": "Pathways of Visual Information Flow in VLMs",
+      "hook": "Vision-language models don't have one route from pixels to answer — this paper finds two, and shows the model switches between them depending on the task, even falling back when one is blocked.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-07-03"
+    },
+    {
+      "id": "card_a9cdbe",
+      "slug": "visual-scaffolds-vlm-spatial-reasoning",
+      "type": "paper",
+      "title": "Visual Scaffolds Reveal What VLM Benchmarks Measure",
+      "hook": "Redraw the same spatial puzzle to make its structure legible and accuracy jumps up to 34 points — so was the benchmark ever testing reasoning?",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-21"
+    },
+    {
+      "id": "card_e24d52",
+      "slug": "soft-spatial-reasoning",
+      "type": "paper",
+      "title": "Soft Spatial Reasoning: Letting VLMs Think in Blended Tokens",
+      "hook": "Chain-of-thought forces a model to commit to one token per step, even when it is unsure which way is left. This paper lets each step stay a weighted mix — and learns how much.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-30"
+    },
+    {
+      "id": "card_676c5d",
+      "slug": "world-modeling-in-transformers",
+      "type": "paper",
+      "title": "Bad Behavior Doesn't Mean There's No World Model",
+      "hook": "A transformer trained on Manhattan taxi routes fails at navigation — and was read as having no internal map. Open it up and the map is there; something else is breaking.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-09-18"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_a17403#0",
+      "format": "flip",
+      "prompt": "What is S-Space, and what does it encode?",
+      "back_html": "\u003cp\u003eA linear subspace of a multimodal LLM's object-token activations that encodes each object's continuous coordinates along horizontal, vertical, and distance axes — an internal spatial workspace.\u003c/p\u003e"
+    },
+    {
+      "id": "card_a17403#1",
+      "format": "quiz",
+      "prompt": "Why do the authors argue S-Space is intrinsic rather than an artifact of how they found it?",
+      "choices": [
+        {
+          "text": "Object coordinates stay readable from it even under non-spatial questions",
+          "correct": true
+        },
+        {
+          "text": "It only appears when the prompt explicitly asks about left, right, or depth",
+          "correct": false
+        },
+        {
+          "text": "It was found by training a new spatial head on a curated dataset",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eAlthough the axes were identified via gradients of spatial-answer scores, the coordinates remain readable when the model is asked non-spatial questions, so S-Space isn't induced by particular data or prompts.\u003c/p\u003e"
+    },
+    {
+      "id": "card_a17403#2",
+      "format": "quiz",
+      "prompt": "According to the perception-computation decomposition, where does MLLM spatial reasoning mainly fail?",
+      "choices": [
+        {
+          "text": "Transforming spatial representations across viewpoint changes",
+          "correct": true
+        },
+        {
+          "text": "Encoding object locations from the image in the first place",
+          "correct": false
+        },
+        {
+          "text": "Verbalizing direction words once the spatial answer is computed",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eModels form capable spatial representations during perception; the bottleneck is the internal transformation step needed to reason reliably when the viewpoint changes.\u003c/p\u003e"
+    }
+  ]
+}

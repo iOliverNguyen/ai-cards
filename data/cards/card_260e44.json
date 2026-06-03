@@ -1,0 +1,102 @@
+{
+  "id": "card_260e44",
+  "slug": "phantom-merge-entity-binding",
+  "type": "paper",
+  "title": "Phantom Merge: The Agent Picked One Product but Described Another",
+  "hook": "An agent can complete a shopping task correctly and still tell you things about its pick that actually belong to a different item. Phantom Merge names this binding failure, and shows how to catch it.",
+  "key_points": [
+    "Phantom Merge: an agent attributes claims to the entity it committed to, though the evidence came from another or nowhere.",
+    "It can happen even when the task outcome is correct, so success-rate metrics miss it.",
+    "Studied at the claim level across four agent domains and four backbone families.",
+    "Detection (AGR) reads the agent's hidden state before it emits a claim, plus Jacobian-based signals; 96.2% AUROC on Shopping.",
+    "Correction (FAC) revises flagged claims using the committed entity's observed evidence, or deletes them if unsupported.",
+    "End to end on Shopping, trajectory-level Phantom Merge fell from 51.4% to 6.2%."
+  ],
+  "content_html": "\u003cp\u003eAgents that compare products, papers or patients juggle evidence about many entities at once. Wangshu Zhu, Qianwen Guo and Yushun Dong (arXiv, October 2026) identify a quiet failure they call \u003cstrong\u003ePhantom Merge\u003c/strong\u003e: the agent commits to one entity but describes it with claims that came from another, or from nowhere. Because the choice itself can be right, task success rates don't reveal it.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe authors formalize the failure per claim and measure it across four agent domains and four model families. Their fix has two stages. \u003cstrong\u003eAnchor-Grounded Risk\u003c/strong\u003e reads the agent's internal state right before it writes a claim, adds Jacobian-based signals, and flags risky claims (96.2% AUROC, 97.3% average precision on held-out Shopping data). \u003cstrong\u003eFixed-Anchor Correction\u003c/strong\u003e then checks flagged claims against the evidence actually observed for the chosen entity, revising or deleting them.\u003c/p\u003e\n\u003cp\u003eOn the Shopping benchmark, end-to-end Phantom Merge fell from 51.4% to 6.2% of trajectories, with about 81% of the original claims kept. The broader point: grounding isn't just retrieving the right evidence, it's keeping each fact attached to the right thing. Code is public.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Wangshu Zhu",
+      "Qianwen Guo",
+      "Yushun Dong"
+    ],
+    "url": "https://arxiv.org/abs/2610.16141",
+    "published_at": "2026-10-12",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "safety",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-15",
+  "date": "2026-10-12",
+  "related": [
+    {
+      "id": "card_813970",
+      "slug": "multi-agent-information-bottleneck",
+      "type": "paper",
+      "title": "When Do Multi-Agent Systems Help? An Information Bottleneck Perspective",
+      "hook": "Multi-agent LLM setups help sometimes and hurt other times, with no clear pattern — until you view them as an information bottleneck problem: compressing context helps only when it loses less than it saves.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-17"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_260e44#0",
+      "format": "flip",
+      "prompt": "Why can Phantom Merge slip past standard agent evaluations?",
+      "back_html": "\u003cp\u003eIt can occur even when the task is completed correctly: the agent picks the right entity but attaches claims backed by another entity's evidence, or none. Outcome metrics don't check that binding.\u003c/p\u003e"
+    },
+    {
+      "id": "card_260e44#1",
+      "format": "quiz",
+      "prompt": "What does Fixed-Anchor Correction do with a claim flagged as risky?",
+      "choices": [
+        {
+          "text": "Revises it using evidence observed for the committed entity, or removes it if none supports it",
+          "correct": true
+        },
+        {
+          "text": "Restarts the whole agent trajectory from scratch",
+          "correct": false
+        },
+        {
+          "text": "Switches the agent's choice to whichever entity the claim fits",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eFAC audits flagged claims against the anchor entity's observed evidence. On Shopping it cut trajectory-level Phantom Merge from 51.4% to 6.2% while keeping about 81% of claims.\u003c/p\u003e"
+    },
+    {
+      "id": "card_260e44#2",
+      "format": "quiz",
+      "prompt": "What signal does Anchor-Grounded Risk use to detect Phantom Merge?",
+      "choices": [
+        {
+          "text": "The agent's hidden state just before it emits a claim, plus Jacobian-based information",
+          "correct": true
+        },
+        {
+          "text": "A second LLM re-reading the final answer only",
+          "correct": false
+        },
+        {
+          "text": "Counting how many tools the agent called",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eAGR combines a representational readout of the pre-emission hidden state with Jacobian-based functional information, reaching 96.2% AUROC on held-out Shopping data.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "id": "card_29a617",
+  "slug": "kv4-rl-int4-kv-rollouts",
+  "type": "paper",
+  "title": "KV4-RL: INT4 KV Cache for Faster RL Rollouts",
+  "hook": "In async RL, rollouts are bottlenecked by the KV cache, not the weights. Quantize the cache to INT4 and protect a few key positions, and you get the speed without breaking learning.",
+  "key_points": [
+    "Asynchronous rollouts keep many sequences in flight, so each decode step carries a heavy KV workload.",
+    "In matched comparisons, KV cache quantization speeds rollouts far more than weight-only or weight-activation quantization.",
+    "Naive INT4 KV rollouts can degrade learning, even with token-level truncated importance sampling.",
+    "Fix: INT4 everywhere except attention sinks and recent context, which stay INT8 to limit sampler mismatch.",
+    "On Qwen3-8B-Base GRPO: 1.80x rollout and 1.27x full-iteration speedup, accuracy within 0.5 points of BF16."
+  ],
+  "content_html": "\u003cp\u003eReinforcement learning with verifiable rewards (RLVR) spends most of its wall-clock time generating rollouts. Asynchronous rollout helps by keeping the GPU busy through long-tail generations, but Park and colleagues (October 2026) point out a side effect: with many sequences in flight, each decode step drags along a large KV cache, and that becomes the thing to optimize.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eWhat they find\u003c/h2\u003e\n\u003cp\u003eIn matched-workload comparisons, quantizing the KV cache gives substantially more acceleration than quantizing weights or weights plus activations. The catch is that RL is less forgiving than inference: rollouts generated with an INT4 cache come from a slightly different sampler than the policy being updated, and the authors observe this can hurt learning even with token-level truncated importance sampling (TIS).\u003c/p\u003e\n\u003ch2\u003eThe fix\u003c/h2\u003e\n\u003cp\u003eKV4-RL uses calibration-free INT4 for most of the cache but keeps a bounded number of positions — attention sinks and recent context — at INT8. Those are the positions attention leans on hardest, so protecting them shrinks the sampler mismatch while keeping most of the speedup. Over 400 iterations of GRPO on Qwen3-8B-Base, the authors report 1.80x cumulative rollout speedup and 1.27x per full iteration, with final six-benchmark accuracy within 0.5 points of BF16-rollout training.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eIt's a clean case of \u0026quot;find the real bottleneck first\u0026quot;: the workload shape of async RL makes the cache, not the weights, the right thing to compress — and attention sinks show up again as positions you can't afford to get wrong.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Sihwan Park",
+      "Sung-Yub Kim",
+      "Doohyuk Jang",
+      "Eunho Yang"
+    ],
+    "url": "https://arxiv.org/abs/2610.14448",
+    "published_at": "2026-10-10",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "quantization",
+    "rlhf",
+    "papers-this-week"
+  ],
+  "tags": [
+    "efficiency",
+    "training",
+    "inference",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-15",
+  "date": "2026-10-10",
+  "related": [
+    {
+      "id": "card_b52032",
+      "slug": "kvarn-kv-cache-quantization",
+      "type": "paper",
+      "title": "KVarN: Variance-Normalized KV-Cache Quantization",
+      "hook": "Long reasoning chains blow up the KV cache. Squeeze it to 2 bits and errors snowball over thousands of decode steps — unless you fix the token scales first.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-06-02"
+    },
+    {
+      "id": "card_c356e9",
+      "slug": "attention-sinks-self-concentration",
+      "type": "paper",
+      "title": "It's Not RoPE That Creates Attention Sinks",
+      "hook": "The first token of a sequence hoards attention and grows enormous activations, whatever token it happens to be. The culprit isn't positional encoding — it's the causal mask itself.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-09-08"
+    },
+    {
+      "id": "card_2fdab0",
+      "slug": "entropy-scaled-trust-regions-async-rl",
+      "type": "paper",
+      "title": "Importance Ratios Mean Different Things at Different Entropies",
+      "hook": "Async RL clips stale tokens by how big their importance ratio is. But the ratio's natural scale tracks token entropy — so one threshold admits noise and censors real exploration at once.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-07-24"
+    },
+    {
+      "id": "card_3e0124",
+      "slug": "group-relative-policy-optimization",
+      "type": "paper",
+      "title": "GRPO: Group Relative Policy Optimization",
+      "hook": "GRPO dropped the value network from PPO and scored each answer against a group of sampled siblings — the cheap RL recipe that made DeepSeek-R1's reasoning trainable.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2024-02-05"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_29a617#0",
+      "format": "flip",
+      "prompt": "Why does KV cache quantization help async RLVR rollouts more than weight quantization?",
+      "back_html": "\u003cp\u003eSustained concurrency packs context processing into fewer decode steps, so the per-step KV workload dominates — shrinking the cache attacks the actual bottleneck.\u003c/p\u003e"
+    },
+    {
+      "id": "card_29a617#1",
+      "format": "quiz",
+      "prompt": "What does KV4-RL keep at INT8 instead of INT4?",
+      "choices": [
+        {
+          "text": "Attention-sink positions and recent context",
+          "correct": true
+        },
+        {
+          "text": "All weights of the attention layers",
+          "correct": false
+        },
+        {
+          "text": "The tokens with the highest importance ratios",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eProtecting a bounded set of positions — attention sinks and the most recent context — reduces sampler mismatch while keeping most of INT4's speedup.\u003c/p\u003e"
+    },
+    {
+      "id": "card_29a617#2",
+      "format": "flip",
+      "prompt": "Why is quantization riskier in RL rollouts than in plain inference?",
+      "back_html": "\u003cp\u003eThe rollout sampler no longer matches the policy being trained. That mismatch can degrade learning, even with truncated importance sampling correcting per token.\u003c/p\u003e"
+    }
+  ]
+}

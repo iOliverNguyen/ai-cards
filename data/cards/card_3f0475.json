@@ -1,0 +1,123 @@
+{
+  "id": "card_3f0475",
+  "slug": "stateless-language-agents",
+  "type": "paper",
+  "title": "Stateless Language Agents: Scaling Long-Horizon Automated Research",
+  "hook": "Long research runs stall when agents drag their whole history along. Keep the research state in the harness, give every call a fresh focused context, and progress keeps scaling with tokens.",
+  "key_points": [
+    "Long-horizon research agents waste budget replaying growing histories, duplicating each other, or quietly stopping experiments.",
+    "Core principle: stateful search, stateless agents — no agent carries its conversation across invocations.",
+    "The harness owns candidate solutions and measured outcomes, and rebuilds a fresh role-specific context for each call.",
+    "A stateless Advisor reads summarized evidence and assigns concrete experiments to parallel Workers, using under 0.6% of tokens.",
+    "Best final result on every task vs. three frameworks at up to 1B tokens; matched the top kernel baseline with 84%+ fewer tokens.",
+    "Short evaluation budgets can misjudge research systems — failure modes only show up over long runs."
+  ],
+  "content_html": "\u003cp\u003eAutomated research systems now run LLM agents for very long stretches, but more tokens don't automatically buy more progress. Zhang, Olukotun and colleagues (arXiv, October 2026) trace the stalls to two design choices: where research state lives, and who decides what to try next.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eTheir answer is Stateless Language Agents. Agents never carry a conversation forward. The harness keeps the durable state (candidate solutions and their measured outcomes) and builds a fresh, focused context for each role on every call, so what an agent sees becomes a deliberate design choice instead of an ever-growing transcript. A stateless Advisor reviews harness-summarized evidence across search directions and hands concrete experiments to parallel Workers.\u003c/p\u003e\n\u003cp\u003eOn software engineering, kernel optimization and algorithm design, at budgets up to a billion tokens, the authors report that SLA beat three recent frameworks on every task and matched the strongest kernel baseline's final result with over 84% fewer tokens. Ablations credit both the focused contexts and the explicit assignments, with gains that can compound over a full run. Their broader point is that short evaluation horizons can misjudge which research systems actually work.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Qizheng Zhang",
+      "Changxiu Ji",
+      "Isaac Sun",
+      "Yuetai Li",
+      "Shubhangi Upasani",
+      "Sherry Ruan",
+      "Boyuan Ma",
+      "Fenglu Hong",
+      "Vamsidhar Kamanuru",
+      "Yoonho Lee",
+      "Yuzhen Mao",
+      "Genghan Zhang",
+      "Rulin Shao",
+      "Qiuyang Mang",
+      "Andy Dimnaku",
+      "Changran Hu",
+      "Radha Poovendran",
+      "Kunle Olukotun"
+    ],
+    "url": "https://arxiv.org/abs/2610.07625",
+    "published_at": "2026-10-06",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-12",
+  "date": "2026-10-06",
+  "related": [
+    {
+      "id": "card_5e917c",
+      "slug": "autoresearch-failure-taxonomy",
+      "type": "paper",
+      "title": "How Agents Fail at Autonomous Research: The Missing Metacognitive Loop",
+      "hook": "800 agent trajectories across 100 real frontier-science tasks converge on one deficit: agents don't check what they wrote against what they found.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-14"
+    },
+    {
+      "id": "card_9c1f76",
+      "slug": "plans-dont-persist-context",
+      "type": "paper",
+      "title": "Plans Don't Persist: Context Management Is Load-Bearing for Agents",
+      "hook": "An agent writes a plan, then context compression evicts it. This paper shows the plan never became internal state — once it leaves the window, the agent forgets it and task success craters.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-06-22"
+    },
+    {
+      "id": "card_553800",
+      "slug": "multi-agent-llms-fail-to-explore",
+      "type": "paper",
+      "title": "Multi-Agent LLMs Fail to Explore Each Other",
+      "hook": "Drop LLM agents into a room together and they don't probe each other's abilities — they lock into narrow, polarized patterns that tank coordination and inflate regret.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-13"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_3f0475#0",
+      "format": "flip",
+      "prompt": "What does 'stateful search with stateless agents' mean in the SLA framework?",
+      "back_html": "\u003cp\u003eNo agent keeps its conversation between calls. The harness stores the research state (candidates and measured results) and builds a fresh, role-specific context for every invocation.\u003c/p\u003e"
+    },
+    {
+      "id": "card_3f0475#1",
+      "format": "quiz",
+      "prompt": "Per the authors, why doesn't spending more inference automatically yield more research progress?",
+      "choices": [
+        {
+          "text": "Agents replay growing histories, duplicate each other's work, or stop experimenting while tokens keep burning",
+          "correct": true
+        },
+        {
+          "text": "Models hit a hard context-length limit and crash after a few hours",
+          "correct": false
+        },
+        {
+          "text": "The Advisor consumes most of the token budget, starving the Workers",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe paper traces these failures to where research state lives and who picks the next experiment. The Advisor actually uses under 0.6% of tokens.\u003c/p\u003e"
+    },
+    {
+      "id": "card_3f0475#2",
+      "format": "flip",
+      "prompt": "Why do the authors warn against judging research agents on short budgets?",
+      "back_html": "\u003cp\u003eThe failure modes, like history bloat and stalled experimenting, only show up over long runs. Short evaluations can misrank whole systems and their components.\u003c/p\u003e"
+    }
+  ]
+}

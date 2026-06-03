@@ -1,0 +1,126 @@
+{
+  "id": "card_f1841c",
+  "slug": "lipschitz-explosion-normalization",
+  "type": "paper",
+  "title": "Lipschitz Explosion: Normalized Nets Can Look Stable and Not Be",
+  "hook": "Every layer can be well-behaved and the whole network still exponentially sensitive. Batch norm, the classic stabilizer, is the culprit in this new theory.",
+  "key_points": [
+    "A network's Lipschitz constant bounds how much outputs move when inputs (or weights) are perturbed.",
+    "With normalization layers, both input and parameter Lipschitz constants can grow exponentially with depth.",
+    "This holds even when every weight matrix has spectral norm at most 1, and even with linear activations.",
+    "The instability is invisible locally: layer-wise norm bounds can't detect it.",
+    "Consequence: Lipschitz-based robustness and generalization certificates become vacuous for deep normalized nets.",
+    "Theory predicts perturbations adding new singular directions get amplified most — a mechanism for adversarial vulnerability."
+  ],
+  "content_html": "\u003cp\u003eBatch normalization is usually filed under \u0026quot;things that make deep nets stable.\u0026quot; Soleymani, Hosseinpourkhoshkbari, Daneshmand and Jaillet (Nov 2026) prove a worst-case caveat: in deep networks with normalization layers, sensitivity to input and to weight perturbations can grow exponentially with depth — even if every layer's weights are tightly norm-bounded and the activations are linear.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe Lipschitz constant is the yardstick behind many theoretical guarantees: nonsmooth optimization rates, generalization bounds, robustness certificates. The paper distinguishes input Lipschitzness (sensitivity to data) from parameter Lipschitzness (sensitivity to weights) and shows both can explode, so local, layer-by-layer checks miss the problem entirely.\u003c/p\u003e\n\u003cp\u003eThe consequences are about guarantees, not average-case training: parameter-Lipschitz explosion turns optimization guarantees into bounds exponential in dimension, and input-Lipschitz explosion makes worst-case certificates vacuous. The authors also derive a rank-separation mechanism for adversarial vulnerability — perturbations that introduce new singular directions are amplified far more than others — which they offer as a testable prediction.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Ashkan Soleymani",
+      "Reyhaneh Hosseinpourkhoshkbari",
+      "Hadi Daneshmand",
+      "Patrick Jaillet"
+    ],
+    "url": "https://arxiv.org/abs/2611.08775",
+    "published_at": "2026-11-05",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "optimization",
+    "generalization",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "foundational",
+    "safety",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-11-09",
+  "date": "2026-11-05",
+  "related": [
+    {
+      "id": "card_df9c22",
+      "slug": "batch-normalization",
+      "type": "paper",
+      "title": "Batch Normalization",
+      "hook": "Re-center and re-scale each layer's activations on every minibatch, and deep nets suddenly train faster and tolerate much higher learning rates.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2015-02-11"
+    },
+    {
+      "id": "card_e778b2",
+      "slug": "resnet",
+      "type": "paper",
+      "title": "Deep Residual Learning (ResNet)",
+      "hook": "Stacking more layers used to make networks worse, not better. ResNet's fix — let each layer learn a tweak to its input — unlocked nets over 100 layers deep.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2015-12-10"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_df9c22",
+      "slug": "batch-normalization",
+      "type": "paper",
+      "title": "Batch Normalization",
+      "hook": "Re-center and re-scale each layer's activations on every minibatch, and deep nets suddenly train faster and tolerate much higher learning rates.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2015-02-11"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_f1841c#0",
+      "format": "flip",
+      "prompt": "Why can't per-layer norm bounds (e.g. ||W|| ≤ 1) rule out Lipschitz explosion in normalized networks?",
+      "back_html": "\u003cp\u003eNormalization layers can amplify sensitivity in a way that compounds across depth, so the whole network's Lipschitz constant grows exponentially even though each layer looks controlled.\u003c/p\u003e"
+    },
+    {
+      "id": "card_f1841c#1",
+      "format": "quiz",
+      "prompt": "What practical guarantee does input-Lipschitz explosion undermine?",
+      "choices": [
+        {
+          "text": "Worst-case Lipschitz-based robustness and generalization certificates",
+          "correct": true
+        },
+        {
+          "text": "The ability of batch norm to speed up average-case training",
+          "correct": false
+        },
+        {
+          "text": "Convergence of gradient descent on shallow linear models",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eIf the Lipschitz constant can be exponential in depth, certificates built on it become vacuous; the paper doesn't claim batch norm stops helping training in practice.\u003c/p\u003e"
+    },
+    {
+      "id": "card_f1841c#2",
+      "format": "quiz",
+      "prompt": "Which perturbations does the theory predict are amplified most strongly?",
+      "choices": [
+        {
+          "text": "Those that introduce new singular directions",
+          "correct": true
+        },
+        {
+          "text": "Those aligned with the largest existing singular direction",
+          "correct": false
+        },
+        {
+          "text": "Small isotropic Gaussian noise",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe authors describe a rank-separation mechanism: perturbations that add new singular directions get amplified far more, linking the theory to adversarial vulnerability.\u003c/p\u003e"
+    }
+  ]
+}

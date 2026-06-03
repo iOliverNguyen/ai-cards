@@ -1,0 +1,109 @@
+{
+  "id": "card_e38bb5",
+  "slug": "interpretability-transfers-across-models",
+  "type": "paper",
+  "title": "Interpretability Is Not Model-Specific: Carrying Probes and Steering Vectors Between LLMs",
+  "hook": "A refusal direction found in one model can steer another, if you map their residual streams on the right unlabeled prompts. Interpretability work might not need redoing for every new model.",
+  "key_points": [
+    "Tools like refusal directions and truthfulness probes are usually found per model, using labeled data inside that model.",
+    "The authors fit a map between two models' residual streams using only unlabeled prompts, then carry the tool across.",
+    "Tested across 110 model pairs, five families, 1B to 72B parameters, and between base and instruction-tuned models.",
+    "What the map is fit on matters most: adding prompts from the tool's own domain lifted refusal steering from 54% to 102% of native.",
+    "A label-free coverage score predicts when transfer will work and explains earlier failures across domains."
+  ],
+  "content_html": "\u003cp\u003eInterpretability tools are usually built one model at a time. A refusal direction, a truthfulness probe or a steering vector gets found with labeled data inside the model it explains. Armstrong and colleagues ask whether those tools can be carried to other models using only a map between residual streams fit on unlabeled prompts.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThey transferred a refusal direction, tested causally by adding and ablating it, plus a correctness direction and a sentiment probe. The test spanned 110 model pairs from five families, 1B to 72B parameters, including base-to-instruct transfers, with controls and five seeds. How much carried over depended on the data the map was fit on. With ordinary questions, transfer recovered 54% of the target's own refusal steering and 16-77% of its correctness gain. Adding unlabeled prompts from the region where the tool operates pushed these to 102% and 88-98%. Control directions recovered at most 1%.\u003c/p\u003e\n\u003cp\u003eThe authors prove that a linear map behaves this way whenever two models correspond linearly on the data it covers. They derive a label-free coverage score that tracks recovery across more than 16,000 runs and explains earlier reports of cross-domain failure. The practical upshot: once an interpretability result is found, a few unlabeled prompts may be enough to reuse it on another model.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Marcus Armstrong",
+      "Navid Ayoobi",
+      "Pradham Mummaleti",
+      "Alexander Chulzhanov",
+      "Arjun Mukherjee"
+    ],
+    "url": "https://arxiv.org/abs/2611.12675",
+    "published_at": "2026-11-09",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "interpretability",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "interpretability",
+    "safety"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-11-12",
+  "date": "2026-11-09",
+  "related": [
+    {
+      "id": "card_8ab5d6",
+      "slug": "abliteration-refusals-not-bias",
+      "type": "paper",
+      "title": "Uncensored Is Not Unbiased: What Abliteration Does and Doesn't Remove",
+      "hook": "Abliterated open models stop refusing — but a study on Taiwan finds the writing script you ask in shifts a model's stance far more than removing the refusal direction does.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-21"
+    },
+    {
+      "id": "card_261997",
+      "slug": "bias-steering-captures-confidence",
+      "type": "paper",
+      "title": "LLM 'Bias Directions' Capture Confidence, Not Fairness",
+      "hook": "Steering a model along its 'debiasing direction' does cut measured bias, but mostly by making it less confident about everything, not by fixing its preferences.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-06"
+    },
+    {
+      "id": "card_906113",
+      "slug": "geometry-of-inference-residual-streams",
+      "type": "paper",
+      "title": "The Geometry of Inference in Transformer Residual Streams",
+      "hook": "Layer by layer, a transformer's hidden state points ever more clearly at its final answer, even while its raw distance to that answer barely moves. Which metric you watch changes the story.",
+      "importance": 2,
+      "difficulty": "deep",
+      "date": "2026-09-29"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_e38bb5#0",
+      "format": "flip",
+      "prompt": "How do the authors move an interpretability tool from one model to another without labels?",
+      "back_html": "\u003cp\u003eThey fit a map between the two models' residual streams on unlabeled prompts, then push the tool (e.g. a refusal direction) through that map into the target model.\u003c/p\u003e"
+    },
+    {
+      "id": "card_e38bb5#1",
+      "format": "quiz",
+      "prompt": "What most determined how well a tool transferred?",
+      "choices": [
+        {
+          "text": "Whether the map was fit on prompts from the region where the tool operates",
+          "correct": true
+        },
+        {
+          "text": "Whether both models came from the same family",
+          "correct": false
+        },
+        {
+          "text": "How many parameters the target model had",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eA map fit on ordinary questions recovered 54% of native refusal steering. Adding unlabeled prompts from the tool's own domain raised it to 102%. Coverage of the data matters most.\u003c/p\u003e"
+    },
+    {
+      "id": "card_e38bb5#2",
+      "format": "flip",
+      "prompt": "Why do the control directions matter in this study?",
+      "back_html": "\u003cp\u003eThey show the transfer is specific. Carried tools recovered most of their native effect, while control directions recovered at most 1%, so the map isn't just adding generic noise.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "id": "card_72c4a7",
+  "slug": "actionpiece-action-tokenization",
+  "type": "paper",
+  "title": "ActionPiece: Rethinking Action Tokenization for Autoregressive VLA Models",
+  "hook": "Robot action tokenizers are graded on per-action reconstruction error — but a tokenizer can score well while quietly flattening the small adjustments that make a motion correct.",
+  "key_points": [
+    "Autoregressive VLA models act by predicting discrete action tokens, so the tokenizer decides both the training targets and what the robot can actually execute.",
+    "Pointwise metrics like MSE miss relational damage: after compression, similar actions collapse toward one representative motion and context-specific adjustments get diminished, distorted, or reversed.",
+    "The authors propose physical rank consistency (PRC): does reconstruction preserve the near-far ordering of physical distances between actions?",
+    "ActionPiece trains for that ordering directly — rank-preservation supervision on encoder and quantized feature distances, plus the same ordering applied to codeword assignment distributions.",
+    "Under one Qwen3-VL-4B policy setup it reports 94.8% on LIBERO, 68.8% on unseen LIBERO-Plus, 71.9% on SimplerEnv, and 51.5% across VLA-Arena L0-L2.",
+    "Ablations show the two objectives jointly lift both PRC and policy success — relational fidelity tracks real task performance."
+  ],
+  "content_html": "\u003cp\u003eAutoregressive vision-language-action models drive a robot by emitting discrete action tokens, which makes the action tokenizer unusually load-bearing: it fixes the targets the policy trains on and the commands recovered from what the policy predicts. Tokenizers are normally graded with pointwise reconstruction error, and Shijie Lian, Bin Yu, Kai Chen and colleagues argue that hides a specific failure — compression can leave every action roughly in the right place while collapsing the fine adjustments that separate one context from another.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eTheir diagnostic is physical rank consistency (PRC): after decoding, do actions still rank each other by physical distance the way they originally did? Because PRC is evaluated on decoded actions, it gives a common yardstick across token vocabularies and decoder architectures instead of measuring each tokenizer in its own units.\u003c/p\u003e\n\u003cp\u003eActionPiece then optimizes for that property rather than only checking it. Alongside reconstruction, a rank-preservation term supervises near-far ordering in both encoder and quantized feature distances, and a quantization regularizer pushes the same ordering into codeword assignment distributions — producing ordinary discrete tokens that a standard autoregressive policy can consume and a frozen decoder can execute. With a fixed Qwen3-VL-4B policy setup the authors report 94.8% on LIBERO and 68.8% on the unseen LIBERO-Plus split, plus 71.9% on SimplerEnv and 51.5% across VLA-Arena L0-L2; ablations show the two objectives raise PRC and task success together. See the paper on arXiv for the full evaluation.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Shijie Lian",
+      "Bin Yu",
+      "Zhaolong Shen",
+      "Xiaopeng Lin",
+      "Yichao Du",
+      "Zhirui Zhang",
+      "Laurence T. Yang",
+      "Kai Chen"
+    ],
+    "url": "https://arxiv.org/abs/2609.18487",
+    "published_at": "2026-09-16",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "robotics",
+    "tokenization",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "paper",
+    "benchmark",
+    "multimodal"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-09-17",
+  "date": "2026-09-16",
+  "related": [
+    {
+      "id": "card_0dc810",
+      "slug": "pi-zero",
+      "type": "paper",
+      "title": "π0: A Vision-Language-Action Model",
+      "hook": "π0 is a generalist robot policy: it takes camera images, joint angles, and a plain-language instruction, and outputs smooth action sequences — folding laundry, bussing tables, bagging groceries.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2024-10-31"
+    },
+    {
+      "id": "card_504b03",
+      "slug": "vlact-representation-centric-vla-pretraining",
+      "type": "paper",
+      "title": "When Robot Data Can't Scale, Scale the Representation Instead",
+      "hook": "Web images scale; robot trajectories don't. VLAct argues the fix isn't more teleoperation but better use of it — and beats full-data baselines on an unseen humanoid using 20% of the trajectories.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-27"
+    },
+    {
+      "id": "card_f7b905",
+      "slug": "actioncache-vla-acceleration",
+      "type": "paper",
+      "title": "ActionCache: A Warm-Start Cache for Slow Robot Action Generation",
+      "hook": "Flow-matching robot policies denoise every action from scratch, which is precise but slow. ActionCache lets a new action warm-start from a similar past one instead — no retraining, up to 34x faster.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-07"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_0dc810",
+      "slug": "pi-zero",
+      "type": "paper",
+      "title": "π0: A Vision-Language-Action Model",
+      "hook": "π0 is a generalist robot policy: it takes camera images, joint angles, and a plain-language instruction, and outputs smooth action sequences — folding laundry, bussing tables, bagging groceries.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2024-10-31"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_72c4a7#0",
+      "format": "flip",
+      "prompt": "Why is per-action reconstruction error (MSE) an incomplete way to judge an action tokenizer?",
+      "back_html": "\u003cp\u003eSmall pointwise errors can still destroy relationships between actions: similar motions cluster around one representative, and the context-specific adjustments that distinguish them get diminished, distorted, or reversed.\u003c/p\u003e"
+    },
+    {
+      "id": "card_72c4a7#1",
+      "format": "quiz",
+      "prompt": "What does physical rank consistency (PRC) measure?",
+      "choices": [
+        {
+          "text": "Whether reconstructed actions preserve the near-far ordering of physical distances between actions",
+          "correct": true
+        },
+        {
+          "text": "The average squared error between an action and its reconstruction",
+          "correct": false
+        },
+        {
+          "text": "How many codewords the tokenizer's vocabulary uses per episode",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003ePRC is a relational metric: it checks that distance rankings among actions survive tokenization, complementing pointwise accuracy. Because it is computed on decoded actions, it compares across different vocabularies and decoders.\u003c/p\u003e"
+    },
+    {
+      "id": "card_72c4a7#2",
+      "format": "flip",
+      "prompt": "How does ActionPiece turn the PRC idea into a training objective?",
+      "back_html": "\u003cp\u003eIt adds two supervisions on top of reconstruction: rank preservation on encoder and quantized feature distances, and a quantization regularizer imposing the same ordering on codeword assignment distributions.\u003c/p\u003e"
+    }
+  ]
+}

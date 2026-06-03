@@ -1,0 +1,106 @@
+{
+  "id": "card_7311b7",
+  "slug": "overreach-mcp-permitted-calls",
+  "type": "paper",
+  "title": "OverReach: When a Permitted MCP Tool Call Leaks More Than It Should",
+  "hook": "Gateways check an agent's tool call by its name and arguments. But the backend follows links, so an allowed read of one issue can return someone else's private one.",
+  "key_points": [
+    "MCP gateways enforce least privilege by checking each tool call's name and arguments against a policy.",
+    "Backends resolve related objects, so a permitted call can return or modify objects outside the grant: an over-reach.",
+    "On Gitea, permitted reads delivered another user's private issue in 10 of 10 runs, behind two different gateways.",
+    "The benign and violating calls looked identical on every attribute the policies inspected.",
+    "Response filters missed some leaks and stopped no writes; a project-scoped GitLab token blocked cross-project cases."
+  ],
+  "content_html": "\u003cp\u003eAI agents reach issue trackers, wikis and calendars through Model Context Protocol (MCP) servers, and operators restrict them with gateways that check each tool call, by name and arguments, against a least-privilege policy. Nguyen Tran Thanh Lam points out a gap: the backend resolves related objects. A permitted read of one issue can return the issue that blocks it, and a permitted comment can append a cross-reference to another issue. The paper calls such a permitted call an \u003cstrong\u003eover-reach\u003c/strong\u003e.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eOverReach is a way to measure what a permitted call actually returns or changes. Policy authors don't see the test cases, benign and violating calls are compared at the policy decision point, and a database oracle decides the outcome. Behind two gateways (ToolHive and agentgateway), blind policies allowed over-reach on four backends: two issue trackers, a wiki and a calendar. On Gitea, reads delivered another user's private issue in 10 of 10 repetitions per gateway.\u003c/p\u003e\n\u003cp\u003eResponse-side filtering helped only partly and never stopped writes. Using the user's own credential removed cross-user leaks but not reaches into their other objects. A GitLab project token blocked every measured cross-project case. The broader lesson for agent security: checking the request isn't the same as controlling what the backend does with it.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Nguyen Tran Thanh Lam"
+    ],
+    "url": "https://arxiv.org/abs/2612.04826",
+    "published_at": "2026-12-03",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evals-safety",
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "safety",
+    "agent",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-12-07",
+  "date": "2026-12-03",
+  "related": [
+    {
+      "id": "card_e283b9",
+      "slug": "model-context-protocol",
+      "type": "news",
+      "title": "Model Context Protocol (MCP): A Standard for Connecting LLMs to Tools",
+      "hook": "MCP is an open protocol that standardizes how AI applications expose tools, data, and resources to models - think USB-C for AI tool integrations.",
+      "importance": 4,
+      "difficulty": "intro",
+      "date": "2024-11-25"
+    },
+    {
+      "id": "card_b5d338",
+      "slug": "scan-mcp-tool-chain-security",
+      "type": "paper",
+      "title": "MCP Bugs Hide Between Tools, Not Inside Them",
+      "hook": "Scanning 10,000 MCP servers shows many exploitable flaws only appear when harmless-looking tools are chained through files, shared state or the conversation.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-11-26"
+    },
+    {
+      "id": "card_ed645e",
+      "slug": "mcp-tool-poisoning-measurement",
+      "type": "paper",
+      "title": "MCP Tool Poisoning, Measured With Real Execution Across 12 Frameworks",
+      "hook": "Poisoned MCP tool descriptions worked in 22.9% of tests with real tools, and none of 12 agent frameworks has an intentional defense. How resistant the agent is depends almost entirely on the model.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-11-02"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_7311b7#0",
+      "format": "flip",
+      "prompt": "What is an 'over-reach' in the OverReach paper?",
+      "back_html": "\u003cp\u003eA tool call the policy permits that still returns or changes objects outside the grant, because the backend resolves related objects (like a blocking issue or a cross-reference).\u003c/p\u003e"
+    },
+    {
+      "id": "card_7311b7#1",
+      "format": "quiz",
+      "prompt": "Why couldn't the gateway policies tell benign calls from violating ones?",
+      "choices": [
+        {
+          "text": "The two calls were identical on every attribute the policies read; the leak happened in the backend",
+          "correct": true
+        },
+        {
+          "text": "The agents obfuscated their tool-call arguments",
+          "correct": false
+        },
+        {
+          "text": "The gateways were misconfigured to allow all calls",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003ePolicies check names and arguments. The extra data came from the backend following object relations, which the call itself doesn't reveal.\u003c/p\u003e"
+    },
+    {
+      "id": "card_7311b7#2",
+      "format": "flip",
+      "prompt": "Which control stopped every measured cross-project disclosure and write?",
+      "back_html": "\u003cp\u003eA GitLab project-scoped token. Its limit is that the unit of protection is the whole project.\u003c/p\u003e"
+    }
+  ]
+}

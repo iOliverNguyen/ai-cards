@@ -1,0 +1,122 @@
+{
+  "id": "card_d978c4",
+  "slug": "secpo-prompt-injection-adversarial-training",
+  "type": "paper",
+  "title": "SecPO: Training LLMs Against Adaptive Prompt Injection",
+  "hook": "The best prompt-injection defense still fell to adaptive attacks. SecPO fixes two root causes, a weak training anchor and weak training attacks, and cuts agent attack success sharply.",
+  "key_points": [
+    "Prompt injection lets instructions hidden in untrusted data (emails, docs, web pages) hijack an agent.",
+    "Meta-SecAlign uses DPO, which anchors to the undefended, insecure reference model; adaptive attacks reach near-100% success.",
+    "SecPO approximates an idealized injection-invariant reference instead, giving a principled training loss.",
+    "Adversarial training on strong synthesized injections (best@240) replaces weak simulated attacks.",
+    "On AgentDojo, attack success fell to 8.8% vs 78.8% for Meta-SecAlign, with no noticeable utility loss on nine benchmarks."
+  ],
+  "content_html": "\u003cp\u003ePrompt injection is widely seen as the top threat to AI agents: text inside an email, document or web page smuggles in instructions the agent then follows. Sizhe Chen, David Wagner and colleagues note that even the best-defended open model, Meta-SecAlign, sees attack success approach 100% under adaptive attacks, and identify two reasons why.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eFirst, Meta-SecAlign trains with DPO, which keeps the model close to its reference: the original, undefended model. The authors show that an idealized reference that ignores injections but stays useful can be approximated during training, which leads to their SecPO loss. Second, training used weak simulated attacks, so they built an efficient adversarial-training pipeline that synthesizes strong injected inputs.\u003c/p\u003e\n\u003cp\u003eAdversarial training alone cut attack success 1.5-14.5x across three adaptive attacks, and SecPO cut it a further 2.4-4.6x versus DPO. In agentic tests their defended Qwen3.6-27B reached 8.8% AgentDojo attack success versus 78.8% for Meta-SecAlign, with no noticeable drop on nine benign benchmarks. Code and models are released.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Sizhe Chen",
+      "Yibo Peng",
+      "Jaewon Chang",
+      "Chawin Sitawarin",
+      "David Wagner"
+    ],
+    "url": "https://arxiv.org/abs/2610.41998",
+    "published_at": "2026-10-30",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evals-safety",
+    "rlhf",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "safety",
+    "agent",
+    "alignment"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-11-02",
+  "date": "2026-10-30",
+  "related": [
+    {
+      "id": "card_bf956a",
+      "slug": "ignored-not-refused-prompt-injection",
+      "type": "paper",
+      "title": "Ignored, Not Refused: What Low Prompt-Injection Success Rates Hide",
+      "hook": "A low attack success rate looks like a robust agent. Audit 33,000 trajectories and most 'defended' injections were simply ignored — not recognized and refused.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-16"
+    },
+    {
+      "id": "card_e4fc3d",
+      "slug": "prompt-injection-detectors-dont-transfer",
+      "type": "paper",
+      "title": "Prompt-Injection Detector Scores Don't Transfer to Agents",
+      "hook": "Teams choose prompt-injection detectors by their benchmark scores. Replayed inside real agent tool outputs, the BIPIA leader catches 2% of AgentDojo injections at a 1% false-positive rate.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-10-02"
+    },
+    {
+      "id": "card_d5a521",
+      "slug": "direct-preference-optimization",
+      "type": "paper",
+      "title": "Direct Preference Optimization (DPO)",
+      "hook": "RLHF works but is fiddly: a separate reward model and a finicky RL loop. DPO reaches the same goal with one simple loss — and became a popular default.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2023-05-29"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_d5a521",
+      "slug": "direct-preference-optimization",
+      "type": "paper",
+      "title": "Direct Preference Optimization (DPO)",
+      "hook": "RLHF works but is fiddly: a separate reward model and a finicky RL loop. DPO reaches the same goal with one simple loss — and became a popular default.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2023-05-29"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_d978c4#0",
+      "format": "flip",
+      "prompt": "Why does training an injection defense with plain DPO limit its security?",
+      "back_html": "\u003cp\u003eDPO anchors the model around the reference model, and that reference is the undefended, insecure model. SecPO instead approximates an injection-invariant, utility-preserving reference.\u003c/p\u003e"
+    },
+    {
+      "id": "card_d978c4#1",
+      "format": "quiz",
+      "prompt": "What was SecPO's second fix beyond the new loss?",
+      "choices": [
+        {
+          "text": "Adversarial training on strong, synthesized injected inputs",
+          "correct": true
+        },
+        {
+          "text": "Filtering all tool outputs before the model sees them",
+          "correct": false
+        },
+        {
+          "text": "Training only on simple simulated attacks to preserve utility",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eMeta-SecAlign trained on weak simulated attacks. SecPO's pipeline synthesizes strong injections (best@240) and trains on them, cutting attack success 1.5-14.5x on its own.\u003c/p\u003e"
+    },
+    {
+      "id": "card_d978c4#2",
+      "format": "flip",
+      "prompt": "What is prompt injection?",
+      "back_html": "\u003cp\u003eInstructions embedded in untrusted data the agent reads (an email, document or website) that manipulate the agent into acting on them instead of the user's intent.\u003c/p\u003e"
+    }
+  ]
+}

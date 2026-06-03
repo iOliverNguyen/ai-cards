@@ -1,0 +1,121 @@
+{
+  "id": "card_9f4e9c",
+  "slug": "research-loop-measuring-noise",
+  "type": "paper",
+  "title": "Your Research Loop Is Measuring Noise",
+  "hook": "Autonomous research loops keep a change if one run beats the incumbent. When run-to-run noise rivals the effect you're hunting, that rule mostly keeps luck.",
+  "key_points": [
+    "Whether best-of-one accept rules work depends on ρ: the hunted effect divided by the SD of re-running the same code.",
+    "Re-running one LLM distill-and-quantize pipeline 30× per condition: 4-bit quantization alone adds noise of its own.",
+    "The optimizer effect the pipeline was built to find wasn't detected at all; its validation loss didn't track accuracy.",
+    "Replayed on real runs, best-of-one kept 45.8% of exactly neutral changes, against a nominal 5%.",
+    "A fixed five-run Welch test had far more power than a valid anytime e-process at half-SD effects."
+  ],
+  "content_html": "\u003cp\u003eAgentic research loops — like Karpathy's autoresearch — propose a change, train, compare to the incumbent, and keep it if the number went up. Brian Jalaian and Venkat Dasari ask the obvious statistical question: is one run enough to tell?\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eWhat they did\u003c/h2\u003e\n\u003cp\u003eThey re-ran a published LLM distillation-and-quantization pipeline 30 times for each of 16 conditions (480 runs) under a pinned environment. Before 4-bit quantization the replicate SD was 0.09–0.32 accuracy points; after it, 0.21–0.89. The optimizer effect the pipeline was designed to find came out at 0.00 ± 0.07 points, and the validation loss its search minimized didn't track accuracy.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eReplaying accept rules on these real runs, best-of-one kept 45.8% of exactly neutral candidates, and \u0026quot;peek after every run\u0026quot; kept 11.4%, both against a nominal 5%. A simple fixed five-run Welch test beat a valid anytime-valid e-process on power. The authors even audit a manuscript they co-wrote: its headline claim (max of five search runs vs. one baseline run) holds on only 3 of 8 tasks when means are compared. Lesson for anyone building agents that do science: measure your noise floor first.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Brian Jalaian",
+      "Venkat R. Dasari"
+    ],
+    "url": "https://arxiv.org/abs/2612.15967",
+    "published_at": "2026-12-10",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evaluation",
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "benchmark",
+    "agent",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-12-14",
+  "date": "2026-12-10",
+  "related": [
+    {
+      "id": "card_7340f2",
+      "slug": "run-to-run-variance-semantic-queries",
+      "type": "paper",
+      "title": "Same Query, Different Answer: Run-to-Run Variance in Semantic Query Processing",
+      "hook": "Temperature 0 isn't deterministic. Rerun an LLM-powered query engine and up to two thirds of answers can change — enough to unsettle published benchmark comparisons.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-09"
+    },
+    {
+      "id": "card_5e917c",
+      "slug": "autoresearch-failure-taxonomy",
+      "type": "paper",
+      "title": "How Agents Fail at Autonomous Research: The Missing Metacognitive Loop",
+      "hook": "800 agent trajectories across 100 real frontier-science tasks converge on one deficit: agents don't check what they wrote against what they found.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-14"
+    },
+    {
+      "id": "card_f2047e",
+      "slug": "waiting-for-godel-rsi-editors",
+      "type": "paper",
+      "title": "Waiting for Gödel: Do Self-Improving Agents Get Better at Improving?",
+      "hook": "Rising benchmark scores don't prove recursive self-improvement. This paper splits the agent into editor and target, and finds evolved agents get better at the task but not at editing.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-12-03"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_9f4e9c#0",
+      "format": "flip",
+      "prompt": "What ratio decides whether a single-run accept rule in a research loop is sound?",
+      "back_html": "\u003cp\u003eρ: the size of the effect the loop is hunting divided by the standard deviation of re-executing the same code.\u003c/p\u003e"
+    },
+    {
+      "id": "card_9f4e9c#1",
+      "format": "quiz",
+      "prompt": "Replaying real runs, how often did best-of-one accept changes that had exactly zero effect?",
+      "choices": [
+        {
+          "text": "About 46% of the time, versus a nominal 5%",
+          "correct": true
+        },
+        {
+          "text": "About 5%, matching its nominal rate",
+          "correct": false
+        },
+        {
+          "text": "Never — neutral changes always lost to the incumbent",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eWith noise comparable to the effect, a single lucky run beats the incumbent often; the paper measured 45.8% acceptance of neutral candidates.\u003c/p\u003e"
+    },
+    {
+      "id": "card_9f4e9c#2",
+      "format": "quiz",
+      "prompt": "What surprising noise source did the authors find in the pipeline?",
+      "choices": [
+        {
+          "text": "Re-quantizing the same trained model varied about as much as retraining it",
+          "correct": true
+        },
+        {
+          "text": "Tokenizer non-determinism between runs",
+          "correct": false
+        },
+        {
+          "text": "Evaluation-set leakage across conditions",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eAfter 4-bit quantization the reported metric's spread grew; quantizing the same model again varied about as much as a fresh re-execution.\u003c/p\u003e"
+    }
+  ]
+}

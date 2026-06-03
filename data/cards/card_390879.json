@@ -1,0 +1,109 @@
+{
+  "id": "card_390879",
+  "slug": "stale-document-poisoning",
+  "type": "paper",
+  "title": "Stale-Document Poisoning: When Outdated Retrieval Overrides Correct Model Answers",
+  "hook": "RAG is supposed to fix outdated knowledge — but hand a model an old document and it will often abandon an answer it already had right.",
+  "key_points": [
+    "Stale-document poisoning: outdated retrieved evidence flips a model to a wrong answer it wouldn't have given without retrieval.",
+    "Built from 317 verified knowledge reversals in medicine, law, software, and platform policy, each grounded in dated official sources.",
+    "Outdated retrieval flipped 30% of Llama and 37% of Qwen answers unprompted; telling models to follow the document raised that to 66% and 75%.",
+    "Just stating today's date barely helps; explicitly saying when the old evidence stops applying lets larger models switch almost perfectly.",
+    "A recency-aware re-ranker cuts poisoning by 4.6-10.0 points — but only when document dates are reliable."
+  ],
+  "content_html": "\u003cp\u003eRetrieval-augmented generation is often pitched as the cure for a model's outdated knowledge. This paper by Ahmed, Galke Poech, and Röttger points out the catch: retrieval only helps if the evidence is still valid. When it isn't, the model tends to trust the document over its own correct answer.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eMeasuring the failure\u003c/h2\u003e\n\u003cp\u003eThe authors built a benchmark of 317 verified \u0026quot;knowledge reversals\u0026quot; — cases where official guidance changed in medicine, law, software, or platform policy — each anchored to dated sources. Across 12 models, outdated retrieval flipped 30% of Llama and 37% of Qwen answers with no instruction to trust the document; adding an explicit \u0026quot;follow the document\u0026quot; instruction pushed that to 66% and 75%. Up-to-date evidence, by contrast, was followed in 97-100% of trials. The models are clearly listening to retrieval; the problem is they don't check whether it still applies.\u003c/p\u003e\n\u003ch2\u003eWhat helps\u003c/h2\u003e\n\u003cp\u003eHolding the old evidence fixed and changing only the evaluation date produced modest adaptation. But when models were told explicitly \u003cem\u003ewhen\u003c/em\u003e the old evidence stops applying, larger models switched to the right answer almost perfectly, and causal interventions indicate that validity information directly drives the decision. On the retrieval side, a recency-aware hybrid re-ranker reduced poisoning by 4.6-10.0 points when dates were accurate. The authors' takeaway: reliable RAG needs selective trust — judging not just what evidence says, but whether it still holds.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Md Shamim Ahmed",
+      "Lukas Galke Poech",
+      "Richard Röttger"
+    ],
+    "url": "https://arxiv.org/abs/2609.31342",
+    "published_at": "2026-09-25",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "rag",
+    "papers-this-week"
+  ],
+  "tags": [
+    "rag",
+    "safety",
+    "benchmark",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-09-28",
+  "date": "2026-09-25",
+  "related": [
+    {
+      "id": "card_02ad74",
+      "slug": "retrieval-augmented-generation",
+      "type": "paper",
+      "title": "Retrieval-Augmented Generation (RAG)",
+      "hook": "Why force a model to memorize everything? RAG lets it look things up — fetch relevant documents, then answer from that evidence instead of frozen weights alone.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2020-05-22"
+    },
+    {
+      "id": "card_7318fe",
+      "slug": "camodocs-rag-poisoning",
+      "type": "paper",
+      "title": "CamoDocs: Poisoning RAG Without Leaving Fingerprints",
+      "hook": "Existing RAG poisoning attacks paste the target query into the malicious document, which is exactly what makes them easy to filter. CamoDocs hides the payload inside plausible benign text instead.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-28"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_b43f8e",
+      "slug": "what-is-rag",
+      "type": "concept",
+      "title": "Why RAG? Grounding LLMs in Your Data",
+      "hook": "An LLM only knows what it was trained on — until it's stale, private, or just wrong. RAG bolts on a search step so the model answers from your data and can cite it.",
+      "importance": 4,
+      "difficulty": "intro",
+      "date": "2026-06-02"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_390879#0",
+      "format": "flip",
+      "prompt": "What is 'stale-document poisoning' in RAG?",
+      "back_html": "\u003cp\u003eWhen retrieved evidence that is no longer valid makes a model give a wrong answer — even though the model answers correctly without retrieval.\u003c/p\u003e"
+    },
+    {
+      "id": "card_390879#1",
+      "format": "quiz",
+      "prompt": "Which intervention let larger models most reliably ignore outdated evidence?",
+      "choices": [
+        {
+          "text": "Explicitly telling them when the old evidence stops applying",
+          "correct": true
+        },
+        {
+          "text": "Only providing the current evaluation date",
+          "correct": false
+        },
+        {
+          "text": "Instructing them to follow the retrieved document",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eDates alone produced only modest adaptation, and follow-the-document instructions made poisoning worse. Stating when the evidence expires let larger models switch almost perfectly.\u003c/p\u003e"
+    },
+    {
+      "id": "card_390879#2",
+      "format": "flip",
+      "prompt": "Why does a recency-aware re-ranker only partly solve the problem?",
+      "back_html": "\u003cp\u003eIts gains (4.6-10.0 points less poisoning) depend on accurate temporal metadata — if document dates are missing or wrong, it can't tell stale from current.\u003c/p\u003e"
+    }
+  ]
+}

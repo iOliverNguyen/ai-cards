@@ -1,0 +1,96 @@
+{
+  "id": "card_29d81e",
+  "slug": "marigold-v2",
+  "type": "paper",
+  "title": "Marigold V2: A Diffusion Transformer That Guesses Depth in One Step",
+  "hook": "Repurpose a pretrained image generator into a depth estimator, then collapse its multi-step sampling to one — and it resolves fur, foliage, and hair-thin edges earlier models smeared.",
+  "key_points": [
+    "Marigold repurposes pretrained image generation and editing models into monocular depth estimators; V2 rebuilds the recipe on diffusion transformers.",
+    "Recipes target single-step inference from pretrained multi-step flow-matching models, with quantization where needed.",
+    "Two fixes for naive-training artifacts: align internal representations with semantic features from ground truth, and use a 2-stage fine-tune with a Sinkhorn-based loss.",
+    "Reports 16-26% AbsRel improvement over the previous best on KITTI and ETH3D.",
+    "Qualitatively resolves fur, foliage, and hair-thin edges that eluded prior models.",
+    "The same recipe reaches state of the art on other dense regression tasks: surface normals and intrinsic image decomposition."
+  ],
+  "content_html": "\u003cp\u003eMonocular depth estimation — recovering how far away everything is from a single photograph — is ubiquitous in scene reconstruction, computational photography, and robotics, and formally impossible. A single image is consistent with infinitely many 3D scenes, so any answer is the model's prior talking. That is exactly why generative models are good at it: a big pretrained image model already knows a great deal about how real scenes are shaped.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe recipe\u003c/h2\u003e\n\u003cp\u003eThe original Marigold showed that a pretrained diffusion model could be fine-tuned into a strong depth estimator. V2 revisits this on the diffusion transformer (DiT) architecture, with a specific efficiency target: \u003cstrong\u003esingle-step\u003c/strong\u003e inference from models that were pretrained to run many flow-matching steps, with quantization where needed. Preserve the capacity, drop the sampling cost.\u003c/p\u003e\n\u003cp\u003eNaive training that way produces artifacts, and Pavlovic and colleagues diagnose two remedies. First, align the model's internal representations with semantic features extracted from ground truth. Second, a two-stage fine-tuning protocol built around a Sinkhorn-based loss.\u003c/p\u003e\n\u003ch2\u003eResults\u003c/h2\u003e\n\u003cp\u003eOn KITTI and ETH3D the authors report 16–26% improvement in AbsRel over the previous best. The qualitative claim is more evocative: the model resolves fur, foliage, and hair-thin edges that prior models blurred away — precisely the high-frequency structure that sharp generative priors should provide and that regression-trained depth networks tend to lose.\u003c/p\u003e\n\u003cp\u003eThe recipe is not depth-specific. Applied to surface normals estimation and intrinsic image decomposition, it reaches state of the art there too, suggesting the win is about how to convert a generative DiT into a dense predictor rather than about depth as such.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Igor Pavlovic",
+      "Thiemo Wandel",
+      "Anton Obukhov",
+      "Luca Bartolomei",
+      "Andrey Davydov",
+      "Fabio Tosi",
+      "Matteo Poggi",
+      "Sabine Süsstrunk",
+      "Dengxin Dai"
+    ],
+    "url": "https://arxiv.org/abs/2609.08084",
+    "published_at": "2026-09-08",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "diffusion",
+    "vision-transformers",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "vision",
+    "generative",
+    "efficiency"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-09-10",
+  "date": "2026-09-08",
+  "related": [
+    {
+      "id": "card_4aba44",
+      "slug": "vision-transformer-vit",
+      "type": "paper",
+      "title": "An Image is Worth 16x16 Words (ViT)",
+      "hook": "Chop an image into patches, treat each like a word, and feed them to a plain Transformer. With enough pretraining data, it matches or beats convolutional networks.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2020-10-22"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_29d81e#0",
+      "format": "flip",
+      "prompt": "Why repurpose an image generator for depth estimation at all?",
+      "back_html": "\u003cp\u003eMonocular depth is ill-posed, so the answer depends on priors about how scenes look. A large pretrained generator already holds those priors; fine-tuning redirects them at a dense regression target.\u003c/p\u003e"
+    },
+    {
+      "id": "card_29d81e#1",
+      "format": "quiz",
+      "prompt": "What two remedies does Marigold V2 apply to the artifacts of naive training?",
+      "choices": [
+        {
+          "text": "Aligning internal representations with semantic features from ground truth, plus a 2-stage fine-tune around a Sinkhorn-based loss",
+          "correct": true
+        },
+        {
+          "text": "Increasing the number of denoising steps and adding classifier-free guidance",
+          "correct": false
+        },
+        {
+          "text": "Training from scratch on a larger depth dataset",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eBoth are training-side fixes; the inference path stays single-step, which is what keeps the model cheap to run.\u003c/p\u003e"
+    },
+    {
+      "id": "card_29d81e#2",
+      "format": "flip",
+      "prompt": "Beyond depth, what else does the Marigold V2 recipe transfer to?",
+      "back_html": "\u003cp\u003eOther dense regression tasks — the authors report state-of-the-art results on surface normals estimation and intrinsic image decomposition.\u003c/p\u003e"
+    }
+  ]
+}

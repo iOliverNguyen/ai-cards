@@ -1,0 +1,96 @@
+{
+  "id": "card_dae4ea",
+  "slug": "kling-video-generation-understanding",
+  "type": "paper",
+  "title": "Behind Kling: Video Generation Quality Comes From Understanding",
+  "hook": "The Kling team argues that video generation is now limited by semantic control, not rendering, and that output quality reflects how well the system understands its inputs at every stage.",
+  "key_points": [
+    "The bottleneck in video generation is moving from rendering to semantic control.",
+    "One shared multimodal model, Kling-MLLM, is specialized for each stage: data, conditioning, alignment and evaluation.",
+    "Because a DiT sees far fewer samples than an LLM, captions are treated as a \"semantic contract\" packed with as much description as possible.",
+    "A reliable text encoder comes from perceptual training, not stronger language ability, and candidates can be screened from text alone.",
+    "Reward modeling pairs a general model for explainable, localized critiques with a fast model for multidimensional scoring."
+  ],
+  "content_html": "\u003cp\u003eThe Kling Team (arXiv, November 2026) summarizes lessons from several generations of its video models. Their thesis: video generation has moved from isolated clips to coherent audiovisual sequences, and the bottleneck is now \u003cstrong\u003esemantic control\u003c/strong\u003e, not rendering. Generation quality is what multimodal \u003cem\u003eunderstanding\u003c/em\u003e looks like after it passes through the whole data-conditioning-alignment-evaluation chain.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eModule by module\u003c/h2\u003e\n\u003cul\u003e\n\u003cli\u003e\u003cstrong\u003eOne shared understanding model.\u003c/strong\u003e Kling-MLLM handles image, video, audio, synchronized audio-video and interleaved inputs, and is specialized for each downstream stage.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eCaptions as a contract.\u003c/strong\u003e A DiT is trained on far fewer samples than a language model, so captions are made as dense as possible. Reference-grounded captions make bindings to reference inputs explicit.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003ePrompt enhancement\u003c/strong\u003e turns user intent into that caption distribution. A basic version is learned from captions of compelling videos and refined with RL, including RL with the generator in the loop. An agentic version also refines the story and retrieves examples.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eText encoders.\u003c/strong\u003e A reliable encoder comes from perceptual training, not stronger language ability, and candidates can be screened from text alone before end-to-end training.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eRewards.\u003c/strong\u003e A general reward model gives explainable, localized critiques, and a decision reward model gives fast multidimensional scores. The report treats perceptual bandwidth as a first-class design parameter.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eEvaluation\u003c/strong\u003e protocols are built to expose scoring shortcuts and trace failures back to the stage that caused them.\u003c/li\u003e\n\u003c/ul\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eThis is a rare production-scale account of what sits around the generator. Its main lesson is that captioning, prompt rewriting and reward models, all understanding tasks, set the ceiling on what the video model can produce.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Kling Team",
+      "Dong Chen",
+      "Jialu Chen",
+      "Xinlong Chen",
+      "Kun Gai",
+      "Chengru Song",
+      "Pengfei Wan"
+    ],
+    "url": "https://arxiv.org/abs/2611.04916",
+    "published_at": "2026-11-03",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "video-audio",
+    "multimodal-vision",
+    "papers-this-week"
+  ],
+  "tags": [
+    "generative",
+    "multimodal",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-05",
+  "date": "2026-11-03",
+  "related": [
+    {
+      "id": "card_c84948",
+      "slug": "flex-forcing-unified-video-diffusion",
+      "type": "paper",
+      "title": "Flex-Forcing: One Video Diffusion Model, Two Inference Modes",
+      "hook": "Video diffusion models used to force a choice: globally coherent but slow, or fast streaming that drifts apart. Flex-Forcing chunks time and denoising steps together so one model does both.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-07-03"
+    },
+    {
+      "id": "card_212864",
+      "slug": "lingbot-video",
+      "type": "paper",
+      "title": "LingBot-Video: A Sparse-MoE Video Diffusion World Model",
+      "hook": "Video diffusion models are usually dense — every parameter fires on every frame. LingBot-Video swaps in a sparse Mixture-of-Experts, then grades its own physics with a VLM judge.",
+      "importance": 2,
+      "difficulty": "core",
+      "date": "2026-07-08"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_dae4ea#0",
+      "format": "flip",
+      "prompt": "Why does the Kling team treat captions as a \"semantic contract\"?",
+      "back_html": "\u003cp\u003eA video DiT is trained on far fewer samples than a language model, so each caption has to carry as much detail as possible. Captions are made dense, and reference-grounded captions make bindings to reference inputs explicit.\u003c/p\u003e"
+    },
+    {
+      "id": "card_dae4ea#1",
+      "format": "quiz",
+      "prompt": "According to the report, what makes a reliable text encoder for video generation?",
+      "choices": [
+        {
+          "text": "Perceptual training, not stronger language ability",
+          "correct": true
+        },
+        {
+          "text": "Using the largest available language model as the encoder",
+          "correct": false
+        },
+        {
+          "text": "Training the encoder jointly with the DiT from scratch",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe team found encoder reliability comes from perceptual training, and that candidate encoders can be screened from text alone before costly end-to-end training.\u003c/p\u003e"
+    }
+  ]
+}

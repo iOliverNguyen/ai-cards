@@ -1,0 +1,124 @@
+{
+  "id": "card_b34a2b",
+  "slug": "loopcd-looped-transformer-decoding",
+  "type": "paper",
+  "title": "LoopCD: Decoding Looped Transformers Better for Almost Free",
+  "hook": "Looped transformers compute the same token prediction again and again — then throw the early guesses away. LoopCD uses them as a built-in 'weak model' for contrastive decoding.",
+  "key_points": [
+    "Looped transformers reuse a shared block across loops; each loop yields a decodable prediction for the same next token.",
+    "Earlier loops embody less computation, giving aligned weak-and-strong prediction pairs for free.",
+    "LoopCD contrasts the final prediction with an earlier pass — in logit space (one extra output pass) or hidden space (no overhead).",
+    "It lifts Ouro-2.6B-Thinking on AIME 2024 from 61.88% to 73.33% pass@1, training-free.",
+    "Gains let models run half the loops and still match full-depth baselines, cutting forward FLOPs by 22.5–48.2%."
+  ],
+  "content_html": "\u003cp\u003eLooped transformers save parameters by running the same block several times. Each pass produces a representation you could decode into a next-token prediction, but standard decoding keeps only the last one. Weihao Liu and colleagues point out that this wastes a useful signal: earlier loops are naturally \u0026quot;weaker\u0026quot; versions of the same model, perfectly aligned with the final one.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eHow it works\u003c/h2\u003e\n\u003cp\u003eLoopCD is training-free contrastive decoding that steers token selection by contrasting the final prediction with an earlier recurrent pass. LoopCD-Logits does it in logit space at the cost of one extra output pass; LoopCD-Hidden does it in hidden-state space with zero output overhead. Contrastive decoding usually needs a separate amateur model — here recurrence supplies it for free.\u003c/p\u003e\n\u003ch2\u003eResults\u003c/h2\u003e\n\u003cp\u003eAcross four looped transformer families the gains are consistent: LoopCD-Logits raises Ouro-2.6B-Thinking's AIME 2024 pass@1 from 61.88% to 73.33%, and LoopCD-Hidden lifts Huginn's HumanEval pass@1 from 22.56% to 31.71%. Because the gains are large, you can halve the number of loops and still match or beat full-depth unguided decoding, cutting forward FLOPs by 22.5–48.2%.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Weihao Liu",
+      "Huangjie Zheng",
+      "Tianrong Chen",
+      "Rohit Dilip",
+      "Richard He Bai",
+      "Yizhu Jiao",
+      "Yuyang Wang",
+      "Ruixiang Zhang"
+    ],
+    "url": "https://arxiv.org/abs/2610.02185",
+    "published_at": "2026-10-01",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "inference",
+    "transformers",
+    "papers-this-week"
+  ],
+  "tags": [
+    "inference",
+    "efficiency",
+    "reasoning",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-05",
+  "date": "2026-10-01",
+  "related": [
+    {
+      "id": "card_4ef1fa",
+      "slug": "looped-transformers-hidden-reasoning",
+      "type": "blog",
+      "title": "Looped Transformers and the Hidden-Reasoning Worry",
+      "hook": "Reusing the same transformer blocks buys depth without buying parameters. Raschka walks through the designs — and argues shorter reasoning traces are competence, not concealment.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-09"
+    },
+    {
+      "id": "card_0bbf02",
+      "slug": "what-makes-recurrence-effective-looped-lms",
+      "type": "paper",
+      "title": "What Makes Recurrence Effective in Looped Language Models?",
+      "hook": "Looping a model's layers more at inference can sharpen reasoning past what it was trained for, while quietly eroding what it knows. A controlled study maps when extra loops help and when they hurt.",
+      "importance": 2,
+      "difficulty": "deep",
+      "date": "2026-09-29"
+    },
+    {
+      "id": "card_904619",
+      "slug": "contrastive-decoding-diffing",
+      "type": "paper",
+      "title": "Contrastive Decoding Diffing: Extracting Verbatim Finetuning Data With Just Logits",
+      "hook": "You don't need the weights to steal what a model was fine-tuned on — you barely need anything. CDD recovers verbatim training text using only the logits a model already hands you.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-07-03"
+    },
+    {
+      "id": "card_d55899",
+      "slug": "transformers-stop-thinking-too-early",
+      "type": "paper",
+      "title": "Transformers Stop Thinking Too Early, and a Tiny LoRA Fixes It",
+      "hook": "Base transformers can only follow 1–4 steps of a reference chain in one pass. A rank-8 LoRA on a single early layer, with every other weight frozen, pushes that to 50.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-29"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_b34a2b#0",
+      "format": "flip",
+      "prompt": "Where does LoopCD get its 'weak' model for contrastive decoding?",
+      "back_html": "\u003cp\u003eFrom an earlier recurrent loop of the same looped transformer — earlier loops embody less computation, so they form an aligned weak-and-strong pair with the final loop, no auxiliary model needed.\u003c/p\u003e"
+    },
+    {
+      "id": "card_b34a2b#1",
+      "format": "quiz",
+      "prompt": "What's the difference between LoopCD-Logits and LoopCD-Hidden?",
+      "choices": [
+        {
+          "text": "Logits contrasts in output space with one extra output pass; Hidden contrasts hidden states with zero output overhead",
+          "correct": true
+        },
+        {
+          "text": "Logits needs retraining; Hidden is training-free",
+          "correct": false
+        },
+        {
+          "text": "Logits uses a separate small draft model; Hidden uses the model's own loops",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eBoth are training-free and use the model's own earlier loop; they differ in where the contrast happens and the extra cost.\u003c/p\u003e"
+    },
+    {
+      "id": "card_b34a2b#2",
+      "format": "flip",
+      "prompt": "How does LoopCD save compute, not just improve accuracy?",
+      "back_html": "\u003cp\u003eIts gains are large enough that models can run half as many recurrent loops and still match or beat full-depth unguided decoding — cutting forward FLOPs by 22.5% to 48.2%.\u003c/p\u003e"
+    }
+  ]
+}

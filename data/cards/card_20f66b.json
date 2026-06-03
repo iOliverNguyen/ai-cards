@@ -1,0 +1,111 @@
+{
+  "id": "card_20f66b",
+  "slug": "pisa-pyramid-block-sparse-attention",
+  "type": "paper",
+  "title": "PISA: Block-Sparse Attention Whose Selector Isn't Quadratic",
+  "hook": "Block-sparse attention skips most key blocks, but choosing which to keep still scores every query-block pair. PISA searches a key pyramid instead, bringing selection down to O(N log N).",
+  "key_points": [
+    "Block-sparse attention attends to only a few key blocks per query, but conventional block selection scores all query-block pairs, so it stays quadratic.",
+    "PISA pools keys into a coarse-to-fine hierarchy with O(log N) levels and starts the search at the coarsest level.",
+    "At each level, LogSumExp scoring runs over a bounded candidate set, and the winners' children become the next level's candidates.",
+    "Bounded work per level times log N levels gives O(N log N) overall, where N is sequence length.",
+    "Fused Triton kernels handle routing and scoring for training and inference without materializing the query-key score matrix.",
+    "The authors report commonsense-reasoning scores comparable to their baseline and better results on retrieval tasks."
+  ],
+  "content_html": "\u003cp\u003eBlock-sparse attention is a popular way to make long context affordable: split the keys into blocks and let each query attend to only its most relevant few. The catch is how you find those few. The usual approach scores every query against every block and keeps the Top-K. That makes the attention itself sparse while the selection step stays quadratic in sequence length.\u003c/p\u003e\n\u003cp\u003ePISA, from Bohao Tang, Zhen Qin, and colleagues (arXiv, September 2026), attacks that bottleneck with a pyramid search. Keys are pooled into a coarse-to-fine hierarchy. Each query starts at the coarsest level, scores a small candidate set, and keeps only the winners' children for the next level down, repeating until it reaches individual blocks.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003ePooling produces O(log N) levels, and each level scores only a bounded candidate set with LogSumExp, so total selection cost is O(N log N) instead of O(N²). In effect, each query runs a tree search over the keys instead of a full scan.\u003c/p\u003e\n\u003cp\u003eThe authors wrote hardware-aware Triton kernels for training and inference that fuse the hierarchical routing with the LogSumExp scoring and never materialize the full query-key score matrix. On language-modeling evaluations they report performance comparable to their baseline on commonsense-reasoning benchmarks and better results on retrieval tasks. The paper has the specific numbers and the choice of baseline.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Bohao Tang",
+      "Zhen Qin",
+      "Yuqi Pan",
+      "Zheng Li",
+      "Pengfei Liu"
+    ],
+    "url": "https://arxiv.org/abs/2609.31093",
+    "published_at": "2026-09-25",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "attention-mechanisms",
+    "context-memory",
+    "papers-this-week"
+  ],
+  "tags": [
+    "attention",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-09-28",
+  "date": "2026-09-25",
+  "related": [
+    {
+      "id": "card_cf6cda",
+      "slug": "minimax-sparse-attention",
+      "type": "paper",
+      "title": "MiniMax Sparse Attention (MSA)",
+      "hook": "Quadratic attention chokes at a million tokens. MiniMax runs exact attention over only a Top-k of key-value blocks per query group — cutting per-token attention compute ~28x at 1M context.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-06-11"
+    },
+    {
+      "id": "card_8962a4",
+      "slug": "sas-end-to-end-context-ranking",
+      "type": "paper",
+      "title": "SAS: Learning What to Attend To, End-to-End",
+      "hook": "Trainable sparse attention usually teaches its selector to imitate dense attention weights. SAS trains it on the thing that actually matters — the prediction loss.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-11"
+    },
+    {
+      "id": "card_7180ec",
+      "slug": "hils-attention-infinite-context",
+      "type": "paper",
+      "title": "HiLS Attention: Learning Chunk Selection for Near-Infinite Context",
+      "hook": "Sparse attention never quite matched full attention because chunk selection was a heuristic. This version trains chunk selection end-to-end — then extrapolates 64x past its training length.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-03"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_20f66b#0",
+      "format": "flip",
+      "prompt": "Why can block-sparse attention still be quadratic in sequence length?",
+      "back_html": "\u003cp\u003eThe attention step is sparse, but conventional block selection scores every query against every key block to pick the Top-K. That selection step is still quadratic.\u003c/p\u003e"
+    },
+    {
+      "id": "card_20f66b#1",
+      "format": "quiz",
+      "prompt": "How does PISA avoid scoring every query-block pair?",
+      "choices": [
+        {
+          "text": "It searches a pooled coarse-to-fine key hierarchy, narrowing a bounded candidate set at each level",
+          "correct": true
+        },
+        {
+          "text": "It picks blocks at random and trains the model to tolerate the noise",
+          "correct": false
+        },
+        {
+          "text": "It keeps a fixed sliding window of the most recent blocks",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eKeys are pooled into O(log N) levels. Selection starts at the coarsest level, and at each level only a bounded set of candidates is scored before refining to the next finer level.\u003c/p\u003e"
+    },
+    {
+      "id": "card_20f66b#2",
+      "format": "flip",
+      "prompt": "Where does PISA's O(N log N) complexity come from?",
+      "back_html": "\u003cp\u003eEach level scores only a bounded candidate set, and pooling gives O(log N) levels. So each query does about log N units of work, for N log N total.\u003c/p\u003e"
+    }
+  ]
+}

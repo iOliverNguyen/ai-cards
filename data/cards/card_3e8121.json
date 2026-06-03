@@ -1,0 +1,110 @@
+{
+  "id": "card_3e8121",
+  "slug": "omnivbench",
+  "type": "paper",
+  "title": "OmniVBench: Did the Video Actually Use Your References?",
+  "hook": "Reference-to-video models now take style, motion, structure, and characters as input. Existing benchmarks only ask 'does it look consistent' — not whether each reference did its job.",
+  "key_points": [
+    "Omni reference-to-video (R2V) means conditioning generation on many reference types at once, not just one image.",
+    "Prior benchmarks cover few reference types and score holistic consistency, missing whether factors are preserved, disentangled, and routed correctly.",
+    "OmniVBench spans 7 task families and 18 fine-grained tasks across content, motion, style, structure, narrative, and multi-reference settings.",
+    "Factor-grounded evaluation uses 12,172 case-specific checklist items rather than a single similarity score.",
+    "Each item asks whether an intended reference factor is preserved, correctly bound to its target, and realized per the instruction.",
+    "The companion Omni-R2V Dataset releases 340K training samples built largely from professional video footage."
+  ],
+  "content_html": "\u003cp\u003eReference-to-video generation started simple — here's an image, animate something like it — and has been growing more general. Current systems take references for content, motion, style, structure, and narrative, sometimes several at once. The evaluation hasn't kept pace: benchmarks cover a narrow set of reference types and mostly score holistic consistency, which is a blunt instrument for a task with several independent knobs.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eChecking each factor separately\u003c/h2\u003e\n\u003cp\u003eOmniVBench widens the coverage to 7 task families and 18 fine-grained tasks spanning content, motion, style, structure, narrative, and multi-reference composition. The methodological move is factor-grounded evaluation: rather than one similarity number, each case carries its own checklist — 12,172 items in total — asking whether an intended reference factor was faithfully preserved, correctly disentangled from the others and bound to its intended target, and realized according to the instruction. That catches the characteristic omni-R2V failure, where all the reference material appears in the output but attached to the wrong things.\u003c/p\u003e\n\u003ch2\u003eAnd the data\u003c/h2\u003e\n\u003cp\u003eTraining resources for omni R2V are scarce because building them is expensive. Alongside the benchmark the authors release the Omni-R2V Dataset: 340K processed training samples drawn primarily from professional video footage, spanning diverse reference types and multi-reference compositions, plus the task-specific pipelines used to construct reference-target pairs. Evaluating current open and closed R2V models on OmniVBench reveals clear gaps across task families — which is the usual, and useful, result when a benchmark finally measures the thing directly.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Wenxue Li",
+      "Peiyan Guan",
+      "Chunjie Zhang",
+      "Xi Chen",
+      "Yu Liu",
+      "Lei Zhu"
+    ],
+    "url": "https://arxiv.org/abs/2609.22069",
+    "published_at": "2026-09-18",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "video-audio",
+    "papers-this-week"
+  ],
+  "tags": [
+    "benchmark",
+    "dataset",
+    "generative",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-09-21",
+  "date": "2026-09-18",
+  "related": [
+    {
+      "id": "card_edc166",
+      "slug": "sora-2",
+      "type": "news",
+      "title": "Sora 2",
+      "hook": "OpenAI's Sora 2 added synchronized audio and sharper physical consistency — and shipped inside a TikTok-style social app where you remix each other's generations.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2025-09-30"
+    },
+    {
+      "id": "card_1ccfb1",
+      "slug": "veo-3",
+      "type": "news",
+      "title": "Veo 3",
+      "hook": "Google's Veo 3 generates video with synchronized native audio — dialogue, sound effects, and ambient noise produced together with the picture, not dubbed on after.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2025-05-20"
+    },
+    {
+      "id": "card_c84948",
+      "slug": "flex-forcing-unified-video-diffusion",
+      "type": "paper",
+      "title": "Flex-Forcing: One Video Diffusion Model, Two Inference Modes",
+      "hook": "Video diffusion models used to force a choice: globally coherent but slow, or fast streaming that drifts apart. Flex-Forcing chunks time and denoising steps together so one model does both.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-07-03"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_3e8121#0",
+      "format": "flip",
+      "prompt": "What does 'factor-grounded' evaluation check that a holistic consistency score misses?",
+      "back_html": "\u003cp\u003eWhether each intended reference factor is individually preserved, disentangled from the others, bound to the right target, and realized as the instruction asked — rather than whether the output merely resembles the references overall.\u003c/p\u003e"
+    },
+    {
+      "id": "card_3e8121#1",
+      "format": "quiz",
+      "prompt": "What failure would a holistic reference-consistency score fail to catch?",
+      "choices": [
+        {
+          "text": "The model applies reference A's style to the object that should have taken reference B's style",
+          "correct": true
+        },
+        {
+          "text": "The generated video is shorter than requested",
+          "correct": false
+        },
+        {
+          "text": "The output resolution does not match the reference",
+          "correct": false
+        },
+        {
+          "text": "The model ignores the text prompt entirely",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eMis-routing is the characteristic omni-R2V failure: every reference factor shows up somewhere in the output, so overall similarity looks fine, but the bindings are swapped.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "id": "card_b66fa1",
+  "slug": "robojepa-world-model-scaling-laws",
+  "type": "paper",
+  "title": "RoboJEPA: Scaling Robotic Latent World Models",
+  "hook": "Scaling laws finally reach robot world models: RoboJEPA's imagination error falls predictably with compute — and tracks how well real robots plan.",
+  "key_points": [
+    "RoboJEPA is a JEPA-based latent world model trained on real robot data spanning 12 embodiments.",
+    "Its imagination error (error of latent rollouts) follows a second-order power law in compute, predicting quality beyond the fitted scale.",
+    "Downstream planning performance also improves predictably with compute and correlates strongly with imagination error.",
+    "That makes imagination error a cheap proxy for expensive real-robot evaluation.",
+    "Deployed zero-shot, it plans toward a single goal image on real hardware; at 8B it's the largest JEPA predictor reported."
+  ],
+  "content_html": "\u003cp\u003eLatent world models can predict future states and plan, but nobody had a principled way to say how they get better with size, data, and compute. RoboJEPA, from Zholus, Ballas, Assran and colleagues (posted to arXiv in October 2026), is a Joint Embedding Predictive Architecture world model trained on real robot data from 12 embodiments — and the authors claim it is the first to establish scaling laws for multi-embodiment robotic world models.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe scaling result\u003c/h2\u003e\n\u003cp\u003eThe key metric is \u003cem\u003eimagination error\u003c/em\u003e: how far the model's latent rollouts drift from what actually happens. It follows a second-order power law in compute, which lets the authors forecast quality beyond the range where the law was fit. Planning performance on downstream robot tasks also improves predictably with compute, and correlates strongly with imagination error — so a number you can compute offline stands in for slow, expensive real-robot trials.\u003c/p\u003e\n\u003ch2\u003eWhy it's interesting\u003c/h2\u003e\n\u003cp\u003eThis is the same move that made LLM scaling laws so useful: turn \u0026quot;train it and see\u0026quot; into a forecast. The paper also shows the model can act directly as an agent, planning toward a single goal image on real hardware for long-horizon tasks. At 8B parameters, RoboJEPA is reported as the largest JEPA predictor trained to date; checkpoints and training/deployment code are released.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Artem Zholus",
+      "Nicolas Beltran-Velez",
+      "Jianhao Yuan",
+      "Sarath Chandar",
+      "Jeannette Bohg",
+      "Nicolas Ballas",
+      "Mahmoud Assran",
+      "et al."
+    ],
+    "url": "https://arxiv.org/abs/2610.10515",
+    "published_at": "2026-10-07",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "robotics",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "vision",
+    "training",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-10-08",
+  "date": "2026-10-07",
+  "related": [
+    {
+      "id": "card_85f66a",
+      "slug": "scaling-laws",
+      "type": "paper",
+      "title": "Scaling Laws for Neural Language Models",
+      "hook": "Loss doesn't drop randomly as models grow — it follows a smooth power law in size, data, and compute. That predictability is what made betting on bigger models rational.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2020-01-23"
+    },
+    {
+      "id": "card_162a5c",
+      "slug": "mop-jepa-hard-assigned-predictors",
+      "type": "paper",
+      "title": "MoP-JEPA: Fixing JEPA's Blind Spot for Branching Futures",
+      "hook": "A single deterministic predictor can't represent a fork in the road — it averages the branches into a state that matches nowhere. This paper proves it, then fixes it with one head per future.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-07-06"
+    },
+    {
+      "id": "card_b9d1db",
+      "slug": "world-action-models-survey",
+      "type": "paper",
+      "title": "World Action Models: A Survey",
+      "hook": "Robots are learning to imagine the future before acting. This survey untangles 'world action models' from video generators and VLA policies — and finds them converging on one idea.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-06-18"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_b66fa1#0",
+      "format": "flip",
+      "prompt": "Why does it matter that RoboJEPA's imagination error correlates with planning success?",
+      "back_html": "\u003cp\u003eIt makes imagination error a reliable, cheap proxy for real-robot evaluation — you can compare models without running costly hardware trials.\u003c/p\u003e"
+    },
+    {
+      "id": "card_b66fa1#1",
+      "format": "quiz",
+      "prompt": "What did RoboJEPA show about how its imagination error scales?",
+      "choices": [
+        {
+          "text": "It follows a power law in compute, so quality can be predicted beyond the fitted scale",
+          "correct": true
+        },
+        {
+          "text": "It plateaus once the model passes a few hundred million parameters",
+          "correct": false
+        },
+        {
+          "text": "It depends only on the number of embodiments, not on compute",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe authors fit a second-order power law in compute to imagination error and use it to predict model quality well past the scale at which it was fit.\u003c/p\u003e"
+    },
+    {
+      "id": "card_b66fa1#2",
+      "format": "flip",
+      "prompt": "How is RoboJEPA used as a robot agent without task-specific training?",
+      "back_html": "\u003cp\u003eZero-shot: given a single goal image, it plans in latent space toward that goal, solving long-horizon tasks on real hardware.\u003c/p\u003e"
+    }
+  ]
+}

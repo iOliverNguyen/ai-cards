@@ -1,0 +1,103 @@
+{
+  "id": "card_b16115",
+  "slug": "omni-llms-know-more-than-they-say",
+  "type": "paper",
+  "title": "Omni-Modal LLMs Know More Than They Say",
+  "hook": "Models that take in images, audio and sensor data often perceive something correctly and then fail to mention it. Having the model first describe what it perceived in text closes much of the gap.",
+  "key_points": [
+    "'Knows-but-cannot-say': omni-modal LLMs perceive non-text inputs correctly yet fail to express that information.",
+    "Token-level Modality Alignment (TMA) measures how aligned each modality's representations are with response tokens.",
+    "Vision, audio and IMU tokens are less aligned with responses and get less attention than text tokens.",
+    "OmniCatalyst: a perceive-then-infer step adds self-generated text describing the non-text inputs.",
+    "Across seven Omni-LLMs it improved performance by 7.29% on average and balanced modality preferences."
+  ],
+  "content_html": "\u003cp\u003eOmni-modal LLMs take in vision, audio and even motion-sensor (IMU) signals alongside text. Na Min An, Dongyoon Han and colleagues at NAVER AI (arXiv, October 2026) find a curious gap: these models often perceive non-text information correctly, then fail to say it. They call this \u003cstrong\u003eknows-but-cannot-say\u003c/strong\u003e.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eTo diagnose it, they introduce Token-level Modality Alignment (TMA), which measures how well each modality's internal representations line up with the tokens of the response. Non-text representations are less aligned and get less attention than text, a plausible reason models lean on text and neglect other inputs.\u003c/p\u003e\n\u003cp\u003eThe fix is simple. \u003cstrong\u003eOmniCatalyst\u003c/strong\u003e adds a perceive-then-infer step: the model first writes text about what it sees or hears, then answers with that text alongside the original inputs. Across seven Omni-LLMs this improved performance by 7.29% on average and balanced modality preferences, and the extraction step raised TMA. It's the multimodal cousin of \u0026quot;think step by step\u0026quot;: sometimes the knowledge is there, it just needs to be put into words first. Code is public.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Na Min An",
+      "Taekyung Kim",
+      "Jaemyung Yu",
+      "Hyunjung Shim",
+      "Dongyoon Han"
+    ],
+    "url": "https://arxiv.org/abs/2610.16135",
+    "published_at": "2026-10-12",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "vlms",
+    "papers-this-week"
+  ],
+  "tags": [
+    "multimodal",
+    "interpretability",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-15",
+  "date": "2026-10-12",
+  "related": [
+    {
+      "id": "card_5c30aa",
+      "slug": "qwen2-5-omni",
+      "type": "paper",
+      "title": "Qwen2.5-Omni",
+      "hook": "Qwen2.5-Omni is one model that takes text, image, audio, and video in — and streams text and natural speech out, in real time, via a 'Thinker-Talker' design.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2025-03-26"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_b16115#0",
+      "format": "flip",
+      "prompt": "What is the 'knows-but-cannot-say' gap in omni-modal LLMs?",
+      "back_html": "\u003cp\u003eThe model perceives information from a non-text input (image, audio, sensor) correctly, but fails to express it in its language response.\u003c/p\u003e"
+    },
+    {
+      "id": "card_b16115#1",
+      "format": "quiz",
+      "prompt": "What did the authors find about non-text representations inside Omni-LLMs?",
+      "choices": [
+        {
+          "text": "They are less aligned with response tokens and receive less attention than text",
+          "correct": true
+        },
+        {
+          "text": "They are discarded entirely after the first layer",
+          "correct": false
+        },
+        {
+          "text": "They dominate attention and crowd out the text prompt",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eToken-level Modality Alignment showed weaker alignment and less attention for non-text tokens, which may explain uneven modality preferences.\u003c/p\u003e"
+    },
+    {
+      "id": "card_b16115#2",
+      "format": "quiz",
+      "prompt": "How does OmniCatalyst help a model use what it perceives?",
+      "choices": [
+        {
+          "text": "It has the model first write text about the non-text input, then answer using it",
+          "correct": true
+        },
+        {
+          "text": "It retrains the vision and audio encoders from scratch",
+          "correct": false
+        },
+        {
+          "text": "It removes the text prompt so the model must rely on other inputs",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe perceive-then-infer step adds self-generated text alongside the original inputs, making non-text knowledge easier to use. It gave a 7.29% average gain across seven models.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "id": "card_ce5a2e",
+  "slug": "robocoach-world-model-coaching",
+  "type": "paper",
+  "title": "RoboCoach: World Models as Active Coaches for Robot Skills",
+  "hook": "Collecting more robot demos is expensive, so collect the right ones. RoboCoach rehearses skill chains in a world model, finds where they first fail, and asks for demos of exactly that step.",
+  "key_points": [
+    "Robot tasks chain reusable skill experts; RoboCoach targets which subtask to teach next instead of adding end-to-end demos.",
+    "Its Route-Imagine-Diagnose-Improve loop runs skills inside a shared action-conditioned world model, CoachWorld.",
+    "A progress judge records the first subtask that fails; aggregated failures decide which demos to collect and which adapters to update.",
+    "Imagined and real success correlate strongly (rho = 0.840 over 22 task-policy pairs), so the rehearsal is a usable signal.",
+    "150 extra subtask demos lift success from 13.3% to 75.0% on Franka and from 40.0% to 83.8% on AgileX."
+  ],
+  "content_html": "\u003cp\u003eLong-horizon robot manipulation is usually built from reusable skills chained together, and when a chain fails the default fix is to collect more end-to-end demonstrations — slow and expensive. RoboCoach, from Jiajun Liu and colleagues, reframes improvement as a coaching problem: decide \u003cem\u003ewhat\u003c/em\u003e to teach next and \u003cem\u003ewhere\u003c/em\u003e to apply it, using a world model to rehearse instead of the real robot.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe Route-Imagine-Diagnose-Improve (RIDI) loop executes skill experts inside \u003cstrong\u003eCoachWorld\u003c/strong\u003e, a shared action-conditioned world model. A progress judge watches each imagined rollout and records the first subtask that fails to complete. Aggregated over many rollouts, those records tell the system which subtask demonstrations to request and which expert adapters to update — so supervision goes to the actual bottleneck rather than being spread uniformly.\u003c/p\u003e\n\u003cp\u003eThe approach hinges on imagination being predictive of reality, and the authors report it is: imagined and deployed success correlate at rho = 0.840 across 22 task-policy pairs on two simulation suites and two real robots. Under matched data budgets and update schedules, coaching beats baselines; with just 150 extra subtask demos, success climbs from 13.3% to 75.0% on a Franka arm and from 40.0% to 83.8% on AgileX. Coached experts also generalize to four held-out compositions (35.0% average vs 0% for a shared-policy baseline trained on uniformly acquired demos). Liu et al., arXiv, September 2026.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Jiajun Liu",
+      "Yifan Chen",
+      "Yichao Liu",
+      "Jiayi Zhang",
+      "et al."
+    ],
+    "url": "https://arxiv.org/abs/2609.39685",
+    "published_at": "2026-09-30",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "robotics",
+    "papers-this-week",
+    "data"
+  ],
+  "tags": [
+    "paper",
+    "training",
+    "agent"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-01",
+  "date": "2026-09-30",
+  "related": [
+    {
+      "id": "card_2995d2",
+      "slug": "gigaworld-1-robot-policy-evaluation",
+      "type": "paper",
+      "title": "GigaWorld-1: World Models as Robot Policy Evaluators",
+      "hook": "Testing a robot policy for real means slow, costly rollouts. GigaWorld-1 asks whether a video world model can judge a policy instead — and finds visual realism is the wrong thing to optimize for.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-02"
+    },
+    {
+      "id": "card_c3d320",
+      "slug": "rynnworld-teleop",
+      "type": "paper",
+      "title": "RynnWorld-Teleop: Digital Teleoperation for Robot Data",
+      "hook": "Collecting robot demonstrations means binding an operator's time to one physical robot. RynnWorld-Teleop swaps in a world model: move your hands, and it generates the footage instead.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-07"
+    },
+    {
+      "id": "card_b9d1db",
+      "slug": "world-action-models-survey",
+      "type": "paper",
+      "title": "World Action Models: A Survey",
+      "hook": "Robots are learning to imagine the future before acting. This survey untangles 'world action models' from video generators and VLA policies — and finds them converging on one idea.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-06-18"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_ce5a2e#0",
+      "format": "quiz",
+      "prompt": "What does RoboCoach use its world model's imagined rollouts for?",
+      "choices": [
+        {
+          "text": "Finding the first failing subtask, to decide which demos to collect and which experts to update",
+          "correct": true
+        },
+        {
+          "text": "Generating synthetic demonstrations that replace human teleoperation entirely",
+          "correct": false
+        },
+        {
+          "text": "Rendering photorealistic video to pretrain a vision encoder",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe Route-Imagine-Diagnose-Improve loop runs skills in CoachWorld, a progress judge logs the first subtask that fails, and those records target new demos and adapter updates.\u003c/p\u003e"
+    },
+    {
+      "id": "card_ce5a2e#1",
+      "format": "flip",
+      "prompt": "Why does the 0.840 correlation between imagined and deployed success matter?",
+      "back_html": "\u003cp\u003eIt shows failures found in the world model track failures on real robots, so imagined rehearsal is a trustworthy guide for where to spend scarce demonstration budget.\u003c/p\u003e"
+    },
+    {
+      "id": "card_ce5a2e#2",
+      "format": "flip",
+      "prompt": "Why do coached skill experts transfer to new task compositions better than a shared policy?",
+      "back_html": "\u003cp\u003eImprovements land in the reusable subtask experts themselves, so new chains inherit them — 35.0% average on four held-out compositions vs 0% for a shared policy fed uniform demos.\u003c/p\u003e"
+    }
+  ]
+}

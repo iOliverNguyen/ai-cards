@@ -1,0 +1,111 @@
+{
+  "id": "card_ca12f4",
+  "slug": "predicting-model-merge-collapse",
+  "type": "paper",
+  "title": "Predicting and Repairing Merge Collapse in Large Language Models",
+  "hook": "Averaging fine-tuned specialists usually works — until a merge collapses below the base model. One statistic of the task vectors warns you before you evaluate, and sets the repair.",
+  "key_points": [
+    "Model merging averages task vectors (fine-tuned weights minus base); some merges collapse, with no warning from common operators.",
+    "The power averaging removes equals the variance of task vectors across specialists — the authors' interference measure.",
+    "A pre-merge score from interference and merge coefficient separated destructive from harmless merges across 22 configs.",
+    "Sign-conflict statistics, a common target of existing merge operators, turned out anti-predictive.",
+    "PRISM: average, then soft-threshold each layer by its interference — no data or tuning, applied only above the threshold."
+  ],
+  "content_html": "\u003cp\u003eModel merging — fine-tune several specialists from one base, then average their task vectors (the weight deltas from the base) — is a cheap way to combine skills. Usually it's fine. Sometimes the merge collapses far below the base model, and standard merge operators give no warning until you evaluate. Lee and colleagues show one statistic both predicts the collapse and calibrates its repair.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eTheir key observation: the \u0026quot;power\u0026quot; averaging removes equals the variance of the task vectors across specialists, which they treat as interference. Under a working noise model, the disturbance a merge injects grows with the merge coefficient and with interference, yielding a score you can compute before merging. Across twenty-two merge configurations from four model families, only destructive merges exceeded the threshold. They then predicted fourteen merges in advance and got twelve right. Notably, statistics of sign conflict between specialists — what many existing merge operators try to resolve — were anti-predictive.\u003c/p\u003e\n\u003cp\u003eThe repair, PRISM, averages first and then soft-thresholds each layer at a level set by that layer's interference, with no data or tuning. Applied only to merges above the threshold, it kept all five destructive merges within evaluation noise of the base model, where plain averaging fell at least 14.4 points below or collapsed outright. Code is on GitHub.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Jungseob Lee",
+      "Seungyoon Lee",
+      "Sugyeong Eo",
+      "Hyeonseok Moon",
+      "Jaehyung Seo",
+      "Heuiseok Lim"
+    ],
+    "url": "https://arxiv.org/abs/2610.03199",
+    "published_at": "2026-10-02",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "finetuning",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "efficiency",
+    "open-source",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-05",
+  "date": "2026-10-02",
+  "related": [
+    {
+      "id": "card_cae140",
+      "slug": "lora",
+      "type": "paper",
+      "title": "LoRA: Low-Rank Adaptation",
+      "hook": "Why retrain billions of weights when you can freeze them all and train tiny add-on matrices instead? LoRA tunes under ~1% of the parameters with near-full-fine-tune quality.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2021-06-17"
+    },
+    {
+      "id": "card_b98529",
+      "slug": "intruder-threshold-lora",
+      "type": "paper",
+      "title": "A Spectral Threshold That Predicts When LoRA Will Forget",
+      "hook": "LoRA sometimes injects 'intruder dimensions' that trigger catastrophic forgetting. This paper predicts the per-layer update strength where they appear, from the pretrained spectrum alone.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-07-26"
+    },
+    {
+      "id": "card_7c515e",
+      "slug": "macaron-v1-mixture-of-lora",
+      "type": "paper",
+      "title": "Macaron-V1: Mixture-of-LoRA for Continual Learning",
+      "hook": "Freeze the base model, keep a shelf of specialist LoRA adapters, pick one per user turn. It's a bet that continual learning belongs in the adapters, not the weights.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-10"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_ca12f4#0",
+      "format": "flip",
+      "prompt": "In this paper, what measures interference between specialists being merged?",
+      "back_html": "\u003cp\u003eThe variance of their task vectors across specialists — which equals the power that averaging removes. Combined with the merge coefficient, it gives a pre-merge collapse score.\u003c/p\u003e"
+    },
+    {
+      "id": "card_ca12f4#1",
+      "format": "quiz",
+      "prompt": "What did the authors find about sign-conflict statistics as a predictor of merge collapse?",
+      "choices": [
+        {
+          "text": "They were anti-predictive",
+          "correct": true
+        },
+        {
+          "text": "They were the single best predictor",
+          "correct": false
+        },
+        {
+          "text": "They predicted collapse only for small models",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eSign conflicts are a common target of existing merge operators, yet here they pointed the wrong way; task-vector variance was what separated destructive merges.\u003c/p\u003e"
+    },
+    {
+      "id": "card_ca12f4#2",
+      "format": "flip",
+      "prompt": "How does PRISM repair a merge flagged as destructive?",
+      "back_html": "\u003cp\u003eIt averages the task vectors, then soft-thresholds each layer at a level set by that layer's interference — no data or tuning. Harmless merges keep the plain average.\u003c/p\u003e"
+    }
+  ]
+}

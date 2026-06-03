@@ -1,0 +1,97 @@
+{
+  "id": "card_8c8608",
+  "slug": "pengpt-handwriting-sketch-transformer",
+  "type": "blog",
+  "title": "PenGPT: A Small Transformer That Writes and Sketches in Pen Strokes",
+  "hook": "Turn ink into a walk on a grid, compress the moves with BPE, and a 6M-parameter GPT learns to handwrite text in your style from a few example words.",
+  "key_points": [
+    "Pen points snap to a grid, so ink becomes a sequence of eight-direction moves plus pen-up and pen-down tokens.",
+    "Byte-pair encoding merges common move runs, making sequences 3.2x shorter at a slight cost in modeling score.",
+    "Two models: 6M params for handwriting (conditioned on text), 54M for sketches (conditioned on a SigLIP 2 vector).",
+    "Style transfer is pure in-context: show a few real words from a writer; no style encoder or fine-tuning.",
+    "The author calls the effort 80% data, 15% speed, 5% architecture; training takes minutes on one 8xA100 node.",
+    "Known gaps: sketches blend but don't bind attributes, and sampled handwriting is less legible than real ink."
+  ],
+  "content_html": "\u003cp\u003eSam Greydanus (blog, November 2026) built PenGPT, a pair of small transformers that write handwriting from text and draw sketches from prompts, all as sequences of pen strokes rather than pixels. It's a compact, reproducible example of how far tokenization and data cleaning can carry a tiny model.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe trick: ink as tokens\u003c/h2\u003e\n\u003cp\u003eEach pen point snaps to a grid, so a written word becomes a walk in eight directions with pen-down and pen-up events. Byte-pair encoding, the same compression used for text tokenizers, merges frequent move runs; in one example 156 moves become 47 tokens. Overall sequences shrink 3.2x, with a slightly worse modeling score as the price.\u003c/p\u003e\n\u003ch2\u003eTwo models\u003c/h2\u003e\n\u003cul\u003e\n\u003cli\u003e\u003cstrong\u003eHandwriting (6M params)\u003c/strong\u003e, conditioned on the text to write, trained on about 495k words from 1,255 writers. Give it a few real words from someone and it continues in their style, with no style encoder or fine-tuning. Sampled text was legible 54% of the time versus 66% for real ink.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eSketches (54M params)\u003c/strong\u003e, conditioned on a SigLIP 2 vector, trained on about 478k sketches from ten public datasets.\u003c/li\u003e\n\u003c/ul\u003e\n\u003cp\u003eTraining is quick: roughly 8 minutes (handwriting) and 35 minutes (sketches) on one 8xA100 node. Code and weights are on GitHub; the datasets aren't released but the build is documented.\u003c/p\u003e\n\u003ch2\u003eLimits worth knowing\u003c/h2\u003e\n\u003cp\u003eThe sketch model \u0026quot;blends but doesn't bind\u0026quot;: it can draw a person and a hat without getting who wears it right, and \u0026quot;facing left\u0026quot; vs \u0026quot;facing right\u0026quot; collapse to the same drawing. The author credits most of the result to data work, not architecture. The post notes most of its text was drafted by Claude.\u003c/p\u003e",
+  "source": {
+    "name": "Sam Greydanus (blog)",
+    "authors": [
+      "Sam Greydanus"
+    ],
+    "url": "https://greydanus.github.io/2026/11/12/pengpt",
+    "published_at": "2026-11-12",
+    "license": "Blog post (link out); code and weights on GitHub"
+  },
+  "topic_ids": [
+    "text-to-image",
+    "transformers",
+    "releases"
+  ],
+  "tags": [
+    "generative",
+    "open-source",
+    "multimodal"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-26",
+  "date": "2026-11-12",
+  "related": [
+    {
+      "id": "card_a2690e",
+      "slug": "byte-pair-encoding",
+      "type": "paper",
+      "title": "Subword Tokenization with Byte-Pair Encoding",
+      "hook": "Whole words make a giant vocabulary; single characters make long sequences. Subwords split the difference — and let models read words they've never seen.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2015-08-31"
+    },
+    {
+      "id": "card_63d7de",
+      "slug": "rnns-and-lstms",
+      "type": "concept",
+      "title": "RNNs, LSTMs \u0026 Sequences",
+      "hook": "To read a sequence, a network can loop over it one step at a time, carrying a memory of what came before. Plain RNNs forget fast; LSTMs add gates so they remember longer.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2015-05-21"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_8c8608#0",
+      "format": "flip",
+      "prompt": "How does PenGPT turn continuous pen strokes into something a GPT can model?",
+      "back_html": "\u003cp\u003eIt snaps pen points to a grid, so ink becomes a walk of eight-direction moves plus pen-down/pen-up tokens. BPE then merges common runs of moves into single tokens.\u003c/p\u003e"
+    },
+    {
+      "id": "card_8c8608#1",
+      "format": "quiz",
+      "prompt": "How does PenGPT imitate a new writer's handwriting style?",
+      "choices": [
+        {
+          "text": "It is shown a few real words from that writer in its context",
+          "correct": true
+        },
+        {
+          "text": "A separate style encoder embeds the writer's samples",
+          "correct": false
+        },
+        {
+          "text": "It is fine-tuned briefly on the writer's handwriting",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eStyle transfer is few-shot and in-context: a handful of real words in the prompt, with no style encoder and no fine-tuning.\u003c/p\u003e"
+    },
+    {
+      "id": "card_8c8608#2",
+      "format": "flip",
+      "prompt": "What trade-off did BPE over pen moves introduce?",
+      "back_html": "\u003cp\u003eSequences got 3.2x shorter (faster, longer context), but the modeling score got slightly worse.\u003c/p\u003e"
+    }
+  ]
+}

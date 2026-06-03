@@ -1,0 +1,120 @@
+{
+  "id": "card_cbda92",
+  "slug": "trellis-2-lora-3d-finetuning",
+  "type": "blog",
+  "title": "Fine-Tuning a 3D Generator with LoRA: TRELLIS.2 Learns Shoe Soles",
+  "hook": "A general 3D model got shoes that looked right but had wrong soles. Two small LoRA adapters on 179 scans fixed the geometry — by choosing carefully which stages to train and which to freeze.",
+  "key_points": [
+    "Target: TRELLIS.2, Microsoft's multi-stage image-to-3D pipeline (sparse structure → shape → texture), which got footwear soles wrong.",
+    "LoRA goes only on the sparse-structure and shape DiTs (~9.3M params); the texture DiT stays frozen because the data has baked-in lighting.",
+    "Trained with the same rectified-flow objective as pretraining, on 179 Google Scanned Objects shoes rendered from 16 views each.",
+    "Meshes are encoded to latents once and cached, so every later training run skips the expensive preprocessing.",
+    "On 9 held-out shoes, mean F-score rose from 0.276 to 0.803 and Chamfer distance fell from 0.174 to 0.033.",
+    "Loss curves barely moved for the shape stage, so the authors judged quality with geometric metrics on held-out objects."
+  ],
+  "content_html": "\u003cp\u003eHugging Face's Suvaditya Mukherjee and Merve Noyan show how to adapt TRELLIS.2, an open image-to-3D model, to one domain: footwear. The base model made shoes that looked plausible but had wrong soles. Small LoRA adapters trained on 179 scanned shoes made the held-out geometry much closer to the real scans.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eTRELLIS.2 is a pipeline of separate diffusion transformers. One predicts a coarse occupancy grid, one fills in detailed geometry, and one paints materials onto a sparse voxel surface. The key choice in the guide is which stages to adapt. The authors add LoRA (via PEFT's \u003ccode\u003einject_adapter_in_model\u003c/code\u003e, since the custom forward pass breaks the usual wrapper) to the two geometry stages and freeze the texture stage. Their scans have lighting baked into the color, so the texture stage had nothing reliable to learn from, and its output was already fine. Training reuses the pretraining objective, rectified flow matching, and runs on cached latents, so after a one-time preprocessing step each experiment only trains the small adapters.\u003c/p\u003e\n\u003cp\u003eThe results come from just nine held-out objects, but the improvement shows up on every one. The transferable lesson, in the authors' framing: deciding what to freeze matters as much as deciding what to fine-tune. Judge the result with task-specific metrics on held-out data, not by the loss curve.\u003c/p\u003e",
+  "source": {
+    "name": "Hugging Face Blog",
+    "authors": [
+      "Suvaditya Mukherjee",
+      "Merve Noyan"
+    ],
+    "url": "https://huggingface.co/blog/3d-lora-finetuning",
+    "published_at": "2026-11-12",
+    "license": "Hugging Face blog (link-out)"
+  },
+  "topic_ids": [
+    "finetuning",
+    "lab-updates"
+  ],
+  "tags": [
+    "training",
+    "efficiency",
+    "generative",
+    "tutorial",
+    "open-source"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-12",
+  "date": "2026-11-12",
+  "related": [
+    {
+      "id": "card_cae140",
+      "slug": "lora",
+      "type": "paper",
+      "title": "LoRA: Low-Rank Adaptation",
+      "hook": "Why retrain billions of weights when you can freeze them all and train tiny add-on matrices instead? LoRA tunes under ~1% of the parameters with near-full-fine-tune quality.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2021-06-17"
+    },
+    {
+      "id": "card_a93179",
+      "slug": "trellis-cpp",
+      "type": "news",
+      "title": "Trellis.cpp Reaches Reference Quality for Open Image-to-3D",
+      "hook": "A GGML-style CPU/non-CUDA port of TRELLIS.2 now produces 3D assets on par with the original reference implementation — no NVIDIA GPU required.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-17"
+    },
+    {
+      "id": "card_75c088",
+      "slug": "adapters",
+      "type": "paper",
+      "title": "Parameter-Efficient Transfer Learning (Adapters)",
+      "hook": "Don't fine-tune the whole model for every new task — slip in a few tiny trainable modules and freeze the rest. This 2019 idea seeded parameter-efficient fine-tuning.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2019-02-02"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_cae140",
+      "slug": "lora",
+      "type": "paper",
+      "title": "LoRA: Low-Rank Adaptation",
+      "hook": "Why retrain billions of weights when you can freeze them all and train tiny add-on matrices instead? LoRA tunes under ~1% of the parameters with near-full-fine-tune quality.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2021-06-17"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_cbda92#0",
+      "format": "quiz",
+      "prompt": "Why did the authors freeze TRELLIS.2's texture stage instead of adapting it too?",
+      "choices": [
+        {
+          "text": "Their training data had baked-in lighting and no separate material maps, and base textures were already good",
+          "correct": true
+        },
+        {
+          "text": "LoRA cannot be attached to sparse transformers",
+          "correct": false
+        },
+        {
+          "text": "Training the texture stage would have doubled the number of held-out objects needed",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eTraining a stage the data can't supervise well risks making it worse. Their scans couldn't teach proper materials, and the problem was geometry, so only the geometry stages got adapters.\u003c/p\u003e"
+    },
+    {
+      "id": "card_cbda92#1",
+      "format": "flip",
+      "prompt": "Why couldn't the authors rely on the training loss alone to tell whether fine-tuning worked?",
+      "back_html": "\u003cp\u003eThe shape-stage loss stayed roughly flat, so it said little about geometry quality. They evaluated held-out shoes with geometric metrics (F-score, Chamfer distance, normal consistency) and visual comparisons instead.\u003c/p\u003e"
+    },
+    {
+      "id": "card_cbda92#2",
+      "format": "flip",
+      "prompt": "What compute-saving trick lets you rerun 3D fine-tuning experiments cheaply?",
+      "back_html": "\u003cp\u003eEncode each mesh into latents with the model's frozen encoders once and cache them. Later runs train directly on the cached latents instead of re-rendering and re-encoding.\u003c/p\u003e"
+    }
+  ]
+}

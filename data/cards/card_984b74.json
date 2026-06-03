@@ -1,0 +1,97 @@
+{
+  "id": "card_984b74",
+  "slug": "prompt-optimizers-unscored-requirements",
+  "type": "paper",
+  "title": "Do Prompt Optimizers Break Requirements They Aren't Scored On?",
+  "hook": "Optimize a prompt for exact match and citations seem to collapse. The real culprit: optimized prompts reason first, and a 200-token cap cuts off the answer.",
+  "key_points": [
+    "Preregistered test of GEPA, MIPROv2, and TextGrad on HotpotQA, SQuAD 2.0, and IFEval, checking requirements the metric ignores.",
+    "On HotpotQA, exact match rose 21–34 points while citation validity fell 10.7–41.6 points.",
+    "Cause: optimized prompts elicit reasoning before the required JSON, so 13.9–47.0% of replies hit the 200-token cap first.",
+    "Among parseable outputs, net regression is within 3 points of zero; at a 1,024-token cap it nearly vanishes.",
+    "Lesson: optimized prompts can quietly break an output contract, and a lenient target metric won't show it."
+  ],
+  "content_html": "\u003cp\u003ePrompt optimizers rewrite a prompt to push one metric up. But prompts also carry requirements the metric never scores — an output format, citations, abstention. Sangdo Han and Moonsoo Kim ran a preregistered study to see whether optimizers quietly break them.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eA scary first reading\u003c/h2\u003e\n\u003cp\u003eRunning GEPA, MIPROv2, and TextGrad on HotpotQA, SQuAD 2.0, and IFEval, all three produced regressions on unscored requirements by the preregistered criterion. On HotpotQA, exact match climbed 21–34 points while citation validity fell by 10.7 to 41.6 points.\u003c/p\u003e\n\u003ch2\u003eThe real mechanism\u003c/h2\u003e\n\u003cp\u003eA post-hoc breakdown changed the story. The optimized prompts got the model to reason \u003cem\u003ebefore\u003c/em\u003e emitting the required JSON object, and under the study's 200-token output cap, 13.9% to 47.0% of responses ended before any answer appeared. Among outputs that parsed, net regression was within 3 points of zero; with a 1,024-token cap, the failures vanished and accuracy rose further. The side effect is narrower than feared but real: the optimized prompts are more accurate \u003cem\u003eand\u003c/em\u003e break an explicit output contract — and a lenient target metric doesn't show the cost.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Sangdo Han",
+      "Moonsoo Kim"
+    ],
+    "url": "https://arxiv.org/abs/2610.13287",
+    "published_at": "2026-10-09",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "prompting",
+    "evaluation",
+    "papers-this-week"
+  ],
+  "tags": [
+    "nlp",
+    "benchmark",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-12",
+  "date": "2026-10-09",
+  "related": [
+    {
+      "id": "card_65ee0d",
+      "slug": "naive-prompt-optimization",
+      "type": "paper",
+      "title": "Naive Prompt Optimization Beats the Fancy Search",
+      "hook": "Prompt optimizers have grown elaborate search machinery. A single-lineage loop that just asks a teacher model to revise the prompt matches or beats GEPA with fewer rollouts.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-27"
+    },
+    {
+      "id": "card_e121ff",
+      "slug": "agentgrad-multi-agent-prompt-optimization",
+      "type": "paper",
+      "title": "AgentGrad: Fixing Textual Gradients for Multi-Agent Prompt Optimization",
+      "hook": "When a multi-agent pipeline fails, which agent's prompt was to blame? AgentGrad finds out by intervening on one agent at a time — then clusters the fixes so unrelated failures stop cancelling out.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-09-08"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_984b74#0",
+      "format": "quiz",
+      "prompt": "Why did citation validity appear to collapse after prompt optimization on HotpotQA?",
+      "choices": [
+        {
+          "text": "Optimized prompts reasoned before the JSON answer, and the 200-token cap truncated many replies",
+          "correct": true
+        },
+        {
+          "text": "The optimizers deliberately deleted the citation instructions",
+          "correct": false
+        },
+        {
+          "text": "The models hallucinated fake citations more often",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe post-hoc decomposition showed 13.9–47.0% of responses ended before any answer appeared. Among parseable outputs, regression was near zero.\u003c/p\u003e"
+    },
+    {
+      "id": "card_984b74#1",
+      "format": "flip",
+      "prompt": "What happened when the output cap was raised to 1,024 tokens?",
+      "back_html": "\u003cp\u003eExtraction failures disappeared, content regression stayed below 1 point, and exact match rose further.\u003c/p\u003e"
+    },
+    {
+      "id": "card_984b74#2",
+      "format": "flip",
+      "prompt": "What is the practical takeaway for anyone running a prompt optimizer?",
+      "back_html": "\u003cp\u003eCheck requirements the target metric doesn't score — like output format — with deterministic checks. A lenient metric can hide a broken output contract.\u003c/p\u003e"
+    }
+  ]
+}

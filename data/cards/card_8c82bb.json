@@ -1,0 +1,113 @@
+{
+  "id": "card_8c82bb",
+  "slug": "esrl-expert-space-exploration",
+  "type": "paper",
+  "title": "Routing as an Exploration Knob for MoE Reinforcement Learning",
+  "hook": "Perturbing which experts a MoE model routes to acts like raising decoding temperature — a source of rollout diversity nobody was using, once you keep it from wrecking quality.",
+  "key_points": [
+    "RL post-training for MoE models has focused on stability and efficiency, treating expert selection as fixed.",
+    "Routing determines the sparse compute paths that induce the output distribution, so it is itself a lever on rollout diversity.",
+    "Naive perturbation activates unsuitable experts and badly degrades rollout quality — the reason it wasn't free.",
+    "ESRL keeps high-confidence experts as anchors, restricts stochastic routing to a plausible candidate pool, and scales perturbation by router entropy.",
+    "It records expert paths during rollout and replays them during policy optimization, fixing the routing mismatch perturbation introduces.",
+    "On Qwen3-30B-A3B, ESRL improves average Pass@1 by 3.2 and Pass@8 by 4.5 points over GRPO at no extra sampling cost."
+  ],
+  "content_html": "\u003cp\u003eReinforcement learning has become the default post-training step for large language models, and\nplenty of recent work adapts it to Mixture-of-Experts backbones. That work has mostly gone into\noptimization stability and training throughput, while treating the router as a fixed part of the\narchitecture — something to work around rather than work with.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eHe and colleagues start from a simple observation: in a MoE model, routing \u003cem\u003eis\u003c/em\u003e the computation.\nWhich experts fire determines the sparse path, which induces the output distribution. So perturbing\nrouting should behave like a diversity knob — and empirically it does, resembling an increase in\ndecoding temperature. The catch, which explains why this was not already standard, is that naive\nperturbation sends tokens to experts unsuited to them and rollout quality falls apart.\u003c/p\u003e\n\u003cp\u003e\u003cstrong\u003eESRL\u003c/strong\u003e (Expert-Space Exploration RL) makes the knob usable with three constraints: keep\nhigh-confidence experts as anchors, restrict stochastic routing to a plausible candidate pool\nrather than the full expert set, and scale perturbation strength by router entropy so confident\nrouters get perturbed less. It also records the expert paths taken during rollout and replays them\nduring policy optimization, so the update matches the path that generated the sample. The authors\nreport gains across top-K, top-1, and shared-expert routing and across math, science, and code —\non Qwen3-30B-A3B, +3.2 average Pass@1 and +4.5 Pass@8 over GRPO with no additional sampling or\ncompute cost. Details on \u003ca href=\"https://arxiv.org/abs/2609.13058\"\u003earXiv\u003c/a\u003e.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Hongyi He",
+      "Zhenghao Lin",
+      "Xiao Liu",
+      "Peng Cheng",
+      "Yan Lu",
+      "Yeyun Gong"
+    ],
+    "url": "https://arxiv.org/abs/2609.13058",
+    "published_at": "2026-09-11",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "moe",
+    "rlhf",
+    "papers-this-week"
+  ],
+  "tags": [
+    "architecture",
+    "training",
+    "reasoning",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "deep",
+  "created_at": "2026-09-14",
+  "date": "2026-09-11",
+  "related": [
+    {
+      "id": "card_4fc64b",
+      "slug": "what-is-mixture-of-experts",
+      "type": "concept",
+      "title": "What Is a Mixture of Experts?",
+      "hook": "Instead of running every input through one big network, route each token to a few specialist sub-networks - total capacity grows without proportional compute.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2017-01-23"
+    },
+    {
+      "id": "card_31ff4e",
+      "slug": "mixtral",
+      "type": "paper",
+      "title": "Mixtral of Experts",
+      "hook": "Mixtral packs 8 experts per layer but routes each token through only 2, so you get the capacity of a ~47B model at the compute cost of a ~13B one - open weights included.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2024-01-08"
+    },
+    {
+      "id": "card_bab790",
+      "slug": "rare-router-agnostic-steering-moe",
+      "type": "paper",
+      "title": "RARE: Steering MoE Models Without Breaking the Router",
+      "hook": "Activation steering works on dense models and quietly fails on mixture-of-experts — because your steering vector also reroutes the tokens. Project it into the router's null space.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-08-21"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_8c82bb#0",
+      "format": "flip",
+      "prompt": "Why can expert routing serve as an exploration mechanism in RL?",
+      "back_html": "\u003cp\u003eRouting picks the sparse compute paths that induce the model's output distribution. Perturbing it changes outputs and raises rollout diversity, much like raising decoding temperature.\u003c/p\u003e"
+    },
+    {
+      "id": "card_8c82bb#1",
+      "format": "quiz",
+      "prompt": "Why doesn't ESRL simply randomize routing during rollouts?",
+      "choices": [
+        {
+          "text": "Unconstrained perturbation activates unsuitable experts and degrades rollout quality",
+          "correct": true
+        },
+        {
+          "text": "Random routing makes the forward pass computationally intractable",
+          "correct": false
+        },
+        {
+          "text": "The router's weights are frozen and cannot be perturbed",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eDirect perturbation can route tokens to experts that handle them badly. ESRL anchors high-confidence experts and restricts sampling to a plausible candidate pool.\u003c/p\u003e"
+    },
+    {
+      "id": "card_8c82bb#2",
+      "format": "flip",
+      "prompt": "How does ESRL avoid a routing mismatch between rollout and optimization?",
+      "back_html": "\u003cp\u003eIt records the expert paths actually used during rollout and replays them during policy optimization, so the gradient matches the computation that produced the sample.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "id": "card_cc5b12",
+  "slug": "stepaudio-3-music",
+  "type": "paper",
+  "title": "StepAudio 3 Music: Writing the Sheet Music Before the Song",
+  "hook": "Most music models jump straight from prompt to audio. StepAudio 3 Music drafts an arrangement in ABC notation first, then generates against its own plan.",
+  "key_points": [
+    "A Mixture-of-Experts autoregressive model writes an intermediate arrangement plan in ABC notation (\"ABC-CoT\") before predicting music tokens.",
+    "That plan puts harmony, rhythm, and melodic structure into the generation context instead of leaving them implicit.",
+    "Discrete-continuous split: a 50-Hz single-codebook tokenizer (65,536 entries) up front, a flow-matching diffusion Transformer predicting continuous VAE latents behind it.",
+    "A VAE decoder renders the latents to 48-kHz audio; songs run up to 5 minutes 30 seconds.",
+    "Supports song and instrumental generation, accompaniment from dry vocals, and cover-song synthesis.",
+    "DPO fine-tuning tops AudioBox Content Enjoyment/Usefulness/Production Quality among evaluated systems; 1105 Quality Elo on Artificial Analysis Music Arena Vocals, behind Suno V5.5 and Mureka."
+  ],
+  "content_html": "\u003cp\u003eLong-form music generation has a structure problem: five minutes of audio needs harmonic and rhythmic coherence that's hard to maintain when you're predicting sound directly. StepAudio 3 Music's answer is to write the plan down first. A Mixture-of-Experts autoregressive model drafts an arrangement in ABC notation — the authors call it ABC-CoT — and only then predicts music tokens, so structure is part of the context rather than something the model has to remember.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eUnderneath is a deliberate discrete-continuous split, chosen after comparing single-codebook VQ against semantic and acoustic RVQ. The StepAudio Music Tokenizer represents audio as a 50-Hz stream from one 65,536-entry codebook, trained with semantically informed self-supervised and multi-task objectives to preserve musical structure; a flow-matching diffusion Transformer then predicts continuous StepAudio VAE latents, and the VAE decoder renders 48-kHz audio. A progressive curriculum plus supervised fine-tuning covers song and instrumental generation, accompaniment from dry vocals, and cover-song synthesis up to five and a half minutes. Reinforcement learning via DPO gets the final model to the top AudioBox Content Enjoyment, Content Usefulness, and Production Quality scores among the systems they evaluated, and a 1105 Quality Elo on the preliminary Artificial Analysis Music Arena Vocals leaderboard — behind Suno V5.5 and Mureka, ahead of Suno V5 and the MiniMax models. StepFun, arXiv 2026.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Chengli Feng",
+      "Zhiyue Wu",
+      "Jiahao Song",
+      "et al."
+    ],
+    "url": "https://arxiv.org/abs/2609.16034",
+    "published_at": "2026-09-11",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "video-audio",
+    "papers-this-week"
+  ],
+  "tags": [
+    "speech",
+    "generative",
+    "multimodal",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-09-17",
+  "date": "2026-09-11",
+  "related": [
+    {
+      "id": "card_2455b8",
+      "slug": "stepaudio-3-gen",
+      "type": "paper",
+      "title": "StepAudio 3 Gen: One Autoregressive Model for Speech, Music and Sound",
+      "hook": "General audio generation has converged on diffusion over continuous features. StepAudio 3 Gen goes the other way: discrete tokens, predicted autoregressively, for speech, music and effects alike.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-11"
+    },
+    {
+      "id": "card_acf403",
+      "slug": "minimax-music3",
+      "type": "news",
+      "title": "MiniMax-Music3: Full Songs From Lyrics Plus a Description",
+      "hook": "A five-minute song with coherent structure and expressive vocals, from an 8B model that plans the arrangement and a 0.6B model that fills in the audio frame by frame.",
+      "importance": 3,
+      "difficulty": "intro",
+      "date": "2026-08-13"
+    },
+    {
+      "id": "card_e0a60d",
+      "slug": "full-song-generation-frontier",
+      "type": "paper",
+      "title": "Pushing the Frontier of Full-Song Generation",
+      "hook": "Full, multi-minute songs from just lyrics and a text prompt: a two-stage system plans the song autoregressively, then renders it with flow matching for high-fidelity audio.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-22"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_cc5b12#0",
+      "format": "flip",
+      "prompt": "What is ABC-CoT, and why would you plan a song in notation before generating audio?",
+      "back_html": "\u003cp\u003eAn intermediate arrangement plan written in ABC notation before any music tokens are predicted. It makes harmony, rhythm, and melodic structure explicit in the generation context rather than something the model has to hold implicitly over five minutes of audio.\u003c/p\u003e"
+    },
+    {
+      "id": "card_cc5b12#1",
+      "format": "quiz",
+      "prompt": "StepAudio 3 Music is described as a discrete-continuous design. What does that mean here?",
+      "choices": [
+        {
+          "text": "A discrete single-codebook tokenizer front-end, with a flow-matching DiT predicting continuous VAE latents behind it",
+          "correct": true
+        },
+        {
+          "text": "Discrete tokens for vocals and continuous latents for instruments",
+          "correct": false
+        },
+        {
+          "text": "Discrete training, continuous inference",
+          "correct": false
+        },
+        {
+          "text": "A discrete planner that scores candidate continuous waveforms",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe tokenizer represents audio as a 50-Hz stream from a 65,536-entry single codebook; a flow-matching diffusion Transformer then predicts continuous StepAudio VAE latents, which the decoder turns into 48-kHz audio.\u003c/p\u003e"
+    }
+  ]
+}

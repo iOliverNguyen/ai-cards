@@ -1,0 +1,112 @@
+{
+  "id": "card_c29d4b",
+  "slug": "vla-rl-low-rank-timestep-modules",
+  "type": "paper",
+  "title": "The Low-Rank Structure of VLA Reinforcement Learning",
+  "hook": "When RL fine-tunes a robot policy, where does the learning actually go? Mostly into a tiny, overlooked timestep module, as a low-rank update you can steer without any more training.",
+  "key_points": [
+    "RL post-training of flow-based VLAs (pi_0.5, GR00T N1.5/N1.6) produces much lower-rank weight updates than one might expect.",
+    "Those updates concentrate in the action expert's Timestep Modules, a small component that conditions on the denoising step.",
+    "Module-swap experiments show these modules carry a disproportionate share of RL's performance gains.",
+    "The low rank traces back to RL training on the few discrete denoising timesteps used during rollouts.",
+    "The shift vector's update direction predicts task success (ROC-AUC up to 99.6%), and steering along it improves policies with no extra RL."
+  ],
+  "content_html": "\u003cp\u003eReinforcement learning is becoming a standard way to post-train vision-language-action (VLA) robot policies, but nobody has had a clear picture of what it actually changes inside them. Minjae Oh, Yoonah Park, Jongwon Lim and Yohan Jo looked at RL runs on widely used flow-based VLAs (pi_0.5 and GR00T N1.5/N1.6) across LIBERO, ManiSkill, MetaWorld and CALVIN. They found that the weight updates are surprisingly low-rank and land mostly in one small, previously overlooked place: the action expert's Timestep Modules.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe Timestep Modules tell the flow-matching action head which denoising step it is on. Module-replacement experiments show they account for a disproportionate share of what RL gains. The authors trace the low-rank structure to how RL is run: rollouts use only a handful of discrete denoising timesteps, so RL specializes the modules to those steps.\u003c/p\u003e\n\u003cp\u003eAmong the module's outputs, the shift vector changes most under RL. Probing shows its update direction strongly predicts task success (ROC-AUC up to 99.6%). The geometry of these updates also mirrors task relationships, since tasks with similar shift updates transfer better to each other. The practical payoff is that steering along the learned shift directions improves RL-trained policies further with no additional RL. The authors frame this as a route to cheaper, more interpretable VLA post-training. It echoes a pattern seen in LLMs, where RL gains also concentrate in a small part of the network.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Minjae Oh",
+      "Yoonah Park",
+      "Jongwon Lim",
+      "Yohan Jo"
+    ],
+    "url": "https://arxiv.org/abs/2609.34599",
+    "published_at": "2026-09-28",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "robotics",
+    "rlhf",
+    "interpretability",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "interpretability",
+    "agent",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-01",
+  "date": "2026-09-28",
+  "related": [
+    {
+      "id": "card_b7dfd5",
+      "slug": "single-transformer-layer-rl",
+      "type": "paper",
+      "title": "Is One Layer Enough? Training A Single Transformer Layer Can Match Full-Parameter RL Training",
+      "hook": "Full-parameter RL post-training updates every layer — but this study finds that training just ONE middle layer alone often recovers all the gains, and sometimes more.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-02"
+    },
+    {
+      "id": "card_f7b905",
+      "slug": "actioncache-vla-acceleration",
+      "type": "paper",
+      "title": "ActionCache: A Warm-Start Cache for Slow Robot Action Generation",
+      "hook": "Flow-matching robot policies denoise every action from scratch, which is precise but slow. ActionCache lets a new action warm-start from a similar past one instead — no retraining, up to 34x faster.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-07"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_0dc810",
+      "slug": "pi-zero",
+      "type": "paper",
+      "title": "π0: A Vision-Language-Action Model",
+      "hook": "π0 is a generalist robot policy: it takes camera images, joint angles, and a plain-language instruction, and outputs smooth action sequences — folding laundry, bussing tables, bagging groceries.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2024-10-31"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_c29d4b#0",
+      "format": "quiz",
+      "prompt": "Where in a flow-based VLA do RL post-training updates mostly concentrate, per this study?",
+      "choices": [
+        {
+          "text": "The action expert's Timestep Modules",
+          "correct": true
+        },
+        {
+          "text": "The vision encoder's early layers",
+          "correct": false
+        },
+        {
+          "text": "The language backbone's attention heads",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe updates are low-rank and highly concentrated in the Timestep Modules, a small component, and swapping those modules in captures a disproportionate share of RL's gains.\u003c/p\u003e"
+    },
+    {
+      "id": "card_c29d4b#1",
+      "format": "flip",
+      "prompt": "Why are RL updates to the Timestep Modules low-rank?",
+      "back_html": "\u003cp\u003eRL specializes them to the few discrete denoising timesteps used during rollouts. That discrete-timestep training is what produces the low-rank structure.\u003c/p\u003e"
+    },
+    {
+      "id": "card_c29d4b#2",
+      "format": "flip",
+      "prompt": "How do the authors improve RL-trained policies without running more RL?",
+      "back_html": "\u003cp\u003eThey steer the model along the shift-vector update directions RL learned. Those directions strongly predict task success, so pushing further along them adds performance.\u003c/p\u003e"
+    }
+  ]
+}

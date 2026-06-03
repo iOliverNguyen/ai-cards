@@ -1,0 +1,102 @@
+{
+  "id": "card_8a6841",
+  "slug": "self-play-pretraining-zero-data",
+  "type": "paper",
+  "title": "Self-Play Pretraining with Zero Data",
+  "hook": "Two models start from random weights and never see natural text: one writes programs, the other learns to predict their output. Zero-shot loss on real data still improves predictably with compute.",
+  "key_points": [
+    "A generator proposes programs run on a universal Turing machine; a learner autoregressively predicts the resulting byte sequences.",
+    "The learner trains with cross-entropy; the generator trains with RL to target the learner's frontier — an adaptive curriculum.",
+    "Inspired by Solomonoff induction: the search space is all computable data-generating processes.",
+    "Neither model sees natural data, making zero-shot transfer to natural datasets a clean test.",
+    "Zero-shot loss on several natural datasets scales predictably with self-play compute; in-context learning also emerges."
+  ],
+  "content_html": "\u003cp\u003ePretraining still depends on humans supplying the data. Cowsik, Goodman, Levine and colleagues (arXiv, September 2026) sketch an alternative in which the model generates its own, limited by compute rather than by what humans have written. This is an explicitly early proof of concept.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eTwo models start from random initialization. A generator proposes programs, which a universal Turing machine runs to produce byte sequences; a learner predicts those bytes autoregressively with ordinary cross-entropy. The generator is trained with reinforcement learning to produce sequences at the edge of what the learner can currently predict, so the curriculum adapts as the learner improves. Taking inspiration from Solomonoff induction, the space being searched is essentially all computable structure.\u003c/p\u003e\n\u003cp\u003eSince neither model ever touches natural data, performance on real datasets measures pure transfer. The authors report that zero-shot loss on several natural datasets falls predictably as self-play compute grows, that the learner shows in-context learning, and that recognizable mathematical sequences turn up during training.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Aditya Cowsik",
+      "Kfir Dolev",
+      "Michael Y. Li",
+      "G. Bruno De Luca",
+      "Nourya Cohen",
+      "Noah D. Goodman",
+      "Yoav Levine"
+    ],
+    "url": "https://arxiv.org/abs/2609.30063",
+    "published_at": "2026-09-24",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "pretraining",
+    "synthetic-data",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "generative",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "deep",
+  "created_at": "2026-09-28",
+  "date": "2026-09-24",
+  "related": [
+    {
+      "id": "card_85f66a",
+      "slug": "scaling-laws",
+      "type": "paper",
+      "title": "Scaling Laws for Neural Language Models",
+      "hook": "Loss doesn't drop randomly as models grow — it follows a smooth power law in size, data, and compute. That predictability is what made betting on bigger models rational.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2020-01-23"
+    },
+    {
+      "id": "card_ce94ba",
+      "slug": "j-zero-challenger-solver-judge",
+      "type": "paper",
+      "title": "J-Zero: Co-Evolving a Challenger, a Solver, and a Judge From Zero Data",
+      "hook": "Self-improvement works when answers can be checked. J-Zero's trick for the unverifiable half: derive the judge's training labels from how each answer was produced, not from the judge's own scores.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-27"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_8a6841#0",
+      "format": "flip",
+      "prompt": "What are the two roles in Self-Play Pretraining, and how is each trained?",
+      "back_html": "\u003cp\u003eA generator writes programs for a universal Turing machine (trained with RL to hit the learner's frontier); a learner predicts the output bytes (trained with cross-entropy).\u003c/p\u003e"
+    },
+    {
+      "id": "card_8a6841#1",
+      "format": "quiz",
+      "prompt": "Why is zero-shot performance on natural data a clean test here?",
+      "choices": [
+        {
+          "text": "Neither the generator nor the learner is ever trained on natural data",
+          "correct": true
+        },
+        {
+          "text": "The natural datasets were filtered to remove programs",
+          "correct": false
+        },
+        {
+          "text": "The learner is fine-tuned on natural data before evaluation",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eAny improvement on natural text must come from transfer out of purely synthetic, program-generated sequences.\u003c/p\u003e"
+    },
+    {
+      "id": "card_8a6841#2",
+      "format": "flip",
+      "prompt": "Why use a universal Turing machine as the data source?",
+      "back_html": "\u003cp\u003eIt spans all computable data-generating processes while imposing little domain-specific structure — a Solomonoff-style search space that self-play explores for useful data.\u003c/p\u003e"
+    }
+  ]
+}

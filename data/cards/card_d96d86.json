@@ -1,0 +1,144 @@
+{
+  "id": "card_d96d86",
+  "slug": "recurrent-looped-transformer",
+  "type": "paper",
+  "title": "Recurrent Looped Transformer: Depth That Grows With the Sequence",
+  "hook": "A transformer gives every token the same fixed depth, so it can't keep a running tally. Feed each token's final state into the next and parity suddenly generalizes to 6x the training length.",
+  "key_points": [
+    "State tracking needs an update per input, but a standard transformer's per-token depth is fixed no matter how long the sequence is.",
+    "RLT splits its layers into a parallel causal encoder and a recurrent decoder that runs once per token.",
+    "At each token the decoder merges the encoder output with the previous token's final decoder state, so the compute path grows with length.",
+    "Trained on at most 40 bits, two RLT splits solve parity at 256 bits with 100% accuracy; an 8-layer transformer stays at chance.",
+    "Removing the feedback drops parity and S5 permutation tracking to chance, so the recurrence is doing the work.",
+    "Feeding back once per 4-token chunk restores some parallelism and keeps parity, but permutation tracking collapses without per-token feedback."
+  ],
+  "content_html": "\u003cp\u003eTransformers apply a fixed number of layers to every token, which is a problem for tasks that need a running state updated at each step, such as parity or tracking a permutation through a sequence of swaps. Zhang, Feng, and Qin's Recurrent Looped Transformer (RLT) addresses this by splitting its layers into a parallel causal encoder and a recurrent decoder. At each token, the decoder combines the encoder's output with the previous token's final decoder state. The effective computation path then grows with the sequence while each token still costs the same.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe authors compare five ways of splitting eight layers against a plain eight-layer transformer on six algorithmic tasks, over three seeds. Trained on at most 40 bits, two RLT splits solve parity at 256 bits with 100% accuracy in every seed, while the transformer stays at chance. On swap-based S5 permutation tracking at eight times the training length, RLT reaches 97% final-state accuracy against under 1% for the baseline, and accuracy rises with decoder depth. On modular arithmetic beyond the training lengths, RLT reaches up to 93% versus 33%. Removing the feedback sends parity and S5 back to chance, so the recurrence is what drives these gains.\u003c/p\u003e\n\u003cp\u003eThe cost is sequential decoding, and the paper probes how far it can be relaxed. Updating the feedback once per four-token chunk lets tokens within a chunk run in parallel and keeps 64-bit parity at 99%. Permutation tracking does not survive this: length-64 S5 falls from 100% to 20%. These are small-scale algorithmic results, not language-model benchmarks, but they illustrate the trade-off between parallelism and state tracking that also motivates recurrent and state-space alternatives to attention.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Yifan Zhang",
+      "Jichen Feng",
+      "Shihan Qin"
+    ],
+    "url": "https://arxiv.org/abs/2610.07591",
+    "published_at": "2026-10-06",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "transformers",
+    "rnns",
+    "papers-this-week"
+  ],
+  "tags": [
+    "architecture",
+    "reasoning",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-08",
+  "date": "2026-10-06",
+  "related": [
+    {
+      "id": "card_ae8d6f",
+      "slug": "mamba-3-noncommutative-state-tracking",
+      "type": "paper",
+      "title": "Non-Commutative State Tracking in Mamba-3",
+      "hook": "Diagonal state transitions can't tell the difference between doing A then B and B then A. A rank-one reflection term gives Mamba-3 that distinction back.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-23"
+    },
+    {
+      "id": "card_dafb48",
+      "slug": "gated-recurrent-transformers",
+      "type": "paper",
+      "title": "Gated Recurrent Transformers: Buying Depth with Recurrence",
+      "hook": "Sharing one transformer block across many layers saves memory but flattens the model. Add a GRU-style update gate and the same three layers can act like twelve.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-08-25"
+    },
+    {
+      "id": "card_4ef1fa",
+      "slug": "looped-transformers-hidden-reasoning",
+      "type": "blog",
+      "title": "Looped Transformers and the Hidden-Reasoning Worry",
+      "hook": "Reusing the same transformer blocks buys depth without buying parameters. Raschka walks through the designs — and argues shorter reasoning traces are competence, not concealment.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-09"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_a7468c",
+      "slug": "attention-is-all-you-need",
+      "type": "paper",
+      "title": "Attention Is All You Need",
+      "hook": "Drop recurrence and convolution, keep only attention — and you get a model that trains in parallel and powers nearly every LLM since.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2017-06-12"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_d96d86#0",
+      "format": "flip",
+      "prompt": "Why does a standard transformer struggle with state-tracking tasks like parity on long inputs?",
+      "back_html": "\u003cp\u003eState tracking needs an update at every input, but a transformer applies the same fixed depth to each token regardless of sequence length, so its computation can't grow with the input.\u003c/p\u003e"
+    },
+    {
+      "id": "card_d96d86#1",
+      "format": "quiz",
+      "prompt": "How does the Recurrent Looped Transformer make its computation path grow with sequence length?",
+      "choices": [
+        {
+          "text": "Its decoder merges each token's encoder output with the previous token's final decoder state",
+          "correct": true
+        },
+        {
+          "text": "It loops the whole layer stack more times on longer inputs",
+          "correct": false
+        },
+        {
+          "text": "It adds extra attention heads as the context grows",
+          "correct": false
+        },
+        {
+          "text": "It replaces attention with a state-space layer",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eA parallel causal encoder feeds a recurrent decoder; carrying the previous token's final decoder state forward chains the computation across tokens at a fixed per-token cost.\u003c/p\u003e"
+    },
+    {
+      "id": "card_d96d86#2",
+      "format": "quiz",
+      "prompt": "What did the ablations show when the feedback connection was removed?",
+      "choices": [
+        {
+          "text": "Parity and S5 permutation tracking fell to chance at every split",
+          "correct": true
+        },
+        {
+          "text": "Accuracy dropped slightly but stayed well above the transformer baseline",
+          "correct": false
+        },
+        {
+          "text": "Only the deepest decoder split was affected",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eWithout the token-to-token feedback, RLT loses its length generalization entirely, showing the recurrence, not the layer split, drives the gains.\u003c/p\u003e"
+    },
+    {
+      "id": "card_d96d86#3",
+      "format": "flip",
+      "prompt": "What is the cost of updating RLT's feedback only once per 4-token chunk?",
+      "back_html": "\u003cp\u003eChunking lets tokens within a chunk run in parallel and keeps 64-bit parity at 99%, but permutation tracking needs per-token feedback: length-64 S5 drops from 100% to 20%.\u003c/p\u003e"
+    }
+  ]
+}

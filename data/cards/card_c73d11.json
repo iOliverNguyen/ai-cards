@@ -1,0 +1,128 @@
+{
+  "id": "card_c73d11",
+  "slug": "previewdiff-critic-guided-latent-search",
+  "type": "paper",
+  "title": "PreviewDiff: Multimodal Critic-Guided Search over Diffusion Latents",
+  "hook": "Best-of-N can only pick among finished images. PreviewDiff peeks at half-denoised previews, lets a multimodal judge critique them, and fixes the generation while it's still editable.",
+  "key_points": [
+    "Diffusion models still miss compositional details: object counts, attribute binding, spatial relations, timed actions in video.",
+    "Best-of-N spends test-time compute but only selects among completed samples — it can't rescue a promising trajectory mid-way.",
+    "At chosen denoising checkpoints, PreviewDiff decodes a partial preview and asks a multimodal judge to score and critique it in words.",
+    "The critique drives branching: semantic prompt edits plus locally re-noised latent continuations, scored and selectively rolled forward.",
+    "Training-free; beats budget-matched Best-of-N and scalar-search baselines on image and video benchmarks.",
+    "Ablations: intervening earlier and searching wider help most; deeper search and more prompt variants add on top."
+  ],
+  "content_html": "\u003cp\u003eThe usual way to buy better prompt-following from a diffusion model is Best-of-N: generate several samples and let a verifier pick the best. PreviewDiff, from Vighnesh Subramaniam, Tomas Pfister, Yale Song and colleagues, argues that's the wrong place to spend the verifier. By the time a sample is finished, its mistakes — a wrong object count, a color bound to the wrong thing — are baked in.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eInstead, at selected denoising checkpoints PreviewDiff decodes a rough preview of the in-progress latent and hands it to a multimodal judge, which returns both a score and a natural-language critique. That feedback seeds branches: semantic edits to the prompt, and continuations where the latent is locally re-noised so the model can redo the problem region. Branches are scored and only the promising ones are rolled forward — a search over latents guided by words rather than a single scalar.\u003c/p\u003e\n\u003cp\u003eThe method needs no training. The authors report consistent gains over budget-matched Best-of-N and stronger scalar-search baselines across image and video generation benchmarks, with the biggest wins coming from intervening early and searching wide. Their takeaway: a multimodal critic is most useful not just as a final grader but as an active controller inside the denoising loop — the diffusion analog of the test-time compute ideas reshaping LLM reasoning.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Vighnesh Subramaniam",
+      "Boris Katz",
+      "Brian Cheung",
+      "Chun-Liang Li",
+      "Tomas Pfister",
+      "Yale Song"
+    ],
+    "url": "https://arxiv.org/abs/2609.36199",
+    "published_at": "2026-09-28",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "diffusion",
+    "text-to-image",
+    "papers-this-week"
+  ],
+  "tags": [
+    "generative",
+    "multimodal",
+    "inference",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-01",
+  "date": "2026-09-28",
+  "related": [
+    {
+      "id": "card_1f00c3",
+      "slug": "test-time-compute-scaling",
+      "type": "paper",
+      "title": "Scaling LLM Test-Time Compute",
+      "hook": "A new scaling axis: instead of a bigger model, let a model think longer at inference — often a better use of compute, and the principle behind o1 and R1.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2024-08-06"
+    },
+    {
+      "id": "card_d622c0",
+      "slug": "classifier-free-guidance",
+      "type": "paper",
+      "title": "Classifier-Free Guidance",
+      "hook": "Want a diffusion model to follow your prompt more closely? Blend its prompt-aware and prompt-blind predictions — no extra classifier required. That's the guidance-scale slider.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-07-26"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_2b95b6",
+      "slug": "denoising-diffusion-probabilistic-models",
+      "type": "paper",
+      "title": "Denoising Diffusion Probabilistic Models (DDPM)",
+      "hook": "Wreck an image into pure static one tiny step at a time, then train a network to undo it. Run the undo from random noise and you get a brand-new image.",
+      "importance": 5,
+      "difficulty": "deep",
+      "date": "2020-06-19"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_c73d11#0",
+      "format": "flip",
+      "prompt": "What is the core limitation of Best-of-N sampling that PreviewDiff targets?",
+      "back_html": "\u003cp\u003eBest-of-N can only choose among completed outputs. It can't repair a promising trajectory before it fails, so verifier compute arrives too late to steer generation.\u003c/p\u003e"
+    },
+    {
+      "id": "card_c73d11#1",
+      "format": "quiz",
+      "prompt": "How does PreviewDiff use the multimodal judge's feedback during sampling?",
+      "choices": [
+        {
+          "text": "It branches on the critique via prompt edits and locally re-noised latents, then rolls the best branches forward",
+          "correct": true
+        },
+        {
+          "text": "It fine-tunes the diffusion model's weights on the judge's scores",
+          "correct": false
+        },
+        {
+          "text": "It only reranks the final completed samples by judge score",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003ePreviewDiff is training-free: at denoising checkpoints it decodes a preview, gets a natural-language critique, and uses it to branch over semantic prompt edits and re-noised continuations.\u003c/p\u003e"
+    },
+    {
+      "id": "card_c73d11#2",
+      "format": "quiz",
+      "prompt": "According to the ablations, which choices gave PreviewDiff the largest gains?",
+      "choices": [
+        {
+          "text": "Intervening earlier in denoising and wider search",
+          "correct": true
+        },
+        {
+          "text": "Deeper search and more semantic prompt variants",
+          "correct": false
+        },
+        {
+          "text": "Using a larger diffusion backbone",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eEarlier interventions and search width mattered most; deeper search and extra semantic variants were complementary, smaller gains.\u003c/p\u003e"
+    }
+  ]
+}

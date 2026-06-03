@@ -1,0 +1,143 @@
+{
+  "id": "card_87767c",
+  "slug": "evolving-infra-agent-adaptive-serving",
+  "type": "paper",
+  "title": "Evolving Infra: LLM Serving That Adapts to How Agents Actually Work",
+  "hook": "Serving stacks that split prefill and decode across fixed nodes struggle with agent traffic. Evolving Infra lets nodes switch roles and evicts the cache agents won't reuse.",
+  "key_points": [
+    "Agentic workloads are now a major source of LLM inference demand, and their mix of prefill and decode shifts at runtime.",
+    "Prefill-decode (PD) disaggregated serving fixes the split coarsely, causing load imbalance between prefill and decode nodes.",
+    "It also evicts KV caches that agents will soon reuse, forcing costly recomputation.",
+    "Evolving Infra decouples compute allocation from KV-cache management, so nodes can switch between prefill and decode cheaply.",
+    "An online planner matches the PD split to the workload; an agent-aware KV manager uses agent context signals to guide eviction.",
+    "Authors report up to 4.1x lower mean latency and 14x lower P95 TTFT than NVIDIA's Dynamo on up to 256 GB300 GPUs."
+  ],
+  "content_html": "\u003cp\u003eAgents don't use an LLM the way a chatbot user does: they make long, bursty runs of calls that reread a growing context, so the balance between prefill (reading the prompt) and decode (generating tokens) keeps shifting. Hao Kang, Ion Stoica, Song Han and colleagues (arXiv, November 2026) argue that today's prefill-decode disaggregated serving, which puts each phase on its own fixed pool of nodes, can't keep up with that.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe team names two failures: prefill and decode nodes fall out of balance as the workload mix changes, and cache eviction based on coarse signals throws away KV caches the agent is about to reuse. \u003cstrong\u003eEvolving Infra\u003c/strong\u003e separates \u003cem\u003ewhich role a node plays\u003c/em\u003e from \u003cem\u003ewhere the KV cache lives\u003c/em\u003e, so nodes can switch roles cheaply. An online planner then resizes the prefill/decode split to fit the current workload, and a distributed KV manager uses signals from the agent's own context management to decide what to evict and where to move it.\u003c/p\u003e\n\u003cp\u003eTested on coding, math and computer-use agents running GLM-5.2 and Kimi K2.6 on up to 256 GB300 GPUs, the authors report up to 4.1x lower mean end-to-end latency and up to 14x lower P95 time-to-first-token than Dynamo, NVIDIA's production serving framework. It fits a broader pattern: serving systems are starting to treat agent behavior as a first-class signal, not just a stream of independent requests.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Hao Kang",
+      "Weili Xu",
+      "Ziyang Li",
+      "Zheng Du",
+      "Hanchen Li",
+      "Tian Xia",
+      "Song Bian",
+      "Tushar Krishna",
+      "Huizi Mao",
+      "Ion Stoica",
+      "Song Han"
+    ],
+    "url": "https://arxiv.org/abs/2611.12304",
+    "published_at": "2026-11-09",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "inference",
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "inference",
+    "efficiency",
+    "agent",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-11-12",
+  "date": "2026-11-09",
+  "related": [
+    {
+      "id": "card_433abe",
+      "slug": "cache-engineering-for-agents",
+      "type": "paper",
+      "title": "Cache Engineering: Let Agents Edit Their KV Cache Instead of Their Context",
+      "hook": "Summarizing an agent's history forces costly re-prefilling. Cache engineering lets the agent drop or reposition cached entries directly — better scores, 27.7% lower cost.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-10-20"
+    },
+    {
+      "id": "card_688904",
+      "slug": "kv-cache-and-batching",
+      "type": "concept",
+      "title": "The KV Cache \u0026 Continuous Batching",
+      "hook": "Generating one token reuses every prior key and value - that growing cache is why LLM inference is memory-bound, and continuous batching is how servers fight back.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-11-09"
+    },
+    {
+      "id": "card_ef8b5f",
+      "slug": "paged-attention-vllm",
+      "type": "paper",
+      "title": "PagedAttention / vLLM: Efficient LLM Serving",
+      "hook": "LLM serving wastes huge amounts of GPU memory on the attention cache. PagedAttention borrows an OS trick — paging — to recover it and serve many more requests at once.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2023-09-12"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_688904",
+      "slug": "kv-cache-and-batching",
+      "type": "concept",
+      "title": "The KV Cache \u0026 Continuous Batching",
+      "hook": "Generating one token reuses every prior key and value - that growing cache is why LLM inference is memory-bound, and continuous batching is how servers fight back.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-11-09"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_87767c#0",
+      "format": "flip",
+      "prompt": "What two problems does fixed prefill-decode disaggregation cause for agent workloads?",
+      "back_html": "\u003cp\u003eLoad imbalance between prefill and decode nodes, because the split can't follow a shifting workload, and eviction of KV caches that agents are about to reuse.\u003c/p\u003e"
+    },
+    {
+      "id": "card_87767c#1",
+      "format": "quiz",
+      "prompt": "Which design choice lets Evolving Infra's nodes switch between prefill and decode efficiently?",
+      "choices": [
+        {
+          "text": "Decoupling compute allocation from KV-cache management",
+          "correct": true
+        },
+        {
+          "text": "Running prefill and decode on separate GPU generations",
+          "correct": false
+        },
+        {
+          "text": "Compressing the KV cache to 4-bit before every transfer",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eBecause where the cache lives is managed separately from which role a node plays, a node can change role without its cache being tied to it.\u003c/p\u003e"
+    },
+    {
+      "id": "card_87767c#2",
+      "format": "quiz",
+      "prompt": "What extra signal does Evolving Infra's KV manager use when deciding what to evict?",
+      "choices": [
+        {
+          "text": "How the agent is managing its own context",
+          "correct": true
+        },
+        {
+          "text": "Only how recently each cache block was used",
+          "correct": false
+        },
+        {
+          "text": "The size of the model's vocabulary",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eGeneric eviction relies on coarse signals. The agent-aware manager reads the agent's context management to keep caches the agent will come back to.\u003c/p\u003e"
+    }
+  ]
+}

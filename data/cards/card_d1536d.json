@@ -1,0 +1,111 @@
+{
+  "id": "card_d1536d",
+  "slug": "gpt-6-astra-embodied-policies",
+  "type": "paper",
+  "title": "GPT-6 Astra as an Embodied Policy: Six Domains, One Gap",
+  "hook": "GPT-6 Astra can emit raw robot actions, not just plans. A six-domain stress test finds it makes good task decisions but still can't reliably control a body — and it's far too slow to try.",
+  "key_points": [
+    "Galbot evaluates GPT-6 Astra as a general robot policy across six domains: grippers, dexterous hands, mobile, navigation, locomotion, humanoids.",
+    "Best results come from hybrid control: Astra fixes targets and sets up contact, then a learned policy like π0.5 executes.",
+    "Navigation is its strongest domain — 92% on RxR instruction following and 82% on HM3D object search, though search takes long detours.",
+    "Low-level control is the weak spot: direct in-hand dexterity struggles, and no locomotion attempt finished the obstacle course.",
+    "Latency is prohibitive: a 30-second locomotion run took 250 model calls of ~40 seconds each, with physics paused."
+  ],
+  "content_html": "\u003cp\u003eFrontier language models are usually used as robot \u003cem\u003eplanners\u003c/em\u003e: they decide what to do and hand off to a specialized controller. The Galbot Team asks what happens if you push \u003cstrong\u003eGPT-6 Astra\u003c/strong\u003e further and treat it as the policy itself, since it can generate numeric actions directly. They test it across six domains — gripper, dexterous, and mobile manipulation, navigation, locomotion, and humanoid loco-manipulation — under direct control, cooperation with learned policies, and feedback-driven adaptation.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe pattern is consistent. Where the job is mostly \u003cem\u003edeciding\u003c/em\u003e — where to go, which target to grasp, how to set up contact — Astra helps: it leads the authors' local navigation comparisons (92% on RxR, 82% on HM3D object search, with sizable detours) and beats baselines on 13 of 30 HumanoidBench tasks when paired with pretrained whole-body controllers. Hybrid setups with a learned executor do best in manipulation (48% on a RoboDojo subset with π0.5, 50% in ten dexterous trials, 38.7% on RoboCasa365). Where the job is \u003cem\u003econtrolling\u003c/em\u003e — coordinating fingers, generating dense motion references for legs — it falls apart: none of five sequential locomotion attempts on one obstacle course reached the goal.\u003c/p\u003e\n\u003cp\u003eCost is the other wall. Across 50 RoboDojo instances per condition, policy-assisted control consumed about 625 million tokens and direct control over 1.1 billion, and the locomotion runs only worked because physics was paused during each ~40-second call. The authors' takeaway is a split of labor: big models for decisions, learned policies for control. Galbot Team et al., arXiv, September 2026.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Galbot Team",
+      "Xuchuan Chen",
+      "Xiaoqian Cheng",
+      "Yu Deng",
+      "et al."
+    ],
+    "url": "https://arxiv.org/abs/2609.38537",
+    "published_at": "2026-09-29",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "robotics",
+    "papers-this-week",
+    "evaluation"
+  ],
+  "tags": [
+    "paper",
+    "agent",
+    "benchmark",
+    "multimodal"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-01",
+  "date": "2026-09-29",
+  "related": [
+    {
+      "id": "card_039a49",
+      "slug": "gpt-6-astra",
+      "type": "news",
+      "title": "GPT-6 Astra",
+      "hook": "OpenAI's new flagship is the first model it rates Critical for cybersecurity under its own Preparedness Framework — a capability tier the company had reserved as a red line.",
+      "importance": 5,
+      "difficulty": "intro",
+      "date": "2026-09-03"
+    },
+    {
+      "id": "card_0dc810",
+      "slug": "pi-zero",
+      "type": "paper",
+      "title": "π0: A Vision-Language-Action Model",
+      "hook": "π0 is a generalist robot policy: it takes camera images, joint angles, and a plain-language instruction, and outputs smooth action sequences — folding laundry, bussing tables, bagging groceries.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2024-10-31"
+    },
+    {
+      "id": "card_ee7b92",
+      "slug": "robodawn-vlm-robot-control",
+      "type": "paper",
+      "title": "RoboDawn: Driving a Robot With an Off-the-Shelf VLM",
+      "hook": "Give a vision-language model a handful of discrete move-and-grip commands and close the loop. No robot-specific training, and it beats policies trained on the benchmark's own data.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-19"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_d1536d#0",
+      "format": "quiz",
+      "prompt": "Which setup gave GPT-6 Astra its best manipulation results in the Galbot study?",
+      "choices": [
+        {
+          "text": "Hybrid control: Astra corrects targets and prepares contact, a learned policy executes",
+          "correct": true
+        },
+        {
+          "text": "Direct control: Astra outputs every joint command itself",
+          "correct": false
+        },
+        {
+          "text": "Pure planning: Astra writes a task list and never touches actions",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003ePairing Astra with a learned policy such as π0.5 worked best (e.g. 48% on the RoboDojo subset); direct in-hand control struggled to coordinate finger contacts.\u003c/p\u003e"
+    },
+    {
+      "id": "card_d1536d#1",
+      "format": "flip",
+      "prompt": "What is the 'gap' the paper says Astra reveals?",
+      "back_html": "\u003cp\u003eA gap between useful task decisions and reliable physical control: Astra picks sensible goals and routes, but fine-grained control like dexterity and locomotion stays unreliable.\u003c/p\u003e"
+    },
+    {
+      "id": "card_d1536d#2",
+      "format": "flip",
+      "prompt": "Why is latency, not just accuracy, a blocker for using Astra as a controller?",
+      "back_html": "\u003cp\u003eEach call takes tens of seconds — a 30-second locomotion run needed 250 calls averaging ~40 s, with the simulator paused. Real bodies can't pause physics while the model thinks.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "id": "card_88129a",
+  "slug": "relate-anything-open-vocabulary-relations",
+  "type": "paper",
+  "title": "RelateAnything: Moving the Predicate Vocabulary Out of the Model",
+  "hook": "Detection and segmentation already take their taxonomy as an input. Relation prediction still hard-codes ~50 predicates — this 53M-parameter model takes the relation list as strings at inference.",
+  "key_points": [
+    "Scene-graph models are typically locked to one annotation style's 50-odd predicates, with the relation head conditioned on object labels.",
+    "RelateAnything takes an image plus regions from any source and scores relations over a predicate vocabulary supplied at inference as text.",
+    "Object labels are never an input, so the region source can be swapped without retraining.",
+    "The vocabulary is a bank of text embeddings, not a learned classifier head.",
+    "53M parameters at about 20 ms/frame; the authors also release the RA-4M corpus and an open-vocabulary benchmark."
+  ],
+  "content_html": "\u003cp\u003eOpen-vocabulary detection takes a class list at inference; promptable segmentation returns regions with no class names at all. In both, the taxonomy left the model and became an input. Maëlic Neau points out that relation prediction never made that move: scene-graph models are still trained and scored on the fifty-odd predicates of a single annotation style, with a relation head conditioned on object labels and therefore welded to one detector.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eRelateAnything is a 53M-parameter model that takes an image and regions from any source — the object labels are deliberately not an input — and returns scored relations over a predicate vocabulary handed to it at inference as plain strings. The vocabulary is a bank of text embeddings rather than a classifier head, and the model runs at roughly 20 ms per frame.\u003c/p\u003e\n\u003cp\u003eThe harder problems were data and measurement, not architecture. The authors build RA-4M, a corpus of free-text relations generated against numbered box markers and geometrically verified, and an open-vocabulary benchmark, arguing that standard recall penalizes a larger vocabulary as if it were a regression. They report large mean-recall margins over comparable open-vocabulary methods across cross-dataset benchmarks; the model, corpus, and benchmark are public. Neau, arXiv 2026.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Maëlic Neau"
+    ],
+    "url": "https://arxiv.org/abs/2609.12552",
+    "published_at": "2026-09-11",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "vlms",
+    "papers-this-week"
+  ],
+  "tags": [
+    "vision",
+    "multimodal",
+    "paper",
+    "open-source"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-09-17",
+  "date": "2026-09-11",
+  "related": [
+    {
+      "id": "card_e89fbe",
+      "slug": "segment-anything",
+      "type": "paper",
+      "title": "Segment Anything (SAM)",
+      "hook": "Click a point or drag a box, and it instantly masks the object — even in images it has never seen. SAM is a foundation model for segmentation.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2023-04-05"
+    },
+    {
+      "id": "card_3d7d44",
+      "slug": "clip",
+      "type": "paper",
+      "title": "CLIP: Learning Visual Models from Language",
+      "hook": "Skip the fixed label list. Train on image–caption pairs so pictures and text share one space, and you can classify images from plain-text labels you make up on the spot.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2021-02-26"
+    },
+    {
+      "id": "card_0cd84c",
+      "slug": "spatialblock",
+      "type": "paper",
+      "title": "SpatialBlock: Teaching Spatial Sense With Toy Blocks",
+      "hook": "Vision-language models are weak at 3D reasoning, and real-scene spatial datasets are expensive and noisy. This work trains the skill on synthetic block-stacking problems instead.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-09-07"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_e89fbe",
+      "slug": "segment-anything",
+      "type": "paper",
+      "title": "Segment Anything (SAM)",
+      "hook": "Click a point or drag a box, and it instantly masks the object — even in images it has never seen. SAM is a foundation model for segmentation.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2023-04-05"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_88129a#0",
+      "format": "quiz",
+      "prompt": "Why can't a standard scene-graph model accept a new relation vocabulary at inference?",
+      "choices": [
+        {
+          "text": "Its relation head is a learned classifier conditioned on object labels from one detector",
+          "correct": true
+        },
+        {
+          "text": "Relation prediction is too slow to run more than once per image",
+          "correct": false
+        },
+        {
+          "text": "Text encoders cannot represent verbs",
+          "correct": false
+        },
+        {
+          "text": "Scene graphs require a fixed number of objects per image",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe predicate set is baked into a classifier head and tied to the detector's labels, so a vocabulary it was never trained on has nowhere to go.\u003c/p\u003e"
+    },
+    {
+      "id": "card_88129a#1",
+      "format": "flip",
+      "prompt": "What replaces the learned predicate classifier in RelateAnything?",
+      "back_html": "\u003cp\u003eA bank of text embeddings for whatever predicate strings you supply at inference — the taxonomy becomes an input rather than a trained-in structure.\u003c/p\u003e"
+    },
+    {
+      "id": "card_88129a#2",
+      "format": "flip",
+      "prompt": "Why does the paper argue in-domain benchmarks mislead here?",
+      "back_html": "\u003cp\u003eStandard recall rewards agreement with the training corpus, so a broader vocabulary scores as a regression; the authors report in-domain measurement overstates transfer gains substantially.\u003c/p\u003e"
+    }
+  ]
+}

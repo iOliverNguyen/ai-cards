@@ -1,0 +1,129 @@
+{
+  "id": "card_e8196c",
+  "slug": "embodiedswe-coding-agents-robotics",
+  "type": "paper",
+  "title": "EmbodiedSWE: Coding Agents as a Source of Robot Training Data",
+  "hook": "Frontier coding agents can write programs that solve long, contact-rich robot tasks in simulation. EmbodiedSWE turns those one-off solutions into demonstrations for training a general VLA policy.",
+  "key_points": [
+    "EmbodiedSWE-Bench tests coding agents on contact-rich manipulation, deformable objects and tasks needing up to 30 minutes of continuous interaction.",
+    "Frontier coding agents solve complex long-horizon tasks and transfer prior solutions across tasks and robot embodiments.",
+    "The catch: solutions take heavy iteration and tend to be specialized to single task instances.",
+    "EmbodiedSWE-Gen expands one verified solution into many diverse trajectories for training a vision-language-action (VLA) model.",
+    "VLA performance rises with more generated demos, and agent-aided diversification improves generalization to held-out variations.",
+    "A VLA fine-tuned only on these simulated demos completed a long-horizon task on a real robot."
+  ],
+  "content_html": "\u003cp\u003eRobot learning is short on demonstrations, and teleoperation is expensive. EmbodiedSWE (You et al., arXiv, September 2026) tries a different source: let a frontier coding agent write a program that solves the task in simulation, verify it, then use that solution to generate training data for a general robot policy.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eHow it works\u003c/h2\u003e\n\u003cp\u003eEmbodiedSWE-Bench is a simulation benchmark for coding agents covering contact-rich manipulation, deformable objects and long tasks with up to half an hour of continuous interaction. The authors find that frontier agents, with some supporting tools, can solve these tasks and reuse earlier solutions across tasks and embodiments. Those solutions are costly to find and narrow, though. So EmbodiedSWE-Gen takes one verified solution and expands it into a large, varied set of trajectories to fine-tune a vision-language-action model.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003ePerformance climbs as more generated demos are added, and agent-aided diversification helps on held-out variations. A VLA trained only on this simulated data completed a long-horizon task on a real robot. The broader pattern is familiar from synthetic data for LLMs: use an expensive, capable agent to produce verified solutions, then distill them into a cheaper, more general model.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Haoxiang You",
+      "Zeyu Shen",
+      "Yilang Liu",
+      "Katerina Fragkiadaki",
+      "Dhruv Shah",
+      "Mac Schwager",
+      "Canwen Xu",
+      "et al."
+    ],
+    "url": "https://arxiv.org/abs/2609.27308",
+    "published_at": "2026-09-23",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "robotics",
+    "ai-for-code",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "benchmark",
+    "multimodal",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-09-24",
+  "date": "2026-09-23",
+  "related": [
+    {
+      "id": "card_504b03",
+      "slug": "vlact-representation-centric-vla-pretraining",
+      "type": "paper",
+      "title": "When Robot Data Can't Scale, Scale the Representation Instead",
+      "hook": "Web images scale; robot trajectories don't. VLAct argues the fix isn't more teleoperation but better use of it — and beats full-data baselines on an unseen humanoid using 20% of the trajectories.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-27"
+    },
+    {
+      "id": "card_dd8539",
+      "slug": "rt-2",
+      "type": "paper",
+      "title": "RT-2: Vision-Language-Action Models",
+      "hook": "Treat a robot's actions as just more text tokens, and a vision-language model can learn to act — carrying its web knowledge into the physical world.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2023-07-28"
+    },
+    {
+      "id": "card_0dc810",
+      "slug": "pi-zero",
+      "type": "paper",
+      "title": "π0: A Vision-Language-Action Model",
+      "hook": "π0 is a generalist robot policy: it takes camera images, joint angles, and a plain-language instruction, and outputs smooth action sequences — folding laundry, bussing tables, bagging groceries.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2024-10-31"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_e8196c#0",
+      "format": "flip",
+      "prompt": "Why not just deploy the coding agent's solution as the robot controller?",
+      "back_html": "\u003cp\u003eIts solutions need substantial iterative interaction to find and are usually specialized to one task instance, so they don't generalize the way a learned policy should.\u003c/p\u003e"
+    },
+    {
+      "id": "card_e8196c#1",
+      "format": "quiz",
+      "prompt": "What does EmbodiedSWE-Gen do?",
+      "choices": [
+        {
+          "text": "Expands one verified coding-agent solution into many diverse trajectories for training a VLA",
+          "correct": true
+        },
+        {
+          "text": "Generates new simulation tasks for coding agents to solve",
+          "correct": false
+        },
+        {
+          "text": "Converts real teleoperation data into executable code",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe agent's solution acts as a seed. Diversifying it produces a large demonstration set, and VLA performance improves as that set grows.\u003c/p\u003e"
+    },
+    {
+      "id": "card_e8196c#2",
+      "format": "quiz",
+      "prompt": "What evidence suggests the simulated, agent-generated data transfers beyond simulation?",
+      "choices": [
+        {
+          "text": "A VLA fine-tuned only on those demos completed a long-horizon task on a real robot",
+          "correct": true
+        },
+        {
+          "text": "The coding agent itself was run directly on real hardware",
+          "correct": false
+        },
+        {
+          "text": "The benchmark tasks were recorded from real-robot teleoperation",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe real-robot result used a policy trained solely on coding-agent-generated simulation demonstrations. That is the paper's main support for the idea of scalable supervision.\u003c/p\u003e"
+    }
+  ]
+}

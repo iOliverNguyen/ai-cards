@@ -1,0 +1,97 @@
+{
+  "id": "card_d272f1",
+  "slug": "fp4-flashattention-4",
+  "type": "paper",
+  "title": "FP4 Attention Isn't Free",
+  "hook": "Blackwell's 4-bit tensor cores don't speed up attention on their own — once the matrix products shrink, softmax conversion and on-chip dependencies become the bottleneck.",
+  "key_points": [
+    "FP4 tensor cores shrink the matmuls, which exposes softmax conversion and on-chip dependencies as the new cost.",
+    "Direct-P maps attention scores straight to FP4 probabilities, skipping an intermediate conversion.",
+    "Direct-P reaches up to 2.13x BF16 forward throughput on an NVIDIA GB200 for noncausal inference.",
+    "A causal path reuses forward quantization in the backward pass with FP8 gradient operands, up to 1.14x on an 8B update.",
+    "Every tested MXFP4 probability/value training trajectory diverged — distributed training kept those tensors in FP8."
+  ],
+  "content_html": "\u003cp\u003eNew hardware advertises a precision, not a speedup. NVIDIA's Blackwell parts ship 4-bit floating-point tensor cores, and the intuitive conclusion is that attention gets cheaper. Robert Hu's paper shows that doesn't follow: once FP4 shrinks the matrix products, the softmax conversion and the on-chip dependencies around it become the thing you are actually paying for.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eWhat they do\u003c/h2\u003e\n\u003cp\u003eTwo contributions, one per direction. \u003cstrong\u003eDirect-P\u003c/strong\u003e targets noncausal inference by mapping scores directly to FP4 probabilities rather than routing through an intermediate conversion — reported at up to \u003cstrong\u003e2.13x\u003c/strong\u003e BF16 forward throughput on a GB200. For the causal case, the forward quantization is passed straight into the backward pass, which reconstructs probabilities from the saved quantized queries and keys and uses FP8 gradient operands; that accelerates a complete single-GPU 8-billion-parameter update by up to \u003cstrong\u003e1.14x\u003c/strong\u003e.\u003c/p\u003e\n\u003cp\u003eThe negative result is as useful as the positive ones. In matched distributed training, probabilities and values had to stay in FP8: \u003cem\u003eevery\u003c/em\u003e tested MXFP4 trajectory for those tensors diverged. Low precision is not uniformly safe across the tensors in an attention block.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eThis is the recurring shape of kernel work — a precision drop is a license to go faster, not a speedup, and cashing it in means finding whatever the old bottleneck was hiding. It also draws a practical line for anyone reaching for 4-bit training: inference and gradients tolerate it very differently.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Robert Hu"
+    ],
+    "url": "https://arxiv.org/abs/2609.04105",
+    "published_at": "2026-09-03",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "quantization",
+    "hardware",
+    "papers-this-week"
+  ],
+  "tags": [
+    "efficiency",
+    "attention",
+    "training",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-09-07",
+  "date": "2026-09-03",
+  "related": [
+    {
+      "id": "card_20b368",
+      "slug": "qwen3-6-nvfp4-unsloth-quants",
+      "type": "news",
+      "title": "Unsloth's NVFP4 Qwen3.6 Quants Beat NVIDIA's Own — by Actually Using 4-bit Math",
+      "hook": "Unsloth's NVFP4 quants for Qwen3.6 run up to 2.5x faster than NVIDIA's official NVFP4 release, with no measured accuracy loss — by quantizing activations too, not just weights.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-10"
+    },
+    {
+      "id": "card_5867e3",
+      "slug": "softwater-softmax-quantization",
+      "type": "paper",
+      "title": "SoftWater: The 2-Bit Model With an fp16 Head Isn't 2-Bit",
+      "hook": "In small LLMs with modern vocabularies, the output head holds 15–30% of all parameters. Leave it in fp16 and your '2-bit' model quietly stores several times as many bits per weight.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-08-12"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_d272f1#0",
+      "format": "quiz",
+      "prompt": "Why don't FP4 tensor cores automatically make attention faster?",
+      "choices": [
+        {
+          "text": "Once the matrix products shrink, softmax conversion and on-chip dependencies dominate",
+          "correct": true
+        },
+        {
+          "text": "FP4 kernels cannot be fused with the softmax at all",
+          "correct": false
+        },
+        {
+          "text": "Attention is memory-bound, so arithmetic precision never matters",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eAmdahl's law in miniature: speeding up the matmuls only moves the bottleneck to whatever was previously hidden behind them — here, the conversion into and out of softmax.\u003c/p\u003e"
+    },
+    {
+      "id": "card_d272f1#1",
+      "format": "flip",
+      "prompt": "What is Direct-P, and what does it buy?",
+      "back_html": "\u003cp\u003eA path that maps attention scores directly to FP4 probabilities for noncausal inference, reported at up to 2.13x BF16 forward throughput on a GB200.\u003c/p\u003e"
+    },
+    {
+      "id": "card_d272f1#2",
+      "format": "flip",
+      "prompt": "Which tensors could not be pushed to MXFP4 during training?",
+      "back_html": "\u003cp\u003eProbabilities and values — every tested MXFP4 trajectory for them diverged, so matched distributed training retained FP8 for both.\u003c/p\u003e"
+    }
+  ]
+}

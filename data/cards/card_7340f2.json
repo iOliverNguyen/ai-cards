@@ -1,0 +1,96 @@
+{
+  "id": "card_7340f2",
+  "slug": "run-to-run-variance-semantic-queries",
+  "type": "paper",
+  "title": "Same Query, Different Answer: Run-to-Run Variance in Semantic Query Processing",
+  "hook": "Temperature 0 isn't deterministic. Rerun an LLM-powered query engine and up to two thirds of answers can change — enough to unsettle published benchmark comparisons.",
+  "key_points": [
+    "Re-ran three semantic-query benchmarks, logging 1.2M LLM calls: at temperature 0, 0.07%–10.2% of rows flipped across five runs.",
+    "Small per-row flips compound: on UDA-Bench a few percent of values change, but about two thirds of answers do.",
+    "16 of 28 tested implementation recommendations from LRO-Bench aren't settled by the runs the benchmark performs.",
+    "Unstable rows are ones models disagree on; decision margin or reasoning length in one run predicts which will flip.",
+    "Voting reduces but doesn't eliminate variance; the authors propose reporting rules for benchmarks."
+  ],
+  "content_html": "\u003cp\u003eSemantic query engines hand individual table rows to an LLM to judge, and benchmarks compare those engines on a handful of runs at temperature 0. Oktie Hassanzadeh and Dharmashankar Subramanian (IBM Research) ask the obvious follow-up: what happens if you just run it again?\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eRe-executing the text and tabular workloads of SemBench, LRO-Bench, and UDA-Bench through their own harnesses — 1.2 million logged model calls — they find that at temperature 0, between 0.07% and 10.2% of rows change output across five runs depending on the model, up to 24% on one task. Query plans amplify this: on UDA-Bench only a few percent of extracted values change, yet about two thirds of final answers do. In SemBench's own published runs, 21% of text results change quality between executions, and many per-query system comparisons — plus 16 of 28 LRO-Bench recommendations — aren't actually settled.\u003c/p\u003e\n\u003cp\u003eThe flips aren't random noise: they land on rows where models disagree with each other, and a single run's decision margin or reasoning length predicts them. Voting helps but doesn't cure it. The authors derive reporting rules for benchmarks and design rules for engines. arXiv, October 2026.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Oktie Hassanzadeh",
+      "Dharmashankar Subramanian"
+    ],
+    "url": "https://arxiv.org/abs/2610.13823",
+    "published_at": "2026-10-09",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evaluation",
+    "papers-this-week"
+  ],
+  "tags": [
+    "benchmark",
+    "inference",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-12",
+  "date": "2026-10-09",
+  "related": [
+    {
+      "id": "card_6de86f",
+      "slug": "greedy-decoding-precision-divergence",
+      "type": "paper",
+      "title": "Greedy Decoding Is Not Precision-Invariant",
+      "hook": "Same model, same prompt, same greedy decode, same GPU — but BF16 and FP16 give different text. One flipped token cascades into a different answer.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-22"
+    },
+    {
+      "id": "card_618fe7",
+      "slug": "hidden-model-selection-leaderboards",
+      "type": "paper",
+      "title": "How Sensitive Are Leaderboard Claims to Hidden Model Selection?",
+      "hook": "A provider can evaluate many private variants and publish only the winner. This asks how many hidden tries a given margin can absorb before the claim stops meaning anything.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-23"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_7340f2#0",
+      "format": "flip",
+      "prompt": "Why can a few percent of flipped rows change most of a query's answers?",
+      "back_html": "\u003cp\u003eAn answer exposes many rows, and any one flip changes it — so per-row instability compounds exponentially in the number of rows the answer depends on.\u003c/p\u003e"
+    },
+    {
+      "id": "card_7340f2#1",
+      "format": "quiz",
+      "prompt": "What does this paper imply about comparing LLM query engines on a single temperature-0 run?",
+      "choices": [
+        {
+          "text": "Many comparisons aren't settled, because reruns can change which system looks better",
+          "correct": true
+        },
+        {
+          "text": "Comparisons are reliable as long as temperature is exactly 0",
+          "correct": false
+        },
+        {
+          "text": "Only engines with nondeterministic plans are affected",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eTemperature 0 still produced flips, and quality changed between runs even for engines with deterministic plans — so single-run rankings can be noise.\u003c/p\u003e"
+    },
+    {
+      "id": "card_7340f2#2",
+      "format": "flip",
+      "prompt": "Does majority voting over repeated calls fix run-to-run variance?",
+      "back_html": "\u003cp\u003eIt reduces variance but doesn't remove it — the rows models genuinely disagree on can still flip.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "id": "card_91639e",
+  "slug": "muon-complexity-separation-sgd",
+  "type": "paper",
+  "title": "When and Why Muon Beats SGD: A Provable Separation",
+  "hook": "Under classic assumptions SGD is already optimal, so Muon can't win on paper. Measure things the way matrices want and a real speedup appears, one that depends on how the gradient noise is shaped.",
+  "key_points": [
+    "Under Euclidean smoothness and finite variance SGD is minimax optimal, so classic theory leaves no room for Muon to be faster.",
+    "Recasting the problem in matrix terms (operator-norm smoothness, nuclear-norm stationarity, matrix noise covariance) opens a strict gap.",
+    "SGD and SGD-with-momentum pay a dimension penalty that Muon avoids; matching upper and lower bounds pin down both.",
+    "Muon's speedup ranges from order m with isotropic noise to order m² when gradient noise is spectrally concentrated.",
+    "Experiments up to 7B: LLM layers show concentrated noise and Muon helps a lot; CNN layers are near-isotropic and the gap vanishes."
+  ],
+  "content_html": "\u003cp\u003eMuon, the optimizer that orthogonalizes each weight matrix's update, keeps beating SGD-style methods in LLM pretraining, but theory had no explanation for it. Hongyi Tao, Dingzhi Yu, Difan Zou and Lijun Zhang show why: the usual analysis can't see the gain, because under Euclidean assumptions SGD is already optimal. Analyze the problem in terms that respect weight \u003cem\u003ematrices\u003c/em\u003e and a provable separation appears.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe reframing\u003c/h2\u003e\n\u003cp\u003eThe authors measure smoothness with the operator norm, measure how close you are to a stationary point with the nuclear norm, and describe gradient noise by a matrix covariance. In that setting they prove matching upper and lower bounds for Muon with no explicit dimension factor. For SGD and SGD with momentum they prove matching bounds too, and those carry a dimension penalty: a slowdown of order \u003cem\u003em\u003c/em\u003e (the smaller matrix dimension) in the deterministic term, and a further slowdown in the stochastic term that depends on how concentrated the noise spectrum is.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eThe result predicts \u003cem\u003ewhen\u003c/em\u003e Muon should help: the more the gradient noise piles into a few directions, the bigger the win, from order \u003cem\u003em\u003c/em\u003e up to order \u003cem\u003em²\u003c/em\u003e. The authors report that LLM layers sit in the concentrated regime and CNN layers are nearly isotropic, which matches practice: Muon speeds up LLM pretraining and does little for CNNs. That gives a reason to check a layer's noise spectrum before switching optimizers.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Hongyi Tao",
+      "Dingzhi Yu",
+      "Difan Zou",
+      "Lijun Zhang"
+    ],
+    "url": "https://arxiv.org/abs/2611.41906",
+    "published_at": "2026-11-30",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "optimization",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "deep",
+  "created_at": "2026-12-04",
+  "date": "2026-11-30",
+  "related": [
+    {
+      "id": "card_8e09e5",
+      "slug": "muon-saddle-to-saddle-dynamics",
+      "type": "paper",
+      "title": "Why Muon Skips Gradient Descent's Slow Start",
+      "hook": "Small-init gradient descent crawls through a 'saddle-to-saddle' bottleneck — Muon skips it, learning every mode at once and staying stable past where gradient descent blows up.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-06-29"
+    },
+    {
+      "id": "card_e2153f",
+      "slug": "adam-basis-dependence-low-rank-bias",
+      "type": "blog",
+      "title": "The Loss Doesn't See the Basis, But Adam Does",
+      "hook": "A factored model's loss can't tell which basis you wrote the factors in — but Adam's per-coordinate scaling can. That asymmetry predicts which optimizers keep gradient descent's low-rank bias.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-08-12"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_f399a5",
+      "slug": "muon-optimizer",
+      "type": "blog",
+      "title": "Muon: An Optimizer for Hidden Layers",
+      "hook": "Muon orthogonalizes each gradient update before applying it — and trained networks faster than AdamW, the first serious challenger to Adam's reign in years.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2024-12-08"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_91639e#0",
+      "format": "flip",
+      "prompt": "Why can't classical optimization theory explain Muon beating SGD?",
+      "back_html": "\u003cp\u003eUnder Euclidean smoothness and finite-variance noise, SGD is already minimax optimal, so no method can improve its worst-case complexity in that framework.\u003c/p\u003e"
+    },
+    {
+      "id": "card_91639e#1",
+      "format": "quiz",
+      "prompt": "According to the paper, when does Muon's advantage over SGD grow largest?",
+      "choices": [
+        {
+          "text": "When gradient noise is spectrally concentrated in a few directions",
+          "correct": true
+        },
+        {
+          "text": "When gradient noise is isotropic across all directions",
+          "correct": false
+        },
+        {
+          "text": "When the weight matrices are small and nearly square",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe speedup scales from order m under isotropic noise up to order m² under spectrally concentrated noise, the regime LLM layers turn out to be in.\u003c/p\u003e"
+    },
+    {
+      "id": "card_91639e#2",
+      "format": "flip",
+      "prompt": "Why does Muon help LLM pretraining but not CNNs, per this paper?",
+      "back_html": "\u003cp\u003eLLM layers show strongly concentrated gradient noise, where Muon's edge is large; CNN layers are nearly isotropic, so the gap with SGD vanishes.\u003c/p\u003e"
+    }
+  ]
+}

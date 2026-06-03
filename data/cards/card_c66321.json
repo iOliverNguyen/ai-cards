@@ -1,0 +1,100 @@
+{
+  "id": "card_c66321",
+  "slug": "diffusion-models-concept-formation",
+  "type": "paper",
+  "title": "A Diffusion Model Is Secretly Building a Concept Hierarchy",
+  "hook": "Humans name objects at a 'basic level' of abstraction. The argument here: a diffusion model's noise schedule encodes the same hierarchy, with the basic level at intermediate noise.",
+  "key_points": [
+    "Humans organize knowledge into nested abstraction levels with a basic level where naming takes least cognitive effort.",
+    "Cobweb is a classic cognitive model of this: an incremental learner building a probabilistic concept hierarchy by maximizing category utility.",
+    "A diffusion model's noisy marginals are Gaussian smoothings of the data distribution; the modes of those marginals form a hierarchy.",
+    "The authors argue this hierarchy corresponds to a Cobweb tree of probabilistic prototypes in four respects.",
+    "The basic level sits at intermediate noise, where the reverse process commits to a sample's class identity.",
+    "They differ in representation: Cobweb learns a discrete tree incrementally, diffusion encodes a continuous hierarchy in one score field."
+  ],
+  "content_html": "\u003cp\u003eDiffusion models were built to synthesize images. Wang, Singaravadivelan and MacLellan argue they\nalso, without anyone asking, implement a decades-old cognitive account of how concepts form —\nCobweb, an incremental learner that builds a probabilistic concept hierarchy by maximizing category\nutility.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe bridge is the noise schedule. A diffusion model's noisy marginals are Gaussian smoothings of\nthe data distribution, and the modes of those marginals nest: heavy smoothing leaves a few broad\nmodes, light smoothing resolves many specific ones. That nesting, the authors claim, corresponds to\na Cobweb tree of probabilistic prototypes in four ways — both are hierarchical density models, both\nare hierarchical-Bayesian with Gaussian prototypes, both treat categorization as score-following\nthat reduces uncertainty, and a basic level emerges in both. For diffusion they place that basic\nlevel at intermediate noise, the point where recent analyses show the reverse process commits to a\nsample's class identity.\u003c/p\u003e\n\u003cp\u003eThe models differ in how the taxonomy is stored: Cobweb grows a discrete tree one example at a\ntime, while diffusion holds a continuous, interpolable hierarchy implicitly in a single score\nfield. The authors test the correspondence on MNIST and Fashion-MNIST, recovering the diffusion\nhierarchy by mode-finding and comparing basic levels across the two models. The trade runs both\nways — diffusion gets read as a cognitive model of concept formation, and Cobweb gets a continuous,\nscalable instantiation. Paper on \u003ca href=\"https://arxiv.org/abs/2609.13047\"\u003earXiv\u003c/a\u003e.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Zekun Wang",
+      "Karthik Singaravadivelan",
+      "Christopher J. MacLellan"
+    ],
+    "url": "https://arxiv.org/abs/2609.13047",
+    "published_at": "2026-09-11",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "diffusion",
+    "interpretability",
+    "papers-this-week"
+  ],
+  "tags": [
+    "generative",
+    "interpretability",
+    "foundational",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-09-14",
+  "date": "2026-09-11",
+  "related": [
+    {
+      "id": "card_2b95b6",
+      "slug": "denoising-diffusion-probabilistic-models",
+      "type": "paper",
+      "title": "Denoising Diffusion Probabilistic Models (DDPM)",
+      "hook": "Wreck an image into pure static one tiny step at a time, then train a network to undo it. Run the undo from random noise and you get a brand-new image.",
+      "importance": 5,
+      "difficulty": "deep",
+      "date": "2020-06-19"
+    },
+    {
+      "id": "card_7e3221",
+      "slug": "latent-diffusion-models",
+      "type": "paper",
+      "title": "High-Resolution Image Synthesis with Latent Diffusion (Stable Diffusion)",
+      "hook": "Running diffusion on raw pixels is brutally expensive. Do it in a compressed latent space instead, and high-res text-to-image becomes cheap enough to run on a consumer GPU.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2021-12-20"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_c66321#0",
+      "format": "flip",
+      "prompt": "What is the 'basic level' in a concept hierarchy?",
+      "back_html": "\u003cp\u003eThe level of abstraction at which people recognize and name objects with the least cognitive effort — \u0026quot;dog\u0026quot; rather than \u0026quot;mammal\u0026quot; or \u0026quot;beagle\u0026quot;.\u003c/p\u003e"
+    },
+    {
+      "id": "card_c66321#1",
+      "format": "quiz",
+      "prompt": "Where do the authors locate the basic level inside a diffusion model?",
+      "choices": [
+        {
+          "text": "At an intermediate noise level, where the reverse process commits to class identity",
+          "correct": true
+        },
+        {
+          "text": "At maximum noise, where all samples are indistinguishable",
+          "correct": false
+        },
+        {
+          "text": "At zero noise, in the final denoised image",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eRecent analyses show the reverse process commits to a sample's class at intermediate noise — which is where the hierarchy's basic level falls.\u003c/p\u003e"
+    },
+    {
+      "id": "card_c66321#2",
+      "format": "flip",
+      "prompt": "How do Cobweb and a diffusion model differ in representing the taxonomy?",
+      "back_html": "\u003cp\u003eCobweb learns a discrete tree incrementally; a diffusion model encodes a continuous, interpolable hierarchy implicitly in a single learned score field fit to the data distribution.\u003c/p\u003e"
+    }
+  ]
+}

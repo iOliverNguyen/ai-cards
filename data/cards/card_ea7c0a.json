@@ -1,0 +1,121 @@
+{
+  "id": "card_ea7c0a",
+  "slug": "legibility-is-not-interpretability",
+  "type": "paper",
+  "title": "A Readable Reasoning Step Isn't a Legible One",
+  "hook": "Process reward models assume the text of a reasoning step tells you whether it mattered. Measure which steps actually change the answer, and judges only partly recover it.",
+  "key_points": [
+    "Step importance is operationalized as advantage: the change in expected reward from including that step, via Monte Carlo rollouts.",
+    "Sufficiently capable LLM judges beat a prevalence baseline but fall well short of a noise ceiling.",
+    "Fine-tuning a step-level critic improves a lot for incorrect responses, but stays far from ceiling for correct ones.",
+    "Conclusion: step importance is only partially recoverable from the text of the trace.",
+    "Direct implication for process reward models and generative critics that supervise at the step level."
+  ],
+  "content_html": "\u003cp\u003eChain-of-thought traces look like an explanation, and a lot of machinery now treats them as one: LLM judges diagnosing errors, faithfulness evaluations, process reward models and generative critics handing out step-level supervision. All of it rests on one assumption — that the \u003cem\u003etext\u003c/em\u003e of a step carries information about its functional role. Du and colleagues test the assumption.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eWhat they do\u003c/h2\u003e\n\u003cp\u003eFirst they need a ground truth for \u0026quot;this step mattered.\u0026quot; They define a step's importance as its \u003cstrong\u003eadvantage\u003c/strong\u003e: how much including it changes the expected reward, such as producing the correct final answer, estimated by Monte Carlo rollouts. That gives a causal, behaviour-grounded target rather than a human impression.\u003c/p\u003e\n\u003cp\u003eThen they ask whether judges can find it. Sufficiently capable LLMs do better than a prevalence baseline — there is real signal in the text — but they fall well short of the noise ceiling. Fine-tuning a model specifically as a step-level critic helps substantially on \u003cem\u003eincorrect\u003c/em\u003e responses, yet remains distant from ceiling on correct ones. The overall picture: step importance is only partially recoverable from what the trace says.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eThe title is the takeaway. Legibility — the trace being readable, plausible, and easy to critique — is not the same property as interpretability, the trace actually telling you what drove the outcome. Process reward modelling in particular inherits this gap directly: it supervises steps by how they read, which means it is training on a noisy proxy for what those steps did.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Kevin Du",
+      "Alexander Hoyle",
+      "Laura Ruis",
+      "Acyr Locatelli"
+    ],
+    "url": "https://arxiv.org/abs/2609.04194",
+    "published_at": "2026-09-03",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "interpretability",
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "interpretability",
+    "reasoning",
+    "alignment",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-09-07",
+  "date": "2026-09-03",
+  "related": [
+    {
+      "id": "card_584942",
+      "slug": "intermediate-tokens-arent-reasoning",
+      "type": "blog",
+      "title": "Stop Anthropomorphizing Intermediate Tokens",
+      "hook": "Calling the scratchpad 'thinking' imports an assumption. A model's intermediate tokens augment its own prompt — which is why the answer can be right while the 'reasoning' rambles.",
+      "importance": 3,
+      "difficulty": "intro",
+      "date": "2026-08-19"
+    },
+    {
+      "id": "card_7d42a1",
+      "slug": "chain-of-thought",
+      "type": "paper",
+      "title": "Chain-of-Thought Prompting",
+      "hook": "Ask a big model to 'think step by step' and its math and logic scores jump. Reasoning was there all along — you just had to ask it to show its work.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2022-01-28"
+    },
+    {
+      "id": "card_6f91c2",
+      "slug": "verbalization-debt-latent-state",
+      "type": "paper",
+      "title": "Verbalization Debt: What an LLM Loses When Its Subagent Has to Explain Itself in Words",
+      "hook": "In chess, robotics, and games the strongest agent isn't a language model. Wiring one into an LLM orchestrator means compressing its state into text — and that tax grows with scale.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-02"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_7d42a1",
+      "slug": "chain-of-thought",
+      "type": "paper",
+      "title": "Chain-of-Thought Prompting",
+      "hook": "Ask a big model to 'think step by step' and its math and logic scores jump. Reasoning was there all along — you just had to ask it to show its work.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2022-01-28"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_ea7c0a#0",
+      "format": "flip",
+      "prompt": "How does the paper define the 'importance' of a reasoning step?",
+      "back_html": "\u003cp\u003eAs its advantage — the change in expected reward (e.g. producing the correct final answer) from including that step, estimated with Monte Carlo rollouts.\u003c/p\u003e"
+    },
+    {
+      "id": "card_ea7c0a#1",
+      "format": "quiz",
+      "prompt": "How well do LLM judges identify high-advantage reasoning steps?",
+      "choices": [
+        {
+          "text": "Better than a prevalence baseline, but well short of the noise ceiling",
+          "correct": true
+        },
+        {
+          "text": "At the noise ceiling, for sufficiently capable judges",
+          "correct": false
+        },
+        {
+          "text": "No better than chance at any scale",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eCapable judges do carry real signal — they beat the prevalence baseline — but the large remaining gap to ceiling is what the paper's title is about.\u003c/p\u003e"
+    },
+    {
+      "id": "card_ea7c0a#2",
+      "format": "flip",
+      "prompt": "Why does this matter for process reward models?",
+      "back_html": "\u003cp\u003ePRMs supervise steps based on how they read. If step importance is only partially recoverable from the text, that supervision is systematically noisy in a way the training loop cannot see.\u003c/p\u003e"
+    }
+  ]
+}

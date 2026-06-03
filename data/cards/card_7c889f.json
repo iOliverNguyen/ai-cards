@@ -1,0 +1,133 @@
+{
+  "id": "card_7c889f",
+  "slug": "experiential-confidence-xconf",
+  "type": "paper",
+  "title": "A Model Calibrates Better When It Remembers Being Wrong Before",
+  "hook": "Every confidence estimator reads only the answer in front of it. XConf instead asks the model what happened last time it felt this sure — and beats ten-sample self-consistency at a tenth the cost.",
+  "key_points": [
+    "Standard confidence estimates come from the current inference alone: introspection, token probabilities, or resampling the same question.",
+    "XConf adds a memory of graded past episodes — each storing the task, the model's reflection, its stated confidence, the outcome, and a lesson written after grading.",
+    "Recall stage: retrieve past episodes on similar tasks answered with similar stated confidence, and read off their historical success rate.",
+    "Reflect stage: show the model that record, have it name its recurring failure mode, and restate a confidence informed by its own track record.",
+    "Needs no logit access and no weight updates, and costs one answer generation — so it works on closed APIs.",
+    "Across 9 benchmarks and 4 models from 3 families, it matched or beat 10-sample self-consistency on AUROC in 23 of 24 comparisons, with much lower calibration error."
+  ],
+  "content_html": "\u003cp\u003eConfidence estimates decide what an AI system ships, escalates, or retries — so a badly calibrated one is expensive. Caiqi Zhang and colleagues at Cambridge point out that every existing estimator shares one blind spot: it only looks at the inference happening right now, whether by asking the model how sure it is, scoring token probabilities, or resampling the answer several times. None of them ask the obvious question a human would: how did this go the last twenty times I felt this confident?\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eXConf (eXperiential Confidence) keeps a record of the model's own graded past episodes — task, reflection, stated confidence, outcome, and a lesson written once the grade arrived. On a new task, a Recall stage pulls up episodes on similar tasks met with a similar stated confidence and reads off their historical success rate; a Reflect stage shows the model that record, has it name its recurring failure mode, and restate a confidence now informed by its track record.\u003c/p\u003e\n\u003cp\u003eThe appeal is practical: no logit access, no weight updates, one answer generation. Across nine benchmarks spanning reasoning, coding, multimodal QA, and interactive agents, and four models from three families, the authors report XConf matching or beating ten-sample self-consistency on discrimination (AUROC) in 23 of 24 comparisons with much lower calibration error, at roughly a tenth of the generation cost. Used for selective prediction, abstaining on the least-confident 10% of episodes lifted delivered success on agent tasks by up to 8.7 points. Full paper on arXiv.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Caiqi Zhang",
+      "Xiaochen Zhu",
+      "Chengzu Li",
+      "Yulong Chen",
+      "Dharshan Kumaran",
+      "Nigel Collier"
+    ],
+    "url": "https://arxiv.org/abs/2609.17708",
+    "published_at": "2026-09-15",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evals-safety",
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "safety",
+    "benchmark",
+    "agent",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-09-17",
+  "date": "2026-09-15",
+  "related": [
+    {
+      "id": "card_6de629",
+      "slug": "two-axes-llm-abstention",
+      "type": "paper",
+      "title": "Two Axes of LLM Abstention: Correctness and Answerability",
+      "hook": "An LLM should refuse two different things — wrong answers, and questions it shouldn't answer at all. A single confidence score can't tell these apart, but a hidden-state probe can.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-09"
+    },
+    {
+      "id": "card_293518",
+      "slug": "uncertainty-estimation-reasoning-language",
+      "type": "paper",
+      "title": "Tell a Model to Reason in English and Its Confidence Gets More Trustworthy",
+      "hook": "Ask a model a question in a low-resource language and its 'I'm not sure' signal gets noisy. This 22-language study finds a one-line fix: let it reason in English anyway.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-07"
+    },
+    {
+      "id": "card_5ba78b",
+      "slug": "agent-memory-dosing",
+      "type": "blog",
+      "title": "Agent Memory Is a Dose, Not a Switch",
+      "hook": "IBM Research tested how much extracted guideline memory to give an agent. The right amount depends on the model: strong ones absorb everything, weaker ones do better with curated retrieval.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-18"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_7c889f#0",
+      "format": "flip",
+      "prompt": "What does XConf add to confidence estimation that existing methods leave out?",
+      "back_html": "\u003cp\u003eThe model's accumulated experience — a record of its own graded past episodes — rather than reading only the current inference.\u003c/p\u003e"
+    },
+    {
+      "id": "card_7c889f#1",
+      "format": "quiz",
+      "prompt": "In XConf's Recall stage, which past episodes are retrieved for a new task?",
+      "choices": [
+        {
+          "text": "Episodes on similar tasks answered with a similar stated confidence",
+          "correct": true
+        },
+        {
+          "text": "The most recent episodes, regardless of task or confidence",
+          "correct": false
+        },
+        {
+          "text": "Episodes where the model's token probabilities were highest",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eRecall retrieves past episodes matched on both task similarity and stated confidence, then reads off their historical success rate as the calibration signal.\u003c/p\u003e"
+    },
+    {
+      "id": "card_7c889f#2",
+      "format": "quiz",
+      "prompt": "Why can XConf run on a closed commercial API?",
+      "choices": [
+        {
+          "text": "It needs no logit access and no weight updates, costing one answer generation",
+          "correct": true
+        },
+        {
+          "text": "It fine-tunes a small adapter on the provider's side",
+          "correct": false
+        },
+        {
+          "text": "It reads the model's hidden states through a probe",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe authors describe the estimator as format-general: no logits, no weight updates, one generation — which is also why it costs a tenth of ten-sample self-consistency.\u003c/p\u003e"
+    },
+    {
+      "id": "card_7c889f#3",
+      "format": "flip",
+      "prompt": "What did abstaining on the 10% least-confident episodes buy on agent tasks?",
+      "back_html": "\u003cp\u003eThe authors report the delivered success rate rising by up to 8.7 points — the selective-prediction payoff of a better-calibrated confidence signal.\u003c/p\u003e"
+    }
+  ]
+}

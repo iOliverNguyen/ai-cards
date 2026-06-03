@@ -1,0 +1,122 @@
+{
+  "id": "card_4dd05a",
+  "slug": "frac-fractional-state-space-memory",
+  "type": "paper",
+  "title": "FRAC: Fractional State Space Transition for Long Sequence Modeling",
+  "hook": "Most SSMs forget exponentially fast by construction. FRAC gives them power-law memory by summing a few log-spaced exponential decays, and still decodes with a bounded state.",
+  "key_points": [
+    "An SSM squeezes history into a fixed-size state, so its memory law, meaning how fast old inputs fade, is a core design choice.",
+    "The ODE-based dynamics most modern SSMs use produce exponential forgetting, which limits recall over long ranges.",
+    "FRAC derives a selective SSM from fractional dynamics, which have heavy-tailed, power-law memory instead.",
+    "To keep it practical, the power-law kernel is approximated by a finite sum of exponential modes at log-spaced rates.",
+    "The result keeps parallel training and prefill plus bounded-state autoregressive decoding.",
+    "The authors report long-context gains over SSM baselines at up to 1.3B parameters, while staying competitive on short contexts."
+  ],
+  "content_html": "\u003cp\u003eA state space model compresses everything it has seen into a fixed-size recurrent state, so one design choice matters a lot: how quickly old inputs fade. Kobyzev and colleagues point out that the ODE-based dynamics behind most modern SSMs bake in \u003cem\u003eexponential\u003c/em\u003e forgetting. They propose FRAC, a selective SSM built on fractional dynamics, whose memory instead decays as a heavy-tailed power law.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eMaking fractional memory cheap\u003c/h2\u003e\n\u003cp\u003eExact fractional dynamics would depend on the whole history. FRAC gets around this by approximating the power-law kernel with a finite set of exponential modes whose decay rates are spaced logarithmically. Fast modes cover recent tokens and slow modes cover the distant past, and together they trace out a long tail. Each mode is still an ordinary exponential recurrence, so the model keeps parallel training and prefill along with bounded-state autoregressive decoding.\u003c/p\u003e\n\u003ch2\u003eResults\u003c/h2\u003e\n\u003cp\u003eThe authors report that FRAC consistently improves long-context performance over state-of-the-art SSM baselines, including in 1.3B-parameter language-modeling experiments, and stays competitive on short-context tasks. Their argument is that memory shape is a prior you can choose, and for long contexts a power law is a better default than exponential decay. These are the authors' claims; see the paper for benchmarks and details.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Ivan Kobyzev",
+      "Abbas Ghaddar",
+      "Ali Nasiri-Sarvi",
+      "Lifeng Shang",
+      "Yufei Cui"
+    ],
+    "url": "https://arxiv.org/abs/2609.36314",
+    "published_at": "2026-09-28",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "ssm-mamba",
+    "context-memory",
+    "papers-this-week"
+  ],
+  "tags": [
+    "architecture",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-01",
+  "date": "2026-09-28",
+  "related": [
+    {
+      "id": "card_f58fe4",
+      "slug": "what-are-state-space-models",
+      "type": "concept",
+      "title": "What Are State-Space Models?",
+      "hook": "A compact hidden state summarizes everything seen so far - update it with each new input and you get sequence modeling that scales linearly, not quadratically.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-06-03"
+    },
+    {
+      "id": "card_5dd64e",
+      "slug": "mamba",
+      "type": "paper",
+      "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+      "hook": "Make the state-space transitions depend on the input itself, add a hardware-aware scan, and you get a linear-time sequence model that matches Transformers on language - with no KV cache.",
+      "importance": 5,
+      "difficulty": "deep",
+      "date": "2023-12-01"
+    },
+    {
+      "id": "card_ae8d6f",
+      "slug": "mamba-3-noncommutative-state-tracking",
+      "type": "paper",
+      "title": "Non-Commutative State Tracking in Mamba-3",
+      "hook": "Diagonal state transitions can't tell the difference between doing A then B and B then A. A rank-one reflection term gives Mamba-3 that distinction back.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-23"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_f58fe4",
+      "slug": "what-are-state-space-models",
+      "type": "concept",
+      "title": "What Are State-Space Models?",
+      "hook": "A compact hidden state summarizes everything seen so far - update it with each new input and you get sequence modeling that scales linearly, not quadratically.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-06-03"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_4dd05a#0",
+      "format": "flip",
+      "prompt": "Why do most modern SSMs struggle to retain information over long ranges?",
+      "back_html": "\u003cp\u003eTheir ODE-based dynamics make the influence of past inputs decay exponentially, so old information fades quickly from the bounded state.\u003c/p\u003e"
+    },
+    {
+      "id": "card_4dd05a#1",
+      "format": "quiz",
+      "prompt": "How does FRAC make power-law memory practical inside a recurrent model?",
+      "choices": [
+        {
+          "text": "It approximates the heavy-tailed kernel with a finite sum of exponential modes at log-spaced rates",
+          "correct": true
+        },
+        {
+          "text": "It stores the full input history and attends over it at each step",
+          "correct": false
+        },
+        {
+          "text": "It grows the recurrent state size linearly with sequence length",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eA few exponentials with log-spaced decay rates together mimic a power-law tail, so the state stays finite and recurrent decoding stays bounded.\u003c/p\u003e"
+    },
+    {
+      "id": "card_4dd05a#2",
+      "format": "flip",
+      "prompt": "What efficiency properties does FRAC keep despite the new memory law?",
+      "back_html": "\u003cp\u003eParallel training and prefill, plus autoregressive decoding with a bounded state, the same deal as other selective SSMs.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "id": "card_2455b8",
+  "slug": "stepaudio-3-gen",
+  "type": "paper",
+  "title": "StepAudio 3 Gen: One Autoregressive Model for Speech, Music and Sound",
+  "hook": "General audio generation has converged on diffusion over continuous features. StepAudio 3 Gen goes the other way: discrete tokens, predicted autoregressively, for speech, music and effects alike.",
+  "key_points": [
+    "A single framework covers zero-shot TTS, voice design, vocal generation, sound effects, music, vibe speech, and mixtures of them.",
+    "Departs from the diffusion-Transformer paradigm: it is a discrete autoregressive generator over residual vector quantization (RVQ) tokens.",
+    "The StepAudio Tokenizer encodes general audio at 12.5 Hz in a shared 16x2048 residual code space.",
+    "Each code layer jointly quantizes semantic and waveform-level acoustic features, so both survive in every layer.",
+    "The backbone predicts only the first codebook over time; a lightweight causal Transformer fills the other fifteen along the codebook axis.",
+    "Three stated design principles: interference-aware progressive pretraining, an RVQ Adaptor, and one shared discrete representation across audio domains."
+  ],
+  "content_html": "\u003cp\u003eRecent general-purpose audio generators have mostly converged on diffusion Transformers operating over continuous representations. StepAudio 3 Gen, from the Step team, argues the discrete route still has room — and builds one autoregressive model that handles zero-shot text-to-speech, voice design, vocals, sound effects, music, vibe speech, and mixtures of those types in a single framework.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe representation\u003c/h2\u003e\n\u003cp\u003eEverything hinges on the StepAudio Tokenizer, which represents general audio at 12.5 Hz in a shared residual code space of 16 layers by 2048 entries. Crucially, it quantizes semantic and waveform-level acoustic features jointly, so each code layer carries both rather than dedicating some layers to meaning and others to fidelity.\u003c/p\u003e\n\u003ch2\u003eThe generator\u003c/h2\u003e\n\u003cp\u003ePredicting sixteen codebooks per frame autoregressively would be expensive, so the model factorizes the problem: the large backbone predicts only the first codebook along the time axis, and a lightweight causal Transformer fills in the remaining fifteen along the codebook axis. The authors credit three design choices for making it work — interference-aware progressive pretraining that adds audio skills without wrecking the language model's text abilities, an RVQ Adaptor for folding multi-codebook acoustic representations into the backbone, and the single shared discrete representation spanning all audio domains.\u003c/p\u003e\n\u003cp\u003eAfter progressive pretraining, multi-task instruction training, and supervised fine-tuning, the paper reports state-of-the-art results on TTS and voice design while staying strong on speech, vocals, sound effects, and music. Samples are on the project page linked from the paper.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Bin Lin",
+      "Bo Zhao",
+      "Boyang Wang",
+      "et al."
+    ],
+    "url": "https://arxiv.org/abs/2609.12945",
+    "published_at": "2026-09-11",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "video-audio",
+    "papers-this-week"
+  ],
+  "tags": [
+    "multimodal",
+    "speech",
+    "generative",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-09-14",
+  "date": "2026-09-11",
+  "related": [
+    {
+      "id": "card_1e4ede",
+      "slug": "audex-unified-audio-text-llm",
+      "type": "paper",
+      "title": "Audex: A Unified Audio-Text LLM That Doesn't Forget How to Think",
+      "hook": "Bolting audio onto a strong text model usually costs some of its reasoning. NVIDIA's Audex treats speech and text as one token stream, reporting top audio skills with little to no loss on text.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-06"
+    },
+    {
+      "id": "card_e0a60d",
+      "slug": "full-song-generation-frontier",
+      "type": "paper",
+      "title": "Pushing the Frontier of Full-Song Generation",
+      "hook": "Full, multi-minute songs from just lyrics and a text prompt: a two-stage system plans the song autoregressively, then renders it with flow matching for high-fidelity audio.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-22"
+    },
+    {
+      "id": "card_1a6f25",
+      "slug": "x-aut-audio-encoder-compression",
+      "type": "paper",
+      "title": "X-AuT: Shrinking the Audio Encoder in a Speech LLM",
+      "hook": "Dropping layers from a speech model's audio encoder makes it cheap — and makes it drop words and stop early. X-AuT prunes progressively, then repairs the damage with distillation.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-10"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_2455b8#0",
+      "format": "quiz",
+      "prompt": "What generation paradigm does StepAudio 3 Gen adopt instead of the now-common one for general audio?",
+      "choices": [
+        {
+          "text": "Discrete autoregressive modeling over RVQ tokens",
+          "correct": true
+        },
+        {
+          "text": "A diffusion Transformer over continuous acoustic features",
+          "correct": false
+        },
+        {
+          "text": "A GAN vocoder conditioned on mel-spectrograms",
+          "correct": false
+        },
+        {
+          "text": "Flow matching over waveform samples",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe paper explicitly departs from the diffusion-Transformer continuous paradigm and models audio directly over residual vector quantization tokens, predicted autoregressively.\u003c/p\u003e"
+    },
+    {
+      "id": "card_2455b8#1",
+      "format": "flip",
+      "prompt": "How is the work split between the backbone and the lightweight causal Transformer?",
+      "back_html": "\u003cp\u003eThe backbone predicts the first codebook along the time axis autoregressively; a small causal Transformer then completes the remaining fifteen codebooks along the codebook axis.\u003c/p\u003e"
+    },
+    {
+      "id": "card_2455b8#2",
+      "format": "flip",
+      "prompt": "Why does the tokenizer quantize semantic and acoustic features jointly in every code layer?",
+      "back_html": "\u003cp\u003eSo each of the 16 residual layers preserves both meaning and waveform detail, rather than splitting them into separate semantic and acoustic stacks that the generator would have to reconcile.\u003c/p\u003e"
+    },
+    {
+      "id": "card_2455b8#3",
+      "format": "quiz",
+      "prompt": "What is the stated purpose of interference-aware progressive pretraining?",
+      "choices": [
+        {
+          "text": "Acquire audio capability while preserving the underlying LLM's textual abilities",
+          "correct": true
+        },
+        {
+          "text": "Remove background noise from the training corpus",
+          "correct": false
+        },
+        {
+          "text": "Prevent codebook collapse in the RVQ tokenizer",
+          "correct": false
+        },
+        {
+          "text": "Cut inference latency for streaming playback",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eIt is listed as the first of three design principles: adding audio skills without eroding the text abilities the model starts from.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "id": "card_6bbe1e",
+  "slug": "runningtensor-higher-order-recurrent-state",
+  "type": "paper",
+  "title": "Linear Attention's Memory Is a Matrix. Why Stop There?",
+  "hook": "Linear attention and SSMs compress history into a matrix — a second-order tensor. RunningTensor raises that to order o, buying memory capacity without leaving linear time.",
+  "key_points": [
+    "Linear attention and state-space models give linear-time sequence modeling but their recurrent memory is a matrix, capping the order of interactions the state can hold.",
+    "RunningTensor generalizes the state to an order-o tensor, updated by a rank-1 outer product.",
+    "Reading the state means contracting it against o-1 vector queries; order 2 recovers ordinary linear attention.",
+    "Working memory capacity grows from O(W^2) to O(W^o) while cost stays linear in sequence length T.",
+    "Order 3 is studied as a proof of concept: it beats linear-attention and SSM baselines on multi-query associative recall.",
+    "After pretraining it also improves language-understanding and non-synthetic retrieval tasks."
+  ],
+  "content_html": "\u003cp\u003eEvery linear-time sequence model faces the same compression problem: you cannot keep all of\nhistory, so you summarize it into a fixed-size state and update that state as tokens arrive. Linear\nattention and state-space models both choose a matrix for that state. Herranz-Celotti and Guigue\npoint out that \u0026quot;matrix\u0026quot; is a choice, not a law — it is just the order-2 case of a tensor — and ask\nwhat happens if you go higher.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003e\u003cstrong\u003eRunningTensor\u003c/strong\u003e generalizes the recurrent memory to an order-\u003cem\u003eo\u003c/em\u003e tensor, updated by a rank-1\nouter product and read by contracting against \u003cem\u003eo−1\u003c/em\u003e vector queries. Set \u003cem\u003eo\u003c/em\u003e = 2 and you get linear\nattention back exactly; the paper studies \u003cem\u003eo\u003c/em\u003e = 3 as a proof of concept. Crucially it keeps both\nthe recurrent form (for streaming inference) and the parallel form (for efficient training), and\nstays linear in sequence length \u003cem\u003eT\u003c/em\u003e. The gain is capacity: working memory rises from O(W²) to\nO(Wᵒ).\u003c/p\u003e\n\u003cp\u003eDoes the extra capacity do anything? On synthetic multi-query associative recall — the task\ndesigned to expose exactly this limit — RunningTensor outperforms linear-attention and SSM\nbaselines. After pretraining, the authors also report improvements on language-understanding and\nnon-synthetic retrieval tasks, which they read as evidence that higher-order recurrent state buys\nuseful memory beyond what a matrix can hold. Paper on\n\u003ca href=\"https://arxiv.org/abs/2609.12814\"\u003earXiv\u003c/a\u003e.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Luca Herranz-Celotti",
+      "Vincent Guigue"
+    ],
+    "url": "https://arxiv.org/abs/2609.12814",
+    "published_at": "2026-09-11",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "attention-mechanisms",
+    "ssm-mamba",
+    "papers-this-week"
+  ],
+  "tags": [
+    "attention",
+    "architecture",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-09-14",
+  "date": "2026-09-11",
+  "related": [
+    {
+      "id": "card_7ed03d",
+      "slug": "what-is-attention",
+      "type": "concept",
+      "title": "What Is Attention?",
+      "hook": "Attention lets a model decide what to focus on: it scores how relevant each piece of input is to the current question, then blends them by those scores.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2018-06-24"
+    },
+    {
+      "id": "card_7ab593",
+      "slug": "sliding-window-beats-linear-attention",
+      "type": "paper",
+      "title": "Sliding Window Beats Linear Attention",
+      "hook": "The cheap baseline nobody bothered to run wins: sliding-window attention with sinks matches or beats retrofitted linear-attention models, and needs no post-training at all.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-28"
+    },
+    {
+      "id": "card_9677e1",
+      "slug": "triadic-linear-attention",
+      "type": "paper",
+      "title": "Triadic Linear Attention: A 3D Memory for Recurrent Models",
+      "hook": "Linear attention writes key-times-value into a matrix. Triadic linear attention adds a second key and writes into a 3D tensor, so the state grows a lot while the parameter count barely moves.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-29"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_6bbe1e#0",
+      "format": "flip",
+      "prompt": "What limits the memory of linear attention and state-space models?",
+      "back_html": "\u003cp\u003eTheir recurrent state is a matrix — a second-order tensor — which caps the order of interactions that can be represented and the working memory capacity at O(W^2).\u003c/p\u003e"
+    },
+    {
+      "id": "card_6bbe1e#1",
+      "format": "quiz",
+      "prompt": "What does RunningTensor recover at order 2?",
+      "choices": [
+        {
+          "text": "Ordinary linear attention",
+          "correct": true
+        },
+        {
+          "text": "Full quadratic softmax attention",
+          "correct": false
+        },
+        {
+          "text": "A vanilla RNN with a vector hidden state",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eOrder 2 is the matrix-state case, which is exactly linear attention; higher orders generalize beyond it.\u003c/p\u003e"
+    },
+    {
+      "id": "card_6bbe1e#2",
+      "format": "flip",
+      "prompt": "What does raising the state to order o cost in sequence length?",
+      "back_html": "\u003cp\u003eNothing — the method stays linear in sequence length T, and keeps both recurrent and parallel forms. The cost shows up in state size, which grows as O(W^o).\u003c/p\u003e"
+    }
+  ]
+}

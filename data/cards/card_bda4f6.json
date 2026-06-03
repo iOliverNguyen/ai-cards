@@ -1,0 +1,124 @@
+{
+  "id": "card_bda4f6",
+  "slug": "when2think-difficulty-aware-reasoning",
+  "type": "paper",
+  "title": "When2Think: Teaching a Model to Skip Thinking on Easy Problems",
+  "hook": "Reasoning models overthink easy questions and underthink hard ones. Shaping the reward with per-instance difficulty gets both directions at once — more accuracy, fewer tokens.",
+  "key_points": [
+    "Large reasoning models allocate compute badly: long chains on easy problems, too-short ones on hard problems.",
+    "Uniform length penalties and rigid routing pay an \"efficiency tax\" — savings on easy items bought with accuracy on hard ones.",
+    "When2Think frames efficient reasoning as instance-adaptive compute allocation, learned during post-training.",
+    "Instance-level Difficulty-Aware Control shapes rewards using precomputed reference accuracy and token-usage statistics.",
+    "On AIME24 it reports Pass@3 up 10.0% with 27.9% fewer tokens than the base model; 40.0% Pass@3 on AIME25."
+  ],
+  "content_html": "\u003cp\u003eLarge reasoning models are systematically miscalibrated about effort: they burn long chains of thought on problems that don't need them and stop short on the ones that do. The standard remedies — a uniform length penalty, or a router that hard-assigns problems to a thinking or non-thinking mode — buy savings on easy instances at the cost of accuracy on hard ones, a trade the authors call an efficiency tax.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eShim and colleagues reframe the problem as instance-adaptive compute allocation and solve it in post-training. Their mechanism, Instance-level Difficulty-Aware Control, shapes the reward using precomputed reference statistics — how accurate the model is on an instance and how many tokens it spends — to regulate reasoning depth per problem. Combined with verifier-based rewards and batch-wise standardized advantages, this gives stable critic-free optimization with no learned reward model and no online reference-model queries.\u003c/p\u003e\n\u003cp\u003eThe learned behaviour is when to use System 1 (answer directly) versus System 2 (reason at length). On mathematical benchmarks the reported trade-offs improve in both directions at once: AIME24 Pass@3 rises 10.0% while token usage drops 27.9% relative to the base model, and AIME25 Pass@3 reaches 40.0%, ahead of compression-only and routing-only baselines.\u003c/p\u003e",
+  "source": {
+    "name": "Hugging Face Daily Papers (arXiv)",
+    "authors": [
+      "Jaejun Shim",
+      "HyunJin Kim",
+      "Young Jin Kim",
+      "JinYeong Bak"
+    ],
+    "url": "https://arxiv.org/abs/2609.19671",
+    "published_at": "2026-09-17",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "reasoning",
+    "efficiency",
+    "training",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-09-21",
+  "date": "2026-09-17",
+  "related": [
+    {
+      "id": "card_01a1d7",
+      "slug": "cot-scaling-trap-latent-reasoning",
+      "type": "blog",
+      "title": "Chain of Thought Is a Scaling Trap? The Case for Latent Reasoning",
+      "hook": "A visible chain of thought reads like the model's thinking — but it can be an unfaithful, expensive trace. The next wave reasons in hidden state instead of tokens.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-13"
+    },
+    {
+      "id": "card_4fbed7",
+      "slug": "shadow-price-of-reasoning",
+      "type": "paper",
+      "title": "The Shadow Price of Reasoning",
+      "hook": "When you can't afford to let every query think as long as it wants, who gets the compute? Treat reasoning tokens like a scarce resource and economics gives a clean answer.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-06-02"
+    },
+    {
+      "id": "card_d58b92",
+      "slug": "second-thought-parallel-reasoning",
+      "type": "paper",
+      "title": "Second Thought: Reasoning in Parallel While an Agent Acts",
+      "hook": "Every time a ReAct agent calls a tool and waits, its reasoning sits idle. Second Thought fills that gap with side branches that think ahead — no retraining, fewer turns.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-13"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_7d42a1",
+      "slug": "chain-of-thought",
+      "type": "paper",
+      "title": "Chain-of-Thought Prompting",
+      "hook": "Ask a big model to 'think step by step' and its math and logic scores jump. Reasoning was there all along — you just had to ask it to show its work.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2022-01-28"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_bda4f6#0",
+      "format": "flip",
+      "prompt": "What is the \"efficiency tax\" that uniform length penalties incur?",
+      "back_html": "\u003cp\u003eCutting reasoning length uniformly saves compute on easy instances but costs accuracy on hard ones, because the penalty can't tell the two apart. When2Think's premise is that the allocation has to be per-instance.\u003c/p\u003e"
+    },
+    {
+      "id": "card_bda4f6#1",
+      "format": "quiz",
+      "prompt": "What does Instance-level Difficulty-Aware Control use to regulate reasoning depth?",
+      "choices": [
+        {
+          "text": "Precomputed reference statistics on accuracy and token usage, used to shape the reward",
+          "correct": true
+        },
+        {
+          "text": "A learned reward model queried online during training",
+          "correct": false
+        },
+        {
+          "text": "A fixed token budget assigned per benchmark",
+          "correct": false
+        },
+        {
+          "text": "A separate router model that classifies problems before generation",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eUsing precomputed statistics plus verifier rewards and batch-standardized advantages is what keeps the optimization critic-free — no learned reward model, no online reference-model queries.\u003c/p\u003e"
+    },
+    {
+      "id": "card_bda4f6#2",
+      "format": "flip",
+      "prompt": "What behaviour is When2Think trying to learn, in System 1 / System 2 terms?",
+      "back_html": "\u003cp\u003eWhen to answer directly (NoThink, System 1) versus when to extend reasoning (Think, System 2) — choosing per instance rather than applying one policy to every problem.\u003c/p\u003e"
+    }
+  ]
+}

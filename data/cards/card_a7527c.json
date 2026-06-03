@@ -1,0 +1,93 @@
+{
+  "id": "card_a7527c",
+  "slug": "checkerbench-static-analysis-agents",
+  "type": "paper",
+  "title": "CheckerBench: Can Coding Agents Build Static-Analysis Checkers?",
+  "hook": "Writing a patch is one thing. Building a static-analysis checker that catches a whole class of bugs is harder: the best agent setup passes only 45% of the time.",
+  "key_points": [
+    "300 tasks from 297 real CVEs across 167 repositories, 85 CWE types and five language ecosystems.",
+    "Agents must read a defect spec, inspect the repo, write analyzer logic and refine it through compile-and-analyze loops.",
+    "CheckerLab rebuilds each checker and scores whether it fires on vulnerable but not fixed code, plus false positives.",
+    "Across 21 model-harness setups, mean Pass@1 is 32.30%; the best reaches 45.33%.",
+    "Fills a gap: most coding-agent benchmarks test patching or detection, not end-to-end tool building."
+  ],
+  "content_html": "\u003cp\u003eHe, Wang, Chen and colleagues (arXiv, October 2026) test whether long-horizon coding agents can write static-analysis checkers: tools that detect a whole class of defect rather than fix one instance. An agent has to read a defect specification, explore the repository, implement analyzer-specific logic, and refine it through repeated rounds of compiling and running the analysis.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe benchmark\u003c/h2\u003e\n\u003cp\u003eCheckerBench has 300 executable tasks built from 297 CVEs in 167 repositories, covering 85 CWE types and five language ecosystems. Each task ships vulnerable and fixed revisions, a pinned analysis environment and a checker scaffold. The companion CheckerLab framework rebuilds submitted checkers from scratch and measures whether they separate vulnerable from fixed code. It also scores patch localization, false positives and tool use.\u003c/p\u003e\n\u003ch2\u003eResults\u003c/h2\u003e\n\u003cp\u003eAcross 21 model-harness configurations, each run three times, mean Pass@1 is 32.30% and the best is 45.33%. The authors conclude that building reliable, reusable checkers is still hard for today's coding agents. The paper drew strong early attention on Hugging Face's daily papers.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Hang He",
+      "Li Wang",
+      "Hao Chen",
+      "et al."
+    ],
+    "url": "https://arxiv.org/abs/2610.07557",
+    "published_at": "2026-10-06",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "ai-for-code",
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "benchmark",
+    "agent",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-08",
+  "date": "2026-10-06",
+  "related": [
+    {
+      "id": "card_2137ea",
+      "slug": "alphacode",
+      "type": "paper",
+      "title": "AlphaCode: Competition-Level Code Generation",
+      "hook": "Generate a massive pool of candidate programs for competitive-programming problems, filter by test-case behavior, cluster by output, and reach roughly the level of a median human competitor.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2022-02-08"
+    },
+    {
+      "id": "card_c24f1d",
+      "slug": "harness-handbook",
+      "type": "paper",
+      "title": "Harness Handbook: Making Evolving Agent Harnesses Readable, Navigable, and Editable",
+      "hook": "An agent is only as good as its harness — the code that builds prompts, manages state, calls tools. The real bottleneck isn't editing that code, it's finding where a behavior lives in a huge codebase.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-14"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_a7527c#0",
+      "format": "flip",
+      "prompt": "How does CheckerLab decide whether a synthesized checker works?",
+      "back_html": "\u003cp\u003eIt independently rebuilds the checker and measures whether it flags the vulnerable revision but not the fixed one. It also checks patch localization, false positives and tool use.\u003c/p\u003e"
+    },
+    {
+      "id": "card_a7527c#1",
+      "format": "quiz",
+      "prompt": "What makes CheckerBench different from typical coding-agent benchmarks?",
+      "choices": [
+        {
+          "text": "Agents must build a working, reusable analyzer end to end, not just patch or detect one bug",
+          "correct": true
+        },
+        {
+          "text": "It tests only single-file Python bug fixes",
+          "correct": false
+        },
+        {
+          "text": "It scores agents on code style rather than correctness",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eChecker synthesis means interpreting a defect spec, inspecting the repo, writing analyzer logic and iterating on compile and analysis feedback.\u003c/p\u003e"
+    }
+  ]
+}

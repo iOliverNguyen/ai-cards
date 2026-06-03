@@ -1,0 +1,126 @@
+{
+  "id": "card_7edde8",
+  "slug": "flat-transmodal-tokens",
+  "type": "paper",
+  "title": "FLAT: One Representation for Both Retrieval and Generation",
+  "hook": "Most multimodal stacks train an encoder first, then bolt a generator onto frozen embeddings. FLAT trains both at once, so the same vectors can be searched and decoded.",
+  "key_points": [
+    "Jointly pre-trains a shared multimodal encoder with text-to-image and image-to-text decoders in a single stage.",
+    "Combines contrastive alignment with bidirectional cross-modal generative objectives, so embeddings are both discriminative and decodable.",
+    "Maps images and text into one continuous 1D token sequence instead of modality-specific embedding spaces.",
+    "Nested dropout over the first K tokens gives variable-length representations — spend fewer tokens when you need less detail.",
+    "Authors report the embeddings support linear interpolation, latent arithmetic, and zero-shot composed retrieval."
+  ],
+  "content_html": "\u003cp\u003eThe standard multimodal recipe has two stages: train a contrastive encoder like CLIP, freeze it, then train a generator on top. FLAT, from Guangyu Sun and colleagues, argues that the freeze is the problem — whatever the encoder discarded is gone for good — and trains the shared encoder together with text-to-image and image-to-text decoders in one pre-training stage.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eTwo design choices make it work. First, the objective mixes contrastive alignment with generation in both directions, so the representation has to be a good search key \u003cem\u003eand\u003c/em\u003e a good decoding condition. Second, images and text land in a single continuous 1D token sequence, and nested dropout over the first K tokens trains every prefix to stand on its own — one model that yields short representations for cheap retrieval and long ones for detailed generation.\u003c/p\u003e\n\u003cp\u003eThe authors report results on text-to-image generation, COCO captioning, and cross-modal retrieval, plus qualitative evidence that the embeddings interpolate smoothly and support zero-shot composed retrieval. See the paper for the numbers. Sun and colleagues, arXiv 2026.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Guangyu Sun",
+      "Shlok Kumar Mishra",
+      "Wentao Bao",
+      "Robert Zhenheng Yang",
+      "Xiao Wang",
+      "Jianpeng Cheng"
+    ],
+    "url": "https://arxiv.org/abs/2609.16591",
+    "published_at": "2026-09-15",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "vision-transformers",
+    "papers-this-week"
+  ],
+  "tags": [
+    "multimodal",
+    "paper",
+    "generative",
+    "architecture"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-09-17",
+  "date": "2026-09-15",
+  "related": [
+    {
+      "id": "card_3d7d44",
+      "slug": "clip",
+      "type": "paper",
+      "title": "CLIP: Learning Visual Models from Language",
+      "hook": "Skip the fixed label list. Train on image–caption pairs so pictures and text share one space, and you can classify images from plain-text labels you make up on the spot.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2021-02-26"
+    },
+    {
+      "id": "card_963731",
+      "slug": "vision-as-unified-multimodal-generation",
+      "type": "paper",
+      "title": "Vision as Unified Multimodal Generation",
+      "hook": "Detection, segmentation, depth, pose — each normally needs its own architecture. This model does all of them as text-and-image generation from one multimodal model, no task-specific heads.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-07"
+    },
+    {
+      "id": "card_95ee83",
+      "slug": "neomme-single-tower-encoder",
+      "type": "paper",
+      "title": "NeoMME: Stop Paying for a Generative VLM When All You Need Is an Encoder",
+      "hook": "Document retrievers like ColPali repurpose generative VLMs as encoders and inherit all the overhead. NeoMME is pretrained from scratch as one bidirectional encoder.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-31"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_3d7d44",
+      "slug": "clip",
+      "type": "paper",
+      "title": "CLIP: Learning Visual Models from Language",
+      "hook": "Skip the fixed label list. Train on image–caption pairs so pictures and text share one space, and you can classify images from plain-text labels you make up on the spot.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2021-02-26"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_7edde8#0",
+      "format": "quiz",
+      "prompt": "What bottleneck does FLAT try to remove from the usual multimodal pipeline?",
+      "choices": [
+        {
+          "text": "Generation is limited by embeddings from an encoder that was frozen before the decoder existed",
+          "correct": true
+        },
+        {
+          "text": "Contrastive training cannot scale past a few million image-text pairs",
+          "correct": false
+        },
+        {
+          "text": "Image tokenizers are too slow to run at inference time",
+          "correct": false
+        },
+        {
+          "text": "Text and image datasets are rarely available in the same language",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe two-stage setup trains the encoder first, so the generative model inherits whatever the frozen embeddings happen to preserve. FLAT optimizes both together.\u003c/p\u003e"
+    },
+    {
+      "id": "card_7edde8#1",
+      "format": "flip",
+      "prompt": "How does FLAT get flexible-length representations from one model?",
+      "back_html": "\u003cp\u003eNested dropout over prefix-K tokens: the model is trained so that any first-K slice of its 1D sequence is a usable representation, letting you pick K at inference.\u003c/p\u003e"
+    },
+    {
+      "id": "card_7edde8#2",
+      "format": "flip",
+      "prompt": "What does it mean that FLAT's representations are 'linearly interpolatable'?",
+      "back_html": "\u003cp\u003eYou can average or arithmetically combine two embeddings and decode the result — the paper shows interpolation, latent arithmetic, and zero-shot composed retrieval.\u003c/p\u003e"
+    }
+  ]
+}

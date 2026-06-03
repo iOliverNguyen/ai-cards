@@ -1,0 +1,113 @@
+{
+  "id": "card_994c8a",
+  "slug": "future-chunk-prediction-video",
+  "type": "paper",
+  "title": "Future Chunk Prediction: Making Video Models Look Ahead",
+  "hook": "Autoregressive video models can copy the last frames and look plausible without learning how scenes change. Making them predict a chunk further ahead closes that shortcut.",
+  "key_points": [
+    "Autoregressive video diffusion generates chunk by chunk, trained with teacher forcing on real past chunks.",
+    "Adjacent chunks look so alike that local continuity becomes a shortcut, weakening pressure to model evolution.",
+    "FCP adds an auxiliary loss: predict a temporally separated chunk without seeing the frames in between.",
+    "Supervision comes straight from training videos — no extra pretrained encoder, and inference is unchanged.",
+    "Reported gains in physical plausibility at lower total training compute than standard teacher forcing."
+  ],
+  "content_html": "\u003cp\u003eAutoregressive video diffusion models build a video chunk by chunk, each conditioned on what came before. Producing a plausible continuation isn't the same as understanding how a scene moves, though. This arXiv paper (Gao et al., October 2026) argues that under teacher forcing, consecutive chunks are so similar that the model can lean on local continuity and skip learning dynamics.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe fix\u003c/h2\u003e\n\u003cp\u003eFuture Chunk Prediction (FCP) is an auxiliary objective trained jointly with the usual teacher-forced denoising. It asks the model to predict a chunk further in the future \u003cem\u003ewithout\u003c/em\u003e seeing the frames in between, so copying recent pixels no longer works. The targets come straight from the training videos, no extra pretrained visual encoder is needed, and inference is unchanged.\u003c/p\u003e\n\u003ch2\u003eResults\u003c/h2\u003e\n\u003cp\u003eThe authors report better physical plausibility than standard teacher-forced training, with a lower overall training compute budget. Their visualizations also hint that FCP produces a more structured representation space, which they suggest could help autoregressive world models.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Ruopeng Gao",
+      "Yukun Huang",
+      "Jiarui Hu",
+      "Shuai Wang",
+      "Wenbo Hu",
+      "Ying Shan",
+      "Limin Wang"
+    ],
+    "url": "https://arxiv.org/abs/2610.29989",
+    "published_at": "2026-10-21",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "video-audio",
+    "diffusion",
+    "papers-this-week"
+  ],
+  "tags": [
+    "generative",
+    "vision",
+    "training",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-22",
+  "date": "2026-10-21",
+  "related": [
+    {
+      "id": "card_c84948",
+      "slug": "flex-forcing-unified-video-diffusion",
+      "type": "paper",
+      "title": "Flex-Forcing: One Video Diffusion Model, Two Inference Modes",
+      "hook": "Video diffusion models used to force a choice: globally coherent but slow, or fast streaming that drifts apart. Flex-Forcing chunks time and denoising steps together so one model does both.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-07-03"
+    },
+    {
+      "id": "card_9a39ed",
+      "slug": "memory-in-autoregressive-video-generation",
+      "type": "paper",
+      "title": "Memory for Autoregressive Video Generation: A Survey",
+      "hook": "Generate video frame by frame long enough and the context window forgets what the scene contained. This survey maps how the field is trying to make video models remember.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-09-23"
+    },
+    {
+      "id": "card_7e087b",
+      "slug": "world-models-persistent-state",
+      "type": "paper",
+      "title": "World Models Lack a Persistent State",
+      "hook": "Today's video world models render great frames but treat the world like a tracking shot: look away and back, and off-screen events freeze instead of running on — the moon keeps orbiting unwatched.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-06-18"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_994c8a#0",
+      "format": "flip",
+      "prompt": "Why can teacher-forced autoregressive video training avoid learning how scenes evolve?",
+      "back_html": "\u003cp\u003eNeighboring chunks are highly redundant, so the model can denoise the current chunk by leaning on local visual continuity instead of modeling change.\u003c/p\u003e"
+    },
+    {
+      "id": "card_994c8a#1",
+      "format": "quiz",
+      "prompt": "What does Future Chunk Prediction ask the model to do during training?",
+      "choices": [
+        {
+          "text": "Predict a temporally separated chunk without access to the intervening frames",
+          "correct": true
+        },
+        {
+          "text": "Match its features to a frozen pretrained video encoder",
+          "correct": false
+        },
+        {
+          "text": "Generate the next chunk from its own previous outputs instead of ground truth",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eFCP is an auxiliary objective that skips ahead: no intervening context, so continuity can't be copied. It needs no extra encoder.\u003c/p\u003e"
+    },
+    {
+      "id": "card_994c8a#2",
+      "format": "flip",
+      "prompt": "What does FCP change at inference time?",
+      "back_html": "\u003cp\u003eNothing — it is a training-only auxiliary loss, so autoregressive generation runs exactly as before.\u003c/p\u003e"
+    }
+  ]
+}

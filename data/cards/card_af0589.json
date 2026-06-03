@@ -1,0 +1,119 @@
+{
+  "id": "card_af0589",
+  "slug": "lossy-speculative-decoding-length-inflation",
+  "type": "paper",
+  "title": "Acceptance Is Not Speed: Lossy Speculative Decoding Makes Answers Longer",
+  "hook": "Loosen speculative decoding's verification and more draft tokens get accepted per round. But completions grow 1.54x longer, eating most of the apparent speedup.",
+  "key_points": [
+    "Speculative decoding speed is usually reported as draft tokens accepted per verification round.",
+    "That proxy only holds for lossless verification, which preserves the target model's output distribution and length.",
+    "Relaxed (lossy) rules accepted 1.34x more tokens per round but produced 1.54x longer completions, mostly longer reasoning.",
+    "Extra accepted tokens tend to be low-probability under the target model; rules that cut verifier rounds often hurt accuracy.",
+    "Report completion length, verifier rounds and wall-clock time, not acceptance alone."
+  ],
+  "content_html": "\u003cp\u003eSpeculative decoding speeds up generation by letting a small drafter propose tokens that the target model verifies in parallel. Speedup is usually summarized as tokens accepted per verification round — a fair proxy when verification is lossless, because the target model's output distribution, and so its expected completion length, is preserved. Chiatzen Wang, Hongyang Zhang and colleagues (arXiv, October 2026) check what happens with training-free \u003cem\u003erelaxed\u003c/em\u003e verification rules, which accept tokens lossless verification would reject.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eLength inflation\u003c/h2\u003e\n\u003cp\u003eAcross twelve target-drafter pairs on identical prompts, measuring completion length, verifier rounds, wall-clock time and accuracy, relaxed rules at their loosest settings accepted 1.34x as many tokens per round on average but produced 1.54x longer completions, mainly by stretching reasoning traces. For rules with higher acceptance, the tokens accepted only under relaxation tend to be low-probability under the target model. Rules that do reduce verifier rounds usually lose substantial accuracy, and some failures come from reasoning that runs on until it exhausts the budget for a final answer.\u003c/p\u003e\n\u003ch2\u003eTakeaway\u003c/h2\u003e\n\u003cp\u003eAccepted tokens per round alone is an unreliable speed metric under relaxed verification; completion length and verifier rounds have to be reported too.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Chiatzen Wang",
+      "Bill Xu",
+      "Haochen Gu",
+      "Hongyang Zhang"
+    ],
+    "url": "https://arxiv.org/abs/2610.23818",
+    "published_at": "2026-10-16",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "inference",
+    "papers-this-week"
+  ],
+  "tags": [
+    "inference",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-10-22",
+  "date": "2026-10-16",
+  "related": [
+    {
+      "id": "card_951958",
+      "slug": "speculative-decoding",
+      "type": "paper",
+      "title": "Speculative Decoding",
+      "hook": "Let a small, fast model guess the next few words, then have the big model check them all in one shot. Same output, fewer slow steps.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2022-11-30"
+    },
+    {
+      "id": "card_dfb069",
+      "slug": "asymspec-asymmetric-speculative-decoding",
+      "type": "paper",
+      "title": "AsymSpec: Context-Asymmetric Speculative Decoding for Agentic LLMs",
+      "hook": "Speculative decoding assumes drafter and verifier read the same context. Let the small drafter see everything while the big model reads a compressed view, and compression stops costing accuracy.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-26"
+    },
+    {
+      "id": "card_ad2c60",
+      "slug": "dspark-speculative-decoding",
+      "type": "paper",
+      "title": "DSpark: The Speculative Decoder Behind DeepSeek's Production Serving",
+      "hook": "Parallel drafters draft fast, but verifying all of it wastes capacity on likely rejects. DSpark schedules verification by confidence — and cut DeepSeek-V4's per-user latency 60-85% in production.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-07-06"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_951958",
+      "slug": "speculative-decoding",
+      "type": "paper",
+      "title": "Speculative Decoding",
+      "hook": "Let a small, fast model guess the next few words, then have the big model check them all in one shot. Same output, fewer slow steps.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2022-11-30"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_af0589#0",
+      "format": "flip",
+      "prompt": "Why is 'tokens accepted per round' a fair speed proxy for lossless speculative decoding but not for lossy?",
+      "back_html": "\u003cp\u003eLossless verification keeps the target model's output distribution, so expected completion length is unchanged. Lossy verification changes the distribution and can lengthen outputs.\u003c/p\u003e"
+    },
+    {
+      "id": "card_af0589#1",
+      "format": "quiz",
+      "prompt": "At their most relaxed settings, what did lossy verification rules do on average?",
+      "choices": [
+        {
+          "text": "Accepted 1.34x more tokens per round but produced 1.54x longer completions",
+          "correct": true
+        },
+        {
+          "text": "Accepted more tokens and shortened completions",
+          "correct": false
+        },
+        {
+          "text": "Left both acceptance and completion length unchanged",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eLength inflation — mostly longer reasoning traces — largely offsets the apparent gain in accepted tokens.\u003c/p\u003e"
+    },
+    {
+      "id": "card_af0589#2",
+      "format": "flip",
+      "prompt": "What should papers report to show real speedups from relaxed speculative decoding?",
+      "back_html": "\u003cp\u003eCompletion length and verifier rounds (plus wall-clock time and accuracy), not just accepted tokens per round.\u003c/p\u003e"
+    }
+  ]
+}

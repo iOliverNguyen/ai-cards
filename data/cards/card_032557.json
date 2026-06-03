@@ -1,0 +1,116 @@
+{
+  "id": "card_032557",
+  "slug": "iris-search-agents",
+  "type": "paper",
+  "title": "Iris: Building a Search Agent from a Web Graph",
+  "hook": "Reverse-construct questions from hyperlinks, alternate SFT and RL against live search, and you get the strongest open-source search agents in their size class — with the recipe published.",
+  "key_points": [
+    "Iris-mini (35B-A3B) and Iris-pro (397B-A17B), released with the data pipeline and training recipe.",
+    "Tasks are reverse-constructed from a web corpus's hyperlink structure over an entity graph.",
+    "Every non-answer entity is rewritten as a descriptive reference so no clue is solvable by string matching.",
+    "Only questions a reference model fails closed-book but solves with evidence supplied are admitted.",
+    "SFT-RL climbing alternates stages, feeding each RL round's hardest solved and most efficient rollouts back into SFT."
+  ],
+  "content_html": "\u003cp\u003eSearch agents are hard to train because good training data is hard to make: you need questions that genuinely require multiple retrievals, with a verifiable answer, at scale. The Iris team's answer is to build the questions backwards out of the web's own link structure.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe recipe\u003c/h2\u003e\n\u003cp\u003eStarting from a seed page and its out-links, they distill an entity graph and author multi-hop chains over it — the hyperlinks supply the reasoning path, so correctness is structural rather than annotated. Two filters make the questions honest. Every non-answer entity is rewritten into a \u003cstrong\u003edescriptive reference\u003c/strong\u003e, so no hop can be short-circuited by string matching. And only questions a reference model fails closed-book \u003cem\u003ebut solves once the supporting evidence is supplied\u003c/em\u003e are admitted — which rules out both trivia the model already knows and questions nothing could answer.\u003c/p\u003e\n\u003cp\u003eThose questions become trajectories, filtered at both trajectory and turn level before SFT. RL then runs against live search, with the reward judge and observation summarizer served inside the training cluster and over-long rollouts interrupted at the request level and resumed from their committed prefix. The two stages alternate in what they call \u003cstrong\u003eSFT-RL climbing\u003c/strong\u003e: each RL round's hardest solved and most efficient rollouts feed the next supervised pass.\u003c/p\u003e\n\u003ch2\u003eResults, honestly reported\u003c/h2\u003e\n\u003cp\u003eIris-mini (35B-A3B) and Iris-pro (397B-A17B) reach 82.2/84.8/86.9/52.3 and 88.6/85.1/92.9/56.4 on BrowseComp, BrowseComp-ZH, DeepSearchQA and HLE — the strongest open-source search agents in their respective parameter ranges. Two methodological notes deserve credit: everything is a single ReAct agent with no sub-agents and no test-time verification, and because inference-time context management is worth more on these benchmarks than most cross-system differences, every benchmark is reported both with and without it. Weights and the full recipe are planned for release.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Ziyuan Liu",
+      "Hengqi Liu",
+      "Zichuan Wang",
+      "Yang Qin",
+      "Jiachen Liang",
+      "Xu Chu",
+      "Shaowei Chen",
+      "Yuantao Gu",
+      "Mu Chuan"
+    ],
+    "url": "https://arxiv.org/abs/2609.04304",
+    "published_at": "2026-09-03",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "agents",
+    "rag",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "rag",
+    "open-source",
+    "benchmark",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "deep",
+  "created_at": "2026-09-07",
+  "date": "2026-09-03",
+  "related": [
+    {
+      "id": "card_b2c4ec",
+      "slug": "harness-1-search-agents",
+      "type": "paper",
+      "title": "Harness-1: RL for Search Agents with State-Externalizing Harnesses",
+      "hook": "Stop making the policy remember everything. Harness-1 moves a search agent's bookkeeping into the environment, so RL only has to learn the decisions that matter.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-06-01"
+    },
+    {
+      "id": "card_611d9b",
+      "slug": "quest-deep-research-agent",
+      "type": "news",
+      "title": "QUEST: An Open Deep-Research Agent",
+      "hook": "A fully open Deep Research agent trained on ~32 H100s and ~8K synthetic samples — recipe, code, weights, and data all released, and reportedly competitive with frontier closed systems.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-06-19"
+    },
+    {
+      "id": "card_797266",
+      "slug": "webswarm-recursive-web-agents",
+      "type": "paper",
+      "title": "WebSwarm: Recursive Multi-Agent Orchestration for Deep-and-Wide Web Search",
+      "hook": "One long search trajectory can't be both deep and wide at once. WebSwarm lets the search tree grow instead: any node that can't solve its own piece just spawns children and waits for their evidence.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-09"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_032557#0",
+      "format": "flip",
+      "prompt": "How are Iris's training questions constructed?",
+      "back_html": "\u003cp\u003eIn reverse: multi-hop chains are authored over an entity graph distilled from a seed page and its out-links, so the hyperlink structure supplies the ground-truth reasoning path.\u003c/p\u003e"
+    },
+    {
+      "id": "card_032557#1",
+      "format": "quiz",
+      "prompt": "Why is every non-answer entity rewritten as a descriptive reference?",
+      "choices": [
+        {
+          "text": "So no clue can be resolved by string matching, forcing real retrieval",
+          "correct": true
+        },
+        {
+          "text": "To keep prompts short enough for the context limit",
+          "correct": false
+        },
+        {
+          "text": "To anonymize the source corpus for licensing reasons",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eLiteral entity names let an agent shortcut a multi-hop question with a single lookup. Descriptive references make each hop require actual search and inference.\u003c/p\u003e"
+    },
+    {
+      "id": "card_032557#2",
+      "format": "flip",
+      "prompt": "What is 'SFT-RL climbing'?",
+      "back_html": "\u003cp\u003eAlternating supervised and RL stages, returning the hardest solved and most efficient rollouts from each RL round into the next supervised pass.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "id": "card_c2c38d",
+  "slug": "watermark-false-positive-validity",
+  "type": "paper",
+  "title": "Are AI Watermarks Valid? Their False-Positive Promises Slip",
+  "hook": "AI-text watermarks advertise a guaranteed false-positive rate. In deployment that guarantee often fails, and human text gets flagged as AI more than promised.",
+  "key_points": [
+    "Many schemes control false positives only on average over random keys, but a deployment uses one fixed key.",
+    "The common fix, conformal calibration on held-out data, breaks under even benign distribution shift.",
+    "The authors find deployed schemes, including SynthID, fail to deliver their intended false-positive control.",
+    "PAC-validity sets thresholds that hold with high probability over keys, at a small cost in detection power.",
+    "For high-stakes uses where a false accusation is costly, the authors urge caution and a move to PAC-valid tests."
+  ],
+  "content_html": "\u003cp\u003eWatermarking is pitched as a statistically rigorous way to spot AI-generated content: the detector comes with a controlled false-positive rate, so human writing is rarely flagged. Nghi Dao, Xiaoyu Wu, Zhiwei Steven Wu and Adam Block show that the guarantee often doesn't hold in practice.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eTwo gaps\u003c/h2\u003e\n\u003cp\u003eFirst, many schemes promise false-positive control only \u003cem\u003eon average over the random watermark key\u003c/em\u003e, while a real deployment uses one fixed key. Second, the usual fix is to calibrate the threshold on held-out data with conformal methods, but that depends on calibration and deployment text being exchangeable. Seemingly harmless distribution shifts break that. The authors report that popular deployed schemes, including Google's SynthID, fail to deliver their intended false-positive control, so a meaningful share of content gets wrongly flagged as AI-generated.\u003c/p\u003e\n\u003ch2\u003eThe proposed fix\u003c/h2\u003e\n\u003cp\u003eThey adopt PAC-validity: choose thresholds that control the false-positive rate \u003cem\u003ewith high probability over keys\u003c/em\u003e, at a small cost in true-positive rate for most watermarks. Their recommendation is caution about using watermarks where a false positive is costly, and a move away from conformal tests toward PAC-valid ones.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Nghi Dao",
+      "Xiaoyu Wu",
+      "Zhiwei Steven Wu",
+      "Adam Block"
+    ],
+    "url": "https://arxiv.org/abs/2611.41706",
+    "published_at": "2026-11-30",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "risks-policy",
+    "papers-this-week"
+  ],
+  "tags": [
+    "safety",
+    "generative",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-12-04",
+  "date": "2026-11-30",
+  "related": [
+    {
+      "id": "card_4e9f3d",
+      "slug": "linear-ensembles-wash-watermarks",
+      "type": "paper",
+      "title": "Linear Ensembles Wash Away Watermarks",
+      "hook": "Text watermarks survive paraphrasing — but not arithmetic. Averaging the outputs of 3–5 different models cancels the signal almost entirely, and improves quality while doing it.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-05-28"
+    },
+    {
+      "id": "card_f22c85",
+      "slug": "watermark-evidence-forensic-readiness",
+      "type": "paper",
+      "title": "AI Watermark Evidence Fails Forensic Readiness",
+      "hook": "Laws like the EU AI Act and California's SB 942 assume watermark detection can hold up in court. Tested against forensic and legal admissibility standards, three leading methods collapse.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-17"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_c2c38d#0",
+      "format": "flip",
+      "prompt": "Why does 'FPR controlled on average over keys' fall short in deployment?",
+      "back_html": "\u003cp\u003eA deployed system uses one fixed key. An average guarantee over random keys says little about the false-positive rate of the specific key actually in use.\u003c/p\u003e"
+    },
+    {
+      "id": "card_c2c38d#1",
+      "format": "quiz",
+      "prompt": "What breaks conformal calibration of watermark detection thresholds?",
+      "choices": [
+        {
+          "text": "Distribution shift that violates exchangeability between calibration and deployment text",
+          "correct": true
+        },
+        {
+          "text": "Using too large a held-out calibration set",
+          "correct": false
+        },
+        {
+          "text": "Detecting very long documents",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eConformal guarantees assume calibration and deployment data are exchangeable; even benign shifts break that, so the promised FPR no longer holds.\u003c/p\u003e"
+    },
+    {
+      "id": "card_c2c38d#2",
+      "format": "flip",
+      "prompt": "What does the PAC-validity framework trade off?",
+      "back_html": "\u003cp\u003eIt sets detection thresholds so the false-positive rate holds with high probability over keys, at the cost of a small drop in true-positive rate for most watermarks.\u003c/p\u003e"
+    }
+  ]
+}

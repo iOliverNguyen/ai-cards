@@ -1,0 +1,132 @@
+{
+  "id": "card_8043e8",
+  "slug": "compoundingkernel-gpu-kernel-search",
+  "type": "paper",
+  "title": "CompoundingKernel: Self-Improving GPU Kernel Search from Zero",
+  "hook": "A thousand parallel agents, an archive of every correct kernel, and checks outside the model took #1 on a B200 kernel leaderboard — and revealed what really limits search.",
+  "key_points": [
+    "Agents get only each problem's PyTorch definition — no reference kernels or official scores.",
+    "An archive outside the model stores every correct kernel and its lineage; an LLM controller picks parents and directions.",
+    "Correctness is decided by checks outside the model, not by the model's own judgment.",
+    "Its kernels hit #1 on SOL-ExecBench L1, L2 and Quantization boards, 4.40x faster than the reference baseline.",
+    "Key lesson: the rate of reliable measurements, not the number of agents, limits how far the search scales."
+  ],
+  "content_html": "\u003cp\u003eCompoundingKernel, from Qian Qu, Benoit Dumoulin and colleagues, is a self-improving agent system that writes GPU kernels by search. Starting from zero — each problem's PyTorch definition, no reference kernels, no official scores — its kernels reached #1 on the public L1, L2 and Quantization boards of SOL-ExecBench on NVIDIA B200, with a verified-correct kernel for all 235 problems and a 4.40x speedup over the reference baseline on the 209 public-board ones.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe design keeps memory and judgment outside the model. A per-problem archive holds every correct kernel and its lineage; an LLM controller reads it, picks a parent or a new design, and hands each parallel child agent one direction, while external checks decide correctness. At equal wall time it beat a coded UCB-style tree on 35 of 38 problems by making 2.4x as many correct attempts. With over a thousand agents running, one warm-restart fix raised the evaluation rate 3.6x — which led to the paper's main lesson: the bottleneck is how fast you can get trustworthy measurements, not how many agents you run.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Qian Qu",
+      "Hongyang Wang",
+      "Wenbo Chen",
+      "Yichuan Li",
+      "Jingguo Liu",
+      "Xian Li",
+      "Xuan Wang",
+      "Ruochen Wen",
+      "Leo Fan",
+      "Yiming Yan",
+      "Zheshen Wang",
+      "Benoit Dumoulin"
+    ],
+    "url": "https://arxiv.org/abs/2611.19230",
+    "published_at": "2026-11-14",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "ai-for-code",
+    "hardware",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "efficiency",
+    "benchmark",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-23",
+  "date": "2026-11-14",
+  "related": [
+    {
+      "id": "card_6e7863",
+      "slug": "hiera-gpu-kernel-search-space-planning",
+      "type": "paper",
+      "title": "HIERA: Choosing the Search Space for GPU Kernels",
+      "hook": "LLM kernel optimizers all pick one implementation space and search inside it. HIERA's first decision is which space to search at all — PyTorch op, CUDA library, or handwritten kernel.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-21"
+    },
+    {
+      "id": "card_3cf925",
+      "slug": "gpus-for-deep-learning",
+      "type": "resource",
+      "title": "Why GPUs Power Deep Learning",
+      "hook": "Neural networks are parallel by nature, and a GPU runs thousands of threads at once - so the same math that crawls on a CPU maps naturally onto a GPU and trains far faster.",
+      "importance": 3,
+      "difficulty": "intro",
+      "date": "2026-06-03"
+    },
+    {
+      "id": "card_971f11",
+      "slug": "self-improving-agents-survey",
+      "type": "paper",
+      "title": "Self-Improvements in Modern Agentic Systems: A Survey",
+      "hook": "Self-improving agents are leaving the lab for production. This survey, co-authored by Jürgen Schmidhuber, gives the field a shared vocabulary for what an agent can update about itself, and what drives that update.",
+      "importance": 3,
+      "difficulty": "intro",
+      "date": "2026-07-14"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_8043e8#0",
+      "format": "flip",
+      "prompt": "According to CompoundingKernel, what limits how far agentic kernel search scales?",
+      "back_html": "\u003cp\u003eThe rate of reliable measurements — not the number of agents running in parallel.\u003c/p\u003e"
+    },
+    {
+      "id": "card_8043e8#1",
+      "format": "quiz",
+      "prompt": "Where does CompoundingKernel keep its accumulated progress?",
+      "choices": [
+        {
+          "text": "In a per-problem archive outside the model holding every correct kernel and its lineage",
+          "correct": true
+        },
+        {
+          "text": "In the LLM's weights, via fine-tuning on winning kernels",
+          "correct": false
+        },
+        {
+          "text": "In one long context window shared by all agents",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eAn external archive lets an LLM controller choose parents and directions, while checks outside the model judge correctness.\u003c/p\u003e"
+    },
+    {
+      "id": "card_8043e8#2",
+      "format": "quiz",
+      "prompt": "Why did the LLM controller beat a hand-coded UCB-style tree at equal wall time?",
+      "choices": [
+        {
+          "text": "It made about 2.4x as many correct attempts",
+          "correct": true
+        },
+        {
+          "text": "It used more GPUs",
+          "correct": false
+        },
+        {
+          "text": "It started from reference kernels",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eIt won on 35 of 38 problems by producing more correct attempts in the same time.\u003c/p\u003e"
+    }
+  ]
+}

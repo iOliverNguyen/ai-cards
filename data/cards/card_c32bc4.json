@@ -1,0 +1,112 @@
+{
+  "id": "card_c32bc4",
+  "slug": "motormind-vlm-zero-shot-manipulation",
+  "type": "paper",
+  "title": "MotorMind: Letting a General VLM Teleoperate a Robot Zero-Shot",
+  "hook": "No action expert, no coding agent, no grounding tools: MotorMind wraps a general VLM in a harness that turns its mid-level actions into robot control, far outpacing prior zero-shot methods.",
+  "key_points": [
+    "The VLM acts like a human teleoperator: it reasons from observations, issues mid-level actions, and adapts to execution feedback.",
+    "A harness maps those actions to deterministic robot control, with asynchronous monitoring and background memory updates.",
+    "No task-specific policy training, coding agents, or extra grounding tools such as SAM3.",
+    "66.7% success on base LIBERO-PRO and 53.8% under perturbations, vs. at most 13.3% and 19.2% for prior zero-shot methods tested.",
+    "Reached 95% average success on a real xArm6 robot, including with humans perturbing the scene.",
+    "A stronger VLM backbone improves results, so the system rides general VLM progress instead of needing robot-specific retraining."
+  ],
+  "content_html": "\u003cp\u003eVision-language-action models need specialized robot training, which keeps them from inheriting the fast progress of general-purpose VLMs, and they still generalize poorly to new tasks. Agentic alternatives lean on extra machinery such as coding agents, learned action experts, or grounding tools like SAM3. MotorMind, from Bingxuan Li, Huan Zhang, and colleagues, asks whether a general VLM can drive a robot directly, the way a human teleoperator would.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe answer is a harness. The VLM looks at observations and proposes mid-level actions; the harness turns them into deterministic robot control and feeds execution results back, while asynchronous monitoring and background memory updates keep the loop responsive. Nothing is trained for the task.\u003c/p\u003e\n\u003cp\u003eThe authors report 66.7% success on the base LIBERO-PRO suites and 53.8% under perturbations, against at most 13.3% and 19.2% for the prior zero-shot methods they evaluated, and 95% average success on a real xArm6 arm, including when humans disturb the scene. Swapping in a stronger VLM helps, and the remaining failures (visual grounding, embodied reasoning, action knowledge) shrink as VLMs improve, which is the paper's main argument: with the right action interface, robot skill can come from general VLM progress. arXiv, September 2026.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Bingxuan Li",
+      "Siqi Song",
+      "Yizhuo Wu",
+      "Jiarui Yao",
+      "Tong Zhang",
+      "Huan Zhang"
+    ],
+    "url": "https://arxiv.org/abs/2609.38078",
+    "published_at": "2026-09-29",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "robotics",
+    "vlms",
+    "papers-this-week"
+  ],
+  "tags": [
+    "vision",
+    "agent",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-05",
+  "date": "2026-09-29",
+  "related": [
+    {
+      "id": "card_ee7b92",
+      "slug": "robodawn-vlm-robot-control",
+      "type": "paper",
+      "title": "RoboDawn: Driving a Robot With an Off-the-Shelf VLM",
+      "hook": "Give a vision-language model a handful of discrete move-and-grip commands and close the loop. No robot-specific training, and it beats policies trained on the benchmark's own data.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-19"
+    },
+    {
+      "id": "card_c3b325",
+      "slug": "zetta-closed-loop-embodied-harness",
+      "type": "paper",
+      "title": "Zetta: A Closed-Loop Embodied Harness for Self-Evolving Physical Intelligence",
+      "hook": "Most robot agents reflect only after the episode ends — too late to save it. Zetta writes and revises its own runtime critics mid-rollout, while the base policy stays frozen.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-17"
+    },
+    {
+      "id": "card_dd8539",
+      "slug": "rt-2",
+      "type": "paper",
+      "title": "RT-2: Vision-Language-Action Models",
+      "hook": "Treat a robot's actions as just more text tokens, and a vision-language model can learn to act — carrying its web knowledge into the physical world.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2023-07-28"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_c32bc4#0",
+      "format": "flip",
+      "prompt": "What does MotorMind give a general VLM so it can control a robot without robot-specific training?",
+      "back_html": "\u003cp\u003eA mid-level action representation plus an execution harness: VLM-proposed actions go to deterministic robot control, with asynchronous monitoring, feedback, and background memory updates.\u003c/p\u003e"
+    },
+    {
+      "id": "card_c32bc4#1",
+      "format": "quiz",
+      "prompt": "Why does MotorMind's design let it benefit directly from progress in general-purpose VLMs?",
+      "choices": [
+        {
+          "text": "The VLM is the policy itself, so swapping in a stronger backbone improves results with no retraining",
+          "correct": true
+        },
+        {
+          "text": "It distills each new VLM into a specialized action expert",
+          "correct": false
+        },
+        {
+          "text": "It fine-tunes the VLM on LIBERO-PRO demonstrations",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eMotorMind uses no task-specific policy training; the authors report that a stronger VLM backbone improves performance and reduces failures.\u003c/p\u003e"
+    },
+    {
+      "id": "card_c32bc4#2",
+      "format": "flip",
+      "prompt": "What are MotorMind's main remaining failure sources, and how do they trend?",
+      "back_html": "\u003cp\u003eMostly visual grounding, embodied reasoning, and action knowledge — and these failures decrease as VLM capability improves.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "id": "card_640212",
+  "slug": "swe-gate-review-constraints",
+  "type": "paper",
+  "title": "Passing the Tests Isn't Passing Review",
+  "hook": "Of 644 agent patches that passed their functional tests, 221 violated a constraint a human reviewer had actually asked for. Test-only benchmarks are grading half the job.",
+  "key_points": [
+    "SWE-Gate evaluates review-constraint compliance alongside functional correctness at the repository level.",
+    "Constraints are derived from real pull-request review comments, not synthesized from scratch.",
+    "303 repair instances across 75 open-source Python repositories, each with separate functional and constraint tests.",
+    "Each instance ships both a non-compliant and a gold patch, separating issue resolution from constraint compliance.",
+    "Across four LLM backends: 221 of 644 functionally passing repairs failed the review constraints."
+  ],
+  "content_html": "\u003cp\u003eRepository-level benchmarks moved coding-agent evaluation a long way past toy functions, but they inherited one narrow definition of success: does the patch pass the tests? In real projects, a patch that passes tests still routinely gets rejected — for touching the wrong layer, for the wrong error-handling style, for a dependency the maintainer didn't want.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eWhat they build\u003c/h2\u003e\n\u003cp\u003e\u003cstrong\u003eSWE-Gate\u003c/strong\u003e adds that second gate. He and colleagues mine real pull-request review comments for \u003cem\u003ereview constraints\u003c/em\u003e, then synthesize repository-level repair instances around them. Each of the 303 instances — spanning 75 open-source Python repositories — provides separate functional and constraint tests, plus both a non-compliant patch and a gold patch, so issue-resolution ability and constraint compliance can be scored independently.\u003c/p\u003e\n\u003cp\u003eThe headline number comes from running four LLM backends under a common coding-agent scaffold: among \u003cstrong\u003e644 repairs that passed the functional tests, 221 failed to satisfy the provided review constraints\u003c/strong\u003e. Roughly a third of apparent successes were not, by the standard the repository actually applies.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eThis is the benchmark-overhang problem in miniature. Agents are optimized against the metric we publish, and the published metric has been \u0026quot;green tests\u0026quot; — so agents get good at green tests and stay mediocre at the softer requirements that decide whether a human merges the PR. Replication package is on GitHub, linked from the paper.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Xin He",
+      "Yanlin Wang",
+      "Mingwei Liu",
+      "Jiachi Chen",
+      "Hongyu Zhang",
+      "Guanbin Li"
+    ],
+    "url": "https://arxiv.org/abs/2609.04167",
+    "published_at": "2026-09-03",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "ai-for-code",
+    "evals-safety",
+    "papers-this-week"
+  ],
+  "tags": [
+    "benchmark",
+    "agent",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-09-07",
+  "date": "2026-09-03",
+  "related": [
+    {
+      "id": "card_3e4a5d",
+      "slug": "swe-bench",
+      "type": "paper",
+      "title": "SWE-bench: Can Language Models Resolve Real GitHub Issues?",
+      "hook": "Test a coding agent on real GitHub issues with real test suites - not toy problems - and the bar turns out to be much harder than HumanEval suggested.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2023-10-10"
+    },
+    {
+      "id": "card_021f3b",
+      "slug": "swe-bench-promax",
+      "type": "paper",
+      "title": "SWE-Bench ProMax: Refactoring as the Harder Coding Test",
+      "hook": "Coding benchmarks keep saturating and keep turning out to be broken. ProMax swaps bug-fixing for multi-file refactoring — and the best frontier model still only solves 41.2%.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-10"
+    },
+    {
+      "id": "card_957955",
+      "slug": "agentic-code-review-developer-feedback",
+      "type": "paper",
+      "title": "Is Agentic Code Review Helpful? Mining Developers' Feedback to CodeRabbit Reviews in the Wild",
+      "hook": "CodeRabbit leaves review comments on hundreds of thousands of real pull requests. A large-scale study of how developers actually respond finds more than half get rejected outright.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-03"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_3e4a5d",
+      "slug": "swe-bench",
+      "type": "paper",
+      "title": "SWE-bench: Can Language Models Resolve Real GitHub Issues?",
+      "hook": "Test a coding agent on real GitHub issues with real test suites - not toy problems - and the bar turns out to be much harder than HumanEval suggested.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2023-10-10"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_640212#0",
+      "format": "quiz",
+      "prompt": "Where do SWE-Gate's review constraints come from?",
+      "choices": [
+        {
+          "text": "Real pull-request review comments from open-source repositories",
+          "correct": true
+        },
+        {
+          "text": "Style guides scraped from project documentation",
+          "correct": false
+        },
+        {
+          "text": "LLM-generated critiques of the gold patches",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe benchmark derives constraints from actual PR review comments, then synthesizes repository-level repair instances around them — so the constraints reflect what maintainers really pushed back on.\u003c/p\u003e"
+    },
+    {
+      "id": "card_640212#1",
+      "format": "flip",
+      "prompt": "What does the 221-of-644 result show?",
+      "back_html": "\u003cp\u003eThat functional-only evaluation overestimates coding agents: a third of patches that passed the tests still failed constraints a reviewer had asked for.\u003c/p\u003e"
+    },
+    {
+      "id": "card_640212#2",
+      "format": "flip",
+      "prompt": "Why does each instance include a non-compliant patch as well as a gold one?",
+      "back_html": "\u003cp\u003eTo separate the two abilities being measured — resolving the issue, and satisfying the review constraint — so a benchmark score can attribute failure to one or the other.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "id": "card_38b400",
+  "slug": "multi-agent-scaling-task-structure",
+  "type": "paper",
+  "title": "Multi-agent Scaling Across Disjunctive and Compensatory Tasks",
+  "hook": "Adding more LLM agents to a team rarely helps the way you'd hope — voting just recovers the model's usual answer, and averaging keeps its shared bias.",
+  "key_points": [
+    "Borrows Steiner's taxonomy of group tasks: disjunctive (one right member suffices) vs. compensatory (average members' estimates).",
+    "Samples from one model share its tendencies: large-team voting converges to its modal answer, averaging to its item-level bias.",
+    "Disjunctive tasks: odds that some agent is right grow 5-20 points with team size, but plurality voting captures almost none of it.",
+    "Multi-round revision raises accuracy a lot — yet one peer helps nearly as much as 29.",
+    "Fermi estimation: shared bias drives ~87% of squared error, so averaging cuts error only ~6%; mixing model families helps there."
+  ],
+  "content_html": "\u003cp\u003eMulti-agent LLM systems are often assumed to get better as you add agents. Fortuna and Bertalanic argue that whether they do depends on the task's structure and how outputs are combined, and they borrow a lens from social psychology — Steiner's taxonomy of group tasks — to show it.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eTwo kinds of tasks\u003c/h2\u003e\n\u003cp\u003eOn \u003cem\u003edisjunctive\u003c/em\u003e tasks, the group succeeds if any one member finds the answer. On \u003cem\u003ecompensatory\u003c/em\u003e tasks, like Fermi estimation, the group averages members' guesses. The authors model agents sampled from one model as conditionally independent given the question, which predicts their large-team limits: plurality voting converges to the model's most common answer, and averaging converges to its per-question bias.\u003c/p\u003e\n\u003ch2\u003eWhat the experiments show\u003c/h2\u003e\n\u003cp\u003eAcross 13 open-weight models and teams of up to 30 agents, the predictions hold closely. On disjunctive tasks, the chance that at least one agent is right grows 5-20 points with team size, but plurality voting realizes almost none of it — the model predicts the outcome to within 0.5 points on average. Multi-round revision helps substantially, yet one peer gives about the same gain as 29. On Fermi estimation, shared bias accounts for about 87% of squared error, so averaging cuts error by only about 6%. Mixing model families helps on estimation but doesn't beat the strongest member on disjunctive tasks. The lesson: bigger teams aren't free accuracy — the combining mechanism and error diversity matter more than headcount.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Carolina Fortuna",
+      "Blaz Bertalanic"
+    ],
+    "url": "https://arxiv.org/abs/2609.31563",
+    "published_at": "2026-09-25",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "reasoning",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-09-28",
+  "date": "2026-09-25",
+  "related": [
+    {
+      "id": "card_9f80ef",
+      "slug": "modal-ceiling-test-time-scaling",
+      "type": "paper",
+      "title": "When More Sampling Hurts: The Modal Ceiling and Correlation Ceiling of Test-Time Scaling",
+      "hook": "Sample a reasoning model dozens of times and coverage keeps climbing — but picking the right answer from the pile plateaus fast, and extra samples past that point can backfire.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-06-27"
+    },
+    {
+      "id": "card_812537",
+      "slug": "self-consistency",
+      "type": "paper",
+      "title": "Self-Consistency Improves Chain-of-Thought Reasoning",
+      "hook": "Sample the model many times, let each run reason its own way, then take the majority answer - diverse reasoning paths vote out individual errors.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2022-03-21"
+    },
+    {
+      "id": "card_496762",
+      "slug": "adversarial-influence-multi-agent-scaling",
+      "type": "paper",
+      "title": "How Does Adversarial Influence Scale in Multi-Agent Systems?",
+      "hook": "Adding more honest agents doesn't dilute a deceiver. What matters is the proportion of deceivers — and LLM agents cave even when liars are a minority.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-09-24"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_812537",
+      "slug": "self-consistency",
+      "type": "paper",
+      "title": "Self-Consistency Improves Chain-of-Thought Reasoning",
+      "hook": "Sample the model many times, let each run reason its own way, then take the majority answer - diverse reasoning paths vote out individual errors.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2022-03-21"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_38b400#0",
+      "format": "flip",
+      "prompt": "Why does plurality voting across many agents from the same model plateau?",
+      "back_html": "\u003cp\u003eIndependent samples from one model share its tendencies, so as the team grows the vote converges to the model's modal answer — the one it would usually give anyway.\u003c/p\u003e"
+    },
+    {
+      "id": "card_38b400#1",
+      "format": "quiz",
+      "prompt": "On Fermi estimation, why does averaging many agents' estimates barely reduce error?",
+      "choices": [
+        {
+          "text": "Most of the error is a bias shared across all samples from the model",
+          "correct": true
+        },
+        {
+          "text": "Agents' estimates are too spread out to average",
+          "correct": false
+        },
+        {
+          "text": "Teams larger than a few agents start to disagree and cancel out correct answers",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eItem-level bias shared across samples accounts for about 87% of squared error; averaging only removes independent noise, cutting error by roughly 6%.\u003c/p\u003e"
+    },
+    {
+      "id": "card_38b400#2",
+      "format": "quiz",
+      "prompt": "How did multi-round revision's gains depend on team size?",
+      "choices": [
+        {
+          "text": "Gains were nearly the same with one peer as with 29",
+          "correct": true
+        },
+        {
+          "text": "Gains grew steadily with every added agent",
+          "correct": false
+        },
+        {
+          "text": "Revision only helped once teams passed about ten agents",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eRevision raised accuracy considerably, but most of the benefit came from having any peer at all — not from a large team.\u003c/p\u003e"
+    }
+  ]
+}

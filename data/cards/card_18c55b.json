@@ -1,0 +1,110 @@
+{
+  "id": "card_18c55b",
+  "slug": "first-to-repeat-sampling",
+  "type": "paper",
+  "title": "First-to-Repeat Sampling (F2R): Adaptive Majority Voting at a Fraction of the Cost",
+  "hook": "Instead of sampling N answers and voting, sample until any answer shows up twice, then stop. That simple rule recovers most of majority voting's gain for about 4% of the cost.",
+  "key_points": [
+    "Majority voting (self-consistency) pays for N rollouts on every question, even ones the model answers the same way every time.",
+    "F2R draws rollouts one at a time and returns the first answer to appear twice. No threshold, confidence score or training.",
+    "Across 15 benchmarks and 8 models (4B-120B), F2R averaged 2.64 rollouts and kept 79.5% of majority voting's gain over pass@1.",
+    "Majority voting with 3 rollouts captures only 48%, because F2R spends little on settled questions and more on contested ones.",
+    "Generalization: stop at the m-th repeat. At m=5 it matches 64-vote majority voting using 11% of the rollouts."
+  ],
+  "content_html": "\u003cp\u003eSelf-consistency, or majority voting, is a reliable way to squeeze extra accuracy out of a reasoning model: sample N answers and return the most common one. The catch is that N is fixed and paid on every question, including the many where the model says the same thing every time. Alon, Alon and Wolf propose the simplest possible adaptive alternative.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eFirst-to-repeat sampling draws one rollout at a time and stops the moment any answer appears twice. There's no confidence estimate, threshold or extra training; the question's own answer distribution sets the budget. Across 15 benchmarks covering math, knowledge, medicine, reasoning and vision, and eight models from 4B to 120B parameters, F2R stopped after about 2.64 rollouts on average while recovering roughly 80% of majority voting's improvement over a single sample, at about 4% of its cost.\u003c/p\u003e\n\u003cp\u003eThe reason it beats a fixed small vote is allocation: confident questions repeat immediately, while contested ones keep sampling. The authors also analyze the rule exactly, identifying when stopping this early is safe and when it isn't, and extend it to stopping at the m-th repeat, which reaches parity with 64-vote majority voting at m=5 using 11% of the rollouts.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Bar Alon",
+      "Din Alon",
+      "Lior Wolf"
+    ],
+    "url": "https://arxiv.org/abs/2612.08857",
+    "published_at": "2026-12-05",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "prompting",
+    "inference",
+    "papers-this-week"
+  ],
+  "tags": [
+    "reasoning",
+    "inference",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "intro",
+  "created_at": "2026-12-10",
+  "date": "2026-12-05",
+  "related": [
+    {
+      "id": "card_812537",
+      "slug": "self-consistency",
+      "type": "paper",
+      "title": "Self-Consistency Improves Chain-of-Thought Reasoning",
+      "hook": "Sample the model many times, let each run reason its own way, then take the majority answer - diverse reasoning paths vote out individual errors.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2022-03-21"
+    },
+    {
+      "id": "card_c5e31e",
+      "slug": "optstop-bayesian-stopping-evals",
+      "type": "paper",
+      "title": "Knowing When to Stop: Adaptive Sampling for LLM Evals",
+      "hook": "Most evals run every item the same number of times, long after the estimate has stopped moving. Treat it as sequential measurement instead and 57–97% of those trials turn out to be unnecessary.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-14"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_812537",
+      "slug": "self-consistency",
+      "type": "paper",
+      "title": "Self-Consistency Improves Chain-of-Thought Reasoning",
+      "hook": "Sample the model many times, let each run reason its own way, then take the majority answer - diverse reasoning paths vote out individual errors.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2022-03-21"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_18c55b#0",
+      "format": "flip",
+      "prompt": "What is the first-to-repeat (F2R) stopping rule?",
+      "back_html": "\u003cp\u003eSample rollouts one at a time and stop as soon as any answer appears a second time; return that answer.\u003c/p\u003e"
+    },
+    {
+      "id": "card_18c55b#1",
+      "format": "quiz",
+      "prompt": "Why does F2R beat 3-vote majority voting despite using slightly less compute?",
+      "choices": [
+        {
+          "text": "It spends two rollouts on settled questions and more on contested ones",
+          "correct": true
+        },
+        {
+          "text": "It uses a learned confidence model to skip easy questions",
+          "correct": false
+        },
+        {
+          "text": "It samples at a lower temperature so answers agree sooner",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe question itself sets the budget: easy questions repeat immediately, hard ones keep sampling, so compute goes where disagreement is.\u003c/p\u003e"
+    },
+    {
+      "id": "card_18c55b#2",
+      "format": "flip",
+      "prompt": "What waste in standard majority voting does F2R target?",
+      "back_html": "\u003cp\u003eThe fixed budget N is paid in full on every question, including the many where the model returns the same answer over and over.\u003c/p\u003e"
+    }
+  ]
+}

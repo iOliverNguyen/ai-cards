@@ -1,0 +1,111 @@
+{
+  "id": "card_03572b",
+  "slug": "tool-call-progress-reporting",
+  "type": "paper",
+  "title": "Stop Guessing How Long a Tool Call Takes — Ask It",
+  "hook": "An agent waiting on a tool pins its KV cache in GPU memory. Every serving system guesses how long the wait will be; the running tool already knows and nobody asked.",
+  "key_points": [
+    "Agentic requests spend much of their wall-clock waiting on tools while their KV cache holds GPU memory the whole time.",
+    "The authors argue no estimate fixed before a call starts can know its duration — and may not even rank calls correctly.",
+    "Proposal: tools report progress explicitly while running; a harness surfaces it without changing what the agent sees.",
+    "A census of four public agent corpora found a readable signal in most tool time: either a fraction-of-work-remaining or an accurate near-the-end signal.",
+    "At the moments a KV-cache decision is made, reported progress was several times to an order of magnitude more accurate than the best published predictors.",
+    "Wired into a production engine, it cut p90 time-to-first-token after a tool call by 20.7% (HBM) and 20.8% (HBM+DRAM) versus LRU."
+  ],
+  "content_html": "\u003cp\u003eAn agent's request spends a surprising fraction of its life doing nothing — waiting on a search, a\ndatabase query, a shell command. All that time its KV cache sits in GPU memory. Serving systems\ndecide whether to keep, spill, or drop that cache by predicting how long the tool will take, using\nthe tool's name, its past runtimes, a duration declared up front, or the engine's own load.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eLiu and colleagues argue the whole framing is wrong: no estimate fixed \u003cem\u003ebefore\u003c/em\u003e a call begins can\nknow that call's duration, and such estimates may not even rank calls in the right order. The\nrunning tool, meanwhile, has the answer — the agent stack and the tool together just never surface\nit.\u003c/p\u003e\n\u003cp\u003eTheir proposal is plumbing, not modeling: have tool calls report progress while they run, behind a\nharness that leaves the agent's view of the world unchanged (and, they measure, its benchmark\nscores unchanged too). A census across four public agent corpora finds that most tool time does\ncarry a readable signal once exposed, in one of two useful forms — a fraction of work remaining, or\na dependable \u0026quot;almost done.\u0026quot; At the exact moments a cache decision must be made, that reported\nprogress came out several times to an order of magnitude more accurate than the best published\npredictors, and held up when the environment changed. Plugged into a production engine through a\nfew small hints, it cut p90 time-to-first-token after a tool call by about 20.7–20.8% against LRU,\nclose to an oracle. Paper on \u003ca href=\"https://arxiv.org/abs/2609.18849\"\u003earXiv\u003c/a\u003e.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Yipeng Liu",
+      "Yingqiang Zhang",
+      "Feifei Li",
+      "Huanchen Zhang"
+    ],
+    "url": "https://arxiv.org/abs/2609.18849",
+    "published_at": "2026-09-16",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "inference",
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "inference",
+    "agent",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-09-17",
+  "date": "2026-09-16",
+  "related": [
+    {
+      "id": "card_688904",
+      "slug": "kv-cache-and-batching",
+      "type": "concept",
+      "title": "The KV Cache \u0026 Continuous Batching",
+      "hook": "Generating one token reuses every prior key and value - that growing cache is why LLM inference is memory-bound, and continuous batching is how servers fight back.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-11-09"
+    },
+    {
+      "id": "card_ef8b5f",
+      "slug": "paged-attention-vllm",
+      "type": "paper",
+      "title": "PagedAttention / vLLM: Efficient LLM Serving",
+      "hook": "LLM serving wastes huge amounts of GPU memory on the attention cache. PagedAttention borrows an OS trick — paging — to recover it and serve many more requests at once.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2023-09-12"
+    },
+    {
+      "id": "card_200002",
+      "slug": "toolformer",
+      "type": "paper",
+      "title": "Toolformer: Language Models That Use Tools",
+      "hook": "Instead of hand-scripting when to call a calculator or search, Toolformer lets the model teach itself — try API calls during training, keep the ones that actually help.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2023-02-09"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_03572b#0",
+      "format": "flip",
+      "prompt": "Why does a slow tool call cost GPU memory even though the model isn't generating?",
+      "back_html": "\u003cp\u003eThe request's KV cache must stay available for when generation resumes. The serving system must decide whether to keep it in HBM, spill it, or evict and recompute — all without knowing how long the wait is.\u003c/p\u003e"
+    },
+    {
+      "id": "card_03572b#1",
+      "format": "quiz",
+      "prompt": "What is the paper's core objection to predicting tool duration from the tool's name, history, or a declared duration?",
+      "choices": [
+        {
+          "text": "Any estimate fixed before the call starts cannot know the actual duration, and may not even rank calls correctly",
+          "correct": true
+        },
+        {
+          "text": "Such predictors are too slow to run inside a serving loop",
+          "correct": false
+        },
+        {
+          "text": "Tool names are not available to the serving system at decision time",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe information simply isn't present before execution. The running tool acquires it, which is why the fix is to have the tool report rather than have the scheduler guess.\u003c/p\u003e"
+    },
+    {
+      "id": "card_03572b#2",
+      "format": "flip",
+      "prompt": "What did the census of four public agent corpora find about tool progress signals?",
+      "back_html": "\u003cp\u003eMost tool time carries a readable signal once exposed, in one of two strengths: a fraction of work remaining, or a reliable indication that the end is near.\u003c/p\u003e"
+    }
+  ]
+}

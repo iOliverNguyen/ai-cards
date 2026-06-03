@@ -1,0 +1,128 @@
+{
+  "id": "card_f1449f",
+  "slug": "userswe-multi-turn-coding-agents",
+  "type": "paper",
+  "title": "UserSWE: Coding-Agent Rankings Flip When Users Talk Back",
+  "hook": "Real bug fixing is a conversation, not one perfect issue report. Score agents turn by turn with simulated users and the leaderboard depends on how many turns you allow.",
+  "key_points": [
+    "Most coding benchmarks hand the agent a complete issue in one turn; real developers reveal information over several turns.",
+    "UserSWE turns repo history and single-turn benchmarks into multi-turn tasks with a simulated user who reveals details gradually.",
+    "User personas follow a transition model calibrated on 20,859 real development sessions.",
+    "Tests run after every turn; two agents from different model families write and check each verdict.",
+    "Across 11 agents on 72 tasks, a different model leads at 1 turn, at middle budgets, and at 8 turns."
+  ],
+  "content_html": "\u003cp\u003eBenchmarks like SWE-bench give a coding agent a full GitHub issue and grade the final patch. Developers rarely work that way: they describe a bug partially, react to what the agent does, and add details over time. Wu et al. (arXiv, October 2026) built UserSWE to measure that interactive setting.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eHow it works\u003c/h2\u003e\n\u003cp\u003eA pipeline converts repository history and existing single-turn tasks into multi-turn ones. At each turn, an information pool limits what the simulated user may reveal, and a persona chain sampled from a model calibrated on 20,859 real development sessions shapes how it talks. Tests run after every turn. Two agents from different model families write and gate each verdict, relying on test results first and on model judgment only for things the tests can't settle.\u003c/p\u003e\n\u003ch2\u003eWhat it found\u003c/h2\u003e\n\u003cp\u003eOn 72 tasks from 42 repositories, eleven agents' rankings shifted with the turn budget: Claude Fable 5.1 resolved the most in one turn, GPT-6-Astra the most by turn eight, and Claude Opus 5 led at most budgets in between. The takeaway: a single-turn leaderboard is not enough to choose a coding agent for real back-and-forth work.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Zhan-Yu Wu",
+      "Ji Luo",
+      "Alyssa Wu",
+      "Junjielong Xu",
+      "Richeng Xuan",
+      "Zhichao Hu",
+      "Chongming Gao",
+      "Xinting Hu"
+    ],
+    "url": "https://arxiv.org/abs/2610.29822",
+    "published_at": "2026-10-21",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "ai-for-code",
+    "evaluation",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "benchmark",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-22",
+  "date": "2026-10-21",
+  "related": [
+    {
+      "id": "card_3e4a5d",
+      "slug": "swe-bench",
+      "type": "paper",
+      "title": "SWE-bench: Can Language Models Resolve Real GitHub Issues?",
+      "hook": "Test a coding agent on real GitHub issues with real test suites - not toy problems - and the bar turns out to be much harder than HumanEval suggested.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2023-10-10"
+    },
+    {
+      "id": "card_c4922e",
+      "slug": "swe-taskflow-benchmark-task-flows",
+      "type": "paper",
+      "title": "SWE-TaskFlow: Coding-Agent Benchmarks Should Match How People Actually Use Agents",
+      "hook": "Real developers don't hand an agent one issue and walk away — they ask, plan, review, and switch tasks mid-session. Benchmarking that way doubles agent cost without a stable change in solve rate.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-07"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_3e4a5d",
+      "slug": "swe-bench",
+      "type": "paper",
+      "title": "SWE-bench: Can Language Models Resolve Real GitHub Issues?",
+      "hook": "Test a coding agent on real GitHub issues with real test suites - not toy problems - and the bar turns out to be much harder than HumanEval suggested.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2023-10-10"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_f1449f#0",
+      "format": "flip",
+      "prompt": "What does UserSWE claim single-turn benchmarks like SWE-bench miss?",
+      "back_html": "\u003cp\u003eReal bug fixing happens over multiple turns with a user who reveals information gradually. Single-turn scores alone don't capture interactive coding ability, and their pass/fail checks can accept wrong patches or reject correct ones.\u003c/p\u003e"
+    },
+    {
+      "id": "card_f1449f#1",
+      "format": "quiz",
+      "prompt": "What was UserSWE's main finding about agent rankings?",
+      "choices": [
+        {
+          "text": "The top agent changes with the interaction budget",
+          "correct": true
+        },
+        {
+          "text": "The single-turn leader also leads at every turn budget",
+          "correct": false
+        },
+        {
+          "text": "All agents converge to the same score after eight turns",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eClaude Fable 5.1 resolved the most tasks in one turn, GPT-6-Astra the most by turn eight, and Claude Opus 5 led at most budgets in between.\u003c/p\u003e"
+    },
+    {
+      "id": "card_f1449f#2",
+      "format": "quiz",
+      "prompt": "How does UserSWE keep the simulated user realistic?",
+      "choices": [
+        {
+          "text": "Information pools limit what it can reveal; a persona model fit to real sessions sets how it speaks",
+          "correct": true
+        },
+        {
+          "text": "It replays real developer transcripts word for word",
+          "correct": false
+        },
+        {
+          "text": "It always gives the full issue report on the first turn",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003ePer-turn information pools control what the user can disclose, and a persona chain sampled from a transition model calibrated on 20,859 development sessions controls its style.\u003c/p\u003e"
+    }
+  ]
+}

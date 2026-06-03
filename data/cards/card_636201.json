@@ -1,0 +1,131 @@
+{
+  "id": "card_636201",
+  "slug": "topklora-sparse-finetuning-circuits",
+  "type": "paper",
+  "title": "TopKLoRA: Fine-Tuning That Leaves Readable Circuits Behind",
+  "hook": "A LoRA where only the top-k adapter latents fire per token. Fine-tune on poisoned data and you can find — and cut out — the exact circuit that implements the backdoor.",
+  "key_points": [
+    "TopKLoRA is a LoRA variant where only the k largest adapter latents are active at each token.",
+    "Unlike SAEs, it trains only on the downstream loss, pushing latents to be functionally causal rather than just reconstructive.",
+    "On sleeper-agent backdoors in gemma-2-2b and Qwen2.5 models, they found circuits both necessary and sufficient for the backdoor.",
+    "Circuits were up to an order of magnitude smaller than with dense LoRA.",
+    "Ablating them removed the backdoor without hurting instruction-following."
+  ],
+  "content_html": "\u003cp\u003eFine-tuning on data of unknown origin can plant a backdoor that survives later safety training. LoRA captures every parameter change a fine-tune makes, but in a dense form nobody can read. Masiak, Szablewski, Cancedda and Venhoff (arXiv, October 2026) present the full TopKLoRA method: an interpretable-by-design adapter where only the top-k latents fire per token.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe key contrast is with sparse autoencoders. SAEs are trained after the fact to reconstruct activations, which doesn't guarantee their features are what the model actually uses. TopKLoRA latents are trained purely on the downstream objective, so optimization pressure favours units that functionally cause the behaviour.\u003c/p\u003e\n\u003cp\u003eTo test it, the authors built sleeper-agent \u0026quot;model organisms\u0026quot; by fine-tuning gemma-2-2b, Qwen2.5-1.5B and Qwen2.5-7B on a poisoned instruction dataset. For each, they found a circuit that is both necessary and sufficient for the backdoor — up to an order of magnitude smaller than with dense LoRA — and ablated it, removing the malicious behaviour without hurting instruction-following. They also used TopKLoRA plus gradient routing to build organisms with known, localised circuits, to validate the search method. Code is public.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Marek Masiak",
+      "Andrzej Szablewski",
+      "Nicola Cancedda",
+      "Constantin Venhoff"
+    ],
+    "url": "https://arxiv.org/abs/2610.32866",
+    "published_at": "2026-10-23",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "interpretability",
+    "finetuning",
+    "papers-this-week"
+  ],
+  "tags": [
+    "interpretability",
+    "safety",
+    "training",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "deep",
+  "created_at": "2026-10-26",
+  "date": "2026-10-23",
+  "related": [
+    {
+      "id": "card_cae140",
+      "slug": "lora",
+      "type": "paper",
+      "title": "LoRA: Low-Rank Adaptation",
+      "hook": "Why retrain billions of weights when you can freeze them all and train tiny add-on matrices instead? LoRA tunes under ~1% of the parameters with near-full-fine-tune quality.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2021-06-17"
+    },
+    {
+      "id": "card_0946f0",
+      "slug": "towards-monosemanticity",
+      "type": "paper",
+      "title": "Towards Monosemanticity: Decomposing Models with Dictionary Learning",
+      "hook": "If neurons mean several things at once, can we find cleaner units? A sparse autoencoder pulled 4,000+ single-concept features out of one tiny transformer layer.",
+      "importance": 5,
+      "difficulty": "deep",
+      "date": "2023-10-05"
+    },
+    {
+      "id": "card_e2857d",
+      "slug": "sae-interventions-unreliable",
+      "type": "paper",
+      "title": "SAE Interventions Are Unreliable",
+      "hook": "Clamping a 'harmful' sparse-autoencoder feature looks like it stops bad behavior — but this paper recovers it 95.8% of the time, exposing the gap between feature-level and real control.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-06-16"
+    },
+    {
+      "id": "card_1707dc",
+      "slug": "specguard-backdoor-detection",
+      "type": "paper",
+      "title": "SpecGuard: Backdoor Detection Riding Along With Speculative Decoding",
+      "hook": "Runtime backdoor detectors usually cost an extra forward pass. SpecGuard reads the signal that speculative decoding was already producing — for zero added model computation.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-09-10"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_cae140",
+      "slug": "lora",
+      "type": "paper",
+      "title": "LoRA: Low-Rank Adaptation",
+      "hook": "Why retrain billions of weights when you can freeze them all and train tiny add-on matrices instead? LoRA tunes under ~1% of the parameters with near-full-fine-tune quality.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2021-06-17"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_636201#0",
+      "format": "flip",
+      "prompt": "What makes TopKLoRA different from a standard LoRA adapter?",
+      "back_html": "\u003cp\u003eOnly the k largest adapter latents are active at each token, so each fine-tuning change routes through a few sparse, inspectable units instead of a dense low-rank update.\u003c/p\u003e"
+    },
+    {
+      "id": "card_636201#1",
+      "format": "quiz",
+      "prompt": "Why might TopKLoRA latents be more causally faithful than SAE features?",
+      "choices": [
+        {
+          "text": "They're trained purely on downstream loss, so they must actually drive behavior",
+          "correct": true
+        },
+        {
+          "text": "They're trained to reconstruct activations more accurately than SAEs",
+          "correct": false
+        },
+        {
+          "text": "They're labeled by humans during training",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eSAEs optimize reconstruction; TopKLoRA latents exist only to reduce task loss, which pressures them to be the units that functionally cause the change.\u003c/p\u003e"
+    },
+    {
+      "id": "card_636201#2",
+      "format": "flip",
+      "prompt": "What did ablating the discovered backdoor circuit achieve?",
+      "back_html": "\u003cp\u003eIt removed the sleeper-agent behavior while preserving instruction-following — and the circuits were up to 10x smaller than with a dense LoRA baseline.\u003c/p\u003e"
+    }
+  ]
+}

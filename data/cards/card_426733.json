@@ -1,0 +1,115 @@
+{
+  "id": "card_426733",
+  "slug": "lit-latent-interface-training",
+  "type": "paper",
+  "title": "Robot Policies Cheat on Vision — This Trains the Shortcut Out",
+  "hook": "A robot policy can pass every test by latching onto a background cue that happens to correlate with the right action. LIT forces vision through a narrow pose-supervised channel so it can't.",
+  "key_points": [
+    "Robot foundation models look strong in-distribution but degrade under visual shifts — new lighting, camera angles, distractors.",
+    "The culprit: vision-action shortcuts, where the policy keys on task-irrelevant pixels that correlate with demonstrated actions in training.",
+    "LIT is a framework-agnostic two-stage fix: learn the action prior first without images, then reintroduce vision through one constrained pathway.",
+    "Stage 1 conditions action chunks on language, robot state, and each chunk's terminal SE(3) end-effector pose — no visual input at all.",
+    "Stage 2 adds a latent interface as the action expert's only visual channel, supervised to reconstruct that same terminal pose.",
+    "Across Pi0.5, MolmoAct2, FAST-WAM and ImageWAM, LIBERO-Plus success rises 3.87-10.70 points; real robots gain 13.30-16.70 points under unseen conditions."
+  ],
+  "content_html": "\u003cp\u003eRobot foundation models have a quiet failure mode: they can score well on the tasks they were trained for while having learned the wrong thing. When a policy generates actions from pretrained visual representations, nothing stops it from keying on pixels that merely correlate with the demonstrated action — a fixed background object, a lighting gradient, the particular camera pose in the lab. Lin and colleagues call these vision-action shortcuts, and they are exactly what evaporates when the scene changes.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eConstrain the channel, don't remove it\u003c/h2\u003e\n\u003cp\u003eThe tempting fix — use less vision — throws away the spatial information the policy genuinely needs. Latent Interface Training (LIT) instead constrains \u003cem\u003ehow\u003c/em\u003e visual information reaches the action generator, in two stages and without assuming any particular architecture.\u003c/p\u003e\n\u003cp\u003eStage 1 trains the action expert to produce action chunks conditioned on language, robot state, and each demonstrated chunk's terminal SE(3) end-effector pose. No images. The result is a goal-directed action prior that, by construction, owes nothing to visual correlations.\u003c/p\u003e\n\u003cp\u003eStage 2 introduces the latent interface: a module that aggregates visual and semantic representations and becomes the pretrained action expert's \u003cem\u003eonly\u003c/em\u003e visual conditioning pathway. It is supervised to reconstruct the terminal pose that did the conditioning in Stage 1 — so it must carry the goal-relevant spatial signal, and has little room to smuggle anything else through.\u003c/p\u003e\n\u003cp\u003eThe authors report gains across four vision-language-action and world-action architectures (Pi0.5, MolmoAct2, FAST-WAM, ImageWAM): LIBERO-Plus success up 3.87 to 10.70 percentage points while average LIBERO success is preserved or improved. On real hardware, aggregated across three tasks under unseen camera configurations, lighting variations, and distractors, they measure 13.30 to 16.70 percentage-point gains — the shift-robustness setting the method was aimed at.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Jianman Lin",
+      "Shailesh Shailesh",
+      "Zhongyi Luo",
+      "Jiafei Duan"
+    ],
+    "url": "https://arxiv.org/abs/2609.12641",
+    "published_at": "2026-09-11",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "robotics",
+    "generalization",
+    "papers-this-week"
+  ],
+  "tags": [
+    "multimodal",
+    "training",
+    "vision",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-09-14",
+  "date": "2026-09-11",
+  "related": [
+    {
+      "id": "card_504b03",
+      "slug": "vlact-representation-centric-vla-pretraining",
+      "type": "paper",
+      "title": "When Robot Data Can't Scale, Scale the Representation Instead",
+      "hook": "Web images scale; robot trajectories don't. VLAct argues the fix isn't more teleoperation but better use of it — and beats full-data baselines on an unseen humanoid using 20% of the trajectories.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-27"
+    },
+    {
+      "id": "card_0dc810",
+      "slug": "pi-zero",
+      "type": "paper",
+      "title": "π0: A Vision-Language-Action Model",
+      "hook": "π0 is a generalist robot policy: it takes camera images, joint angles, and a plain-language instruction, and outputs smooth action sequences — folding laundry, bussing tables, bagging groceries.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2024-10-31"
+    },
+    {
+      "id": "card_b9d1db",
+      "slug": "world-action-models-survey",
+      "type": "paper",
+      "title": "World Action Models: A Survey",
+      "hook": "Robots are learning to imagine the future before acting. This survey untangles 'world action models' from video generators and VLA policies — and finds them converging on one idea.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-06-18"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_426733#0",
+      "format": "flip",
+      "prompt": "What is a vision-action shortcut, and why does it only hurt at deployment?",
+      "back_html": "\u003cp\u003eThe policy learns to generate actions from visual cues that are task-irrelevant but happen to correlate with the demonstrations. In-distribution that correlation holds, so scores look fine; under a shift in lighting, camera, or clutter it breaks and performance collapses.\u003c/p\u003e"
+    },
+    {
+      "id": "card_426733#1",
+      "format": "quiz",
+      "prompt": "Why does LIT's Stage 1 train the action expert with no images at all?",
+      "choices": [
+        {
+          "text": "To establish a goal-directed action prior that cannot depend on visual cues, before vision is ever introduced",
+          "correct": true
+        },
+        {
+          "text": "To save compute, since image encoders dominate training cost",
+          "correct": false
+        },
+        {
+          "text": "Because the demonstrations used were collected without cameras",
+          "correct": false
+        },
+        {
+          "text": "To let the model memorize each trajectory before generalizing from pixels",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eConditioning only on language, robot state, and the chunk's terminal SE(3) pose forces the action expert to learn goal-directed generation independently of images, so there is no shortcut for Stage 2's visual pathway to slot into.\u003c/p\u003e"
+    },
+    {
+      "id": "card_426733#2",
+      "format": "flip",
+      "prompt": "What keeps LIT's latent interface from discarding the spatial information the policy still needs?",
+      "back_html": "\u003cp\u003eThe interface is supervised to reconstruct the terminal end-effector pose that conditioned Stage 1. That target forces it to retain goal-relevant spatial content while remaining the action expert's only visual pathway.\u003c/p\u003e"
+    }
+  ]
+}

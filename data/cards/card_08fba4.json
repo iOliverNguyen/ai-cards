@@ -1,0 +1,123 @@
+{
+  "id": "card_08fba4",
+  "slug": "autofa-failure-analysis",
+  "type": "blog",
+  "title": "AutoFA: Finding Out Why a Model Fails",
+  "hook": "A benchmark score tells you how often a model fails, not why. NVIDIA's open-source AutoFA sorts each failure by cause, so you know whether to fix the model, the harness, or the benchmark.",
+  "key_points": [
+    "Pass rates count failures; targeted improvement needs to know what caused them.",
+    "Top-down: an agentic judge gives each failed attempt one cause from a taxonomy and blames the model, the harness, or the task/grader.",
+    "The judge cites evidence from the trace and may abstain; a second pass confirms, revises, or withdraws each label.",
+    "Bottom-up: a coding agent proposes new failure modes and writes them as reusable Python detectors, scored for coverage and precision.",
+    "On 4,110 Nemotron failures, answer-format conventions explained 26% of BabyVision misses, and bad reference answers caused 11% on CharXiv."
+  ],
+  "content_html": "\u003cp\u003eAndrea Santilli, Besmira Nushi, and colleagues at NVIDIA released AutoFA, an open-source toolkit for failure analysis. The starting point: an eval score shows \u003cem\u003ehow often\u003c/em\u003e a model fails, but improving it requires knowing \u003cem\u003ewhy\u003c/em\u003e. Fixed failure taxonomies can also miss new failure modes or lump together mechanisms that need different fixes.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eAutoFA examines eval runs in two ways. \u003cstrong\u003eTop-down\u003c/strong\u003e, an agentic judge gives each failed attempt one primary cause from a taxonomy. That taxonomy starts from one published by Scale AI, and AutoFA's version adds 13 more failure modes. The judge also says whether the model, the harness, or the task/grader is at fault, cites evidence from the trace, and may abstain. A second pass confirms, revises, or withdraws each label. \u003cstrong\u003eBottom-up\u003c/strong\u003e, an auto-research loop has a coding agent propose failure mechanisms and implement each as a reusable Python detector, scored on coverage, precision, and adherence.\u003c/p\u003e\n\u003cp\u003eThe team applied it to 4,110 failed attempts by Nemotron 3.5 Super VL. A single \u0026quot;answer convention\u0026quot; failure mode accounted for 26% of BabyVision failures and 21% of CharXiv failures. On CharXiv, 11% of failures came from incorrect reference answers, so the benchmark was wrong, not the model. The authors say the discovery loop also beat a one-pass coding-agent baseline on detector quality. The code is on GitHub and is meant to be run by a coding agent (Claude Code or Codex). Hugging Face blog, November 2026.\u003c/p\u003e",
+  "source": {
+    "name": "Hugging Face Blog (NVIDIA)",
+    "authors": [
+      "Andrea Santilli",
+      "Meriem Boubdir",
+      "Besmira Nushi",
+      "et al."
+    ],
+    "url": "https://huggingface.co/blog/nvidia/autofa",
+    "published_at": "2026-11-30",
+    "license": "Hugging Face blog (link out)"
+  },
+  "topic_ids": [
+    "evaluation",
+    "lab-updates"
+  ],
+  "tags": [
+    "benchmark",
+    "agent",
+    "open-source",
+    "news"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-30",
+  "date": "2026-11-30",
+  "related": [
+    {
+      "id": "card_ddce7e",
+      "slug": "agent-benchmark-protocol-validity",
+      "type": "paper",
+      "title": "Do Agent Benchmarks Measure Capability?",
+      "hook": "An agent score only means something if the task still requires the skill it claims to test. Auditing 2,385 traces, two-thirds showed the agent taking a shortcut instead.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-24"
+    },
+    {
+      "id": "card_00d521",
+      "slug": "building-agentic-evaluations",
+      "type": "blog",
+      "title": "How to Build and Maintain an Agentic Evaluation",
+      "hook": "An agent eval is only as trustworthy as its verifier. Hugging Face's playbook: try to break your grader before you trust any score it produces.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-11-23"
+    },
+    {
+      "id": "card_b27850",
+      "slug": "physics-benchmarks-expert-regrading",
+      "type": "paper",
+      "title": "When the Benchmark Is Wrong, Not the Model",
+      "hook": "Physics benchmarks said frontier models were mediocre. Physicists re-graded the answers and found most 'errors' were broken questions and wrong answer keys.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-11"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_08fba4#0",
+      "format": "flip",
+      "prompt": "Why isn't a benchmark pass rate enough to guide model improvement?",
+      "back_html": "\u003cp\u003eIt shows how often the model fails but not how or why. Different causes need different fixes, and some failures aren't the model's fault at all.\u003c/p\u003e"
+    },
+    {
+      "id": "card_08fba4#1",
+      "format": "quiz",
+      "prompt": "AutoFA's top-down judge assigns fault for each failure to which parties?",
+      "choices": [
+        {
+          "text": "The model, the harness, or the task/grader",
+          "correct": true
+        },
+        {
+          "text": "The pretraining data, the tokenizer, or the optimizer",
+          "correct": false
+        },
+        {
+          "text": "The prompt author, the annotator, or the end user",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eBesides a primary cause from the taxonomy, the judge names who is at fault. A failure caused by the harness or a wrong grader shouldn't be \u0026quot;fixed\u0026quot; by retraining the model.\u003c/p\u003e"
+    },
+    {
+      "id": "card_08fba4#2",
+      "format": "quiz",
+      "prompt": "What does AutoFA's bottom-up discovery loop add that a fixed taxonomy can't?",
+      "choices": [
+        {
+          "text": "It finds new failure modes and writes them as reusable detectors",
+          "correct": true
+        },
+        {
+          "text": "It retrains the model on the failed examples automatically",
+          "correct": false
+        },
+        {
+          "text": "It rewrites the benchmark so that the failures go away",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eFixed taxonomies can miss new failure modes or lump different mechanisms together. A coding agent proposes mechanisms and turns each one into a Python detector, scored for coverage and precision.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "id": "card_6b217b",
+  "slug": "reproducible-randomness",
+  "type": "paper",
+  "title": "Reproducible AI Requires Reproducible Randomness",
+  "hook": "You set the seed, so the run should replay — except PRNG implementations disagree across libraries, and PyTorch's Philox can't reproduce the reference algorithm at all.",
+  "key_points": [
+    "Reproducibility assumes a PRNG produces identical sequences across software environments from the same internal state.",
+    "A plain integer seed is often not enough; modern generators have internal states larger than one integer.",
+    "The study tests whether transferring the complete internal state guarantees identical output across libraries.",
+    "Two widely used generators, Mersenne Twister and Philox, are compared across Random, NumPy, PyTorch, and TensorFlow against reference implementations.",
+    "Fidelity held for several implementations but broke for others; PyTorch's Philox shows fundamental incompatibilities with the reference algorithm.",
+    "Conclusion: implementation fidelity is a necessary condition for scientific reproducibility, especially in workflows spanning multiple frameworks."
+  ],
+  "content_html": "\u003cp\u003eEveryone who has tried to reproduce a training run knows the ritual: set the seed, pin the versions, hope. Bertrand and colleagues examine a link in that chain most people assume is solid — that a pseudorandom number generator initialized from the same internal state will emit the same sequence no matter which library implements it.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eWhat they tested\u003c/h2\u003e\n\u003cp\u003eThey take two generators in heavy use, Mersenne Twister and Philox, and compare the sequences produced by Python's \u003ccode\u003erandom\u003c/code\u003e, NumPy, PyTorch, and TensorFlow against the original reference algorithms under identical initialization — not just the same seed, but the full internal state, which is strictly more information than a conventional integer seed carries.\u003c/p\u003e\n\u003ch2\u003eWhat they found\u003c/h2\u003e\n\u003cp\u003eSeveral implementations were faithful. Others were not. The sharpest finding is PyTorch's Philox, which the authors report is fundamentally incompatible with the reference algorithm, making exact cross-environment reproduction impossible. The practical implication lands hardest on AI workflows that span several frameworks in one pipeline: a seed transferred between them is not the guarantee it looks like. The paper offers guidelines for reliable PRNG usage in the Python scientific stack and assesses how much cross-library fidelity can be recovered with user-level techniques alone.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Anthony Bertrand",
+      "Tom Schmitt",
+      "Engelbert Mephu Nguifo",
+      "David Hill"
+    ],
+    "url": "https://arxiv.org/abs/2609.26461",
+    "published_at": "2026-09-22",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evaluation",
+    "papers-this-week"
+  ],
+  "tags": [
+    "benchmark",
+    "training",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-09-24",
+  "date": "2026-09-22",
+  "related": [
+    {
+      "id": "card_57f8b7",
+      "slug": "reproducing-2200-icml-papers",
+      "type": "blog",
+      "title": "What 2,226 Reproduced ICML Papers Revealed",
+      "hook": "A community hackathon re-ran a third of ICML 2026. Half the papers had a claim verified — and 23% had a claim falsified or contested.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-13"
+    },
+    {
+      "id": "card_6de86f",
+      "slug": "greedy-decoding-precision-divergence",
+      "type": "paper",
+      "title": "Greedy Decoding Is Not Precision-Invariant",
+      "hook": "Same model, same prompt, same greedy decode, same GPU — but BF16 and FP16 give different text. One flipped token cascades into a different answer.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-22"
+    },
+    {
+      "id": "card_0a4806",
+      "slug": "train-validation-test-split",
+      "type": "concept",
+      "title": "Train / Validation / Test Splits",
+      "hook": "If you tune and grade on the same data, you'll fool yourself. Keep a test set you never touch until the very end.",
+      "importance": 5,
+      "difficulty": "intro",
+      "date": "2026-06-02"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_6b217b#0",
+      "format": "flip",
+      "prompt": "Why isn't setting the same integer seed enough to reproduce a run across libraries?",
+      "back_html": "\u003cp\u003eModern generators have internal states larger than a single integer, and implementations of the same named algorithm can still diverge in their details.\u003c/p\u003e"
+    },
+    {
+      "id": "card_6b217b#1",
+      "format": "quiz",
+      "prompt": "What did the authors find when transferring a generator's complete internal state between Python libraries?",
+      "choices": [
+        {
+          "text": "It worked for several implementations but not all — PyTorch's Philox is fundamentally incompatible with the reference algorithm",
+          "correct": true
+        },
+        {
+          "text": "It always reproduced the reference sequence exactly",
+          "correct": false
+        },
+        {
+          "text": "It never reproduced the reference sequence for any library",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eFidelity was recoverable in some cases; the notable failure was PyTorch's Philox, which prevents exact reproduction of generator outputs across environments.\u003c/p\u003e"
+    },
+    {
+      "id": "card_6b217b#2",
+      "format": "flip",
+      "prompt": "Which two generators and which ecosystems does the study cover?",
+      "back_html": "\u003cp\u003eMersenne Twister and Philox, across Python's Random, NumPy, PyTorch, and TensorFlow, each compared against the original reference algorithms.\u003c/p\u003e"
+    }
+  ]
+}

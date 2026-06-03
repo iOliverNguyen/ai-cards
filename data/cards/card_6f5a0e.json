@@ -1,0 +1,97 @@
+{
+  "id": "card_6f5a0e",
+  "slug": "maia-2-playing-dumb",
+  "type": "paper",
+  "title": "Playing Dumb: A Chess Model Simulates Weak Players Without Forgetting",
+  "hook": "When a chess transformer imitates a beginner, it isn't forgetting chess. It still holds the knowledge and just uses it differently. Retrain one layer and its \"beginner\" plays like an expert.",
+  "key_points": [
+    "Maia-2 predicts human chess moves conditioned on skill, which makes it a clean testbed for simulating users at different levels.",
+    "Probes for 172 chess concepts are about equally accurate at every skill setting, and probes transfer across levels.",
+    "Fine-tuning only the final output layer raised best-move accuracy at the lowest skill band from 14.4% to 82.8%.",
+    "Training that layer only on top-skill representations kept most of the gain at lower levels.",
+    "Conclusion: skill conditioning changes how stored knowledge drives decisions, so weak behavior can understate what a model knows."
+  ],
+  "content_html": "\u003cp\u003eGenerative models are often asked to simulate users at different skill levels, for tutoring or for AI evaluation. When a model plays a weaker user, does it know less, or does it use what it knows differently? Jiao et al. (arXiv, November 2026) answer this in chess, where both skill and knowledge can be measured precisely.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe setup\u003c/h2\u003e\n\u003cp\u003eThey study \u003cstrong\u003eMaia-2\u003c/strong\u003e, a chess transformer that predicts human moves conditioned on player rating. Board positions and weights are held fixed. The authors focus on positions where changing the skill setting flips the prediction from a blunder to the best move.\u003c/p\u003e\n\u003ch2\u003eWhat they found\u003c/h2\u003e\n\u003cp\u003eProbes trained to detect 172 chess concepts from Maia-2's internal states are \u003cstrong\u003ealmost equally accurate at every skill setting\u003c/strong\u003e, and probes trained at one level transfer to the others. The knowledge is still there. To see whether it can be put to use, they fine-tuned \u003cem\u003eonly the final output layer\u003c/em\u003e. Best-move accuracy at the lowest skill band jumped from 14.4% to 82.8%. Training that layer only on top-skill representations kept most of the improvement at lower levels. Steering concept-related features found by a sparse autoencoder also improved low-skill decisions, while leaving the probe-measured concepts essentially unchanged.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eSkill conditioning changes how stored knowledge feeds into decisions, not how much knowledge is stored. The broader point applies to LLMs too: weak behavior can understate what a model actually knows.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Difan Jiao",
+      "George Eilender",
+      "Zhenwei Tang",
+      "Ashton Anderson"
+    ],
+    "url": "https://arxiv.org/abs/2611.03439",
+    "published_at": "2026-11-02",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "interpretability",
+    "papers-this-week"
+  ],
+  "tags": [
+    "interpretability",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-05",
+  "date": "2026-11-02",
+  "related": [
+    {
+      "id": "card_bdcf21",
+      "slug": "encoded-early-used-late",
+      "type": "paper",
+      "title": "Encoded Early, Used Late: When a Model Starts Acting on What It Knows",
+      "hook": "A transformer can infer how expert you are in its first few layers, then not let that inference touch its output until past the midpoint. Reading a feature and steering it are different addresses.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-09-07"
+    },
+    {
+      "id": "card_7fa8c5",
+      "slug": "learning-a-fact-vs-retrieving-it",
+      "type": "paper",
+      "title": "Learning a Fact Is Not Learning How to Retrieve It",
+      "hook": "A model that completes \"The capital of X is\" may still fail on \"The capital of X:\". Knowing a fact and knowing how to retrieve it are learned separately — and retrieval can come first.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-02"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_6f5a0e#0",
+      "format": "quiz",
+      "prompt": "When Maia-2 is conditioned on low skill, what happens to its internal chess knowledge?",
+      "choices": [
+        {
+          "text": "It stays about the same; probes for chess concepts are equally accurate at every skill level",
+          "correct": true
+        },
+        {
+          "text": "It is mostly erased, which is why the moves get worse",
+          "correct": false
+        },
+        {
+          "text": "It shifts to a different set of concepts specific to beginners",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eProbe accuracy for 172 concepts is nearly constant across skill conditions, and probes trained at one level transfer to the others. What changes is how the knowledge is used.\u003c/p\u003e"
+    },
+    {
+      "id": "card_6f5a0e#1",
+      "format": "flip",
+      "prompt": "What's the evidence that the \"beginner\" Maia-2 still knows strong moves?",
+      "back_html": "\u003cp\u003eFine-tuning only the final output layer raised best-move accuracy at the lowest skill band from 14.4% to 82.8%, even when trained on top-skill representations only.\u003c/p\u003e"
+    },
+    {
+      "id": "card_6f5a0e#2",
+      "format": "flip",
+      "prompt": "What's the broader lesson for evaluating AI systems?",
+      "back_html": "\u003cp\u003eWeak behavior can understate what a model knows. Poor outputs don't show the knowledge is missing; it may be there but not used.\u003c/p\u003e"
+    }
+  ]
+}

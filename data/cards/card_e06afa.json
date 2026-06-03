@@ -1,0 +1,109 @@
+{
+  "id": "card_e06afa",
+  "slug": "agent-memory-portability",
+  "type": "paper",
+  "title": "Your Agent's Memory Doesn't Survive the Model Upgrade",
+  "hook": "Swap the model behind an agent and its memory quietly degrades — compressed notes shifted accuracy by up to 13 points, while a fixed-schema knowledge graph barely moved.",
+  "key_points": [
+    "Compares four memory formats under a model swap: raw long context, RAG chunks, compressed notes, and a fixed-schema knowledge graph.",
+    "KG-fixed transferred reliably — accuracy changed by only +0.0004 +/- 0.0020 after a writer swap.",
+    "Compressed NOTES were highly model-coupled, shifting +9.91 or -13.28 points depending on migration direction.",
+    "A 50/50 mixed embedding index captured only 4.96 of the 11.90-point gain from full re-embedding.",
+    "Store-only repair of NOTES never hit 90% recovery in 48 cases; keeping raw history recovered 34 of 48."
+  ],
+  "content_html": "\u003cp\u003eUpgrading the model behind an agent is routine. Migrating its memory is not — and Goyal and Ray show that skipping the migration has a measurable cost. An agent can keep the exact same memory store and still forget: the new model reads old notes differently, mixed embedding versions break retrieval, and repair fails once the original evidence is gone.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eWhat they measure\u003c/h2\u003e\n\u003cp\u003eFour formats for the same preserved history, on 48 synthetic histories with randomized answer codes and exact scoring, across two sub-10B open-weight models:\u003c/p\u003e\n\u003cul\u003e\n\u003cli\u003e\u003cstrong\u003eLC-RAW\u003c/strong\u003e — the history verbatim, read in long context.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eRAG\u003c/strong\u003e — chunked and retrieved.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eNOTES\u003c/strong\u003e — compressed by a model into natural-language notes.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eKG-fixed\u003c/strong\u003e — normalized into a fixed-schema knowledge graph.\u003c/li\u003e\n\u003c/ul\u003e\n\u003cp\u003eThe spread is large. KG-fixed is essentially immune to a writer swap (\u003cstrong\u003e+0.0004 ± 0.0020\u003c/strong\u003e). NOTES is the opposite: \u003cstrong\u003e+9.91 or −13.28 percentage points\u003c/strong\u003e depending on which direction you migrate — asymmetry that means you cannot even assume a rollback is safe. For RAG, a partial migration on a 50/50 mixed index captured only 4.96 of the 11.90 points available from full re-embedding; half-migrating an index buys you far less than half the benefit.\u003c/p\u003e\n\u003cp\u003eThe diagnostic decomposition says where the loss lives. 80% of the NOTES deficit is information destroyed at \u003cem\u003econstruction\u003c/em\u003e time, not at migration. 81% of the RAG deficit is retrieval failure. And store-only repair of NOTES failed to reach a 90% recovery target in all 48 cases — whereas retaining the raw source history allowed recovery in 34 of 48 for one direction.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eThree operational rules fall out: test migrations in the specific direction you plan to run, never mix embedding spaces in one index, and keep the raw history even after you've derived something nicer from it. Compression is lossy in a way you only discover when you need to repair.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Ankit Goyal",
+      "Jaideep Ray"
+    ],
+    "url": "https://arxiv.org/abs/2609.05339",
+    "published_at": "2026-09-04",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "agents",
+    "context-memory",
+    "rag",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "rag",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-09-07",
+  "date": "2026-09-04",
+  "related": [
+    {
+      "id": "card_5ba78b",
+      "slug": "agent-memory-dosing",
+      "type": "blog",
+      "title": "Agent Memory Is a Dose, Not a Switch",
+      "hook": "IBM Research tested how much extracted guideline memory to give an agent. The right amount depends on the model: strong ones absorb everything, weaker ones do better with curated retrieval.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-18"
+    },
+    {
+      "id": "card_cdd111",
+      "slug": "funes-agent-memory",
+      "type": "blog",
+      "title": "Funes: Give Your Coding Agents a Memory You Own",
+      "hook": "Your agent's reasoning from last Tuesday vanishes when the session ends. Funes indexes past sessions locally so an agent can recall its own prior decisions instead of being re-briefed.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-09-03"
+    },
+    {
+      "id": "card_aea630",
+      "slug": "handoff-tax-agent-model-switching",
+      "type": "paper",
+      "title": "The Handoff Tax: Swapping Models Mid-Run in Coding Agents",
+      "hook": "Escalating a struggling coding agent to a stronger model recovers less than half the quality gap while costing a premium. Downshifting, oddly, is the good deal.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-25"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_e06afa#0",
+      "format": "quiz",
+      "prompt": "Which memory format transferred most reliably across a model swap?",
+      "choices": [
+        {
+          "text": "A fixed-schema knowledge graph",
+          "correct": true
+        },
+        {
+          "text": "Model-compressed natural-language notes",
+          "correct": false
+        },
+        {
+          "text": "RAG chunks over a mixed embedding index",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eKG-fixed changed accuracy by only +0.0004 +/- 0.0020 after a writer swap, because a fixed schema does not depend on how any particular model phrases or interprets things.\u003c/p\u003e"
+    },
+    {
+      "id": "card_e06afa#1",
+      "format": "flip",
+      "prompt": "Why are compressed notes fragile under a model upgrade?",
+      "back_html": "\u003cp\u003eThey are model-coupled: one model writes the summary, another reads it. 80% of the NOTES accuracy deficit traces to information lost at construction time, before any migration happens.\u003c/p\u003e"
+    },
+    {
+      "id": "card_e06afa#2",
+      "format": "flip",
+      "prompt": "What does the paper recommend keeping alongside any derived memory store?",
+      "back_html": "\u003cp\u003eThe raw source history. Store-only repair of notes never reached 90% recovery, but retaining the raw history enabled recovery in 34 of 48 cases.\u003c/p\u003e"
+    }
+  ]
+}

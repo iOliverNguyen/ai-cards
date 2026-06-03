@@ -1,0 +1,127 @@
+{
+  "id": "card_f801d2",
+  "slug": "scout-off-policy-teacher-opd",
+  "type": "paper",
+  "title": "On the Off-Policy Teacher in On-Policy Distillation",
+  "hook": "On-policy distillation is on-policy for the student — but off-policy for the teacher, who must grade prefixes it would never write. SCOUT trains the teacher to cope.",
+  "key_points": [
+    "In on-policy distillation (OPD) the student samples its own trajectories and a teacher gives dense token-level supervision.",
+    "The hidden asymmetry: the teacher must continue from student-written prefixes, which are off-policy for it.",
+    "Empirically, the teacher's continuation quality degrades as student prefixes grow longer.",
+    "SCOUT periodically trains the teacher with RL from verifiable rewards to continue well from student prefixes.",
+    "Across teacher-student pairs, scales, and reasoning domains, SCOUT consistently improved OPD's effectiveness."
+  ],
+  "content_html": "\u003cp\u003eOn-policy distillation has become a popular post-training recipe: the student generates its own trajectories and a stronger teacher scores every token, giving dense signal on exactly the states the student visits. Huang et al. (arXiv, September 2026) point out the catch — those states are on-policy for the student but \u003cem\u003eoff-policy for the teacher\u003c/em\u003e, which was trained to continue its own prefixes, not someone else's.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe problem and the fix\u003c/h2\u003e\n\u003cp\u003eThe authors find the teacher's continuation performance degrades as student-written prefixes get longer, which undermines the supervision OPD relies on. Their framework, SCOUT (Student-COnditioned Updates of the Teacher), co-trains the teacher: besides standard OPD student updates, it periodically has the teacher continue from student prefixes and optimizes it with reinforcement learning from verifiable outcome rewards.\u003c/p\u003e\n\u003ch2\u003eResults\u003c/h2\u003e\n\u003cp\u003eControlled experiments show SCOUT does improve the teacher's ability to continue from student prefixes — supporting the claimed mechanism — and across multiple teacher-student configurations, model scales, and reasoning domains it consistently makes OPD more effective.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Langlin Huang",
+      "Hao Liu",
+      "Mononito Goswami",
+      "Xinyu Li",
+      "Prithwith Jana",
+      "Nikos Kanakaris",
+      "Patrick Blöbaum",
+      "Purak Jain"
+    ],
+    "url": "https://arxiv.org/abs/2609.38360",
+    "published_at": "2026-09-29",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "distillation",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "reasoning",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-01",
+  "date": "2026-09-29",
+  "related": [
+    {
+      "id": "card_63a204",
+      "slug": "direct-on-policy-distillation",
+      "type": "paper",
+      "title": "Weak-to-Strong Generalization via Direct On-Policy Distillation",
+      "hook": "RL post-training gets pricier as models scale, since it needs the strong model's own rollouts. Direct-OPD reuses a cheap RL run on a small model instead, transferring the direction RL moved it.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-07-06"
+    },
+    {
+      "id": "card_2408d6",
+      "slug": "trust-region-on-policy-distillation",
+      "type": "paper",
+      "title": "Trust Region On-Policy Distillation",
+      "hook": "On-policy distillation breaks when teacher and student disagree too much. TrOPD only trusts the teacher where its supervision is reliable — and skips the rest.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-05-31"
+    },
+    {
+      "id": "card_822dbf",
+      "slug": "geometry-of-on-policy-distillation",
+      "type": "paper",
+      "title": "On the Geometry of On-Policy Distillation",
+      "hook": "On-policy distillation isn't a midpoint between fine-tuning and RL — it carves its own narrow path through parameter space, locking into a low-dimensional subspace early in training.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-06-05"
+    },
+    {
+      "id": "card_bbe5a8",
+      "slug": "semi-opd-offline-student-rollouts",
+      "type": "paper",
+      "title": "When Do We Need On-Policy Distillation? Distilling on Offline Student Rollouts Is Often Better",
+      "hook": "On-policy distillation is the hot recipe, but sampling fresh student rollouts isn't always worth it. Distilling on the initial student's offline rollouts often wins — and trains faster.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-10-08"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_c31cb7",
+      "slug": "knowledge-distillation",
+      "type": "paper",
+      "title": "Distilling the Knowledge in a Neural Network",
+      "hook": "A big model's softened probabilities say more than hard labels - they reveal how classes relate, so training a small model to mimic them transfers knowledge a one-hot target never could.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2015-03-09"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_f801d2#0",
+      "format": "flip",
+      "prompt": "Why is on-policy distillation actually off-policy from the teacher's point of view?",
+      "back_html": "\u003cp\u003eThe trajectories come from the student's policy, so the teacher must supervise continuations of prefixes it would not have generated itself.\u003c/p\u003e"
+    },
+    {
+      "id": "card_f801d2#1",
+      "format": "quiz",
+      "prompt": "How does SCOUT adapt the teacher?",
+      "choices": [
+        {
+          "text": "It periodically trains the teacher with verifiable-reward RL to continue from student-generated prefixes",
+          "correct": true
+        },
+        {
+          "text": "It freezes the teacher and only filters out long student prefixes",
+          "correct": false
+        },
+        {
+          "text": "It swaps in a larger teacher whenever prefixes get long",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eAlongside normal OPD updates, the teacher generates continuations from student prefixes and learns from outcome rewards, improving its conditional ability.\u003c/p\u003e"
+    }
+  ]
+}

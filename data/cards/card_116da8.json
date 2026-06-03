@@ -1,0 +1,102 @@
+{
+  "id": "card_116da8",
+  "slug": "near-zero-embeddings-stall-gated-models",
+  "type": "paper",
+  "title": "Near-Zero Token Embeddings Silently Stall Training in Gated Models",
+  "hook": "Rare tokens whose embeddings decay to almost zero can blow gradients up by 30+ orders of magnitude in Mamba-style models. Clipping then overflows and quietly throws away whole batches.",
+  "key_points": [
+    "52.6% of untied gated or hybrid checkpoints surveyed have reachable input embeddings with norm below 1e-6; weight-tied models have none.",
+    "Cause: unseen rare or template tokens get no gradient while AdamW weight decay keeps shrinking untied embeddings.",
+    "In gated models (Mamba, Gated DeltaNet, xLSTM), a zero input kills the readout gate, and gradients can grow by more than 30 orders of magnitude.",
+    "Past 1.84e19, FP32 global-norm clipping overflows to infinity and zeroes the batch, about 20% of steps in one Telugu continual-pretraining run.",
+    "Fixes: GroupClip (separate, overflow-safe embedding clipping) for released checkpoints, and GateFloor (SiLU(z)+δ) for pretraining."
+  ],
+  "content_html": "\u003cp\u003eLiu et al. (arXiv, November 2026) surveyed 291 open-weight model repositories and found a quiet failure mode. In \u003cstrong\u003e52.6% of untied gated and hybrid checkpoints\u003c/strong\u003e (20 of 38), some reachable input embeddings have norms below 1e-6. Weight-tied models had none.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eHow it happens\u003c/h2\u003e\n\u003cp\u003eRare or template tokens that never show up during pretraining get zero input gradient, while AdamW weight decay keeps shrinking untied embedding rows. In standard Transformers, non-initial positions or a BOS token prevent harm in the configurations tested. Gated sequence models (Mamba, Gated DeltaNet, xLSTM) are different. At zero input, the current-token readout factors (SiLU gates or linear queries) vanish, which suppresses readout of the model's history. Residual activations then shrink below the RMSNorm floor across layers, and Pre-RMSNorm amplifies backward gradients by up to 10³ per layer. In total, gradients can grow by more than 30 orders of magnitude.\u003c/p\u003e\n\u003ch2\u003eWhy it's silent\u003c/h2\u003e\n\u003cp\u003eOnce a gradient entry passes 1.84e19, FP32 global-norm clipping in PyTorch, Hugging Face Trainer and FSDP2 can overflow to infinity and \u003cstrong\u003ezero the whole batch's gradients\u003c/strong\u003e. In Telugu continual pretraining of Nemotron-3-Nano-4B, this discarded updates on about 20% of steps and left the affected embedding rows frozen.\u003c/p\u003e\n\u003ch2\u003eFixes\u003c/h2\u003e\n\u003cp\u003eFor released checkpoints, \u003cstrong\u003eGroupClip\u003c/strong\u003e clips the input embeddings separately using a 64-bit or rescaled norm. The rescaled version eliminates the lost updates and heals the affected rows in one step, with negligible overhead. For pretraining, \u003cstrong\u003eGateFloor\u003c/strong\u003e (SiLU(z) + δ, with δ between 0.01 and 0.1) keeps the gate positive at zero input. It cut near-zero gradients by 28 orders of magnitude in runs up to 370M parameters, with perplexity comparable to the baseline.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Xin Liu",
+      "Boyuan Sun",
+      "Yuxin Wang",
+      "Haoran Song",
+      "Mingjian Zhao",
+      "Mengyu Liu"
+    ],
+    "url": "https://arxiv.org/abs/2611.04449",
+    "published_at": "2026-11-03",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "ssm-mamba",
+    "training-intuition",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "architecture",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-11-05",
+  "date": "2026-11-03",
+  "related": [
+    {
+      "id": "card_5dd64e",
+      "slug": "mamba",
+      "type": "paper",
+      "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+      "hook": "Make the state-space transitions depend on the input itself, add a hardware-aware scan, and you get a linear-time sequence model that matches Transformers on language - with no KV cache.",
+      "importance": 5,
+      "difficulty": "deep",
+      "date": "2023-12-01"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_5dd64e",
+      "slug": "mamba",
+      "type": "paper",
+      "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+      "hook": "Make the state-space transitions depend on the input itself, add a hardware-aware scan, and you get a linear-time sequence model that matches Transformers on language - with no KV cache.",
+      "importance": 5,
+      "difficulty": "deep",
+      "date": "2023-12-01"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_116da8#0",
+      "format": "flip",
+      "prompt": "How do token embeddings end up near zero during pretraining?",
+      "back_html": "\u003cp\u003eRare or template tokens that never appear get zero input gradient, while AdamW weight decay keeps shrinking untied embedding rows toward zero.\u003c/p\u003e"
+    },
+    {
+      "id": "card_116da8#1",
+      "format": "quiz",
+      "prompt": "Why does this failure stay silent instead of crashing the run?",
+      "choices": [
+        {
+          "text": "Global-norm clipping overflows to infinity and zeroes that batch's gradients, so steps are quietly skipped",
+          "correct": true
+        },
+        {
+          "text": "The loss becomes NaN and training restarts from a checkpoint",
+          "correct": false
+        },
+        {
+          "text": "The tokenizer drops the rare tokens before they reach the model",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eOnce a gradient entry passes 1.84e19, FP32 global-norm clipping in PyTorch, HF Trainer and FSDP2 can overflow and discard the batch's update. Training keeps going while losing updates.\u003c/p\u003e"
+    },
+    {
+      "id": "card_116da8#2",
+      "format": "flip",
+      "prompt": "What does GateFloor change, and why does it help?",
+      "back_html": "\u003cp\u003eIt replaces the SiLU gate with SiLU(z) + δ (δ between 0.01 and 0.1), so the gate stays positive at zero input and readout of past state isn't wiped out.\u003c/p\u003e"
+    }
+  ]
+}

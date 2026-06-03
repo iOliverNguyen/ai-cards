@@ -1,0 +1,139 @@
+{
+  "id": "card_742dce",
+  "slug": "target-leakage-cardiovascular-audit",
+  "type": "paper",
+  "title": "Target Leakage, Not Model Class, Explained the Accuracy",
+  "hook": "These models report AUROC near 0.89. Remove two post-diagnostic features and every learner — logistic regression to tabular foundation model — collapses into a 0.0045-wide band.",
+  "key_points": [
+    "Ten classifiers (linear, tree-ensemble, neural, glass-box, tabular foundation) were benchmarked across five feature tiers of decreasing leakage risk.",
+    "Data: 442,067 BRFSS 2022 respondents for prevalent myocardial infarction, then frozen models applied to 430,755 respondents from 2023.",
+    "Removing two post-diagnostic features cost every model 0.049–0.051 AUROC and collapsed the field into a 0.0045-wide band.",
+    "A glass-box explainable boosting machine was non-inferior to every alternative within a 0.005 margin — and scored roughly 104x faster than the strongest foundation model.",
+    "One screening threshold caught 75.4% of women's infarctions versus 89.0% of men's; editing the model's shape functions cut the gap to 0.010.",
+    "The authors' conclusion: reported headroom is a property of the feature set, not the learner."
+  ],
+  "content_html": "\u003cp\u003eThis is a medical-ML paper, but the lesson is general enough to belong in anyone's evaluation toolkit. Cardiovascular screening models trained on national health surveys routinely report AUROC near 0.89. Raad Bin Tareaf and colleagues asked whether that number reflects learning or leakage, and ran the audit that answers it.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThey benchmarked ten classifiers — linear, tree-ensemble, neural, glass-box, and tabular foundation models — for prevalent myocardial infarction across 442,067 respondents of the 2022 Behavioral Risk Factor Surveillance System, using five feature tiers of decreasing leakage risk. Removing just two post-diagnostic features cost every model 0.049–0.051 AUROC and squashed the entire field into a band 0.0045 wide. In other words, the differences everyone argues about between learners were an order of magnitude smaller than the difference made by which features were allowed in.\u003c/p\u003e\n\u003cp\u003eEverything else in the audit points the same way. The glass-box explainable boosting machine was non-inferior to every alternative within a pre-specified 0.005 margin while scoring the cohort roughly 104 times faster than the strongest foundation model. One threshold detected 75.4% of women's infarctions against 89.0% of men's — a gap that editing the model's shape functions reduced to 0.010, which you can only do with a model you can read. Marginal conformal prediction gave 0.86 coverage to men and 0.82 to adults over 60, repaired by Mondrian calibration. Frozen models transported to the 2023 cohort within 0.002 AUROC. The authors' summary: evaluation practice, not model capacity, is the binding constraint. Bin Tareaf and colleagues, arXiv 2026.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Raad Bin Tareaf",
+      "Murad Al-Rajab",
+      "Samia Loucif",
+      "Samer Ellaham",
+      "Cedric Schmitz"
+    ],
+    "url": "https://arxiv.org/abs/2609.11838",
+    "published_at": "2026-09-10",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evaluation",
+    "papers-this-week"
+  ],
+  "tags": [
+    "benchmark",
+    "interpretability",
+    "paper",
+    "dataset"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-09-14",
+  "date": "2026-09-10",
+  "related": [
+    {
+      "id": "card_07fbce",
+      "slug": "beyond-iid-tabular-foundation-models",
+      "type": "paper",
+      "title": "Beyond IID: How General Are Tabular Foundation Models, Really?",
+      "hook": "Tabular foundation models look great on standard IID benchmarks — but on temporal, grouped, high-dimensional, and non-IID data, plain tree-based models still win.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-06-29"
+    },
+    {
+      "id": "card_dc93d8",
+      "slug": "phantom-gains-measured-null",
+      "type": "paper",
+      "title": "Phantom Gains: Auditing Self-Improvement Against a Measured Null",
+      "hook": "Run a frozen, untrained model through your self-improvement pipeline and it appears to gain and lose capabilities. Without that control, seven common measurement habits invert their own findings.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-08-20"
+    },
+    {
+      "id": "card_780660",
+      "slug": "feature-importance-can-mislead",
+      "type": "blog",
+      "title": "When Your Top Feature Makes Predictions Worse",
+      "hook": "A feature can top your model's importance ranking and still hurt accuracy. The only way to be sure it helps: delete it, retrain, and compare on held-out data.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-06-01"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_742dce#0",
+      "format": "flip",
+      "prompt": "What is target leakage, as this audit demonstrates it?",
+      "back_html": "\u003cp\u003eFeatures that are only available \u003cem\u003ebecause\u003c/em\u003e the outcome already happened. Here, two post-diagnostic survey features were carrying roughly 0.05 AUROC of apparent accuracy across every model.\u003c/p\u003e"
+    },
+    {
+      "id": "card_742dce#1",
+      "format": "quiz",
+      "prompt": "What happened to the ranking of model classes once the leaky features were removed?",
+      "choices": [
+        {
+          "text": "All ten models collapsed into a 0.0045-wide AUROC band — model class stopped mattering",
+          "correct": true
+        },
+        {
+          "text": "Tabular foundation models pulled decisively ahead",
+          "correct": false
+        },
+        {
+          "text": "Neural models degraded while tree ensembles held up",
+          "correct": false
+        },
+        {
+          "text": "Every model dropped to chance level",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe gap between learners was smaller than the gap created by the feature set. That's the paper's headline: evaluation practice, not model capacity, was the binding constraint.\u003c/p\u003e"
+    },
+    {
+      "id": "card_742dce#2",
+      "format": "quiz",
+      "prompt": "What was the cost of using the transparent glass-box model here?",
+      "choices": [
+        {
+          "text": "Nothing measurable — it was non-inferior within a 0.005 margin and about 104x faster than the strongest foundation model",
+          "correct": true
+        },
+        {
+          "text": "About 0.05 AUROC, the same as the leakage removal",
+          "correct": false
+        },
+        {
+          "text": "A large loss in calibration",
+          "correct": false
+        },
+        {
+          "text": "It could not be applied to the 2023 cohort",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eTransparency was free on accuracy and much cheaper at inference — and it made fairness repair auditable by direct editing of shape functions.\u003c/p\u003e"
+    },
+    {
+      "id": "card_742dce#3",
+      "format": "flip",
+      "prompt": "What fairness problem showed up, and how was it addressed?",
+      "back_html": "\u003cp\u003eA single screening threshold detected 75.4% of women's infarctions against 89.0% of men's. Editing the glass-box model's shape functions reduced the gap to 0.010.\u003c/p\u003e"
+    }
+  ]
+}

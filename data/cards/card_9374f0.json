@@ -1,0 +1,120 @@
+{
+  "id": "card_9374f0",
+  "slug": "hint-wam-hindsight-self-distillation",
+  "type": "paper",
+  "title": "HINT-WAM: Hindsight-Informed Training for World Action Models",
+  "hook": "A world-action model already predicts the future. HINT-WAM lets it peek at the demo's real future video and teach its own blind self, without any rewards or simulator.",
+  "key_points": [
+    "Offline SFT trains a flow-matching action expert only on noised demo actions, never on the states its own sampler visits.",
+    "On-policy RL fixes that mismatch but suffers from sparse rewards, and shaped rewards still give scores rather than action targets.",
+    "HINT-WAM uses the demo's future video, its 'hindsight', as privileged context for the same model acting as teacher.",
+    "The student denoises its own action; at each state along that trajectory, the hindsight-conditioned teacher supplies a dense target.",
+    "It distills with an energy score, matching the teacher's action distribution from student samples instead of regressing velocity fields.",
+    "No environment rewards or simulator interaction are needed; the student sees only deployment-time inputs."
+  ],
+  "content_html": "\u003cp\u003eWorld action models (WAMs) couple robot action generation with predictions of future video, and they generalize well. Post-training them for reliable task execution is still hard, though. Phuong Tuan Dat, Qi Li and Xinchao Wang (arXiv, November 2026) propose HINT-WAM, which they describe as the first on-policy self-distillation framework for these models.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eTwo imperfect options\u003c/h2\u003e\n\u003cp\u003eOffline supervised fine-tuning gives dense supervision, but the flow-matching action expert only ever trains on noised demonstration actions. It never sees the intermediate states its own sampler reaches at deployment, and task-specific tuning can erode pretrained skills. On-policy RL trains on the policy's own behavior, but sparse task rewards make exploration and credit assignment difficult. Even dense reward shaping only returns a scalar score, not a target action.\u003c/p\u003e\n\u003ch2\u003eHindsight as a self-teacher\u003c/h2\u003e\n\u003cp\u003eHINT-WAM takes the on-policy self-distillation recipe from language models and uses the demonstration's future video as the privileged context. For each demo observation, the student denoises an action along its own trajectory. At the states along that trajectory, the same model, now also conditioned on the hindsight video, acts as teacher and provides a conditional action distribution as a dense target. Because the action expert is flow-matching, the authors distill with an energy score that matches the teacher's distribution from the student's samples rather than regressing its velocity field. Everything runs on the demonstrations, with no environment rewards or simulator. See the \u003ca href=\"https://tuandattt.github.io/hintwam/\"\u003eproject page\u003c/a\u003e for results; performance claims are the authors' own.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Phuong Tuan Dat",
+      "Qi Li",
+      "Xinchao Wang"
+    ],
+    "url": "https://arxiv.org/abs/2611.24789",
+    "published_at": "2026-11-18",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "robotics",
+    "distillation",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "training",
+    "generative"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-11-19",
+  "date": "2026-11-18",
+  "related": [
+    {
+      "id": "card_55e125",
+      "slug": "latent-on-policy-self-distillation",
+      "type": "paper",
+      "title": "Latent On-Policy Self-Distillation",
+      "hook": "Every on-policy self-distillation method hand-picks what the teacher gets to see. LOPD makes that privileged context a learned vector instead of a design choice.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-08-13"
+    },
+    {
+      "id": "card_0ba1e3",
+      "slug": "registerwam-acting-through-registers",
+      "type": "paper",
+      "title": "Acting Through Registers: Cleaning Up World-Action Model Representations",
+      "hook": "World-action models hide action signals in a few high-norm outlier patches. RegisterWAM gives those signals dedicated register tokens and conditions the robot's actions on them.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-10-13"
+    },
+    {
+      "id": "card_2794e2",
+      "slug": "long-wam-world-action-model-context",
+      "type": "paper",
+      "title": "Long-WAM: Scaling the Context of World-Action Models",
+      "hook": "Giving a robot more video history only helps if its backbone learned to use the past. Long-WAM finds autoregressive pretraining is what makes long context pay off.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-07"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_b9d1db",
+      "slug": "world-action-models-survey",
+      "type": "paper",
+      "title": "World Action Models: A Survey",
+      "hook": "Robots are learning to imagine the future before acting. This survey untangles 'world action models' from video generators and VLA policies — and finds them converging on one idea.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-06-18"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_9374f0#0",
+      "format": "quiz",
+      "prompt": "In HINT-WAM, what privileged information does the teacher get that the student doesn't?",
+      "choices": [
+        {
+          "text": "The demonstration's future video (hindsight)",
+          "correct": true
+        },
+        {
+          "text": "A dense shaped reward from a simulator",
+          "correct": false
+        },
+        {
+          "text": "Actions from a separate, larger expert policy",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe teacher is the same model, conditioned additionally on the demo's future video. No rewards, simulator, or external expert are involved.\u003c/p\u003e"
+    },
+    {
+      "id": "card_9374f0#1",
+      "format": "flip",
+      "prompt": "What gap in offline SFT does HINT-WAM's on-policy setup close?",
+      "back_html": "\u003cp\u003eSFT trains the flow-matching action expert only on noised demo actions, never on the intermediate states its own sampler produces. HINT-WAM supervises it along its own denoising trajectories.\u003c/p\u003e"
+    },
+    {
+      "id": "card_9374f0#2",
+      "format": "flip",
+      "prompt": "Why does HINT-WAM distill with an energy score instead of regressing the velocity field?",
+      "back_html": "\u003cp\u003eThe energy score is a distribution-level objective: it matches the teacher's action distribution using the student's own samples, which suits transferring supervision to a flow-matching expert.\u003c/p\u003e"
+    }
+  ]
+}

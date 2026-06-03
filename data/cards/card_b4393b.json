@@ -1,0 +1,127 @@
+{
+  "id": "card_b4393b",
+  "slug": "self-distillation-agentic-rl-reality-check",
+  "type": "paper",
+  "title": "More Methods, Better Agents? A Reality Check on Self-Distillation in Agentic RL",
+  "hook": "Ten self-distillation methods for agent RL, retested under one setup against plain GRPO. None beat it consistently, and strong final scores can hide unstable training.",
+  "key_points": [
+    "Many agentic-RL papers reuse published baseline scores run under different conditions, which hides where gains actually come from.",
+    "This study reran 10 self-distillation methods vs. GRPO on ALFWorld, ScienceWorld, Search-QA and WebShop, at three model sizes.",
+    "Scale: 132 training runs and about 12k H800 GPU-hours, each evaluated over eight rollout seeds.",
+    "Finding 1: gains over GRPO are limited in scope, and no method consistently outperforms it across settings.",
+    "Findings 2-3: strong final scores can mask unstable training, and extra training cost doesn't reliably buy better performance."
+  ],
+  "content_html": "\u003cp\u003eSelf-distillation, where an agent learns from its own better trajectories or privileged views, has spawned a wave of methods for agentic reinforcement learning. Linhao Zhong, Chunhua Shen and colleagues (arXiv, Oct 2026) asked a simple question: do they actually beat the baseline when everyone runs under the same conditions?\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eA fair rerun\u003c/h2\u003e\n\u003cp\u003eThe authors compared ten representative methods against GRPO on ALFWorld, ScienceWorld, Search-QA and WebShop, at three model sizes. That came to 132 training runs and about 12,000 recorded H800 GPU-hours, with every pretrained backbone and trained method evaluated over eight rollout seeds. Beyond final scores, they tracked training curves, stability, and measured compute cost.\u003c/p\u003e\n\u003ch2\u003eWhat they found\u003c/h2\u003e\n\u003cp\u003eGains over GRPO were real in places but limited in scope, and no method consistently outperformed it across settings. Strong final performance sometimes masked unstable training. Spending more compute didn't reliably buy better results. The general lesson goes beyond agents: before trusting a reported improvement, check that the baseline ran under the same conditions and look at variance and cost, not just the headline number. The benchmark is released to support that kind of comparison.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Linhao Zhong",
+      "Bozhen Fang",
+      "Xuehao Wang",
+      "Duochao Shi",
+      "Zekai Luo",
+      "Guangming Yao",
+      "Yi Yuan",
+      "Hao Chen",
+      "Jingdong Chen",
+      "Chunhua Shen"
+    ],
+    "url": "https://arxiv.org/abs/2610.19789",
+    "published_at": "2026-10-14",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "agents",
+    "rlhf",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "training",
+    "benchmark",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-15",
+  "date": "2026-10-14",
+  "related": [
+    {
+      "id": "card_3e0124",
+      "slug": "group-relative-policy-optimization",
+      "type": "paper",
+      "title": "GRPO: Group Relative Policy Optimization",
+      "hook": "GRPO dropped the value network from PPO and scored each answer against a group of sampled siblings — the cheap RL recipe that made DeepSeek-R1's reasoning trainable.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2024-02-05"
+    },
+    {
+      "id": "card_948b0a",
+      "slug": "denser-is-not-better-self-distillation-limits",
+      "type": "paper",
+      "title": "Denser ≠ Better: Limits of On-Policy Self-Distillation for Continual Post-Training",
+      "hook": "On-policy self-distillation was supposed to fight forgetting in continual post-training — instead, denser self-distillation can drift further off course and collapse outright.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-07-02"
+    },
+    {
+      "id": "card_dc93d8",
+      "slug": "phantom-gains-measured-null",
+      "type": "paper",
+      "title": "Phantom Gains: Auditing Self-Improvement Against a Measured Null",
+      "hook": "Run a frozen, untrained model through your self-improvement pipeline and it appears to gain and lose capabilities. Without that control, seven common measurement habits invert their own findings.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-08-20"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_3e0124",
+      "slug": "group-relative-policy-optimization",
+      "type": "paper",
+      "title": "GRPO: Group Relative Policy Optimization",
+      "hook": "GRPO dropped the value network from PPO and scored each answer against a group of sampled siblings — the cheap RL recipe that made DeepSeek-R1's reasoning trainable.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2024-02-05"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_b4393b#0",
+      "format": "flip",
+      "prompt": "What evaluation habit does this study say obscures where agentic-RL gains come from?",
+      "back_html": "\u003cp\u003eReusing published baseline scores obtained under different experimental conditions, with few direct head-to-head comparisons and little attention to stability or compute cost.\u003c/p\u003e"
+    },
+    {
+      "id": "card_b4393b#1",
+      "format": "quiz",
+      "prompt": "Rerun under one shared setup, how did the self-distillation methods compare with GRPO?",
+      "choices": [
+        {
+          "text": "No method consistently outperformed GRPO across settings",
+          "correct": true
+        },
+        {
+          "text": "Every method beat GRPO, but only at the largest model size",
+          "correct": false
+        },
+        {
+          "text": "The most expensive methods were reliably the best",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eGains over GRPO were limited in scope, and the authors also found that extra training cost didn't consistently translate into better performance.\u003c/p\u003e"
+    },
+    {
+      "id": "card_b4393b#2",
+      "format": "flip",
+      "prompt": "Why isn't the final task score enough to judge an agent-RL method?",
+      "back_html": "\u003cp\u003eA strong final number can mask unstable training. The study also tracks training progress, stability and measured compute cost.\u003c/p\u003e"
+    }
+  ]
+}

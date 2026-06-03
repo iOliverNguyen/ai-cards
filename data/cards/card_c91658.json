@@ -1,0 +1,112 @@
+{
+  "id": "card_c91658",
+  "slug": "agenticroborl-robot-planner-post-training",
+  "type": "paper",
+  "title": "AgenticRoboRL: Post-Train the Robot Planner, Like a Coding Agent",
+  "hook": "Agentic robots usually improve by wrapping a frozen frontier model in better harnesses and memory. AgenticRoboRL trains the planner itself — and a 9B model nearly catches Codex.",
+  "key_points": [
+    "Agentic robotics pairs an LLM planner with a robot harness that runs VLA skills or generated control code.",
+    "Prior work improved the harness and memory around closed models; the planner itself never got better.",
+    "AgenticRoboRL borrows the coding-agent recipe: supervised fine-tuning, then multi-turn reinforcement learning.",
+    "Harness-specific adapters link recorded planner interactions to task outcomes, so one RL pipeline serves many harnesses.",
+    "On LIBERO-PRO a 9B planner jumps from 18.1% to 71.0% success, near Codex's 72.1% — which also used external memory."
+  ],
+  "content_html": "\u003cp\u003eAgentic robotics splits the job in two: an LLM planner decides what to do, and a harness executes it — by invoking vision-language-action (VLA) skills or by running generated control code. This arXiv paper (Liu et al., October 2026) notices that the field has mostly improved the harness and bolted on memory, while leaning on closed frontier models it can't train. Coding agents, by contrast, got much better by post-training the model itself.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe method\u003c/h2\u003e\n\u003cp\u003eAgenticRoboRL is a training framework for robot planners: supervised fine-tuning followed by multi-turn reinforcement learning. The tricky part is that harnesses differ in how actions are executed. Harness-specific adapters record the planner's interactions and tie them to task outcomes, so a common RL pipeline can train across harnesses while the execution components stay fixed.\u003c/p\u003e\n\u003ch2\u003eResults\u003c/h2\u003e\n\u003cp\u003eOn LIBERO-PRO, a 9B planner goes from 18.1% to 71.0% success without external memory — close to the 72.1% the authors report for Codex (GPT-5.5) with external memory. The takeaway is that the planner is a trainable component, not just something to prompt. The authors say they will release the framework and checkpoints.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Xinxin Liu",
+      "Bingxin Xu",
+      "Wenrui Bao",
+      "Ming Li",
+      "Wentao Bao",
+      "Chen Chen",
+      "Yuzhang Shang"
+    ],
+    "url": "https://arxiv.org/abs/2610.28589",
+    "published_at": "2026-10-20",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "robotics",
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "training",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-22",
+  "date": "2026-10-20",
+  "related": [
+    {
+      "id": "card_30a1bf",
+      "slug": "playful-agentic-robot-learning",
+      "type": "paper",
+      "title": "Playful Agentic Robot Learning",
+      "hook": "Let a robot play before it works: it invents its own exploratory tasks and distills the wins into a reusable skill library — and the skills transfer to other agents for free.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-06-17"
+    },
+    {
+      "id": "card_843cdb",
+      "slug": "harness-scaling-agentic-rl",
+      "type": "paper",
+      "title": "Harness Scaling: Train Agents Across Many Harnesses, Not One",
+      "hook": "Agents trained with RL through a single harness specialize to it. Training across a structured spread of harness configurations transfers better — even to harnesses never seen.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-21"
+    },
+    {
+      "id": "card_314a82",
+      "slug": "t1-terminal-agent-rl",
+      "type": "paper",
+      "title": "T1: Training a Terminal Agent with RL over 300+ Tool Calls",
+      "hook": "A 122B mixture-of-experts model trained by reinforcement learning to drive a real shell in a cloud sandbox — rewarded by running each task's own verifier.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-10"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_c91658#0",
+      "format": "flip",
+      "prompt": "What did earlier agentic-robotics work improve, and what did it leave untouched?",
+      "back_html": "\u003cp\u003eIt improved the harness and external memory around powerful closed-source planners, but never improved the planner model itself.\u003c/p\u003e"
+    },
+    {
+      "id": "card_c91658#1",
+      "format": "quiz",
+      "prompt": "How does AgenticRoboRL use one RL pipeline across harnesses that execute actions differently?",
+      "choices": [
+        {
+          "text": "Harness-specific adapters connect recorded planner interactions to task outcomes, keeping execution parts fixed",
+          "correct": true
+        },
+        {
+          "text": "It retrains the VLA skills and control-code executor jointly with the planner",
+          "correct": false
+        },
+        {
+          "text": "It converts every harness into a single code-generation interface before training",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eAdapters translate each harness's execution into planner interactions plus outcomes, so the same SFT + multi-turn RL recipe applies while execution components stay frozen.\u003c/p\u003e"
+    },
+    {
+      "id": "card_c91658#2",
+      "format": "flip",
+      "prompt": "Why is the 71.0% LIBERO-PRO result notable next to Codex's 72.1%?",
+      "back_html": "\u003cp\u003eA post-trained 9B planner nearly matched it with no external memory, while the Codex setup relied on external memory.\u003c/p\u003e"
+    }
+  ]
+}

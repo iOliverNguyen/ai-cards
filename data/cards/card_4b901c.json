@@ -1,0 +1,123 @@
+{
+  "id": "card_4b901c",
+  "slug": "moe-hyperparameter-scaling-laws",
+  "type": "paper",
+  "title": "Hyperparameter Scaling Laws Across MoE Sparsity",
+  "hook": "200,000 GPU-hours to answer one question: how should learning rate and batch size change as you make a mixture-of-experts sparser? Neither total nor active parameter count predicts it.",
+  "key_points": [
+    "Conventional hyperparameter scaling laws fail for ultra-sparse MoEs — optimal LR and batch size shift with the activation ratio.",
+    "Those shifts cannot be explained by total parameter count or activated parameter count alone.",
+    "1,800 pretraining runs, six activated-parameter scales, up to 6B total non-embedding params, ~20T tokens, ~200,000 H800 GPU-hours.",
+    "At fixed sparsity, optimal batch size follows a power law in training tokens D; optimal learning rate scales with compute C and is robust to the model-vs-data split.",
+    "Across sparsity levels the activation ratio A enters both relations as an extra multiplicative power-law factor.",
+    "Held out on a 12B-total MoE activating 1/64 of experts, the predicted hyperparameters land close to the observed optima."
+  ],
+  "content_html": "\u003cp\u003eMixture-of-Experts buys capacity cheaply: total parameters grow while the compute spent per token stays flat, because only a fraction of the experts fire. The catch is that everything you knew about setting hyperparameters was calibrated on dense models, and the sparser you go the less it transfers.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe measurement\u003c/h2\u003e\n\u003cp\u003eTian and colleagues brute-forced it: 1,800 pretraining runs across six activated-parameter scales, models up to 6B total non-embedding parameters, roughly 20 trillion tokens processed, about 200,000 H800 GPU-hours. That scale is the contribution as much as the formula — it is enough to separate effects that smaller studies conflate.\u003c/p\u003e\n\u003ch2\u003eTwo regimes\u003c/h2\u003e\n\u003cp\u003eTheir results reconcile conflicting claims in prior work by splitting the problem in two.\u003c/p\u003e\n\u003cp\u003e\u003cstrong\u003eAt fixed sparsity\u003c/strong\u003e, optimal batch size follows a power law in the number of training tokens $D$, while optimal learning rate scales with training compute $C$ and stays robust to how that compute is divided between model size and data. Those are different governing variables for the two hyperparameters, which is part of why single-variable fits disagreed.\u003c/p\u003e\n\u003cp\u003e\u003cstrong\u003eAcross sparsity levels\u003c/strong\u003e, the activation ratio $A$ enters \u003cem\u003eboth\u003c/em\u003e relations as an additional multiplicative power-law factor. Not a correction term bolted on — a third axis the laws were missing.\u003c/p\u003e\n\u003ch2\u003eDoes it extrapolate?\u003c/h2\u003e\n\u003cp\u003eThe test that counts is the held-out one: a 12B-total-parameter MoE activating only 1/64 of its experts, well outside the fitted range in both scale and sparsity. Predicted hyperparameters come out close to the observed optima. Further experiments show transfer across expert granularities and isolate activation ratio from total expert count, which is the confound most likely to have produced a spurious fit.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Changxin Tian",
+      "Kunlong Chen",
+      "Jia Liu",
+      "Ziqi Liu",
+      "Zhiqiang Zhang",
+      "Jun Zhou"
+    ],
+    "url": "https://arxiv.org/abs/2609.08690",
+    "published_at": "2026-09-08",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "moe",
+    "pretraining",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "training",
+    "efficiency"
+  ],
+  "importance": 4,
+  "difficulty": "deep",
+  "created_at": "2026-09-10",
+  "date": "2026-09-08",
+  "related": [
+    {
+      "id": "card_4fc64b",
+      "slug": "what-is-mixture-of-experts",
+      "type": "concept",
+      "title": "What Is a Mixture of Experts?",
+      "hook": "Instead of running every input through one big network, route each token to a few specialist sub-networks - total capacity grows without proportional compute.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2017-01-23"
+    },
+    {
+      "id": "card_46fd66",
+      "slug": "chinchilla-scaling-laws",
+      "type": "paper",
+      "title": "Chinchilla: Compute-Optimal Scaling",
+      "hook": "Most giant models were starved of data. Chinchilla showed that for a fixed compute budget you should grow parameters and tokens together — and a smaller, longer-trained model won.",
+      "importance": 5,
+      "difficulty": "deep",
+      "date": "2022-03-29"
+    },
+    {
+      "id": "card_a18682",
+      "slug": "openeurollm-lr-batch-scaling-laws",
+      "type": "paper",
+      "title": "Scaling Laws for Learning Rate and Batch Size",
+      "hook": "Chinchilla told you how many tokens. This tells you what learning rate and batch size to use as you get there — including whether the optimum survives the decay phase.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-08-28"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_4fc64b",
+      "slug": "what-is-mixture-of-experts",
+      "type": "concept",
+      "title": "What Is a Mixture of Experts?",
+      "hook": "Instead of running every input through one big network, route each token to a few specialist sub-networks - total capacity grows without proportional compute.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2017-01-23"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_4b901c#0",
+      "format": "quiz",
+      "prompt": "What variable do conventional hyperparameter scaling laws miss for ultra-sparse MoEs?",
+      "choices": [
+        {
+          "text": "The activation ratio — the fraction of experts active per token",
+          "correct": true
+        },
+        {
+          "text": "The total number of non-embedding parameters",
+          "correct": false
+        },
+        {
+          "text": "The vocabulary size of the tokenizer",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe paper's point is that neither total nor activated parameter count captures it; activation ratio enters the laws as its own multiplicative power-law factor.\u003c/p\u003e"
+    },
+    {
+      "id": "card_4b901c#1",
+      "format": "flip",
+      "prompt": "At fixed sparsity, what do optimal batch size and optimal learning rate each scale with?",
+      "back_html": "\u003cp\u003eOptimal batch size follows a power law in training tokens D. Optimal learning rate scales with training compute C, and is robust to how that compute is split between model size and data.\u003c/p\u003e"
+    },
+    {
+      "id": "card_4b901c#2",
+      "format": "flip",
+      "prompt": "Why is transferable hyperparameter prediction worth 200,000 GPU-hours of study?",
+      "back_html": "\u003cp\u003eBecause the alternative is sweeping learning rate and batch size at the target scale, where a single run is far more expensive than the whole study.\u003c/p\u003e"
+    }
+  ]
+}

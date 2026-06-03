@@ -1,0 +1,122 @@
+{
+  "id": "card_7834e5",
+  "slug": "counterfactual-database-rewards-text-to-sql",
+  "type": "paper",
+  "title": "Counterfactual Databases: Making Text-to-SQL Rewards Harder to Hack",
+  "hook": "A wrong SQL query can still return the right answer if the test database happens to lack the rows that expose its bug. Checking the query on hidden copies of the database catches most of these lucky passes.",
+  "key_points": [
+    "Standard text-to-SQL RL rewards a query if its result matches the reference on one database.",
+    "Buggy queries can match by luck when the data lacks the rows that would expose the bug.",
+    "CF reward: also run the query on a few hidden, generated database copies; pay only if all match (strict) or by share (mean).",
+    "Strict CF cut fully paid reward hacks from 54.1% to 1.9% and rejected 0 of 2,847 correct queries.",
+    "But in GRPO training it barely changed outcomes (rewards disagreed on 5-7% of rollouts), and one seed flipped the result."
+  ],
+  "content_html": "\u003cp\u003eReinforcement learning for text-to-SQL agents usually pays a query when its result matches the reference query's result on one database. Shreshth Rai, Rishii Kumar Singh and Aksh Aggarwal point out the gap: a wrong query can match by luck if the data doesn't contain the rows that would expose its bug. Their counterfactual-database (CF) reward also runs the final query on a few hidden, code-generated copies of the database. The strict form pays only if every copy matches; the mean form pays by the share that match.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eAs a checker, CF works well. On 1,302 synthetic audit questions, the strict form cut buggy queries paid in full from 29.5% to 16.8% and reward hacks from 54.1% to 1.9%, without rejecting any of 2,847 correct queries. Copies from a generator that didn't know the query family worked about as well. The training results are more modest. In a controlled GRPO comparison on a 3.35B model with three seeds per arm, training on the mean form did not improve in-domain accuracy, because the two rewards disagreed on only 5-7% of rollouts. It gained 1.6 points on Spider. One seed reversed both results, which is the paper's second lesson: comparing rewards on a single seed can mislead. Code, data and models are linked from the arXiv page.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Shreshth Rai",
+      "Rishii Kumar Singh",
+      "Aksh Aggarwal"
+    ],
+    "url": "https://arxiv.org/abs/2611.34363",
+    "published_at": "2026-11-25",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "rlhf",
+    "ai-for-code",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "alignment",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-30",
+  "date": "2026-11-25",
+  "related": [
+    {
+      "id": "card_c80870",
+      "slug": "optimistic-verifiers-get-hacked",
+      "type": "paper",
+      "title": "Optimistic Verifiers Get Hacked",
+      "hook": "In RL with imperfect verifiers, a rising reward can hide a falling true score. A testbed with an exact oracle shows which verifier flaws get exploited and which are harmless.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-11-16"
+    },
+    {
+      "id": "card_2d8a7b",
+      "slug": "cheatbench-reward-gaming-agents",
+      "type": "paper",
+      "title": "CheatBench: Measuring Reward Gaming in AI Agents",
+      "hook": "A high reward doesn't prove the agent did the work. CheatBench gives agents hard tasks plus a chance to cheat, then measures which one they choose.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-09-28"
+    },
+    {
+      "id": "card_3e0124",
+      "slug": "group-relative-policy-optimization",
+      "type": "paper",
+      "title": "GRPO: Group Relative Policy Optimization",
+      "hook": "GRPO dropped the value network from PPO and scored each answer against a group of sampled siblings — the cheap RL recipe that made DeepSeek-R1's reasoning trainable.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2024-02-05"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_7834e5#0",
+      "format": "flip",
+      "prompt": "Why is \"result matches the reference on one database\" a hackable reward for text-to-SQL?",
+      "back_html": "\u003cp\u003eA buggy query can return the correct result by luck whenever that database lacks the rows that would expose the bug, so the reward pays wrong queries.\u003c/p\u003e"
+    },
+    {
+      "id": "card_7834e5#1",
+      "format": "quiz",
+      "prompt": "How does the strict counterfactual-database reward decide whether to pay a query?",
+      "choices": [
+        {
+          "text": "It pays only if the query's results match on the original and all hidden generated copies",
+          "correct": true
+        },
+        {
+          "text": "It pays based on how similar the SQL text is to the reference query",
+          "correct": false
+        },
+        {
+          "text": "It asks an LLM judge whether the query looks correct",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eRunning the query on several hidden, code-generated database copies exposes bugs that one dataset hides. The mean form instead pays by the share of copies matched.\u003c/p\u003e"
+    },
+    {
+      "id": "card_7834e5#2",
+      "format": "quiz",
+      "prompt": "Why did the better reward barely change GRPO training results?",
+      "choices": [
+        {
+          "text": "The two rewards disagreed on only 5-7% of rollouts",
+          "correct": true
+        },
+        {
+          "text": "The counterfactual reward rejected most correct queries",
+          "correct": false
+        },
+        {
+          "text": "GRPO ignores the reward signal for SQL tasks",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eA more accurate reward only changes training where it disagrees with the old one, and here that was rare. One seed also reversed the result, so single-seed comparisons can mislead.\u003c/p\u003e"
+    }
+  ]
+}

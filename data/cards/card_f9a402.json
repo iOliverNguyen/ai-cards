@@ -1,0 +1,122 @@
+{
+  "id": "card_f9a402",
+  "slug": "stable-gated-deltanet-2",
+  "type": "paper",
+  "title": "Stable Gated DeltaNet-2: Why Linear-Attention State Blows Up",
+  "hook": "Gated DeltaNet-2 can diverge in long-context training even when it writes nothing new to memory. The cause is a lopsided erase step, and making the erase symmetric fixes it.",
+  "key_points": [
+    "GDN-2 gives each channel separate control over erasing and writing, which improves in-context retrieval.",
+    "Erasing reads along one direction but modifies along another; that asymmetry makes the erase operator non-normal.",
+    "Non-normal erases compound their gains token after token, so the state can grow exponentially with no new writes.",
+    "Fix: symmetric erasure (non-expansive) plus decay-regulated residual writing; state growth is bounded at O(T).",
+    "At ~1.6B params: stable training, +6.80 average RULER score at 128K (recurrent) and +0.62 on nine downstream tasks (hybrid)."
+  ],
+  "content_html": "\u003cp\u003eLinear-attention models such as Gated DeltaNet keep a fixed-size memory instead of a growing KV cache, which is why they are cheap on long sequences. Gated DeltaNet-2 (GDN-2) lets each channel erase and write independently, which improves retrieval but often breaks long-context training. In this paper, Zhang, Su, Li and colleagues trace the failures to the geometry of the erase step.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eWhen GDN-2 erases, it reads the state along one direction and modifies it along another. That asymmetry makes the erase operator \u003cem\u003enon-normal\u003c/em\u003e: a single step can amplify some directions, and over many tokens the amplification compounds into exponential state growth, even with no new writes. Their fix is symmetric erasure, which cannot expand the state, combined with decay-regulated residual writing so the model can still write flexibly. They prove recurrent-state growth is bounded at O(T) and keep chunkwise parallel training. In ~1.6B-parameter experiments, training is stable, the 128K average RULER score rises 6.80 points in the pure recurrent setting, and downstream accuracy rises 0.62 points on average in a hybrid setting. The general lesson for anyone designing recurrent updates: check whether each step can expand the state, not only whether the values look reasonable.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Xichong Zhang",
+      "Xixuan Hao",
+      "Zhichen Liu",
+      "Jianlin Su",
+      "Zhiyu Li"
+    ],
+    "url": "https://arxiv.org/abs/2611.34051",
+    "published_at": "2026-11-25",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "ssm-mamba",
+    "attention-mechanisms",
+    "papers-this-week"
+  ],
+  "tags": [
+    "architecture",
+    "efficiency",
+    "attention",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-11-30",
+  "date": "2026-11-25",
+  "related": [
+    {
+      "id": "card_8c7d52",
+      "slug": "gated-delta-networks",
+      "type": "paper",
+      "title": "Feature Learning in Gated Delta Networks at Scale",
+      "hook": "muP lets you tune hyperparameters on a small model and transfer them to a huge one. This paper derives the equivalent rules for gated delta networks, so sub-quadratic models scale without re-tuning.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-06-02"
+    },
+    {
+      "id": "card_811596",
+      "slug": "subquadratic-architectures",
+      "type": "paper",
+      "title": "Subquadratic Architectures: xLSTM vs. Mamba-2 vs. Gated DeltaNet",
+      "hook": "Transformers pay a quadratic tax on sequence length. Pitting xLSTM, Mamba-2, and Gated DeltaNet head-to-head on hard tasks, xLSTM comes out ahead — and the paper explains why.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-06-10"
+    },
+    {
+      "id": "card_7ab593",
+      "slug": "sliding-window-beats-linear-attention",
+      "type": "paper",
+      "title": "Sliding Window Beats Linear Attention",
+      "hook": "The cheap baseline nobody bothered to run wins: sliding-window attention with sinks matches or beats retrofitted linear-attention models, and needs no post-training at all.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-28"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_f58fe4",
+      "slug": "what-are-state-space-models",
+      "type": "concept",
+      "title": "What Are State-Space Models?",
+      "hook": "A compact hidden state summarizes everything seen so far - update it with each new input and you get sequence modeling that scales linearly, not quadratically.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-06-03"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_f9a402#0",
+      "format": "flip",
+      "prompt": "Why can GDN-2's recurrent state grow exponentially even when nothing new is written?",
+      "back_html": "\u003cp\u003eIts erase step reads along one direction but modifies along another. That makes the erase operator non-normal, and its directional gains compound across tokens.\u003c/p\u003e"
+    },
+    {
+      "id": "card_f9a402#1",
+      "format": "quiz",
+      "prompt": "What is the main change Stable GDN-2 makes to stop the state from blowing up?",
+      "choices": [
+        {
+          "text": "Symmetric erasure, so state propagation can't expand",
+          "correct": true
+        },
+        {
+          "text": "Shrinking the context window during training",
+          "correct": false
+        },
+        {
+          "text": "Replacing the recurrence with full softmax attention",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eSymmetric erasure makes each erase non-expansive, and decay-regulated residual writing keeps the flexibility to write. Together they bound state growth at O(T) while keeping chunkwise parallel training.\u003c/p\u003e"
+    },
+    {
+      "id": "card_f9a402#2",
+      "format": "flip",
+      "prompt": "What does Stable GDN-2 keep from GDN-2, and what does it gain?",
+      "back_html": "\u003cp\u003eIt keeps chunkwise parallel computation and flexible writing. It gains stable long-context training and better long-context retrieval (+6.80 average RULER at 128K in the recurrent setting).\u003c/p\u003e"
+    }
+  ]
+}

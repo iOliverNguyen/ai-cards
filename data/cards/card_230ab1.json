@@ -1,0 +1,127 @@
+{
+  "id": "card_230ab1",
+  "slug": "hindsight-privileged-rlvr",
+  "type": "paper",
+  "title": "Hindsight-Privileged RLVR: Single-Rollout Token Credit Without Group Sampling",
+  "hook": "GRPO goes silent when every attempt gets the same score. HP-RLVR gets token-level credit from a single rollout by letting the model re-read its own attempt in hindsight.",
+  "key_points": [
+    "GRPO samples several attempts per prompt and loses its learning signal when all attempts get the same outcome.",
+    "HP-RLVR scores each token twice: under its causal history, and under a hindsight context with the realized future and verifier feedback.",
+    "The divergence between those two views sets how much of the reward each token gets — no critic, no reference solution.",
+    "Uses one eighth the rollouts per prompt and trained faster than GRPO on math, code, and ALFWorld in Qwen3-8B runs.",
+    "Accuracy was comparable overall: HP-RLVR led on math, GRPO on code and ALFWorld."
+  ],
+  "content_html": "\u003cp\u003eReinforcement learning with verifiable rewards (RLVR) checks only the final answer, which leaves a hard question: which of the hundreds of tokens along the way earned that reward? GRPO sidesteps it by sampling a group of attempts and comparing them — but when every attempt succeeds or every attempt fails, the comparison is flat and the gradient vanishes.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eHindsight-Privileged RLVR works from one rollout. The same policy snapshot scores each token twice: once under its normal causal history, and once with a \u0026quot;hindsight\u0026quot; context that includes how the attempt actually turned out plus the verifier's feedback. Tokens whose prediction shifts a lot once the future is known get a larger share of the reward (measured by a normalized Jensen–Shannon divergence against a historical baseline), giving bounded credit to both successful and failed attempts without a learned critic or reference solution. In paired Qwen3-8B runs, it trained faster than GRPO on math, code, and ALFWorld with one eighth the rollouts per prompt; final accuracy was comparable, ahead on math and behind on code and ALFWorld. Notably, a large share of GRPO's ALFWorld updates had zero gradient norm, while HP-RLVR's had none. Wei Chen and colleagues, arXiv, October 2026.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Wei Chen",
+      "Yubing Wu",
+      "Zhou Xu",
+      "Haoyue Zhang",
+      "Delu Zeng",
+      "Jiahao Wang",
+      "Junmei Yang",
+      "Pan tiewen",
+      "Jingfeng Liu",
+      "Zhiheng Zhou",
+      "Bo Li",
+      "Min Chen"
+    ],
+    "url": "https://arxiv.org/abs/2610.20497",
+    "published_at": "2026-10-14",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "rlhf",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "reasoning",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-15",
+  "date": "2026-10-14",
+  "related": [
+    {
+      "id": "card_3e0124",
+      "slug": "group-relative-policy-optimization",
+      "type": "paper",
+      "title": "GRPO: Group Relative Policy Optimization",
+      "hook": "GRPO dropped the value network from PPO and scored each answer against a group of sampled siblings — the cheap RL recipe that made DeepSeek-R1's reasoning trainable.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2024-02-05"
+    },
+    {
+      "id": "card_19d697",
+      "slug": "spurious-advantage-grpo",
+      "type": "paper",
+      "title": "GRPO Rewards Lucky Guesses",
+      "hook": "GRPO's advantage estimator can't tell reasoning from guessing — a rollout that stumbles onto the right answer gets the same high magnitude, quietly training the policy to gamble.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-03"
+    },
+    {
+      "id": "card_6e3a4e",
+      "slug": "slca-grpo-segment-credit",
+      "type": "paper",
+      "title": "SLCA-GRPO: Resolving Cross-Segment Credit Misattribution in Tool-Calling RL",
+      "hook": "A tool-calling agent's output is part API call, part chat summary, yet GRPO gives every token the same advantage. SLCA-GRPO gives each segment its own credit.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-24"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_3e0124",
+      "slug": "group-relative-policy-optimization",
+      "type": "paper",
+      "title": "GRPO: Group Relative Policy Optimization",
+      "hook": "GRPO dropped the value network from PPO and scored each answer against a group of sampled siblings — the cheap RL recipe that made DeepSeek-R1's reasoning trainable.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2024-02-05"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_230ab1#0",
+      "format": "flip",
+      "prompt": "When does GRPO lose its learning signal?",
+      "back_html": "\u003cp\u003eWhen every sampled attempt for a prompt gets the same outcome — the group-relative advantage is zero, so there's nothing to learn from.\u003c/p\u003e"
+    },
+    {
+      "id": "card_230ab1#1",
+      "format": "quiz",
+      "prompt": "How does HP-RLVR decide which tokens deserve credit?",
+      "choices": [
+        {
+          "text": "It compares each token's probability with and without hindsight of the realized future and verifier feedback",
+          "correct": true
+        },
+        {
+          "text": "It trains a learned critic to estimate each token's value",
+          "correct": false
+        },
+        {
+          "text": "It compares the rollout against a reference solution token by token",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eTokens whose distribution shifts most once the outcome is known get more of the reward — no critic or reference solution needed.\u003c/p\u003e"
+    },
+    {
+      "id": "card_230ab1#2",
+      "format": "flip",
+      "prompt": "What's HP-RLVR's main efficiency advantage over GRPO?",
+      "back_html": "\u003cp\u003eIt works from a single rollout per update, using one eighth the rollouts per prompt, while still giving bounded token credit to both successes and failures.\u003c/p\u003e"
+    }
+  ]
+}

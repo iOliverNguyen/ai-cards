@@ -1,0 +1,117 @@
+{
+  "id": "card_331fce",
+  "slug": "switching-linear-attention",
+  "type": "paper",
+  "title": "Switching Linear Attention (SwiLA)",
+  "hook": "Linear attention keeps a fixed-size state but loses expressivity. SwiLA lets each output pick among several linear-attention memories on the fly — and sometimes beats softmax.",
+  "key_points": [
+    "Softmax attention is expressive but its KV cache grows with sequence length; linear attention has constant memory but weaker modeling.",
+    "SwiLA derives its recurrence from test-time regression, treating the state update as online EM in a mixture of linear regressions.",
+    "At test time each output dimension dynamically selects among multiple linear-attention components based on the input.",
+    "It keeps the fixed-size recurrent state of linear attention.",
+    "On associative recall, in-context language learning, and language modeling it narrows the gap to softmax, surpassing it in some settings."
+  ],
+  "content_html": "\u003cp\u003eEvery efficient-attention design wrestles with the same trade-off. Softmax attention models rich token interactions but carries a KV cache that grows linearly with the sequence. Linear attention compresses history into a constant-size recurrent state — cheap at inference, but less expressive. Lee et al. (arXiv, September 2026) propose Switching Linear Attention to buy back expressivity without giving up the fixed state.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe idea\u003c/h2\u003e\n\u003cp\u003eBuilding on the \u003cem\u003etest-time regression\u003c/em\u003e view — where a sequence layer's state is a model fit online to key-value pairs — SwiLA replaces a single linear regression with a mixture of them and derives the update as online expectation-maximization. In practice, each output dimension dynamically chooses among multiple linear-attention components based on the input, like switching between several memories.\u003c/p\u003e\n\u003ch2\u003eResults\u003c/h2\u003e\n\u003cp\u003eOn associative recall, in-context language learning, and language modeling benchmarks, SwiLA performs strongly, narrowing the gap to softmax attention and surpassing it in several settings, according to the authors.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Hyun Dong Lee",
+      "Xavier Gonzalez",
+      "Nicolas Zucchet",
+      "E. Kelly Buchanan",
+      "Emily B. Fox",
+      "Scott W. Linderman"
+    ],
+    "url": "https://arxiv.org/abs/2609.39034",
+    "published_at": "2026-09-30",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "attention-mechanisms",
+    "ssm-mamba",
+    "papers-this-week"
+  ],
+  "tags": [
+    "architecture",
+    "attention",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-01",
+  "date": "2026-09-30",
+  "related": [
+    {
+      "id": "card_8c7d52",
+      "slug": "gated-delta-networks",
+      "type": "paper",
+      "title": "Feature Learning in Gated Delta Networks at Scale",
+      "hook": "muP lets you tune hyperparameters on a small model and transfer them to a huge one. This paper derives the equivalent rules for gated delta networks, so sub-quadratic models scale without re-tuning.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-06-02"
+    },
+    {
+      "id": "card_7ab593",
+      "slug": "sliding-window-beats-linear-attention",
+      "type": "paper",
+      "title": "Sliding Window Beats Linear Attention",
+      "hook": "The cheap baseline nobody bothered to run wins: sliding-window attention with sinks matches or beats retrofitted linear-attention models, and needs no post-training at all.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-28"
+    },
+    {
+      "id": "card_811596",
+      "slug": "subquadratic-architectures",
+      "type": "paper",
+      "title": "Subquadratic Architectures: xLSTM vs. Mamba-2 vs. Gated DeltaNet",
+      "hook": "Transformers pay a quadratic tax on sequence length. Pitting xLSTM, Mamba-2, and Gated DeltaNet head-to-head on hard tasks, xLSTM comes out ahead — and the paper explains why.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-06-10"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_7ed03d",
+      "slug": "what-is-attention",
+      "type": "concept",
+      "title": "What Is Attention?",
+      "hook": "Attention lets a model decide what to focus on: it scores how relevant each piece of input is to the current question, then blends them by those scores.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2018-06-24"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_331fce#0",
+      "format": "flip",
+      "prompt": "What trade-off between softmax and linear attention does SwiLA target?",
+      "back_html": "\u003cp\u003eSoftmax is expressive but needs a KV cache that grows with length; linear attention has a constant-size state but models sequences worse. SwiLA adds capacity while keeping the fixed-size state.\u003c/p\u003e"
+    },
+    {
+      "id": "card_331fce#1",
+      "format": "quiz",
+      "prompt": "How is SwiLA's state update derived?",
+      "choices": [
+        {
+          "text": "As online expectation-maximization in a mixture of linear regressions, via test-time regression",
+          "correct": true
+        },
+        {
+          "text": "As a sparse top-k selection over cached keys and values",
+          "correct": false
+        },
+        {
+          "text": "As a discretized continuous-time state space model",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eCasting the recurrence in the test-time regression framework, each output dimension switches among several linear-attention components depending on the input.\u003c/p\u003e"
+    }
+  ]
+}

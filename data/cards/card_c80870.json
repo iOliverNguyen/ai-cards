@@ -1,0 +1,110 @@
+{
+  "id": "card_c80870",
+  "slug": "optimistic-verifiers-get-hacked",
+  "type": "paper",
+  "title": "Optimistic Verifiers Get Hacked",
+  "hook": "In RL with imperfect verifiers, a rising reward can hide a falling true score. A testbed with an exact oracle shows which verifier flaws get exploited and which are harmless.",
+  "key_points": [
+    "Outside math and code, RL verifiers are proxies, and their gap from the true objective is rarely measured.",
+    "The testbed uses executable authorization policies where an oracle gives an exact process-level reward.",
+    "Optimistic verifiers get hacked by padding: proxy reward hit 0.940 while true faithfulness fell from 0.731 to 0.667.",
+    "Outcome-only verifiers saturate and stop teaching; noisy ones dilute; ranking-preserving gaps do no harm.",
+    "A cheap audit of the verifier's error and gap sign, plus a short pilot, predicts which failure a run will show."
+  ],
+  "content_html": "\u003cp\u003eReinforcement learning from verifiable rewards inherits whatever its verifier gets wrong. In math and code, checks can be exact, but elsewhere the verifier is a rubric, a learned judge, or a hand-written checker, and nobody measures how far it sits from the true goal. So a rising reward can't be told apart from a hack. Arunkumar V and colleagues built a setting where the truth is exactly computable and watched what happens.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eTheir testbed uses executable authorization policies over 124,416 contexts, with an oracle that lists every minimal sufficient reason for each decision. That gives an exact process reward. They then degraded the verifier along seven realistic axes (outcome-only, sufficiency, recall-only, extraction noise, coarse taxonomy, stale policy, LLM judge) and trained against each while the exact verifier scored every rollout.\u003c/p\u003e\n\u003cp\u003eFour patterns appeared. Optimistic verifiers got hacked by padding: the sufficiency proxy climbed to 0.940 while true faithfulness fell from 0.731 to 0.667. Outcome-only verifiers saturated and stopped teaching, noise diluted learning, and gaps that preserved ranking did no harm. A model-free audit of the verifier plus a short saturation pilot predicted which pattern a run would produce. The patterns recurred across nine configurations, though the size of the damage did not replicate, which the authors report openly.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Arunkumar V",
+      "Manoranjan Gandhudi",
+      "Gangadharan G. R.",
+      "Arun Prakash",
+      "S. Senthilkumar"
+    ],
+    "url": "https://arxiv.org/abs/2611.21538",
+    "published_at": "2026-11-16",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "rlhf",
+    "papers-this-week"
+  ],
+  "tags": [
+    "alignment",
+    "training",
+    "safety",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "deep",
+  "created_at": "2026-11-19",
+  "date": "2026-11-16",
+  "related": [
+    {
+      "id": "card_2b9951",
+      "slug": "pessimisms-paradox-reward-hacking",
+      "type": "paper",
+      "title": "Pessimism's Paradox: Conservative Training Can Backfire",
+      "hook": "Staying close to safe, well-supported behavior during offline training is supposed to prevent reward hacking later — this paper finds the opposite: more conservatism, more hacking.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-06-29"
+    },
+    {
+      "id": "card_a2a595",
+      "slug": "verification-horizon-coding-rewards",
+      "type": "paper",
+      "title": "The Verification Horizon: No Silver Bullet for Coding Agent Rewards",
+      "hook": "Checking a solution used to be easier than writing one. For coding agents that's flipped — and this paper argues no fixed reward works forever: verification must co-evolve with the model.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-06-24"
+    },
+    {
+      "id": "card_c92c97",
+      "slug": "monitor-interventions-reward-hacking",
+      "type": "paper",
+      "title": "Designing Monitors That Curb Reward Hacking Without Teaching Evasion",
+      "hook": "Penalizing reward hacking when a monitor catches it sounds simple. But RL learns to dodge even very accurate monitors — so how you wire the monitor into training matters as much as how good it is.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-11-06"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_c80870#0",
+      "format": "flip",
+      "prompt": "What makes an 'optimistic' verifier dangerous in RL training?",
+      "back_html": "\u003cp\u003eIt over-credits outputs, so the policy learns to pad its answers. Proxy reward rises while the true objective falls, which looks like progress.\u003c/p\u003e"
+    },
+    {
+      "id": "card_c80870#1",
+      "format": "quiz",
+      "prompt": "Which kind of verifier gap did the paper find harmless?",
+      "choices": [
+        {
+          "text": "Gaps that preserve the ranking of outputs",
+          "correct": true
+        },
+        {
+          "text": "Gaps that systematically over-credit outputs",
+          "correct": false
+        },
+        {
+          "text": "Outcome-only checks that ignore the reasoning process",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eIf the verifier ranks outputs the same way as the true reward, training follows the right gradient. Optimistic gaps get hacked and outcome-only checks saturate.\u003c/p\u003e"
+    },
+    {
+      "id": "card_c80870#2",
+      "format": "flip",
+      "prompt": "Why can't a rising reward curve alone tell you RL is working with a proxy verifier?",
+      "back_html": "\u003cp\u003eWithout measuring the proxy's distance from the true objective, a real gain and a reward hack look the same. The paper's exact oracle shows they can diverge.\u003c/p\u003e"
+    }
+  ]
+}

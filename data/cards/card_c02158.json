@@ -1,0 +1,93 @@
+{
+  "id": "card_c02158",
+  "slug": "token-energy-law-llm-decode",
+  "type": "paper",
+  "title": "The Token-Energy Law: What Each Generated Token Costs in Joules",
+  "hook": "Energy per output token comes down to two things: how many bytes decoding must read, and how long each token takes. A simple affine model predicts it within 3.73%.",
+  "key_points": [
+    "Models GPU-board energy per output token for dense, full-history decoding.",
+    "Active bytes split into shared weights (read once per decode step, amortized by batching) and per-request KV history.",
+    "Realized decode time is elapsed decode duration divided by output tokens.",
+    "Explains why batching saves energy, longer histories cost more, and throughput sets the time-linked cost.",
+    "Calibrated per model and hardware, held-out estimates were within 3.73% on Hopper and Blackwell GPUs."
+  ],
+  "content_html": "\u003cp\u003eDeploying LLMs efficiently means knowing how architecture, hardware and serving settings shape the energy behind each generated token. Chenxu Niu, Yong Chen and colleagues (arXiv, October 2026) propose the Token-Energy Law, a compact, interpretable model of GPU-board energy per output token for dense, full-history decoding.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eTwo dimensions\u003c/h2\u003e\n\u003cp\u003eThe law relates token energy to \u003cem\u003eactive bytes\u003c/em\u003e and \u003cem\u003erealized decode time\u003c/em\u003e. Active bytes are the logical byte demand per output, split into dense weights shared within a decode iteration and private key-value histories each request reads and updates. Realized decode time is elapsed decode duration divided by output tokens. The pieces combine in one affine form, with coefficients calibrated per model and hardware/runtime configuration.\u003c/p\u003e\n\u003ch2\u003eWhat it explains\u003c/h2\u003e\n\u003cp\u003eThe form captures why batching amortizes shared-weight work, why longer attended histories increase private KV demand, and how throughput sets the time-associated cost per token. On three models under BF16 decoding on NVIDIA Hopper and Blackwell GPUs (including two-GPU tensor parallelism), held-out condition-mean energy estimates stayed within 3.73% of measurements.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Chenxu Niu",
+      "Batuhan Sencer",
+      "Wei Zhang",
+      "Yong Chen"
+    ],
+    "url": "https://arxiv.org/abs/2610.28576",
+    "published_at": "2026-10-20",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "inference",
+    "hardware",
+    "papers-this-week"
+  ],
+  "tags": [
+    "inference",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 2,
+  "difficulty": "core",
+  "created_at": "2026-10-22",
+  "date": "2026-10-20",
+  "related": [
+    {
+      "id": "card_94fdfa",
+      "slug": "edge-vlm-energy-bottleneck",
+      "type": "paper",
+      "title": "Seeing Is Free, Speaking Is Not: The Real Energy Bottleneck in Edge VLM Inference",
+      "hook": "Prune every visual token an edge VLM sees and you save at most 10% of its energy. Shorten what it says instead and save up to 97% — vision was never the bottleneck.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-10"
+    },
+    {
+      "id": "card_3cf925",
+      "slug": "gpus-for-deep-learning",
+      "type": "resource",
+      "title": "Why GPUs Power Deep Learning",
+      "hook": "Neural networks are parallel by nature, and a GPU runs thousands of threads at once - so the same math that crawls on a CPU maps naturally onto a GPU and trains far faster.",
+      "importance": 3,
+      "difficulty": "intro",
+      "date": "2026-06-03"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_c02158#0",
+      "format": "flip",
+      "prompt": "In the Token-Energy Law, why does batching reduce energy per token?",
+      "back_html": "\u003cp\u003eDense weights are shared within a decode iteration, so batching amortizes that byte demand across more requests' output tokens.\u003c/p\u003e"
+    },
+    {
+      "id": "card_c02158#1",
+      "format": "quiz",
+      "prompt": "Which byte demand grows as a request's attended history gets longer?",
+      "choices": [
+        {
+          "text": "Private key-value (KV) history reads and updates",
+          "correct": true
+        },
+        {
+          "text": "Shared dense weight reads",
+          "correct": false
+        },
+        {
+          "text": "Tokenizer vocabulary lookups",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eEach request reads and updates its own KV history, so longer contexts raise its private byte demand per output token.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "id": "card_20ed55",
+  "slug": "evolution-of-attention-survey",
+  "type": "paper",
+  "title": "The Evolution of Attention in Large Language Models",
+  "hook": "Sparse attention, KV compression, linear recurrences, SSMs, hybrids: this survey argues they are all answers to one question — how a model should organize its memory of the context.",
+  "key_points": [
+    "Frames every efficient-attention variant as model-internal contextual memory, not as a replacement operator.",
+    "Five-part lens: memory representation, update, access, readout, and integration into the output.",
+    "Built from 59 release-level records across 14 major model lineages plus 11 strong open-weight models.",
+    "Explicit-memory (KV cache) and recurrent-state methods keep different interfaces but increasingly do overlapping jobs.",
+    "Hybrids now split memory work across depth: different layers use different mechanisms, and layers reuse each other's memory.",
+    "Authors propose that future designs hinge on sparse write (what to keep) and sparse read (what each query uses)."
+  ],
+  "content_html": "\u003cp\u003eSelf-attention lets every token look at every earlier token, which is powerful but expensive: prefill compute grows quadratically with context length and the KV cache keeps growing. The fixes have split into many research lines, including compressing the cache, attending sparsely, building recurrent states, structured state-space dynamics, and mixing mechanisms in one model. In a survey posted to arXiv in September 2026, Tan, Ye and colleagues argue that these are all variations on one theme: how a model builds and uses its internal memory of the context.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe lens\u003c/h2\u003e\n\u003cp\u003eThe authors compare mechanisms along five dimensions: what the memory represents, how it is updated, which parts a query is allowed to access, how it is read, and how those readouts combine into the output. This lets you put a KV cache, a sliding window, and a Mamba-style state side by side without pretending they are the same computation.\u003c/p\u003e\n\u003ch2\u003eWhat they find\u003c/h2\u003e\n\u003cp\u003eThe survey traces how these mechanisms were actually adopted, using 59 releases from 14 major model families plus 11 strong open-weight models. Three trends stand out. Cache-based and recurrent-state methods still look different on the surface, but they increasingly handle the same memory jobs. Hybrid models now split memory work across layers, and some layers reuse memory or routing decisions from earlier ones, so depth becomes part of how context is stored. From this, the authors propose a hypothesis rather than a result: good designs will organize persistent memory across time span, depth, and granularity, using sparse writes and sparse reads to decide what is kept and what each query uses. If you have just met attention and are lost among its many efficient variants, this survey works as a map.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Zhentao Tan",
+      "Jingyi Shen",
+      "Yanbo Li",
+      "Yao Liu",
+      "Yue Wu",
+      "Jieping Ye"
+    ],
+    "url": "https://arxiv.org/abs/2609.39661",
+    "published_at": "2026-09-30",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "attention-mechanisms",
+    "context-memory",
+    "ssm-mamba",
+    "papers-this-week"
+  ],
+  "tags": [
+    "attention",
+    "architecture",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-01",
+  "date": "2026-09-30",
+  "related": [
+    {
+      "id": "card_7ab593",
+      "slug": "sliding-window-beats-linear-attention",
+      "type": "paper",
+      "title": "Sliding Window Beats Linear Attention",
+      "hook": "The cheap baseline nobody bothered to run wins: sliding-window attention with sinks matches or beats retrofitted linear-attention models, and needs no post-training at all.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-28"
+    },
+    {
+      "id": "card_811596",
+      "slug": "subquadratic-architectures",
+      "type": "paper",
+      "title": "Subquadratic Architectures: xLSTM vs. Mamba-2 vs. Gated DeltaNet",
+      "hook": "Transformers pay a quadratic tax on sequence length. Pitting xLSTM, Mamba-2, and Gated DeltaNet head-to-head on hard tasks, xLSTM comes out ahead — and the paper explains why.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-06-10"
+    },
+    {
+      "id": "card_a114e8",
+      "slug": "grouped-query-attention",
+      "type": "paper",
+      "title": "Grouped-Query Attention (GQA)",
+      "hook": "Split the difference between multi-head and multi-query attention: share KV heads across groups of query heads and get most of the memory savings with little quality loss.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2023-05-22"
+    },
+    {
+      "id": "card_2c4ace",
+      "slug": "attention-amnesia-hybrid-llms",
+      "type": "paper",
+      "title": "Attention Amnesia: When Chain-of-Thought Tuning Breaks Long-Range Recall",
+      "hook": "Fine-tuning a hybrid LLM on chain-of-thought makes it reason better but quietly forget how to find a needle in a long haystack — and the fix is to just copy back two weight matrices.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-06-09"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_7ed03d",
+      "slug": "what-is-attention",
+      "type": "concept",
+      "title": "What Is Attention?",
+      "hook": "Attention lets a model decide what to focus on: it scores how relevant each piece of input is to the current question, then blends them by those scores.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2018-06-24"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_20ed55#0",
+      "format": "flip",
+      "prompt": "What two costs of dense self-attention drive the whole efficient-attention research line?",
+      "back_html": "\u003cp\u003ePrefill compute that grows quadratically with context, and a key-value cache that keeps growing with context length.\u003c/p\u003e"
+    },
+    {
+      "id": "card_20ed55#1",
+      "format": "quiz",
+      "prompt": "How does the survey reframe sparse attention, KV compression, recurrences and SSMs?",
+      "choices": [
+        {
+          "text": "As different ways of managing model-internal contextual memory",
+          "correct": true
+        },
+        {
+          "text": "As drop-in replacements that make attention obsolete",
+          "correct": false
+        },
+        {
+          "text": "As training tricks unrelated to inference cost",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe authors treat them all as contextual memory and compare them by how memory is represented, updated, accessed, read out, and integrated.\u003c/p\u003e"
+    },
+    {
+      "id": "card_20ed55#2",
+      "format": "flip",
+      "prompt": "In the survey's view, what role does network depth play in modern hybrid architectures?",
+      "back_html": "\u003cp\u003eDepth becomes a memory dimension: different layers handle complementary kinds of memory processing, and cross-layer reuse carries selected memory and routing artifacts forward.\u003c/p\u003e"
+    },
+    {
+      "id": "card_20ed55#3",
+      "format": "quiz",
+      "prompt": "What does the proposed 'sparse write / sparse read' idea decide?",
+      "choices": [
+        {
+          "text": "What memory is kept, and what of it contributes to each query",
+          "correct": true
+        },
+        {
+          "text": "Which weights are updated during fine-tuning",
+          "correct": false
+        },
+        {
+          "text": "Which attention heads can be pruned after training",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eSparse write governs what gets maintained in persistent memory; sparse read governs which parts of it each query actually uses.\u003c/p\u003e"
+    }
+  ]
+}

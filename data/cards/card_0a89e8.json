@@ -1,0 +1,100 @@
+{
+  "id": "card_0a89e8",
+  "slug": "merging-rl-experts-superadditive-drift",
+  "type": "paper",
+  "title": "Merging RL Experts: Skills Add, Drifts Compound",
+  "hook": "Add up the weight updates of RL-trained experts and the skills survive. But the merged model drifts from the base up to twice as much as the experts combined.",
+  "key_points": [
+    "Two separate properties of a merge: how well it keeps each expert's skill, and how far it drifts from the base on general inputs.",
+    "Adding expert updates largely preserves skills but causes superadditive drift: 1.21–1.97x the sum of experts' KL from base.",
+    "Drift concentrates in a small set of parameters that are highly sensitive and largely shared across experts.",
+    "Reverting just those coordinates to base values cuts drift by 60–80% while keeping most merged capability.",
+    "Selective reversion beats uniform scaling at the same total parameter displacement."
+  ],
+  "content_html": "\u003cp\u003eMerging the weights of separately trained specialists is a cheap alternative to joint multi-domain training. Fadhel Ayed and colleagues (arXiv, December 2026) look closely at what happens when the specialists come from reinforcement learning, and split a merge's effect into two questions: does it keep each expert's skill, and how much does it change the base model's behavior on general inputs?\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eSkills add, drift compounds\u003c/h2\u003e\n\u003cp\u003eSimply adding the experts' updates mostly preserves their skills, but drift is superadditive: the merged model's KL divergence from the base is 1.21 to 1.97 times the sum of the individual experts'. The cause is localized. Drift concentrates in a small set of parameter coordinates that are highly sensitive under the base model and largely shared across experts, so their updates pile onto the same fragile spots.\u003c/p\u003e\n\u003ch2\u003eThe fix\u003c/h2\u003e\n\u003cp\u003eRevert those coordinates to their base values and keep everything else at full strength. Across model families and domains, this cut drift by 60–80% and outperformed uniformly scaling the updates at equal parameter displacement, while largely keeping the merged capabilities. The authors also release two telecommunications datasets and their RL-trained telecom experts.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Fadhel Ayed",
+      "Tomas Huttebraucker",
+      "Mohamed Sana",
+      "Nicola Piovesan",
+      "Antonio De Domenico"
+    ],
+    "url": "https://arxiv.org/abs/2612.24751",
+    "published_at": "2026-12-15",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "finetuning",
+    "rlhf",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "training",
+    "alignment"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-12-17",
+  "date": "2026-12-15",
+  "related": [
+    {
+      "id": "card_ca12f4",
+      "slug": "predicting-model-merge-collapse",
+      "type": "paper",
+      "title": "Predicting and Repairing Merge Collapse in Large Language Models",
+      "hook": "Averaging fine-tuned specialists usually works — until a merge collapses below the base model. One statistic of the task vectors warns you before you evaluate, and sets the repair.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-02"
+    },
+    {
+      "id": "card_dc0a43",
+      "slug": "rlvr-domain-fusion-merge-mix-mopd",
+      "type": "paper",
+      "title": "Three Ways to Fuse Domain Experts, Compared",
+      "hook": "Merge task vectors, pool the RL data, or distil from multiple teachers? Average scores differ by 1.4 points — but on a single benchmark the gap hits 8.6.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-08-27"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_0a89e8#0",
+      "format": "flip",
+      "prompt": "What is 'drift' when merging RL experts?",
+      "back_html": "\u003cp\u003eHow much the merged model's predictions on general-domain inputs move away from the base model, measured as KL divergence. It is separate from whether each expert's skill survives.\u003c/p\u003e"
+    },
+    {
+      "id": "card_0a89e8#1",
+      "format": "quiz",
+      "prompt": "What does 'superadditive drift' mean in this paper?",
+      "choices": [
+        {
+          "text": "The merge drifts more from the base than the experts' individual drifts summed",
+          "correct": true
+        },
+        {
+          "text": "The merged model gains skills no single expert had",
+          "correct": false
+        },
+        {
+          "text": "Drift shrinks as more experts are added",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eMerged models showed 1.21–1.97 times the sum of the experts' KL divergences from the base.\u003c/p\u003e"
+    },
+    {
+      "id": "card_0a89e8#2",
+      "format": "flip",
+      "prompt": "Why does reverting a few coordinates work better than scaling all updates down?",
+      "back_html": "\u003cp\u003eDrift is concentrated in a small, shared set of base-sensitive parameters. Reverting only those removes most drift while other expert updates stay at full strength.\u003c/p\u003e"
+    }
+  ]
+}

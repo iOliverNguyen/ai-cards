@@ -1,0 +1,154 @@
+{
+  "id": "card_82e047",
+  "slug": "kv-heads-sliding-window-vocab-tradeoffs",
+  "type": "paper",
+  "title": "Three 7B Design Choices, Measured: KV Heads, Sliding Windows, and Vocabulary Size",
+  "hook": "LLaMA, Mistral and Qwen2.5 are all '7B', but on one 16 GB GPU they behave very differently. Three architecture knobs decide what fits and what the model can still find.",
+  "key_points": [
+    "KV heads: 32 (LLaMA), 8 (Mistral), 4 (Qwen2.5), giving 512, 128 and 56 KiB of KV cache per token.",
+    "On a T4, LLaMA runs out of memory at 32K tokens; Qwen2.5 holds 64K tokens in 3.5 GiB.",
+    "Mistral's 4,096-token sliding window is a hard wall: passkeys within it are always found, ones beyond it never are.",
+    "Turning the window off fixes retrieval at 8K but breaks completely at 16K and 32K.",
+    "Qwen2.5's 152K vocabulary uses 38–58% fewer tokens in five languages; with KV sharing, LLaMA needs 9.5–22x more cache."
+  ],
+  "content_html": "\u003cp\u003e\u0026quot;7B\u0026quot; says how many weights a model has. It doesn't tell you how much memory a long prompt will take or how far back the model can look. Kannekanti, Chavan and Sandilya (arXiv, November 2026) measure three architecture choices on a single 16 GB T4 GPU: the number of shared KV heads, sliding-window attention, and vocabulary size. They compare original LLaMA 7B, Mistral 7B v0.1 and Qwen2.5-7B, which make different choices on all three.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003e\u003cstrong\u003eShared KV heads\u003c/strong\u003e (grouped-query attention) set the KV-cache cost per token: 512 KiB for LLaMA's 32 heads, 128 KiB for Mistral's 8, and 56 KiB for Qwen2.5's 4. That decides what fits. LLaMA runs out of memory at 32K tokens, while Qwen2.5 holds 64K tokens in 3.5 GiB.\u003c/p\u003e\n\u003cp\u003e\u003cstrong\u003eSliding windows\u003c/strong\u003e cap Mistral's cache at 512 MiB, but they also cap what it can see. In passkey tests Mistral found the key in all 72 trials where it sat within 4,089 tokens and in none of the 62 trials where it sat 4,098 or more tokens away. With the window disabled it succeeds at 8K but fails completely at 16K and 32K, and the windowed model still finds keys that are close by. Qwen2.5 found the key in every trial up to 32K.\u003c/p\u003e\n\u003cp\u003e\u003cstrong\u003eVocabulary size\u003c/strong\u003e matters too. Qwen2.5's roughly 152K-token vocabulary shortens text by 38–58% in five of 15 languages. Combined with KV sharing, LLaMA needs 9.5–22 times more cache than Qwen2.5 for the same sentence. The authors also find that decode latency grows with cache size, and that copying the cache costs about as much as that growth. Code and results are public.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Kapardhi Kannekanti",
+      "Durvankur Chavan",
+      "B Tarun Sandilya"
+    ],
+    "url": "https://arxiv.org/abs/2611.37273",
+    "published_at": "2026-11-27",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "inference",
+    "attention-mechanisms",
+    "papers-this-week"
+  ],
+  "tags": [
+    "inference",
+    "efficiency",
+    "attention",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-30",
+  "date": "2026-11-27",
+  "related": [
+    {
+      "id": "card_a114e8",
+      "slug": "grouped-query-attention",
+      "type": "paper",
+      "title": "Grouped-Query Attention (GQA)",
+      "hook": "Split the difference between multi-head and multi-query attention: share KV heads across groups of query heads and get most of the memory savings with little quality loss.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2023-05-22"
+    },
+    {
+      "id": "card_688904",
+      "slug": "kv-cache-and-batching",
+      "type": "concept",
+      "title": "The KV Cache \u0026 Continuous Batching",
+      "hook": "Generating one token reuses every prior key and value - that growing cache is why LLM inference is memory-bound, and continuous batching is how servers fight back.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-11-09"
+    },
+    {
+      "id": "card_5e9c4b",
+      "slug": "multi-query-attention",
+      "type": "paper",
+      "title": "Multi-Query Attention: Faster Decoding",
+      "hook": "Share one key/value head across all query heads - the KV cache shrinks by a factor of H and decoding gets dramatically faster with barely any quality cost.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2019-11-05"
+    },
+    {
+      "id": "card_7ab593",
+      "slug": "sliding-window-beats-linear-attention",
+      "type": "paper",
+      "title": "Sliding Window Beats Linear Attention",
+      "hook": "The cheap baseline nobody bothered to run wins: sliding-window attention with sinks matches or beats retrofitted linear-attention models, and needs no post-training at all.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-28"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_688904",
+      "slug": "kv-cache-and-batching",
+      "type": "concept",
+      "title": "The KV Cache \u0026 Continuous Batching",
+      "hook": "Generating one token reuses every prior key and value - that growing cache is why LLM inference is memory-bound, and continuous batching is how servers fight back.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-11-09"
+    },
+    {
+      "id": "card_a114e8",
+      "slug": "grouped-query-attention",
+      "type": "paper",
+      "title": "Grouped-Query Attention (GQA)",
+      "hook": "Split the difference between multi-head and multi-query attention: share KV heads across groups of query heads and get most of the memory savings with little quality loss.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2023-05-22"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_82e047#0",
+      "format": "flip",
+      "prompt": "Why does Qwen2.5-7B fit far longer contexts than LLaMA 7B on the same GPU?",
+      "back_html": "\u003cp\u003eIt shares keys and values across query heads (4 KV heads vs 32), so its KV cache costs 56 KiB per token instead of 512. Its larger vocabulary also needs fewer tokens for many languages.\u003c/p\u003e"
+    },
+    {
+      "id": "card_82e047#1",
+      "format": "quiz",
+      "prompt": "Mistral 7B fails to retrieve a passkey placed 4,098+ tokens back. What causes it?",
+      "choices": [
+        {
+          "text": "Its 4,096-token sliding-window attention mask",
+          "correct": true
+        },
+        {
+          "text": "Running out of KV-cache memory on the GPU",
+          "correct": false
+        },
+        {
+          "text": "Its tokenizer splitting the passkey into too many tokens",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eWith the same weights and the window turned off, retrieval works at every tested position in 8K prompts. The mask sets the limit.\u003c/p\u003e"
+    },
+    {
+      "id": "card_82e047#2",
+      "format": "quiz",
+      "prompt": "How does a bigger vocabulary save KV-cache memory?",
+      "choices": [
+        {
+          "text": "The same text becomes fewer tokens, so fewer cache entries are stored",
+          "correct": true
+        },
+        {
+          "text": "Larger embedding tables compress the keys and values",
+          "correct": false
+        },
+        {
+          "text": "It lets the model use fewer attention layers",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eCache grows per token. Qwen2.5's 152K-token vocabulary cut token counts by 38–58% in five languages, which multiplies with its KV-head savings.\u003c/p\u003e"
+    }
+  ]
+}

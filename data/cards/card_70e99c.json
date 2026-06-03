@@ -1,0 +1,102 @@
+{
+  "id": "card_70e99c",
+  "slug": "you-dont-need-long-context",
+  "type": "paper",
+  "title": "You Don't Need Long Context",
+  "hook": "Late tokens can cost up to 7x more than early ones. This paper shows frontier models lose little to no accuracy if you just keep compacting the context short.",
+  "key_points": [
+    "On frontier open-weight models, generating later tokens can cost up to 7x more than generating early ones.",
+    "With frequent compaction, frontier LLMs keep short contexts and give up little to no accuracy on long-horizon and long-input tasks.",
+    "On long-horizon software engineering, performance doesn't collapse even when the model takes at most one action per context.",
+    "The authors sketch semantic state space models (SSSMs): carry a compact semantic state forward instead of a growing transcript.",
+    "The claim, from the authors: these results question whether we need long-context models at all."
+  ],
+  "content_html": "\u003cp\u003eLong context windows are a headline feature, but they're expensive: each later token attends over everything before it. Belcak et al. (arXiv, November 2026) measure that later tokens can cost up to 7x more to generate than early ones on frontier open-weight models. Then they ask whether models need that length at all.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe finding\u003c/h2\u003e\n\u003cp\u003eWith \u003cstrong\u003efrequent compaction\u003c/strong\u003e, where the running context is repeatedly summarized into something short, frontier LLMs lose little to no accuracy across a broad range of long-horizon and long-input tasks. The authors push it to an extreme. On long-horizon software engineering, performance doesn't collapse even when the model takes \u003cstrong\u003eat most one action per context\u003c/strong\u003e before compacting.\u003c/p\u003e\n\u003ch2\u003eA new framing\u003c/h2\u003e\n\u003cp\u003eFrom this they outline \u003cstrong\u003esemantic state space models (SSSMs)\u003c/strong\u003e. The idea borrows from recurrent models: instead of a growing transcript, carry a compact semantic state from step to step. Their conclusion is pointed. The results \u0026quot;question the need for long-context language models.\u0026quot;\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eContext length is a cost knob, not just a capability. For agents, a good summarize-and-continue loop may be worth more than a bigger window. Treat the broad claim as the authors' position. Tasks that need exact recall of long inputs may still need the full context.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Peter Belcak",
+      "Saurav Muralidharan",
+      "Jindong Jiang",
+      "Yonggan Fu",
+      "Wonmin Byeon",
+      "Hanrong Ye",
+      "Ryan Angilly",
+      "Ali Taghibakhshi",
+      "Shih-Yang Liu",
+      "Siru Ouyang",
+      "Greg Heinrich",
+      "Pavlo Molchanov"
+    ],
+    "url": "https://arxiv.org/abs/2611.05306",
+    "published_at": "2026-11-03",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "context-memory",
+    "inference",
+    "papers-this-week"
+  ],
+  "tags": [
+    "efficiency",
+    "inference",
+    "agent",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-05",
+  "date": "2026-11-03",
+  "related": [
+    {
+      "id": "card_ce3099",
+      "slug": "compactionrl-context-compaction",
+      "type": "paper",
+      "title": "CompactionRL: Reinforcement Learning with Context Compaction for Long-Horizon Agents",
+      "hook": "Long-running coding agents eventually run out of context before finishing the job. CompactionRL trains them to summarize their own history mid-task, as part of the RL objective itself.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-06"
+    },
+    {
+      "id": "card_bfcabe",
+      "slug": "language-models-need-sleep",
+      "type": "paper",
+      "title": "Language Models Need Sleep",
+      "hook": "Humans consolidate the day's memories while sleeping. This paper gives LLMs a 'sleep' phase to distill fragile short-term context into stable long-term weights — and a 'dreaming' phase to rehearse.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-06-02"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_70e99c#0",
+      "format": "flip",
+      "prompt": "Why does keeping context short save money even if the model supports long context?",
+      "back_html": "\u003cp\u003eEach new token attends over everything before it, so later tokens cost more to generate. The paper measures up to 7x higher cost for late tokens on frontier open-weight models.\u003c/p\u003e"
+    },
+    {
+      "id": "card_70e99c#1",
+      "format": "quiz",
+      "prompt": "What is the strongest stress test the paper reports for short contexts?",
+      "choices": [
+        {
+          "text": "Long-horizon software engineering with at most one action per context, where performance did not collapse",
+          "correct": true
+        },
+        {
+          "text": "Needle-in-a-haystack retrieval over a million tokens with no compaction",
+          "correct": false
+        },
+        {
+          "text": "Training a new model from scratch with a 512-token window",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eEven when the agent got at most one action per context, with compaction carrying state between them, long-horizon SWE performance held up.\u003c/p\u003e"
+    }
+  ]
+}

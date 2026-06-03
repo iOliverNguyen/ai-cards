@@ -1,0 +1,139 @@
+{
+  "id": "card_511a84",
+  "slug": "ask-to-distill",
+  "type": "paper",
+  "title": "Ask to Distill: Learning Which Questions to Ask a Teacher",
+  "hook": "On-policy distillation works with surprisingly few prompts — so the prompts matter. Ask-to-Distill trains a generator to write the questions that pull the most signal out of the teacher.",
+  "key_points": [
+    "Treats synthetic prompts as 'distribution elicitors': a good question exposes teacher knowledge the student lacks.",
+    "A synthesizer, initialized from the student, is optimized to generate questions without needing reference answers.",
+    "Question value = teacher-student disagreement plus teacher mass on the student's candidate tokens, with length and diversity controls.",
+    "Generated questions are filtered and deduplicated into a prompt-only bank, then used for standard on-policy distillation.",
+    "Beats unoptimized student-written prompts and KL-filtered real questions across math, code, and agentic tasks.",
+    "Matches or exceeds distillation on real question banks in the evaluated settings."
+  ],
+  "content_html": "\u003cp\u003eIn on-policy distillation (OPD), the student generates its own answers and the teacher grades them token by token. Prior work showed this can work with very few prompts, which raises an obvious question: if only a handful of questions matter, which ones? Sun and colleagues (UIUC, October 2026) turn that into a learning problem.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eQuestions as elicitors\u003c/h2\u003e\n\u003cp\u003eThe framing is that a question's job isn't to have a right answer — it's to steer the student into territory where the teacher's distribution says something the student doesn't already know. Ask-to-Distill starts a question synthesizer from the student itself and optimizes it with a surrogate reward computed from a frozen student-teacher pair: how much they disagree, plus how much teacher probability lands on the student's candidate tokens, with controls for length and diversity. No reference answers, no correctness checks.\u003c/p\u003e\n\u003ch2\u003eResults\u003c/h2\u003e\n\u003cp\u003eThe optimized questions are filtered into a prompt bank and used for ordinary OPD. Across math reasoning, code generation, and agentic tasks, the authors report better average performance and more of the teacher gap recovered than with unoptimized student-written prompts or KL-filtered real questions, and parity or better versus real question banks in their settings. Their signal analysis suggests the optimized questions extract denser supervision from shorter student responses.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Jiashuo Sun",
+      "Hao Zhang",
+      "Xueqiang Xu",
+      "Heng Wang",
+      "Yixuan Xie",
+      "Pengcheng Jiang",
+      "Zhenrui Yue",
+      "Jiajun Fan",
+      "Peiran Li",
+      "Ge Liu",
+      "Shaowen Wang",
+      "Jiawei Han"
+    ],
+    "url": "https://arxiv.org/abs/2610.27450",
+    "published_at": "2026-10-20",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "synthetic-data",
+    "distillation",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "paper",
+    "efficiency"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-22",
+  "date": "2026-10-20",
+  "related": [
+    {
+      "id": "card_fbc7bb",
+      "slug": "one-shot-on-policy-distillation",
+      "type": "paper",
+      "title": "On-Policy Distillation on Eight Examples",
+      "hook": "Training a student on a single example works. Pick eight hard ones and you match a 17,000-example dataset — because what you're buying is long chains of thought, not data volume.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-04"
+    },
+    {
+      "id": "card_583f5a",
+      "slug": "opd-teaches-skills-not-knowledge",
+      "type": "paper",
+      "title": "On-Policy Distillation Teaches New Skills but Not New Knowledge",
+      "hook": "On-policy distillation makes students reason better — but a controlled study finds it barely moves new facts. It teaches models to compose what they already know.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-10-07"
+    },
+    {
+      "id": "card_63a204",
+      "slug": "direct-on-policy-distillation",
+      "type": "paper",
+      "title": "Weak-to-Strong Generalization via Direct On-Policy Distillation",
+      "hook": "RL post-training gets pricier as models scale, since it needs the strong model's own rollouts. Direct-OPD reuses a cheap RL run on a small model instead, transferring the direction RL moved it.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-07-06"
+    },
+    {
+      "id": "card_e51b4a",
+      "slug": "self-instruct",
+      "type": "paper",
+      "title": "Self-Instruct: Aligning LMs with Self-Generated Instructions",
+      "hook": "Instead of paying humans to write instruction data, have the model write its own — bootstrap instructions, inputs, and outputs from its own generations, filter, and fine-tune.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-12-20"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_c31cb7",
+      "slug": "knowledge-distillation",
+      "type": "paper",
+      "title": "Distilling the Knowledge in a Neural Network",
+      "hook": "A big model's softened probabilities say more than hard labels - they reveal how classes relate, so training a small model to mimic them transfers knowledge a one-hot target never could.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2015-03-09"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_511a84#0",
+      "format": "flip",
+      "prompt": "In Ask-to-Distill, what makes a synthetic question valuable for on-policy distillation?",
+      "back_html": "\u003cp\u003eIt elicits supervision the student is missing: high teacher-student disagreement along the student's own trajectories, with teacher probability mass on the student's candidate support.\u003c/p\u003e"
+    },
+    {
+      "id": "card_511a84#1",
+      "format": "quiz",
+      "prompt": "What does Ask-to-Distill NOT need to score a candidate question?",
+      "choices": [
+        {
+          "text": "A reference answer or correctness reward",
+          "correct": true
+        },
+        {
+          "text": "A frozen teacher model",
+          "correct": false
+        },
+        {
+          "text": "A frozen student model",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe value signal comes from comparing a frozen student-teacher pair, so no ground-truth answers or per-candidate student updates are required.\u003c/p\u003e"
+    },
+    {
+      "id": "card_511a84#2",
+      "format": "flip",
+      "prompt": "What reason do the authors give for why prompt choice matters so much in on-policy distillation?",
+      "back_html": "\u003cp\u003eOPD can succeed with surprisingly few training questions, which suggests each question acts as a carrier of the teacher's distributional knowledge — so better questions transfer more.\u003c/p\u003e"
+    }
+  ]
+}

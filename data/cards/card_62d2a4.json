@@ -1,0 +1,135 @@
+{
+  "id": "card_62d2a4",
+  "slug": "single-pass-document-assessment",
+  "type": "paper",
+  "title": "A Single Pass Captures the Gain of Document Assessment in RAG",
+  "hook": "Fancy RAG pipelines judge retrieved documents again and again with multiple LLM roles. Under a fair comparison, one relevance check per document gets you the benefit.",
+  "key_points": [
+    "Document assessment scores retrieved passages before generation, so misleading ones don't crowd out useful evidence.",
+    "Recipes were compared under a matched protocol: same questions, candidate pools, generator, and context budget.",
+    "One assessment pass, such as a single relevance judgment per document, captures the gain.",
+    "Repeated judgments, extra assessor roles, and answer voting add calls without a reliable further gain.",
+    "The gain comes mostly from which documents enter the context, and is largest under tight budgets."
+  ],
+  "content_html": "\u003cp\u003eIn retrieval-augmented generation, the model only sees a handful of retrieved documents, so one stale or misleading passage can push out the evidence it needed. Many recent systems add a document-assessment step, sometimes with several LLM calls per passage, repeated judgments, or specialized assessor roles. Jungseob Lee and colleagues ask how much of that a system with a fixed retriever and generator actually needs.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThey compare assessment recipes under a matched protocol that fixes the questions, candidate pools, answer generator, and context budget, across conflicting-evidence, entity-ambiguous, and open-domain QA with five open-weight LLMs. A single pass, such as one relevance judgment per document, captures the gain. Repeated judgments, extra roles, and answer voting multiply the calls without reliably helping. The benefit comes chiefly from which documents make it into the context, and it is largest when that budget is tight.\u003c/p\u003e\n\u003cp\u003eFor new settings without answer labels, the authors propose a score-entropy pilot that suggests which recipe to validate first; on two held-out benchmarks it picks the best recipe or a near-tie. Lee et al., arXiv, November 2026.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Jungseob Lee",
+      "Sugyeong Eo",
+      "Chanjun Park",
+      "Hyeonseok Moon",
+      "Jaehyung Seo"
+    ],
+    "url": "https://arxiv.org/abs/2611.37839",
+    "published_at": "2026-11-27",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "rag",
+    "papers-this-week"
+  ],
+  "tags": [
+    "rag",
+    "efficiency",
+    "nlp",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-30",
+  "date": "2026-11-27",
+  "related": [
+    {
+      "id": "card_02ad74",
+      "slug": "retrieval-augmented-generation",
+      "type": "paper",
+      "title": "Retrieval-Augmented Generation (RAG)",
+      "hook": "Why force a model to memorize everything? RAG lets it look things up — fetch relevant documents, then answer from that evidence instead of frozen weights alone.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2020-05-22"
+    },
+    {
+      "id": "card_ee84b5",
+      "slug": "rag-techniques-dont-compose",
+      "type": "paper",
+      "title": "RAG Techniques Don't Simply Stack: Testing Pipelines as a Whole",
+      "hook": "Three retrieval tricks that each look like wins predicted +47% together but delivered only +17%. Isolated RAG gains are a poor guide to the full pipeline.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-21"
+    },
+    {
+      "id": "card_390879",
+      "slug": "stale-document-poisoning",
+      "type": "paper",
+      "title": "Stale-Document Poisoning: When Outdated Retrieval Overrides Correct Model Answers",
+      "hook": "RAG is supposed to fix outdated knowledge — but hand a model an old document and it will often abandon an answer it already had right.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-25"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_b43f8e",
+      "slug": "what-is-rag",
+      "type": "concept",
+      "title": "Why RAG? Grounding LLMs in Your Data",
+      "hook": "An LLM only knows what it was trained on — until it's stale, private, or just wrong. RAG bolts on a search step so the model answers from your data and can cite it.",
+      "importance": 4,
+      "difficulty": "intro",
+      "date": "2026-06-02"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_62d2a4#0",
+      "format": "flip",
+      "prompt": "Where does most of the benefit of document assessment in RAG come from?",
+      "back_html": "\u003cp\u003eFrom choosing which documents enter the limited context, especially when the context budget is tight.\u003c/p\u003e"
+    },
+    {
+      "id": "card_62d2a4#1",
+      "format": "quiz",
+      "prompt": "Under a matched protocol, what did repeated judgments and extra assessor roles add over one pass?",
+      "choices": [
+        {
+          "text": "More LLM calls without a reliable further gain",
+          "correct": true
+        },
+        {
+          "text": "A consistent large accuracy boost",
+          "correct": false
+        },
+        {
+          "text": "Lower latency through parallelism",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eA single relevance judgment per document captured the gain; heavier recipes multiplied calls for no dependable improvement.\u003c/p\u003e"
+    },
+    {
+      "id": "card_62d2a4#2",
+      "format": "quiz",
+      "prompt": "What do the authors propose for a new retrieval setting with no answer labels?",
+      "choices": [
+        {
+          "text": "A score-entropy pilot that recommends which recipe to validate first",
+          "correct": true
+        },
+        {
+          "text": "Always using answer voting",
+          "correct": false
+        },
+        {
+          "text": "Skipping assessment entirely",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eOn two held-out benchmarks, the pilot picked the most accurate recipe or one nearly tied with it.\u003c/p\u003e"
+    }
+  ]
+}

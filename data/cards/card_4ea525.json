@@ -1,0 +1,127 @@
+{
+  "id": "card_4ea525",
+  "slug": "correct-answers-invalid-traces",
+  "type": "paper",
+  "title": "Correct Answers, Invalid Traces",
+  "hook": "On hard math problems, nearly a third of a model's correct answers came with reasoning that was provably wrong — a warning for anyone reading chain-of-thought as a record.",
+  "key_points": [
+    "iGSM is a synthetic grade-school math benchmark whose traces can be checked step by step against the true dependencies.",
+    "Models trained only on valid, minimal traces: answer correctness and trace validity match in distribution but split outside it.",
+    "On the hardest instances, 31.6% of correct answers had invalid traces.",
+    "Over half of those passed syntax and arithmetic checks but failed semantic dependency checks.",
+    "Shuffling tokens in 10% of training trace sentences kept near-clean accuracy though no trace passed verification.",
+    "Implication: CoT monitoring can't assume the visible trace is how the answer was produced."
+  ],
+  "content_html": "\u003cp\u003eWe often read a model's chain-of-thought as the story of how it got its answer — for debugging, for auditing agents, and as evidence of reasoning. Ratish Puduppully, Subbarao Kambhampati, and colleagues test that reading where it can actually be checked: iGSM, a synthetic grade-school math benchmark that exposes the exact quantities and dependencies a correct solution should use.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eFor models trained only on valid, minimal traces, correct answers and valid traces coincide in distribution but decouple outside it: on the hardest instances, 31.6% of correct answers had invalid traces, and over half of those passed every syntactic and arithmetic check while failing semantic dependency checks. Interventions on training traces weaken the picture further — shuffling tokens in 10% of trace sentences preserved near-clean accuracy even out of distribution, though no trace passed verification, and re-asking a problem with a different query exposed computations carried over from the original. The authors spell out what this means for CoT monitoring in AI safety: a right answer is not proof the written reasoning produced it.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Ratish Puduppully",
+      "Pranabendu Misra",
+      "Paarth Iyer",
+      "Durgesh Kalwar",
+      "Vardhan Palod",
+      "Subbarao Kambhampati"
+    ],
+    "url": "https://arxiv.org/abs/2609.38107",
+    "published_at": "2026-09-29",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "interpretability",
+    "evals-safety",
+    "papers-this-week"
+  ],
+  "tags": [
+    "reasoning",
+    "interpretability",
+    "safety",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-10-01",
+  "date": "2026-09-29",
+  "related": [
+    {
+      "id": "card_830c22",
+      "slug": "hidden-cot-frontier-models",
+      "type": "paper",
+      "title": "Capable yet Parsimonious: Reading Frontier Models' Hidden Reasoning",
+      "hook": "Register a custom tool through a normal API and frontier models externalize their intermediate reasoning — enough to compare how different models actually structure a thought.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-22"
+    },
+    {
+      "id": "card_b9cb00",
+      "slug": "plan-injection-cot-monitoring",
+      "type": "paper",
+      "title": "Plan Injection: Corrupt Plans, Clean Traces",
+      "hook": "Plant a harmful-but-benign-sounding plan in an actor model's context and it will paraphrase the plan as its own reasoning — producing a clean trace for the monitor while doing the adversarial thing.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-09-14"
+    },
+    {
+      "id": "card_1e283f",
+      "slug": "beneath-cot-reasoning-operations",
+      "type": "paper",
+      "title": "Chain-of-Thought Operations Have a Geometry",
+      "hook": "Problem formulation, goal decomposition, deduction — the functional moves inside a chain of thought turn out to be linearly separable in hidden space, peaking in the middle layers.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-04"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_4ea525#0",
+      "format": "flip",
+      "prompt": "Why is iGSM a good testbed for chain-of-thought faithfulness?",
+      "back_html": "\u003cp\u003eIt exposes the exact quantities and dependencies a correct solution needs, so every generated trace can be checked programmatically, step by step.\u003c/p\u003e"
+    },
+    {
+      "id": "card_4ea525#1",
+      "format": "quiz",
+      "prompt": "What did most invalid-but-correct traces get wrong?",
+      "choices": [
+        {
+          "text": "Semantic dependencies, while passing syntax and arithmetic checks",
+          "correct": true
+        },
+        {
+          "text": "Basic arithmetic",
+          "correct": false
+        },
+        {
+          "text": "Output formatting",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eOver half looked fine on the surface but used the wrong dependencies — the hardest kind of error to catch by eye.\u003c/p\u003e"
+    },
+    {
+      "id": "card_4ea525#2",
+      "format": "quiz",
+      "prompt": "What does the token-shuffling experiment suggest?",
+      "choices": [
+        {
+          "text": "Accuracy can survive even when training traces are no longer valid reasoning",
+          "correct": true
+        },
+        {
+          "text": "Shuffled traces make models fail completely",
+          "correct": false
+        },
+        {
+          "text": "Only minimal traces can teach a model anything",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eShuffling tokens in 10% of trace sentences kept near-clean accuracy out of distribution, though no trace passed verification.\u003c/p\u003e"
+    }
+  ]
+}

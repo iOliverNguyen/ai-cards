@@ -1,0 +1,131 @@
+{
+  "id": "card_b6b307",
+  "slug": "mistral-large-4",
+  "type": "news",
+  "title": "Mistral Large 4: a 1T-Parameter Open-Weight MoE",
+  "hook": "Mistral's new flagship ships open weights at frontier scale: about 1T total parameters, roughly 49B active per token, a 1M-token context window, and image input.",
+  "key_points": [
+    "Sparse MoE: ~1T total parameters, ~49B active; each layer routes a token to 4 of 128 experts plus 1 shared expert.",
+    "1M-token context, kept affordable by Multi-head Latent Attention plus a sparse indexer that picks up to 2,048 keys per query.",
+    "Multimodal: a 1.6B Pixtral vision encoder feeds images into the text decoder; output is text only.",
+    "Pitched at cybersecurity, coding agents, and multimodality; Mistral reports a top score on an Artificial Analysis cyber test.",
+    "Open weights under a MIT-derived license that restricts model-as-a-service; FP8, NVFP4, and GGUF quants ship on day 0."
+  ],
+  "content_html": "\u003cp\u003eMistral's new flagship, nicknamed \u0026quot;Le Chonk,\u0026quot; puts frontier-scale weights in the open: a sparse Mixture-of-Experts with about 1 trillion total parameters, roughly 49B active per token, a 1M-token context window, and image input. Mistral pitches it at cybersecurity, coding agents, and multimodal work.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe architecture uses parts that are now standard at the top of the open-weight field. After one dense first layer, every layer routes each token to 4 of 128 experts plus a shared expert, the same sparse-compute idea behind Mixtral. Attention combines Multi-head Latent Attention with a DeepSeek-style sparse indexer that attends to at most 2,048 key positions per query, which is what makes a 1M-token window practical. A 1.6B Pixtral encoder handles images. Reasoning effort can be set to low, medium, or high, but it can't be turned off.\u003c/p\u003e\n\u003cp\u003eMistral's headline claims are about security and agentic coding: 82% on Artificial Analysis's cyber reproduce-and-patch test (which it says is the top reported score), strong Cybench results, and a higher refusal rate on harmful cyber prompts than other open models. These are the lab's own reported numbers. The weights use a MIT-derived license that restricts hosted model-as-a-service use. Thanks to day-0 support in Transformers, vLLM (NVFP4 on Blackwell), and llama.cpp (2-bit GGUF quants run on a single Apple Silicon Ultra with 512 GB of unified memory), \u0026quot;open\u0026quot; here means you can actually run it, if you have the hardware. Announced on the Hugging Face blog, 2026-10-29.\u003c/p\u003e",
+  "source": {
+    "name": "Hugging Face Blog",
+    "authors": [
+      "Hugging Face"
+    ],
+    "url": "https://huggingface.co/blog/mistral-large4",
+    "published_at": "2026-10-29",
+    "license": "Blog post"
+  },
+  "topic_ids": [
+    "releases",
+    "lab-updates",
+    "moe"
+  ],
+  "tags": [
+    "open-source",
+    "multimodal",
+    "agent",
+    "news"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-10-29",
+  "date": "2026-10-29",
+  "related": [
+    {
+      "id": "card_31ff4e",
+      "slug": "mixtral",
+      "type": "paper",
+      "title": "Mixtral of Experts",
+      "hook": "Mixtral packs 8 experts per layer but routes each token through only 2, so you get the capacity of a ~47B model at the compute cost of a ~13B one - open weights included.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2024-01-08"
+    },
+    {
+      "id": "card_eab680",
+      "slug": "mistral-medium-3",
+      "type": "news",
+      "title": "Mistral Medium 3",
+      "hook": "Mistral Medium 3 chased frontier-class quality at a fraction of the cost — 'medium is the new large' — aimed squarely at enterprise deployment.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2025-05-07"
+    },
+    {
+      "id": "card_de5399",
+      "slug": "deepseek-v3",
+      "type": "paper",
+      "title": "DeepSeek-V3 Technical Report",
+      "hook": "DeepSeek-V3 trained a frontier-class MoE model for a fraction of the cost of comparable closed models, using FP8 training and a novel load-balancing scheme to make efficiency the headline result.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2024-12-27"
+    },
+    {
+      "id": "card_c3b7aa",
+      "slug": "kimi-k3",
+      "type": "news",
+      "title": "Kimi K3: Moonshot's 2.8T-Parameter Successor Goes Live",
+      "hook": "Moonshot's Kimi K3 lands on web and app with 2.8 trillion parameters and a 1-million-token context — nearly 3x K2's scale, aimed squarely at coding and agentic work.",
+      "importance": 4,
+      "difficulty": "intro",
+      "date": "2026-07-16"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_b6b307#0",
+      "format": "flip",
+      "prompt": "Mistral Large 4 has ~1T parameters but only ~49B active per token. What makes that possible?",
+      "back_html": "\u003cp\u003eIt's a sparse Mixture-of-Experts. A router sends each token to 4 of 128 experts plus one shared expert, so only a small slice of the weights runs on any given step.\u003c/p\u003e"
+    },
+    {
+      "id": "card_b6b307#1",
+      "format": "quiz",
+      "prompt": "Which design choice helps keep Mistral Large 4's 1M-token context affordable?",
+      "choices": [
+        {
+          "text": "Latent attention plus a sparse indexer that attends to at most 2,048 keys per query",
+          "correct": true
+        },
+        {
+          "text": "Routing each token to more experts as the context grows",
+          "correct": false
+        },
+        {
+          "text": "Encoding long text as images and sending it through the Pixtral vision encoder",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eMulti-head Latent Attention compresses the attention state, and the sparse indexer limits each query to at most 2,048 key positions instead of all 1M tokens.\u003c/p\u003e"
+    },
+    {
+      "id": "card_b6b307#2",
+      "format": "quiz",
+      "prompt": "What's the main catch in Mistral Large 4's license?",
+      "choices": [
+        {
+          "text": "It's MIT-derived but restricts offering the model as a hosted service",
+          "correct": true
+        },
+        {
+          "text": "Weights are research-only and can't be fine-tuned",
+          "correct": false
+        },
+        {
+          "text": "It's Apache-2.0 with no restrictions at all",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe Mistral Ecosystem Open-Weight License is described as an MIT derivative that limits model-as-a-service offerings. Downloading, running, and fine-tuning are still supported.\u003c/p\u003e"
+    }
+  ]
+}

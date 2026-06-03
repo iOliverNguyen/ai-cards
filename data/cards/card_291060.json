@@ -1,0 +1,129 @@
+{
+  "id": "card_291060",
+  "slug": "sepgen-audio-video-stems",
+  "type": "paper",
+  "title": "SepGen: One Audio-Video Model That Generates and Separates Sound Stems",
+  "hook": "Joint audio-video generators give you one mixed soundtrack. SepGen also emits one waveform per captioned source, and the same model can pull sources out of a real recording from a text description.",
+  "key_points": [
+    "Extends a pretrained audio-video generator to output the video, the mixed soundtrack, and one stem per captioned source in a single sampling run.",
+    "Generation mode: each source caption says what its stem should contain, so a two-speaker dialogue comes out as one stem per speaker.",
+    "Separation mode: a given mix stays fixed while captions name what to extract, turning the generator into a text-driven separator.",
+    "Per-source stems are what 4D scene rendering needs: each sound can be placed in space and propagated to a new viewpoint before mixing.",
+    "Authors report it beats language-conditioned separators on real speech, music and effects, most clearly on speech."
+  ],
+  "content_html": "\u003cp\u003eText-to-video systems that also produce sound hand back one mixed track: you cannot move a single voice or mute the dog barking. SepGen, from researchers including Lior Wolf and Raja Giryes, extends a pretrained audio-video generator so that one sampling run produces the video, the full mix, and a separate waveform for every source you describe in a caption.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eTwo modes, one model\u003c/h2\u003e\n\u003cp\u003eIn \u003cstrong\u003egeneration\u003c/strong\u003e mode, each source caption defines its stem, so a dialogue between two speakers comes out as one track per speaker in turn order. In \u003cstrong\u003eseparation\u003c/strong\u003e mode, an existing audio mix is held fixed and the captions say what to pull out, so the model decomposes a recording from a free-text description.\u003c/p\u003e\n\u003ch2\u003eWhy stems matter\u003c/h2\u003e\n\u003cp\u003eThe authors frame this around 4D audio-visual scenes: to render a scene from a new viewpoint, each sound source has to be localized and propagated to the listener on its own before the signals are mixed. That only works if the sources exist as individual waveforms.\u003c/p\u003e\n\u003cp\u003eThey evaluate generation on text-synthesized scenes and separation on output from other generators plus real recordings of speech, music and sound effects. With captions that include the spoken lines, SepGen outperforms language-conditioned separators, most clearly on speech, and the paper says it stays ahead when the lines are removed from the captions. Code, checkpoints and datasets are released via the project page.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Aviad Dahan",
+      "Rajaei Khatib",
+      "Yonatan Bitton",
+      "Idan Szpektor",
+      "Lior Wolf",
+      "Raja Giryes"
+    ],
+    "url": "https://arxiv.org/abs/2610.11361",
+    "published_at": "2026-10-08",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "video-audio",
+    "papers-this-week"
+  ],
+  "tags": [
+    "multimodal",
+    "generative",
+    "speech",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-12",
+  "date": "2026-10-08",
+  "related": [
+    {
+      "id": "card_1ccfb1",
+      "slug": "veo-3",
+      "type": "news",
+      "title": "Veo 3",
+      "hook": "Google's Veo 3 generates video with synchronized native audio — dialogue, sound effects, and ambient noise produced together with the picture, not dubbed on after.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2025-05-20"
+    },
+    {
+      "id": "card_c3cb4c",
+      "slug": "stereo2spatial-binaural-upmix",
+      "type": "blog",
+      "title": "Stereo2Spatial: Upmixing Stereo Music to 7.1.4 Spatial Audio with Flow-Matching Diffusion",
+      "hook": "A hobbyist project trains a flow-matching diffusion model to turn ordinary stereo music into full 7.1.4 spatial mixes — built on a dedicated VAE latent space rather than working directly on audio.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-17"
+    },
+    {
+      "id": "card_1e4ede",
+      "slug": "audex-unified-audio-text-llm",
+      "type": "paper",
+      "title": "Audex: A Unified Audio-Text LLM That Doesn't Forget How to Think",
+      "hook": "Bolting audio onto a strong text model usually costs some of its reasoning. NVIDIA's Audex treats speech and text as one token stream, reporting top audio skills with little to no loss on text.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-06"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_291060#0",
+      "format": "flip",
+      "prompt": "Why do joint audio-video generators fall short for rendering a scene from a new viewpoint?",
+      "back_html": "\u003cp\u003eThey emit a single mixed soundtrack. Rendering needs each source as its own waveform so it can be positioned in the scene and propagated to the listener before mixing.\u003c/p\u003e"
+    },
+    {
+      "id": "card_291060#1",
+      "format": "quiz",
+      "prompt": "How does SepGen act as a separator rather than a generator?",
+      "choices": [
+        {
+          "text": "The input mix stays fixed and captions specify which sources to extract",
+          "correct": true
+        },
+        {
+          "text": "A separate source-separation network is bolted onto the generator's output",
+          "correct": false
+        },
+        {
+          "text": "It regenerates the whole soundtrack and discards the original recording",
+          "correct": false
+        },
+        {
+          "text": "It clusters the mix by frequency band and labels each cluster afterwards",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eIn separation mode the same model keeps the given audio-mix clean and uses free-text source captions to decide what each output stem should contain.\u003c/p\u003e"
+    },
+    {
+      "id": "card_291060#2",
+      "format": "quiz",
+      "prompt": "In generation mode, what determines what each output stem contains?",
+      "choices": [
+        {
+          "text": "A per-source caption describing that stem",
+          "correct": true
+        },
+        {
+          "text": "Fixed stem slots for vocals, drums, bass and other",
+          "correct": false
+        },
+        {
+          "text": "Objects detected in the generated video",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eEach source gets its own caption. A two-speaker dialogue, for example, yields one stem per speaker in the original turn order.\u003c/p\u003e"
+    }
+  ]
+}

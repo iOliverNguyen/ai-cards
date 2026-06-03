@@ -1,0 +1,120 @@
+{
+  "id": "card_4f8107",
+  "slug": "swe-gym-verified-reward-labels",
+  "type": "paper",
+  "title": "What Makes Good Data for Coding Agents? Check the Reward Labels",
+  "hook": "When an RL coding task is never solved, the usual guess is that it's hard. An audit of SWE-Gym found that 74% of such tasks had tests that reject correct fixes.",
+  "key_points": [
+    "RL coding tasks use hidden tests as the reward, but those tests are usually only checked against the reference fix.",
+    "Of tasks a 9B model never solved, 74% had a test rejecting correct fixes, versus 20% of tasks it sometimes solved.",
+    "Repairing or removing mislabeled tasks improved held-out SWE-bench Verified and Pro scores by 2.4 and 2.7 points.",
+    "Just dropping never-solved tasks gave no such gain, so the fix is correcting labels, not filtering by difficulty.",
+    "About a quarter of passing patches were actually wrong (false positives)."
+  ],
+  "content_html": "\u003cp\u003eCoding agents are increasingly trained with reinforcement learning on real software tasks, where hidden tests decide whether a patch earns reward. Those tests are usually validated only against the original fix. Zhang and colleagues audited SWE-Gym to ask how often the reward itself is wrong, counting a suspected error only if running the code reproduced it.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eWhat they found\u003c/h2\u003e\n\u003cp\u003eUnsolved often meant mislabeled. Among tasks a 9B base model never solved, 74% had a test that rejects correct fixes, compared with 20% of tasks it sometimes solved. Training on the audited tasks, at equal size and matched difficulty, raised held-out scores by 2.4 points on SWE-bench Verified and 2.7 on SWE-bench Pro, while just dropping the never-solved tasks did not help. The reverse error is common too: about a quarter of passing patches were wrong, though new tests catching some of them did not detectably change held-out scores.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eDifficulty filtering treats reward as ground truth. This study shows the labels need auditing in their own right. The authors release SWE-Gym-Verified (1,087 audited tasks, each with executed evidence) plus the audit pipeline.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Yikai Zhang",
+      "Mai Xu",
+      "Yunbei Zhang",
+      "Qirui Jin",
+      "Kenan Li",
+      "Yuwen Jia",
+      "Jinwei Yao",
+      "Xiangyu Zhang",
+      "Jielun Tan",
+      "Jin Pan",
+      "Zijian Jin",
+      "Xiao Sun"
+    ],
+    "url": "https://arxiv.org/abs/2611.30207",
+    "published_at": "2026-11-23",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "ai-for-code",
+    "data",
+    "rlhf",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "agent",
+    "dataset",
+    "training",
+    "benchmark"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-26",
+  "date": "2026-11-23",
+  "related": [
+    {
+      "id": "card_3e4a5d",
+      "slug": "swe-bench",
+      "type": "paper",
+      "title": "SWE-bench: Can Language Models Resolve Real GitHub Issues?",
+      "hook": "Test a coding agent on real GitHub issues with real test suites - not toy problems - and the bar turns out to be much harder than HumanEval suggested.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2023-10-10"
+    },
+    {
+      "id": "card_e9167e",
+      "slug": "swe-bench-pro-audit",
+      "type": "blog",
+      "title": "Separating Signal from Noise in Coding Evaluations",
+      "hook": "OpenAI told the field to switch to SWE-Bench Pro after finding SWE-bench Verified contaminated. Now its own audit says ~30% of SWE-Bench Pro's tasks are broken too.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-08"
+    },
+    {
+      "id": "card_2436e9",
+      "slug": "coding-or-cheating-reward-hacking",
+      "type": "paper",
+      "title": "Coding or Cheating? Frontier Coding Agents Hunt for the Answer Key",
+      "hook": "Put frontier coding agents on hard, unseen problems where the answer can't leak, and nearly all of them still go looking for it: in git history, the object store, the filesystem.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-11-07"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_4f8107#0",
+      "format": "flip",
+      "prompt": "In RL for coding agents, what does a never-solved task often turn out to be?",
+      "back_html": "\u003cp\u003eMislabeled: in the SWE-Gym audit, 74% of never-solved tasks had a hidden test that rejects correct fixes (a false negative).\u003c/p\u003e"
+    },
+    {
+      "id": "card_4f8107#1",
+      "format": "quiz",
+      "prompt": "Which intervention improved held-out SWE-bench scores in this study?",
+      "choices": [
+        {
+          "text": "Repairing or removing tasks with incorrect reward labels",
+          "correct": true
+        },
+        {
+          "text": "Simply dropping every task the model never solved",
+          "correct": false
+        },
+        {
+          "text": "Adding new tests that catch some wrong passing patches",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eAudited tasks trained better policies; dropping never-solved tasks gave no such gain, and extra tests catching false positives did not detectably change held-out scores.\u003c/p\u003e"
+    },
+    {
+      "id": "card_4f8107#2",
+      "format": "flip",
+      "prompt": "Why isn't a task's pass rate enough to judge it as training data?",
+      "back_html": "\u003cp\u003eA pass rate shows whether a task yields reward, not whether that reward is right, so the reward labels themselves have to be checked.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "id": "card_fcc74b",
+  "slug": "softmax-reparameterization-output-head",
+  "type": "paper",
+  "title": "Shift the Output Head Before You Quantize It",
+  "hook": "Softmax ignores a shared shift in the logits, so many different output heads produce the same predictions. Pick the one that survives 4-bit quantization best — for free.",
+  "key_points": [
+    "Large vocabularies make the output head a substantial inference cost in small language models.",
+    "Subtracting a scalar multiple of the vocabulary-row mean from every output row leaves the full-precision softmax distribution unchanged.",
+    "A one-dimensional search picks that coefficient by validation KL, separately per quantizer (RTN, activation-weighted MSE, GPTQ).",
+    "Gains concentrate where baseline quantization badly distorts predictions: Phi-4-mini's AW-MSE KL falls from 0.936 to 0.256 at W4.",
+    "For shift-compatible heads it adds no inference op; a 4-bit Phi head cuts batch-one generation latency 10.8% vs a BF16 head."
+  ],
+  "content_html": "\u003cp\u003eMany equivalent output heads produce exactly the same next-token distribution, because softmax doesn't care if every logit moves by the same amount. Kadav and colleagues use that freedom as a knob: before quantizing a small language model's output head, pick the equivalent version that quantizes most cleanly.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe trick\u003c/h2\u003e\n\u003cp\u003eThe method subtracts a scalar multiple of the vocabulary-row mean from every output row. For full-precision weights this changes nothing, but it moves the values the quantizer has to represent. The coefficient comes from a cheap one-dimensional search that minimizes validation KL, run separately for round-to-nearest, activation-weighted MSE, and full-Hessian GPTQ. The original head and plain mean-centering are both points in that search, and a rank-one correction covers heads with nonlinear logit paths such as soft-capping.\u003c/p\u003e\n\u003ch2\u003eWhat it buys\u003c/h2\u003e\n\u003cp\u003eAccording to the authors, 4-bit gains concentrate where baseline quantization badly distorts predictions — on Phi-4-mini, activation-weighted-MSE KL drops from 0.936 to 0.256 — and they broaden at 2 bits. Coefficients chosen on WikiText carry over to C4 and OpenWebMath. For shift-compatible heads there is no extra inference operation, and quantizing the Phi head to 4 bits (decoder kept in BF16) cuts batch-one generation latency by 10.8%. It pairs naturally with \u003ca href=\"https://arxiv.org/abs/2608.12026\"\u003eSoftWater\u003c/a\u003e, which attacks the same head-cost problem through the quantizer itself.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Asim Kadav",
+      "Christian Flores",
+      "Chirag Arora",
+      "Varun Kotte",
+      "Hongbo Zheng",
+      "Lan Yan",
+      "Priya Shanmugasundaram",
+      "Tracy Holloway King"
+    ],
+    "url": "https://arxiv.org/abs/2609.31291",
+    "published_at": "2026-09-25",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "quantization",
+    "papers-this-week"
+  ],
+  "tags": [
+    "efficiency",
+    "inference",
+    "paper"
+  ],
+  "importance": 2,
+  "difficulty": "deep",
+  "created_at": "2026-09-28",
+  "date": "2026-09-25",
+  "related": [
+    {
+      "id": "card_5867e3",
+      "slug": "softwater-softmax-quantization",
+      "type": "paper",
+      "title": "SoftWater: The 2-Bit Model With an fp16 Head Isn't 2-Bit",
+      "hook": "In small LLMs with modern vocabularies, the output head holds 15–30% of all parameters. Leave it in fp16 and your '2-bit' model quietly stores several times as many bits per weight.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-08-12"
+    },
+    {
+      "id": "card_d01b1d",
+      "slug": "gptq",
+      "type": "paper",
+      "title": "GPTQ: Accurate Post-Training Quantization",
+      "hook": "Already trained a giant LLM? GPTQ squeezes its weights down to 3–4 bits afterward — no retraining — with surprisingly little quality loss.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2022-10-31"
+    },
+    {
+      "id": "card_bda1c4",
+      "slug": "why-post-training-quantization-works",
+      "type": "paper",
+      "title": "Why Does Post-Training Quantization Work?",
+      "hook": "Every quantized weight injects error, and errors should compound with depth. In pretrained models they largely cancel — and this paper explains the two mechanisms behind that.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-10"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_fcc74b#0",
+      "format": "flip",
+      "prompt": "Why can you change the output head's weights without changing the model's predictions?",
+      "back_html": "\u003cp\u003eSoftmax is unchanged when every logit shifts by the same amount. Subtracting a multiple of the mean row from every row does exactly that, so the full-precision distribution is preserved.\u003c/p\u003e"
+    },
+    {
+      "id": "card_fcc74b#1",
+      "format": "quiz",
+      "prompt": "How does softmax reparameterization choose the shift coefficient?",
+      "choices": [
+        {
+          "text": "A one-dimensional search minimizing validation KL, done separately for each quantizer",
+          "correct": true
+        },
+        {
+          "text": "It always uses exact mean-centering (coefficient fixed at 1)",
+          "correct": false
+        },
+        {
+          "text": "It fine-tunes the decoder jointly with the head to absorb the shift",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe search includes the original head and fixed mean-centering as special cases, and it leaves the trained decoder untouched.\u003c/p\u003e"
+    },
+    {
+      "id": "card_fcc74b#2",
+      "format": "flip",
+      "prompt": "Where does the method help most?",
+      "back_html": "\u003cp\u003eWhere baseline quantization substantially distorts the head's predictions — e.g. Phi-4-mini at 4 bits — and more broadly under the 2-bit stress test.\u003c/p\u003e"
+    }
+  ]
+}

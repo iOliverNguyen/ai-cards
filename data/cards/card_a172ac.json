@@ -1,0 +1,130 @@
+{
+  "id": "card_a172ac",
+  "slug": "rounding-location-alignment-bf16-rl",
+  "type": "paper",
+  "title": "Where Rounding Happens Matters: Stabilizing BF16 RL for LLMs",
+  "hook": "Same weights, same BF16 tensors, yet RL training collapses — because the trainer and the inference engine round in different places. Align three spots and the collapse goes away.",
+  "key_points": [
+    "LLM RL usually samples with one system and trains with another; tiny numerical differences make 'on-policy' updates quietly off-policy.",
+    "Fix: keep selected intermediates in FP32 on the training side so they round to BF16 where inference does.",
+    "Three regions aligned: RoPE, SwiGLU, and residual RMSNorm.",
+    "Across four Qwen-family models, aligning all three prevents the collapse seen with the default BF16 setup.",
+    "In the studied runs, aligning the RoPE path alone was also enough, despite remaining numerical discrepancies.",
+    "Inference engine, matmul and attention kernels, and the learning objective stay unchanged."
+  ],
+  "content_html": "\u003cp\u003eReinforcement learning for LLMs typically splits the work: a fast inference engine generates rollouts, and a separate training stack computes the update. Even with identical weights and BF16 tensors, the two implementations don't compute exactly the same numbers, so an update that is meant to be on-policy is subtly off-policy — and that mismatch can destabilize training. Ke, Cai and Wang (arXiv, October 2026) show the fix can be surgical.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003ePrior remedies were heavy-handed: align the entire inference and training stacks, raise global precision, or change the learning algorithm to tolerate mismatch. The authors instead ask whether aligning only \u003cem\u003ewhere rounding happens\u003c/em\u003e in a few places is enough. On the training side they keep selected intermediates in FP32 until their BF16 outputs, matching the inference engine's rounding locations in three regions: rotary position embeddings, the SwiGLU feed-forward, and residual RMSNorm.\u003c/p\u003e\n\u003cp\u003eAcross four Qwen-family models, aligning all three regions prevents the collapse seen with the default BF16 baseline, and in their runs RoPE-path alignment alone also sufficed. Nothing else changes — same inference engine, same matmul and attention kernels, same objective. The broader lesson: in RL post-training, numerical plumbing is part of the algorithm, and \u0026quot;which op rounds where\u0026quot; can decide whether a run survives.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Yijing Ke",
+      "Tianle Cai",
+      "Ruosong Wang"
+    ],
+    "url": "https://arxiv.org/abs/2610.32951",
+    "published_at": "2026-10-23",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "rlhf",
+    "training-intuition",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "deep",
+  "created_at": "2026-10-26",
+  "date": "2026-10-23",
+  "related": [
+    {
+      "id": "card_1718c4",
+      "slug": "mixed-precision-training",
+      "type": "paper",
+      "title": "Mixed Precision Training",
+      "hook": "Store weights, activations, and gradients in 16-bit floats to roughly halve memory - but keep a 32-bit master copy of the weights and scale the loss so tiny gradients don't vanish.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2017-10-10"
+    },
+    {
+      "id": "card_2fdab0",
+      "slug": "entropy-scaled-trust-regions-async-rl",
+      "type": "paper",
+      "title": "Importance Ratios Mean Different Things at Different Entropies",
+      "hook": "Async RL clips stale tokens by how big their importance ratio is. But the ratio's natural scale tracks token entropy — so one threshold admits noise and censors real exploration at once.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-07-24"
+    },
+    {
+      "id": "card_3e0124",
+      "slug": "group-relative-policy-optimization",
+      "type": "paper",
+      "title": "GRPO: Group Relative Policy Optimization",
+      "hook": "GRPO dropped the value network from PPO and scored each answer against a group of sampled siblings — the cheap RL recipe that made DeepSeek-R1's reasoning trainable.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2024-02-05"
+    },
+    {
+      "id": "card_832133",
+      "slug": "rotary-position-embedding",
+      "type": "paper",
+      "title": "RoPE: Rotary Position Embedding",
+      "hook": "Encode position by rotating query/key vectors - relative distances then fall out of the dot product for free, no extra tokens or additive embeddings needed.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2021-04-20"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_1718c4",
+      "slug": "mixed-precision-training",
+      "type": "paper",
+      "title": "Mixed Precision Training",
+      "hook": "Store weights, activations, and gradients in 16-bit floats to roughly halve memory - but keep a 32-bit master copy of the weights and scale the loss so tiny gradients don't vanish.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2017-10-10"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_a172ac#0",
+      "format": "flip",
+      "prompt": "Why can RL on an LLM become off-policy even when trainer and sampler share identical BF16 weights?",
+      "back_html": "\u003cp\u003eThe two systems are different implementations that round intermediates at different points, so their token probabilities diverge slightly — the samples no longer come from exactly the policy being updated.\u003c/p\u003e"
+    },
+    {
+      "id": "card_a172ac#1",
+      "format": "quiz",
+      "prompt": "What does the paper change to stabilize BF16 RL?",
+      "choices": [
+        {
+          "text": "Where the training side rounds to BF16 in RoPE, SwiGLU and residual RMSNorm",
+          "correct": true
+        },
+        {
+          "text": "The whole training run is switched to FP32",
+          "correct": false
+        },
+        {
+          "text": "The RL objective gets an importance-sampling correction",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eSelected intermediates stay in FP32 until their BF16 outputs, matching inference's rounding locations. Global precision, kernels and the objective are left alone.\u003c/p\u003e"
+    },
+    {
+      "id": "card_a172ac#2",
+      "format": "flip",
+      "prompt": "Which single region's alignment was enough to prevent collapse in the studied runs?",
+      "back_html": "\u003cp\u003eThe RoPE path — even though other numerical discrepancies between the two stacks remained.\u003c/p\u003e"
+    }
+  ]
+}

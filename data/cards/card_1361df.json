@@ -1,0 +1,138 @@
+{
+  "id": "card_1361df",
+  "slug": "elastic-latent-recurrence",
+  "type": "paper",
+  "title": "One Model to Loop Them All: Elastic Latent Recurrence",
+  "hook": "Looped language models let you buy accuracy with extra passes, but at one pass they usually trail an ordinary model. ELR removes that tax, so one checkpoint serves both the fast and the slow path.",
+  "key_points": [
+    "Looped LMs reuse a shared block of layers; more loops mean more inference compute and usually more accuracy.",
+    "The catch is a 'one-loop tax': run once, they fall well short of a same-size non-recurrent model, so latency-bound users avoid them.",
+    "ELR's recipe: a gated state update with a learned step size, mixed loop counts in each optimizer update, and loop-index/budget conditioning.",
+    "Mixed loop depths can be switched on late in pretraining, which the authors report beats mixed-depth training from scratch.",
+    "Keeping only the last loop's attention KV cache holds KV memory at one-loop size while keeping most of the gain from extra loops.",
+    "Post-trained result Koi-4B: at one loop it matches Qwen3.5-4B on the authors' estimate, and four loops score clearly higher."
+  ],
+  "content_html": "\u003cp\u003eA looped (latent recurrent) language model runs the same block of layers several times, so a single checkpoint can trade inference compute for accuracy by changing the loop count. The usual problem is the bottom of that dial: at one loop, these models fall well short of an ordinary model of the same size. Faisal Ladhak, Boris Ginsburg, Krishna Puvvada and colleagues (arXiv, October 2026) present Elastic Latent Recurrence (ELR), a training recipe meant to remove that \u0026quot;one-loop tax.\u0026quot;\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThree choices do the work. A gated state update with a learned step size, plus loop counts mixed within each optimizer update, keep one-loop accuracy close to a normal model. Conditioning each pass on its loop index and total budget then lowers loss at every extra loop. The mixed-depth training can start late in pretraining, and with zero-initialized conditioning added at the switch, the authors report it ends at lower loss than mixing depths from scratch. Two efficiency tricks round it out. In mixture-of-experts models, later loops reuse the first loop's expert routes, which cuts mixed-depth update time. At inference, only the last loop's attention KV cache is kept, so KV memory stays at its one-loop level.\u003c/p\u003e\n\u003cp\u003eOn 4B dense and 30B-A3B MoE hybrid models, the authors report one-loop accuracy roughly level with matched baselines and several points of gain at four loops on a ten-task average. Carried through post-training, the recipe yields Koi-4B. The authors estimate it scores 18 on the Artificial Analysis Intelligence Index at one loop, matching Qwen3.5-4B, and 29 at four loops. These are the authors' numbers. The practical pitch is that you no longer need separate models for the fast path and the thinking-harder path. For background on looped transformers, see the primer.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Faisal Ladhak",
+      "Shantanu Acharya",
+      "Santiago Akle Serano",
+      "Simeng Sun",
+      "Boris Ginsburg",
+      "Krishna C Puvvada"
+    ],
+    "url": "https://arxiv.org/abs/2610.12582",
+    "published_at": "2026-10-08",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "transformers",
+    "inference",
+    "papers-this-week"
+  ],
+  "tags": [
+    "architecture",
+    "efficiency",
+    "inference",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-12",
+  "date": "2026-10-08",
+  "related": [
+    {
+      "id": "card_4ef1fa",
+      "slug": "looped-transformers-hidden-reasoning",
+      "type": "blog",
+      "title": "Looped Transformers and the Hidden-Reasoning Worry",
+      "hook": "Reusing the same transformer blocks buys depth without buying parameters. Raschka walks through the designs — and argues shorter reasoning traces are competence, not concealment.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-09"
+    },
+    {
+      "id": "card_0bbf02",
+      "slug": "what-makes-recurrence-effective-looped-lms",
+      "type": "paper",
+      "title": "What Makes Recurrence Effective in Looped Language Models?",
+      "hook": "Looping a model's layers more at inference can sharpen reasoning past what it was trained for, while quietly eroding what it knows. A controlled study maps when extra loops help and when they hurt.",
+      "importance": 2,
+      "difficulty": "deep",
+      "date": "2026-09-29"
+    },
+    {
+      "id": "card_058e15",
+      "slug": "loopie",
+      "type": "paper",
+      "title": "Loop the Loopies!",
+      "hook": "Looping a Transformer instead of growing it usually loses to just adding more parameters — Loopie is the looped MoE model that finally breaks that pattern, with IMO/IPhO gold-level reasoning.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-17"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_4ef1fa",
+      "slug": "looped-transformers-hidden-reasoning",
+      "type": "blog",
+      "title": "Looped Transformers and the Hidden-Reasoning Worry",
+      "hook": "Reusing the same transformer blocks buys depth without buying parameters. Raschka walks through the designs — and argues shorter reasoning traces are competence, not concealment.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-09"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_1361df#0",
+      "format": "flip",
+      "prompt": "What is the 'one-loop tax' in looped language models?",
+      "back_html": "\u003cp\u003eRun with a single loop, a looped model usually scores well below a non-recurrent model of the same size. So when latency matters, a separate ordinary model has been the better choice.\u003c/p\u003e"
+    },
+    {
+      "id": "card_1361df#1",
+      "format": "quiz",
+      "prompt": "Which ELR ingredient mainly lowers loss at each *additional* loop, rather than protecting one-loop accuracy?",
+      "choices": [
+        {
+          "text": "Conditioning each pass on its loop index and loop budget",
+          "correct": true
+        },
+        {
+          "text": "A gated state update with a learned step size",
+          "correct": false
+        },
+        {
+          "text": "Mixing different loop counts within each optimizer update",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe authors say the gated update and mixed loop counts preserve one-loop accuracy, while loop-index/budget conditioning is what improves loss at every extra loop.\u003c/p\u003e"
+    },
+    {
+      "id": "card_1361df#2",
+      "format": "quiz",
+      "prompt": "How does ELR keep attention KV-cache memory from growing with the number of loops?",
+      "choices": [
+        {
+          "text": "It keeps only the last loop's KV cache",
+          "correct": true
+        },
+        {
+          "text": "It quantizes the KV cache more aggressively on later loops",
+          "correct": false
+        },
+        {
+          "text": "It shares one KV entry across all tokens in a loop",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eKeeping only the final loop's attention KV cache holds memory at the one-loop level, and the authors report this retains most of the accuracy gain from extra loops.\u003c/p\u003e"
+    }
+  ]
+}

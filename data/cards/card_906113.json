@@ -1,0 +1,108 @@
+{
+  "id": "card_906113",
+  "slug": "geometry-of-inference-residual-streams",
+  "type": "paper",
+  "title": "The Geometry of Inference in Transformer Residual Streams",
+  "hook": "Layer by layer, a transformer's hidden state points ever more clearly at its final answer, even while its raw distance to that answer barely moves. Which metric you watch changes the story.",
+  "key_points": [
+    "Each intermediate residual state is compared with its own final state and with a bank of final states from other contexts.",
+    "Across six pretrained LMs, the own endpoint beats the average alternative early, yet many individual endpoints stay closer.",
+    "Competitor sets generally shrink with depth, but their membership churns and survivors need not resemble each other.",
+    "Directional alignment and endpoint rank can improve while Euclidean distance to the final state changes little.",
+    "A straight path to the own endpoint provably adds no new competitors, so observed newcomers mean the path is not straight.",
+    "Endpoints of lower-ranked output tokens tend to sit farther away in cosine distance, tying geometry to output ranking."
+  ],
+  "content_html": "\u003cp\u003eHow does a transformer's hidden state become \u003cem\u003eabout\u003c/em\u003e the specific thing it will finally output? Mudarisov, Burtsev and State (arXiv, September 2026) measure it directly: at each layer they compare the residual state with its own final-layer state and with an empirical bank of final states from other contexts. They track this across six pretrained language models.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eEarly preference, lingering competition\u003c/h2\u003e\n\u003cp\u003eThe own endpoint becomes preferable to the \u003cem\u003eaverage\u003c/em\u003e alternative early in the network, yet many \u003cem\u003eindividual\u003c/em\u003e alternative endpoints remain closer for a while. Those competing sets generally shrink with depth, but not tidily: which endpoints are competitors changes from layer to layer, and the ones that survive need not cluster together.\u003c/p\u003e\n\u003ch2\u003eDirection beats distance\u003c/h2\u003e\n\u003cp\u003eThe headline point is a measurement point. Directional alignment and endpoint rank can improve steadily while the Euclidean distance to the final state hardly changes. A simple high-dimensional model in the paper separates the roles of norm, alignment and endpoint geometry, and shows how gradual directional change can produce sharp drops in competition. The authors also prove that a straight path toward the own endpoint cannot add new competitors under either Euclidean or cosine distance, so when new competitors appear, the trajectory has left the straight line.\u003c/p\u003e\n\u003ch2\u003eLink to outputs\u003c/h2\u003e\n\u003cp\u003eEndpoints tied to lower-ranked output tokens tend to lie farther away in cosine distance, in every model studied. For anyone reading layerwise \u0026quot;convergence\u0026quot; plots, the takeaway is that distance, competitor count and how concentrated the survivors are answer different questions. Pick the one that matches the question you are asking.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Timur Mudarisov",
+      "Mikhail Burtsev",
+      "Radu State"
+    ],
+    "url": "https://arxiv.org/abs/2609.37824",
+    "published_at": "2026-09-29",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "interpretability",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "interpretability",
+    "nlp"
+  ],
+  "importance": 2,
+  "difficulty": "deep",
+  "created_at": "2026-10-01",
+  "date": "2026-09-29",
+  "related": [
+    {
+      "id": "card_bdcf21",
+      "slug": "encoded-early-used-late",
+      "type": "paper",
+      "title": "Encoded Early, Used Late: When a Model Starts Acting on What It Knows",
+      "hook": "A transformer can infer how expert you are in its first few layers, then not let that inference touch its output until past the midpoint. Reading a feature and steering it are different addresses.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-09-07"
+    },
+    {
+      "id": "card_115e38",
+      "slug": "belief-state-geometry-in-context",
+      "type": "paper",
+      "title": "LLMs Develop Belief State Geometry In-Context",
+      "hook": "Prompt an LLM with data from a hidden Markov model and its residual stream linearly encodes the exact Bayesian posterior over hidden states — built on the fly, from context alone.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-09-15"
+    },
+    {
+      "id": "card_8171c0",
+      "slug": "ica-lens",
+      "type": "paper",
+      "title": "ICA Lens: Interpreting LLMs Without Training a Dictionary",
+      "hook": "Before you train a giant sparse autoencoder, just look at the geometry. ICA Lens revives a classic method to surface interpretable directions in an LLM with no dictionary training at all.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-06-10"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_906113#0",
+      "format": "flip",
+      "prompt": "How can a residual state get 'closer' to its final state without its Euclidean distance shrinking much?",
+      "back_html": "\u003cp\u003eIts direction can align better with the endpoint, and the endpoint's rank among alternatives can rise, while the raw distance stays nearly flat. Alignment, rank and distance measure different things.\u003c/p\u003e"
+    },
+    {
+      "id": "card_906113#1",
+      "format": "quiz",
+      "prompt": "What does the paper's straight-path result let you conclude when a new competitor endpoint appears at a deeper layer?",
+      "choices": [
+        {
+          "text": "The residual trajectory has departed from straight-line convergence toward its own endpoint",
+          "correct": true
+        },
+        {
+          "text": "The model has switched to predicting a different final token",
+          "correct": false
+        },
+        {
+          "text": "Euclidean distance to the own endpoint must have increased",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe authors prove a straight path toward the own endpoint cannot introduce new competitors under Euclidean or cosine distance, so any newcomer shows the path is not straight.\u003c/p\u003e"
+    },
+    {
+      "id": "card_906113#2",
+      "format": "flip",
+      "prompt": "Why isn't a shrinking competitor count enough to say that representations are converging on one answer?",
+      "back_html": "\u003cp\u003eMembership of the competitor set changes with depth, and the surviving endpoints need not become more similar to each other. Count, distance and how concentrated the survivors are each give a separate view.\u003c/p\u003e"
+    }
+  ]
+}

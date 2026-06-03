@@ -1,0 +1,113 @@
+{
+  "id": "card_6a785b",
+  "slug": "saver-sparse-video-reasoning",
+  "type": "paper",
+  "title": "Less from More: Teaching Video Models to Reason from Fewer Frames",
+  "hook": "More frames isn't the fix for video reasoning — SAVER uses dense views only at training time so a model learns to reason well from a sparse handful.",
+  "key_points": [
+    "Challenges the assumption that more temporal observations make video-language models reason more reliably.",
+    "Dense-to-sparse post-training: paired dense and sparse views of a clip; the dense view acts as a training-time reference only.",
+    "RL rewards combine temporal grounding with a reliability-gated reference reward that keeps sparse predictions tied to the evidence.",
+    "Trained on just 1,250 random temporal grounding examples — no video question-answering annotations.",
+    "Gains transfer to six video QA benchmarks; the authors report matching or beating dense-frame Qwen3.5 baselines with far fewer frames."
+  ],
+  "content_html": "\u003cp\u003eVideo-language models usually get better answers by looking at more frames — and paying for it in compute. Sun, Du and Snoek (arXiv, October 2026) argue that's the wrong lever: the real skill is reasoning reliably when you've only seen a few frames. Their framework, SAVER, uses dense views as a crutch during training and throws the crutch away at inference.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eHow it works\u003c/h2\u003e\n\u003cp\u003eDuring reinforcement-learning post-training, each clip is shown twice: a dense view with many frames and a sparse view with few. Both are optimized with temporal grounding rewards, and a \u003cem\u003ereliability-gated reference reward\u003c/em\u003e pushes the sparse view's predictions to preserve the task-relevant temporal evidence the dense view captures — gated so the reference only counts when it's trustworthy. At test time, only the sparse path runs.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eThe training set is tiny and oddly chosen: 1,250 randomly sampled temporal grounding examples, with no question-answering labels at all. Yet the authors report consistent gains across three grounding and six video QA benchmarks at every frame budget, matching or surpassing dense-frame Qwen3.5 baselines with substantially fewer frames. The transferable idea is \u0026quot;privileged information at training time\u0026quot;: let the model see more while learning than it will get while working, and reward it for behaving as if it had. It also suggests grounding — knowing \u003cem\u003ewhere\u003c/em\u003e the evidence is — may be a cheap proxy for broader video understanding.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Wenfang Sun",
+      "Yingjun Du",
+      "Cees G. M. Snoek"
+    ],
+    "url": "https://arxiv.org/abs/2610.10893",
+    "published_at": "2026-10-07",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "vlms",
+    "rlhf",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "multimodal",
+    "efficiency",
+    "reasoning"
+  ],
+  "importance": 2,
+  "difficulty": "core",
+  "created_at": "2026-10-12",
+  "date": "2026-10-07",
+  "related": [
+    {
+      "id": "card_a53978",
+      "slug": "cover-coverage-token-pruning",
+      "type": "paper",
+      "title": "CoVeR: Prune Visual Tokens by Coverage, Not Importance",
+      "hook": "Feed a VLM twenty views of a room and it drowns in near-duplicate tokens. Ranking them by learned importance keeps the duplicates; picking for spatial coverage keeps the room.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-09-08"
+    },
+    {
+      "id": "card_c10ab5",
+      "slug": "video-ifbench",
+      "type": "paper",
+      "title": "Video-IFBench: Can a Video Model Follow the Instruction, Not Just Watch?",
+      "hook": "Video benchmarks mostly ask whether the model got the answer right. This one asks whether it did what you told it to — and more than 20 recent multimodal LLMs still struggle.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-26"
+    },
+    {
+      "id": "card_3e0124",
+      "slug": "group-relative-policy-optimization",
+      "type": "paper",
+      "title": "GRPO: Group Relative Policy Optimization",
+      "hook": "GRPO dropped the value network from PPO and scored each answer against a group of sampled siblings — the cheap RL recipe that made DeepSeek-R1's reasoning trainable.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2024-02-05"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_6a785b#0",
+      "format": "quiz",
+      "prompt": "In SAVER, what role does the dense (many-frame) view of a video play?",
+      "choices": [
+        {
+          "text": "A training-time reference that guides the sparse-frame predictions",
+          "correct": true
+        },
+        {
+          "text": "The input the model sees at inference time",
+          "correct": false
+        },
+        {
+          "text": "A source of video QA labels for supervised fine-tuning",
+          "correct": false
+        },
+        {
+          "text": "A teacher model that is distilled and then discarded before RL",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eDense and sparse views are paired during RL post-training; at inference the model runs on sparse frames only, having learned to preserve the evidence the dense view reveals.\u003c/p\u003e"
+    },
+    {
+      "id": "card_6a785b#1",
+      "format": "flip",
+      "prompt": "Why can SAVER improve video QA without any video QA training data?",
+      "back_html": "\u003cp\u003eIt trains on temporal grounding — finding \u003cem\u003ewhen\u003c/em\u003e the relevant evidence happens — which acts as an evidence-localization proxy that transfers to broader video understanding.\u003c/p\u003e"
+    },
+    {
+      "id": "card_6a785b#2",
+      "format": "flip",
+      "prompt": "What assumption about video-language models does the paper push back on?",
+      "back_html": "\u003cp\u003eThat more frames means more reliable reasoning. The authors argue the real challenge is reasoning reliably under \u003cem\u003elimited\u003c/em\u003e temporal evidence, not just processing more frames efficiently.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "id": "card_9d82c2",
+  "slug": "parallel-agent-teams",
+  "type": "paper",
+  "title": "Parallel Agent Teams: A Better Way to Spend Test-Time Compute",
+  "hook": "Best-of-N with lone agents saturates fast; one giant team stops improving as it grows. Running many small teams and keeping the best gets both a high average and the payoff from variance.",
+  "key_points": [
+    "Setting: agentic tasks where a verifier can score every attempt, so you can spend more inference compute and keep the best result.",
+    "Best-of-N over independent agents saturates quickly; one large collaborating team plateaus as it grows.",
+    "Parallel agent teams: sample many small teams in parallel, keep the best team's result.",
+    "27B model, 100-agent budget: ten teams of ten beat 100 solo agents on 10 of 12 tasks, and one team of 100 on all 4 tasks tested.",
+    "Why: solo agents have a low mean; a single big team gets no gain from variance. Small parallel teams balance both."
+  ],
+  "content_html": "\u003cp\u003eWhen you can verify agent attempts, there are two standard ways to throw more inference compute at a task: run many independent agents and keep the best (best-of-N), or put many agents on one collaborating team. Junlin Wang, Zhuang Liu and colleagues show each has a ceiling — best-of-N saturates quickly, and a single team stops improving as it grows — and propose the obvious-in-hindsight hybrid: run many \u003cem\u003esmall\u003c/em\u003e teams in parallel and keep the best team's output.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThey test it on 12 long-horizon tasks spanning GPU kernels, formal proofs and exploit development. With a 27B model and a budget of 100 agents, ten parallel teams of ten beat 100 parallel solo agents on 10 of 12 tasks, and beat a single 100-agent team on all four tasks where they ran one. At equal dollar cost, the same setup beat a frontier model on half the tasks.\u003c/p\u003e\n\u003cp\u003eA simple statistical model explains why. Selecting the best of many samples rewards two things: a high average per sample and spread between samples. Solo agents have plenty of spread but a low average; one big team has a high average but is just one sample, so variance buys nothing. Many small teams get both — a useful framing for anyone deciding how to allocate an agent budget.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Junlin Wang",
+      "Haozhe Chen",
+      "Ang Li",
+      "Rahul Chalamala",
+      "Zhuang Liu"
+    ],
+    "url": "https://arxiv.org/abs/2611.09798",
+    "published_at": "2026-11-06",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "agents",
+    "prompting",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "reasoning",
+    "inference",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-11-09",
+  "date": "2026-11-06",
+  "related": [
+    {
+      "id": "card_1f00c3",
+      "slug": "test-time-compute-scaling",
+      "type": "paper",
+      "title": "Scaling LLM Test-Time Compute",
+      "hook": "A new scaling axis: instead of a bigger model, let a model think longer at inference — often a better use of compute, and the principle behind o1 and R1.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2024-08-06"
+    },
+    {
+      "id": "card_dceef9",
+      "slug": "self-organizing-agent-teams",
+      "type": "paper",
+      "title": "Self-Organizing Agent Teams Learn to Reason Together",
+      "hook": "Instead of hard-coding roles and routing, let a fixed team of agents learn how to organize itself. The result beats its best member — and even a perfect router over members' answers.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-09-19"
+    },
+    {
+      "id": "card_38b400",
+      "slug": "multi-agent-scaling-task-structure",
+      "type": "paper",
+      "title": "Multi-agent Scaling Across Disjunctive and Compensatory Tasks",
+      "hook": "Adding more LLM agents to a team rarely helps the way you'd hope — voting just recovers the model's usual answer, and averaging keeps its shared bias.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-25"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_1f00c3",
+      "slug": "test-time-compute-scaling",
+      "type": "paper",
+      "title": "Scaling LLM Test-Time Compute",
+      "hook": "A new scaling axis: instead of a bigger model, let a model think longer at inference — often a better use of compute, and the principle behind o1 and R1.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2024-08-06"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_9d82c2#0",
+      "format": "flip",
+      "prompt": "What is the 'parallel agent teams' method?",
+      "back_html": "\u003cp\u003eSplit the agent budget into many small collaborating teams, run them in parallel, and keep the best team's result as scored by a verifier.\u003c/p\u003e"
+    },
+    {
+      "id": "card_9d82c2#1",
+      "format": "quiz",
+      "prompt": "Why does a single large team of agents lose to many small parallel teams?",
+      "choices": [
+        {
+          "text": "One team is a single sample, so it gets no gain from variance across attempts",
+          "correct": true
+        },
+        {
+          "text": "Large teams have a lower average score than solo agents",
+          "correct": false
+        },
+        {
+          "text": "The verifier cannot score large teams' outputs",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eBest-of selection profits from spread across samples. One big team has a high mean but only one draw; small parallel teams keep a high mean and many draws.\u003c/p\u003e"
+    },
+    {
+      "id": "card_9d82c2#2",
+      "format": "quiz",
+      "prompt": "Why does best-of-N over independent solo agents underperform parallel teams?",
+      "choices": [
+        {
+          "text": "Each solo attempt has a low mean score, so even the best of many falls short",
+          "correct": true
+        },
+        {
+          "text": "Solo agents have too little variance to benefit from selection",
+          "correct": false
+        },
+        {
+          "text": "Solo agents cannot be verified",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe paper's statistical model attributes the gap to the low mean of individual agents' samples; collaboration raises that mean.\u003c/p\u003e"
+    }
+  ]
+}

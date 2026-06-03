@@ -1,0 +1,101 @@
+{
+  "id": "card_06ddb8",
+  "slug": "octllm-octree-3d-language",
+  "type": "paper",
+  "title": "OctLLM: Teaching an LLM 3D Shapes as Octree Tokens, Without Touching Its Language Weights",
+  "hook": "OctLLM feeds geometry to a multimodal LLM as explicit octree occupancy tokens and learns 3D in separate branches — so the model gains shapes without losing its language skills.",
+  "key_points": [
+    "Shapes enter as octree occupancy tokens, keeping spatial structure that codebook indices or coordinate text throw away.",
+    "Full octree sequences explode with depth, so a Sparse Octree empties some penultimate-level nodes to shorten them while keeping the shape.",
+    "3D tokens run through separate trainable branches in some blocks; text and image tokens keep the frozen pretrained pathway.",
+    "The two streams still interact through shared self-attention, unlike LoRA or full fine-tuning, which both modify the language pathway.",
+    "Authors report state of the art among unified multimodal LLMs on image-to-3D and 3D captioning, while matching the backbone on language benchmarks."
+  ],
+  "content_html": "\u003cp\u003eMost 3D-capable LLMs make two compromises: they squash shapes into latent codebook indices or coordinate text, losing spatial structure, and they learn the new modality by fine-tuning the backbone, eroding its general language ability. OctLLM, from Ran Dan, Peng-Shuai Wang, and colleagues, tries to avoid both.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eGeometry is fed in as an explicit sequence of octree occupancy tokens. Because full octrees get long fast, the authors build a Sparse Octree that randomly empties penultimate-level nodes and drops their children, which shortens the sequence while preserving the shape and supports position-aware masked generation.\u003c/p\u003e\n\u003cp\u003eOn the training side, mesh tokens are routed through independent trainable branches in a subset of transformer blocks, while text and image tokens stay on the frozen vision-language pathway; the two interact only through shared self-attention. The pattern is worth knowing beyond 3D: it's a way to bolt a new modality onto a pretrained model without letting it overwrite what the model already knows. The authors report a new state of the art among unified multimodal LLMs on image-to-3D and render-grounded captioning versus ShapeLLM-Omni, while training far fewer parameters than full fine-tuning and matching the backbone on language benchmarks. arXiv, October 2026.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Ran Dan",
+      "Si-Tong Wei",
+      "Pengfei Xiong",
+      "Wei Zhang",
+      "Yadong Mu",
+      "Peng-Shuai Wang"
+    ],
+    "url": "https://arxiv.org/abs/2610.02388",
+    "published_at": "2026-10-01",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "vlms",
+    "finetuning",
+    "papers-this-week"
+  ],
+  "tags": [
+    "multimodal",
+    "generative",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-05",
+  "date": "2026-10-01",
+  "related": [
+    {
+      "id": "card_0cd84c",
+      "slug": "spatialblock",
+      "type": "paper",
+      "title": "SpatialBlock: Teaching Spatial Sense With Toy Blocks",
+      "hook": "Vision-language models are weak at 3D reasoning, and real-scene spatial datasets are expensive and noisy. This work trains the skill on synthetic block-stacking problems instead.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-09-07"
+    },
+    {
+      "id": "card_a93179",
+      "slug": "trellis-cpp",
+      "type": "news",
+      "title": "Trellis.cpp Reaches Reference Quality for Open Image-to-3D",
+      "hook": "A GGML-style CPU/non-CUDA port of TRELLIS.2 now produces 3D assets on par with the original reference implementation — no NVIDIA GPU required.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-17"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_06ddb8#0",
+      "format": "flip",
+      "prompt": "Why does OctLLM represent 3D shapes as octree occupancy tokens instead of codebook indices or coordinate text?",
+      "back_html": "\u003cp\u003eCodebook indices and coordinate text strip spatial structure from what the model sees; octree tokens are an explicit, coordinate- and depth-anchored sequence that keeps it.\u003c/p\u003e"
+    },
+    {
+      "id": "card_06ddb8#1",
+      "format": "quiz",
+      "prompt": "How does OctLLM add 3D ability without degrading the backbone's general language skills?",
+      "choices": [
+        {
+          "text": "Mesh tokens go through separate trainable branches while text and image tokens keep the frozen pathway",
+          "correct": true
+        },
+        {
+          "text": "It applies LoRA adapters to every layer of the language model",
+          "correct": false
+        },
+        {
+          "text": "It fully fine-tunes the backbone on a mix of 3D and text data",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eBoth full fine-tuning and LoRA modify the language pathway. OctLLM keeps it frozen and puts 3D capacity in separate parameters, with the streams meeting only in shared self-attention.\u003c/p\u003e"
+    },
+    {
+      "id": "card_06ddb8#2",
+      "format": "flip",
+      "prompt": "What problem does OctLLM's Sparse Octree (S-Octree) solve?",
+      "back_html": "\u003cp\u003eFull octree sequences grow rapidly with depth. S-Octree randomly empties penultimate-level nodes and omits their descendants, giving a much shorter sequence that still preserves the shape.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "id": "card_b2e64e",
+  "slug": "dtca-diffusion-lm-credit-assignment",
+  "type": "paper",
+  "title": "DTCA: Token-Level Credit for RL on Diffusion Language Models",
+  "hook": "Diffusion LMs fill in tokens over many denoising steps, so one final reward says little about which tokens mattered. DTCA scores each token by how much it helped the rest of the answer resolve.",
+  "key_points": [
+    "Diffusion LMs generate by iterative denoising, which makes RL credit assignment from an outcome reward hard.",
+    "DTCA scores a token by how much committing it raises confidence at the still-masked positions.",
+    "Signals are grouped by part-of-speech, then used to pick informative timesteps and weight token-level updates.",
+    "Learning signals are calibrated by token entropy changes caused by policy updates.",
+    "On LLaDA-8B-Instruct: up to +9.0 on MATH500 and +5.3 on GSM8K over the base model."
+  ],
+  "content_html": "\u003cp\u003eDiffusion language models write by unmasking: they start from a blank sequence and fill in tokens over several denoising steps, in parallel and with context in both directions. RL has improved their reasoning, but it inherits a credit-assignment problem. One reward for the final answer says almost nothing about which tokens, committed at which step, earned it. DTCA (Chen, Zhang and colleagues, October 2026) proposes a token-level fix.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe core signal is intuitive. After a token is committed, check how much more confident the model becomes about the positions that are still masked. Tokens that make the rest of the answer resolve get more credit. DTCA groups these signals by part-of-speech category, uses them to choose informative denoising timesteps and to weight token-level learning signals, and calibrates them by the entropy changes that policy updates induce.\u003c/p\u003e\n\u003cp\u003eOn LLaDA-8B-Instruct the authors report consistent math gains across generation budgets, up to 9.0 points on MATH500 and 5.3 on GSM8K over the base model. Those gains are against the base model; how much DTCA adds over other RL recipes for diffusion LMs is in the paper's comparisons.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Hongze Chen",
+      "Miao Pan",
+      "Lizhou Liang",
+      "Xinyin Ma",
+      "Wenqi Zhang"
+    ],
+    "url": "https://arxiv.org/abs/2610.35201",
+    "published_at": "2026-10-26",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "rlhf",
+    "diffusion",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "training",
+    "reasoning",
+    "generative"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-29",
+  "date": "2026-10-26",
+  "related": [
+    {
+      "id": "card_cf3048",
+      "slug": "illada-diffusion-language-model",
+      "type": "paper",
+      "title": "iLLaDA: Improved Large Language Diffusion Models",
+      "hook": "An 8B language model trained from scratch with full bidirectional attention and a masked-diffusion objective — no autoregression — that holds its own against same-size autoregressive LLMs.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-06-24"
+    },
+    {
+      "id": "card_6e3a4e",
+      "slug": "slca-grpo-segment-credit",
+      "type": "paper",
+      "title": "SLCA-GRPO: Resolving Cross-Segment Credit Misattribution in Tool-Calling RL",
+      "hook": "A tool-calling agent's output is part API call, part chat summary, yet GRPO gives every token the same advantage. SLCA-GRPO gives each segment its own credit.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-24"
+    },
+    {
+      "id": "card_522704",
+      "slug": "flash-dllm",
+      "type": "paper",
+      "title": "Flash-dLLM: Making Diffusion LLMs Fast to Serve",
+      "hook": "Diffusion LLMs promise non-autoregressive generation but serve slowly. Flash-dLLM finds the bottleneck is GPU memory I/O, not compute — and fuses the KV cache around it.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-09-22"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_b2e64e#0",
+      "format": "flip",
+      "prompt": "Why is RL credit assignment harder for diffusion LMs than for left-to-right LLMs?",
+      "back_html": "\u003cp\u003eTokens are committed in parallel across many denoising steps, so one outcome reward reveals little about which tokens, at which step, drove the result.\u003c/p\u003e"
+    },
+    {
+      "id": "card_b2e64e#1",
+      "format": "quiz",
+      "prompt": "How does DTCA estimate a token's contribution?",
+      "choices": [
+        {
+          "text": "By how much committing it raises prediction confidence at the remaining masked positions",
+          "correct": true
+        },
+        {
+          "text": "By the token's position from the left of the sequence",
+          "correct": false
+        },
+        {
+          "text": "By asking a separate reward model to grade each token",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eA token that makes the rest of the answer easier to resolve gets more credit. Those signals then pick timesteps and weight token-level updates.\u003c/p\u003e"
+    }
+  ]
+}

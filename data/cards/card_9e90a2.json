@@ -1,0 +1,117 @@
+{
+  "id": "card_9e90a2",
+  "slug": "context-rot-is-attention-competition",
+  "type": "paper",
+  "title": "Length Is Cheap, Competition Is Not: Attention Predicts Context Rot in Retrieval",
+  "hook": "Long inputs don't break retrieval — rivals do. Neutral filler up to 32K tokens costs nothing; one conflicting statement can multiply the loss by up to 110x.",
+  "key_points": [
+    "On five small open models (0.5B–3B), neutral filler leaves retrieval accuracy at 0.97–1.00, up to 32K tokens on Qwen2.5-1.5B.",
+    "Filler written in the same format as the evidence drops accuracy to 0.16–0.33 at the same positions.",
+    "A single statement giving the queried key a rival value multiplies the loss by 9–110x; each extra rival adds more.",
+    "Attention mass left on the evidence explains up to 58% of loss variance; log length explains at most 8%.",
+    "The masked-filler protocol behind 'length alone hurts' fails a visible-filler control in retrieval."
+  ],
+  "content_html": "\u003cp\u003eWhy do language models stumble on long inputs? The usual answer is \u0026quot;length.\u0026quot; Yinuo Liu's paper argues that, at least for retrieval, length is nearly free and \u003cem\u003ecompetition\u003c/em\u003e is the real cost: what hurts is other content that looks like an answer and pulls attention away from the true evidence.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eAcross five open models from four families (0.5B–3B parameters), neutral filler left accuracy at 0.97–1.00 — out to 32K tokens on Qwen2.5-1.5B. Swapping that filler for statements formatted like the evidence, at the same positions, dropped accuracy to 0.16–0.33. A single statement assigning the queried key a rival value multiplied the loss by 9 to 110, and each additional rival added to it.\u003c/p\u003e\n\u003cp\u003eInside the model, one signal tracks the failure: how much attention mass stays on the evidence. Over 126,473 trials it explains up to 58% of the variance in loss, while log length explains at most 8%. The author also revisits the masked-filler protocol behind the \u0026quot;length alone hurts\u0026quot; claim: it reproduces on MMLU, but in retrieval it fails a visible control — masking costs 45 points at 32K tokens, while the same filler left visible costs none. The probe and all trial-level data are released. Caveat: results are on small models; frontier-scale behavior isn't tested here.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Yinuo Liu"
+    ],
+    "url": "https://arxiv.org/abs/2611.04169",
+    "published_at": "2026-11-03",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "context-memory",
+    "attention-mechanisms",
+    "papers-this-week"
+  ],
+  "tags": [
+    "attention",
+    "interpretability",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-05",
+  "date": "2026-11-03",
+  "related": [
+    {
+      "id": "card_e80acb",
+      "slug": "wildtrace-long-context-benchmark-gap",
+      "type": "paper",
+      "title": "WILDTRACE: Benchmarking Natural Evidence Trails in Long-Context Reasoning",
+      "hook": "Most long-context tests plant a fake 'needle' in a haystack. Real evidence doesn't look like that — passing needle tests may not mean a model can truly reason over a document.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-10"
+    },
+    {
+      "id": "card_70e99c",
+      "slug": "you-dont-need-long-context",
+      "type": "paper",
+      "title": "You Don't Need Long Context",
+      "hook": "Late tokens can cost up to 7x more than early ones. This paper shows frontier models lose little to no accuracy if you just keep compacting the context short.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-11-03"
+    },
+    {
+      "id": "card_2fccd3",
+      "slug": "abstention-noise-filtering-attention",
+      "type": "paper",
+      "title": "Two Things Softmax Attention Can't Do",
+      "hook": "Gating attention's value pathway helps pretraining, and nobody agreed why. The answer: it quietly supplies two separate missing abilities — saying nothing, and ignoring noise.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-09-18"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_7ed03d",
+      "slug": "what-is-attention",
+      "type": "concept",
+      "title": "What Is Attention?",
+      "hook": "Attention lets a model decide what to focus on: it scores how relevant each piece of input is to the current question, then blends them by those scores.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2018-06-24"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_9e90a2#0",
+      "format": "quiz",
+      "prompt": "In this paper's retrieval experiments, what mainly drives 'context rot'?",
+      "choices": [
+        {
+          "text": "Competing statements that pull attention away from the evidence",
+          "correct": true
+        },
+        {
+          "text": "Raw input length, regardless of what fills it",
+          "correct": false
+        },
+        {
+          "text": "The absolute position of the evidence in the window",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eNeutral filler cost almost nothing up to 32K tokens; evidence-like statements and rival values for the queried key caused the losses.\u003c/p\u003e"
+    },
+    {
+      "id": "card_9e90a2#1",
+      "format": "flip",
+      "prompt": "Which internal quantity tracks retrieval failure best, and how does it compare to length?",
+      "back_html": "\u003cp\u003eThe attention mass left on the evidence — it explains up to 58% of loss variance, versus at most 8% for log length.\u003c/p\u003e"
+    },
+    {
+      "id": "card_9e90a2#2",
+      "format": "flip",
+      "prompt": "Why does the author doubt the masked-filler evidence that length alone hurts?",
+      "back_html": "\u003cp\u003eIn retrieval, masking the filler cost 45 accuracy points at 32K tokens while the same filler left visible cost none — so the masking protocol, not length, causes the drop.\u003c/p\u003e"
+    }
+  ]
+}

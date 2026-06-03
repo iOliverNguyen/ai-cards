@@ -1,0 +1,148 @@
+{
+  "id": "card_bda1c4",
+  "slug": "why-post-training-quantization-works",
+  "type": "paper",
+  "title": "Why Does Post-Training Quantization Work?",
+  "hook": "Every quantized weight injects error, and errors should compound with depth. In pretrained models they largely cancel — and this paper explains the two mechanisms behind that.",
+  "key_points": [
+    "Naively, per-layer quantization error should accumulate with depth and wreck next-token prediction.",
+    "Randomly initialized models do accumulate error rapidly; pretrained models accumulate far less, despite never seeing quantization noise in training.",
+    "Mechanism one: the error a layer newly introduces tends to oppose the error it inherits from its input, so the two partially cancel.",
+    "This counteracting residual interaction is not present at initialization — it develops during pretraining.",
+    "Mechanism two: LM-head geometry preferentially preserves scores and probabilities of high-ranked tokens, the model's most confident predictions."
+  ],
+  "content_html": "\u003cp\u003ePost-training quantization is one of those techniques that works much better than it has any right to. You take a model trained entirely in high precision, store its weights at 4 or 8 bits, and it keeps performing — even though it was never exposed to quantization noise during training. Each quantized weight perturbs the hidden state a little, and a deep model stacks dozens of those perturbations. Why doesn't the error explode?\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eYuxiang Chen, Jun Zhu, Jianfei Chen and Michael Beyer answer by running full-precision and quantized forward passes side by side and watching the discrepancy grow. Two mechanisms show up. First, the error a layer \u003cem\u003enewly\u003c/em\u003e introduces systematically opposes the error it \u003cem\u003einherited\u003c/em\u003e from its input — the two partially cancel, so the gap between the two passes grows slowly rather than multiplicatively. This counteracting residual interaction isn't architectural: randomly initialized models don't have it, and it emerges over the course of pretraining. Their quantitative analysis names it as a major factor in slow error growth.\u003c/p\u003e\n\u003cp\u003eSecond, the output layer helps. LM-head geometry preferentially preserves the scores and probabilities of high-ranked tokens — the ones the model was most confident about — so even a noticeably perturbed hidden state often produces the same argmax. Together the two explain how error passing through dozens of layers can still leave the output nearly unchanged. The findings are verified across models and quantization settings. Chen and colleagues, arXiv 2026.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Yuxiang Chen",
+      "Michael Beyer",
+      "Jun Zhu",
+      "Jianfei Chen"
+    ],
+    "url": "https://arxiv.org/abs/2609.11716",
+    "published_at": "2026-09-10",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "quantization",
+    "papers-this-week"
+  ],
+  "tags": [
+    "efficiency",
+    "interpretability",
+    "paper",
+    "inference"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-09-14",
+  "date": "2026-09-10",
+  "related": [
+    {
+      "id": "card_d01b1d",
+      "slug": "gptq",
+      "type": "paper",
+      "title": "GPTQ: Accurate Post-Training Quantization",
+      "hook": "Already trained a giant LLM? GPTQ squeezes its weights down to 3–4 bits afterward — no retraining — with surprisingly little quality loss.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2022-10-31"
+    },
+    {
+      "id": "card_9d933c",
+      "slug": "awq-quantization",
+      "type": "paper",
+      "title": "AWQ: Activation-Aware Weight Quantization",
+      "hook": "Not all weights are equal - protect the 1% that matter most (flagged by activation magnitude) and quantize the rest to 4-bit with minimal quality loss.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2023-06-01"
+    },
+    {
+      "id": "card_72ef98",
+      "slug": "illusion-of-equivalency-quantization",
+      "type": "paper",
+      "title": "The Illusion of Equivalency: Why 'Same Accuracy' Doesn't Mean 'Same Model'",
+      "hook": "Two quantized models can score identically on accuracy while disagreeing on which individual examples they get right — a gap standard benchmarks are structurally blind to.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-07-09"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_d01b1d",
+      "slug": "gptq",
+      "type": "paper",
+      "title": "GPTQ: Accurate Post-Training Quantization",
+      "hook": "Already trained a giant LLM? GPTQ squeezes its weights down to 3–4 bits afterward — no retraining — with surprisingly little quality loss.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2022-10-31"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_bda1c4#0",
+      "format": "flip",
+      "prompt": "Why is it surprising that post-training quantization works at all?",
+      "back_html": "\u003cp\u003eEach quantized weight injects error into the hidden states, and naively those errors should compound layer after layer until next-token prediction is corrupted.\u003c/p\u003e"
+    },
+    {
+      "id": "card_bda1c4#1",
+      "format": "quiz",
+      "prompt": "What is the 'counteracting residual interaction' the paper identifies?",
+      "choices": [
+        {
+          "text": "The error a layer newly introduces tends to oppose the error it inherited from its input, so they partially cancel",
+          "correct": true
+        },
+        {
+          "text": "Residual connections are skipped entirely in quantized models",
+          "correct": false
+        },
+        {
+          "text": "Quantization error is randomly signed, so it averages out by chance",
+          "correct": false
+        },
+        {
+          "text": "The optimizer adds a correction term at inference time",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eNew error systematically opposes inherited error. That's a learned property — it develops during pretraining and is absent at random init.\u003c/p\u003e"
+    },
+    {
+      "id": "card_bda1c4#2",
+      "format": "flip",
+      "prompt": "How does the LM head contribute to quantization robustness?",
+      "back_html": "\u003cp\u003eIts geometry preferentially preserves the scores and probabilities of high-ranked tokens — exactly the predictions the model was most confident about.\u003c/p\u003e"
+    },
+    {
+      "id": "card_bda1c4#3",
+      "format": "quiz",
+      "prompt": "What comparison isolates pretraining as the source of this robustness?",
+      "choices": [
+        {
+          "text": "Randomly initialized models accumulate hidden-state error rapidly, while quantized pretrained models do not",
+          "correct": true
+        },
+        {
+          "text": "Larger models degrade less than smaller ones",
+          "correct": false
+        },
+        {
+          "text": "Models trained with quantization noise degrade less than those without",
+          "correct": false
+        },
+        {
+          "text": "Instruction-tuned models degrade less than base models",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eSame architecture, different weights: the robustness appears only after pretraining, so it's learned rather than architectural.\u003c/p\u003e"
+    }
+  ]
+}

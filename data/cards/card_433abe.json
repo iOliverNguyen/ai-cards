@@ -1,0 +1,115 @@
+{
+  "id": "card_433abe",
+  "slug": "cache-engineering-for-agents",
+  "type": "paper",
+  "title": "Cache Engineering: Let Agents Edit Their KV Cache Instead of Their Context",
+  "hook": "Summarizing an agent's history forces costly re-prefilling. Cache engineering lets the agent drop or reposition cached entries directly — better scores, 27.7% lower cost.",
+  "key_points": [
+    "In long agent trajectories, KV-cache I/O and storage become the dominant cost.",
+    "Context engineering (trim/summarize) changes the prefix, invalidating later cache and forcing re-prefill.",
+    "Cache engineering gives agents two ops: drop (exclude entries from future attention) and repos (adjust positions).",
+    "Identical token sequences can now have different cache states, so prefix matching alone can't reuse caches — the AKV engine handles this.",
+    "A rolling drop of tool responses beat threshold summarization by 1.7 points at 27.7% lower cost."
+  ],
+  "content_html": "\u003cp\u003eAs LLM agents run long trajectories, key-value (KV) cache I/O and storage dominate cost, and histories can outgrow the context window. The usual fix, context engineering, trims or summarizes history — but rewriting the prefix invalidates every cached state after it and triggers costly re-prefilling, and keeping too little context hurts accuracy. Tianyu Fu, Yu Wang and colleagues (arXiv, October 2026) propose letting agents manage the cache itself.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eTwo operations\u003c/h2\u003e\n\u003cp\u003eWith cache engineering, agents can \u003cem\u003edrop\u003c/em\u003e selected cache entries from future attention and \u003cem\u003erepos\u003c/em\u003e retained keys' position encodings — no trajectory edits, no re-prefill. That introduces history dependence: identical tokens can map to different cache states depending on past operations, so prefix matching is no longer sufficient. Their AKV serving engine exposes a stateless, API-compatible interface while internally managing stateful reuse, eviction and restoration.\u003c/p\u003e\n\u003ch2\u003eResults\u003c/h2\u003e\n\u003cp\u003eA rolling-drop policy on tool responses improved average benchmark scores by 1.7 points and cut average cost by 27.7% versus threshold-triggered summarization. With AKV it reached up to 1.2x output throughput and 1.5x faster P95 latency, and letting the system recursively improve its own cache policies cut cost a further 7.1% over an expert design. Code is on GitHub (thu-nics/AKV).\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Tianyu Fu",
+      "Ruoxi Wang",
+      "Zihan Min",
+      "Zhongqi Ren",
+      "Zhihao Li",
+      "Tengxuan Liu",
+      "Shengxu Mu",
+      "Hanling Zhang",
+      "Yu Wang"
+    ],
+    "url": "https://arxiv.org/abs/2610.28577",
+    "published_at": "2026-10-20",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "inference",
+    "context-memory",
+    "papers-this-week"
+  ],
+  "tags": [
+    "inference",
+    "agent",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-22",
+  "date": "2026-10-20",
+  "related": [
+    {
+      "id": "card_e8e6f5",
+      "slug": "probabilistic-kv-cache-eviction",
+      "type": "paper",
+      "title": "KV Cache Eviction, Formalized",
+      "hook": "Everyone drops KV cache entries with clever heuristics. Formalize the problem properly and it turns into expectation estimation — which finally lets you correct for what you threw away.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-08-28"
+    },
+    {
+      "id": "card_fef3e6",
+      "slug": "beaconkv",
+      "type": "paper",
+      "title": "BeaconKV: Keeping the Cache a Reasoning Model Will Come Back To",
+      "hook": "KV-cache compression guesses what a model will need next from its recent queries. Reasoning models break that guess by looping back to plans made thousands of tokens ago.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-04"
+    },
+    {
+      "id": "card_c3631f",
+      "slug": "swarm-telepathy-kv-cache-transfer",
+      "type": "paper",
+      "title": "Swarm Telepathy: Agents From Different Model Families Swap KV-Caches Instead of Text",
+      "hook": "Multi-agent systems usually talk in text, so every receiver re-reads what the sender already processed. SwaT passes the KV-cache directly, even across model families.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-10"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_433abe#0",
+      "format": "flip",
+      "prompt": "Why is summarizing an agent's history expensive at serving time?",
+      "back_html": "\u003cp\u003eChanging the trajectory prefix invalidates all later cached states, so the retained context must be re-prefilled.\u003c/p\u003e"
+    },
+    {
+      "id": "card_433abe#1",
+      "format": "quiz",
+      "prompt": "What does the 'repos' cache operation do?",
+      "choices": [
+        {
+          "text": "Adjusts the position encodings of retained keys",
+          "correct": true
+        },
+        {
+          "text": "Removes selected entries from future attention",
+          "correct": false
+        },
+        {
+          "text": "Summarizes old tool outputs into shorter text",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003edrop excludes cache entries from attention; repos fixes up positions of what remains — neither rewrites the trajectory.\u003c/p\u003e"
+    },
+    {
+      "id": "card_433abe#2",
+      "format": "flip",
+      "prompt": "What serving challenge does cache engineering create?",
+      "back_html": "\u003cp\u003eHistory dependence: the same token sequence can yield different cache states depending on past cache ops, so simple prefix matching isn't enough for correct cache reuse.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "id": "card_3d0eba",
+  "slug": "exchangeable-self-distillation-lost-in-middle",
+  "type": "paper",
+  "title": "Making Position Uninformative to Fix Lost-in-the-Middle",
+  "hook": "LLMs miss the answer when the key document sits mid-context. This paper traces that to training data where position carries information, and trains it away without any gold answers.",
+  "key_points": [
+    "RAG models answer best when the relevant document is first or last, and worst when it is in the middle.",
+    "Training contexts teach that bias; with a uniform answer slot and shuffled distractors, the optimal reader ignores position.",
+    "ExSD trains a small adapter on shuffled contexts to reproduce the model's own answer given the answer document alone.",
+    "It needs no gold answers and only a few thousand examples.",
+    "Across six models (1.5B-32B), it raised both average and worst-position accuracy, and transferred to unseen tasks."
+  ],
+  "content_html": "\u003cp\u003eA known weakness of retrieval-augmented language models is that they find the answer when the relevant document is at the start or end of the context, and often miss it in the middle. Some fine-tuning fixes lift the middle by pulling down the ends. Ma, King and colleagues instead ask why the bias exists, and argue that training contexts teach it.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe fix\u003c/h2\u003e\n\u003cp\u003eIf the answer slot is uniformly placed and distractors are shuffled, the best possible reader ignores position entirely. Exchangeable Self-Distillation (ExSD) builds on that: it trains a small adapter on shuffled multi-document contexts to reproduce what the model answers when it sees only the answer document. Because the target is the model's own clean answer, no gold labels are needed, and a few thousand examples suffice.\u003c/p\u003e\n\u003ch2\u003eWhat they report\u003c/h2\u003e\n\u003cp\u003eOn six models from 1.5B to 32B parameters, ExSD improved both average and worst-position accuracy over the frozen model, including on a held-out split. It significantly beat the Pos2Distill baseline in controlled LoRA comparisons and improved worst-position accuracy over CORD in the 20- and 30-document settings. It matched or beat fine-tuning on gold answers, changed behavior on other tasks less, and transferred to unseen tasks. Probes of attention heads showed more reliance on content than on position.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Qingsen Ma",
+      "Dianyun Wang",
+      "Jiahong Liu",
+      "Irwin King"
+    ],
+    "url": "https://arxiv.org/abs/2611.28638",
+    "published_at": "2026-11-21",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "context-memory",
+    "rag",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "rag",
+    "nlp",
+    "training"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-26",
+  "date": "2026-11-21",
+  "related": [
+    {
+      "id": "card_02ad74",
+      "slug": "retrieval-augmented-generation",
+      "type": "paper",
+      "title": "Retrieval-Augmented Generation (RAG)",
+      "hook": "Why force a model to memorize everything? RAG lets it look things up — fetch relevant documents, then answer from that evidence instead of frozen weights alone.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2020-05-22"
+    },
+    {
+      "id": "card_cae140",
+      "slug": "lora",
+      "type": "paper",
+      "title": "LoRA: Low-Rank Adaptation",
+      "hook": "Why retrain billions of weights when you can freeze them all and train tiny add-on matrices instead? LoRA tunes under ~1% of the parameters with near-full-fine-tune quality.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2021-06-17"
+    },
+    {
+      "id": "card_c31cb7",
+      "slug": "knowledge-distillation",
+      "type": "paper",
+      "title": "Distilling the Knowledge in a Neural Network",
+      "hook": "A big model's softened probabilities say more than hard labels - they reveal how classes relate, so training a small model to mimic them transfers knowledge a one-hot target never could.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2015-03-09"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_02ad74",
+      "slug": "retrieval-augmented-generation",
+      "type": "paper",
+      "title": "Retrieval-Augmented Generation (RAG)",
+      "hook": "Why force a model to memorize everything? RAG lets it look things up — fetch relevant documents, then answer from that evidence instead of frozen weights alone.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2020-05-22"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_3d0eba#0",
+      "format": "flip",
+      "prompt": "What is the \"lost-in-the-middle\" problem?",
+      "back_html": "\u003cp\u003eRetrieval-augmented models answer well when the relevant document comes first or last in the context, and poorly when it sits in the middle.\u003c/p\u003e"
+    },
+    {
+      "id": "card_3d0eba#1",
+      "format": "quiz",
+      "prompt": "Where does ExSD get its training targets?",
+      "choices": [
+        {
+          "text": "From the model's own answer when it reads the answer document alone",
+          "correct": true
+        },
+        {
+          "text": "From human-written gold answers",
+          "correct": false
+        },
+        {
+          "text": "From a larger teacher model trained on long contexts",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eIt is self-distillation: the clean single-document answer is the target for the shuffled long-context input, so no gold labels are needed.\u003c/p\u003e"
+    },
+    {
+      "id": "card_3d0eba#2",
+      "format": "flip",
+      "prompt": "Why do shuffled distractors and a uniform answer position remove positional bias?",
+      "back_html": "\u003cp\u003eIf the answer is equally likely anywhere, position carries no information, so the optimal reader learns to rely on content instead.\u003c/p\u003e"
+    }
+  ]
+}

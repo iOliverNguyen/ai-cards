@@ -1,0 +1,106 @@
+{
+  "id": "card_f9027d",
+  "slug": "gpt-6-prompt-caching",
+  "type": "news",
+  "title": "Better Prompt Caching for GPT-6",
+  "hook": "Prompt caching is the cheapest latency win in an LLM app. GPT-6 adds explicit breakpoints and diagnostics so you can see why your cache is missing.",
+  "key_points": [
+    "GPT-6 raises prompt cache hit rates relative to earlier behavior.",
+    "Explicit cache breakpoints let you control where a reusable prefix ends instead of relying on implicit matching.",
+    "New diagnostics expose cache behavior, so a miss is debuggable rather than invisible.",
+    "The payoff is lower latency and lower cost on workloads that reuse a long prefix — system prompts, tool schemas, retrieved context."
+  ],
+  "content_html": "\u003cp\u003eOpenAI shipped an upgrade to prompt caching for GPT-6: higher cache hit rates, explicit breakpoints, new diagnostics, and controls aimed at cutting latency and cost.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe interesting part is the diagnostics and breakpoints rather than the hit rate. Implicit prefix caching is easy to accidentally defeat — a timestamp near the top of a system prompt, a tool list that reorders between calls — and until you can see cache behavior you can't tell a real miss from a self-inflicted one. Explicit breakpoints let you declare where the reusable prefix ends. Full details are in OpenAI's post.\u003c/p\u003e",
+  "source": {
+    "name": "OpenAI",
+    "url": "https://openai.com/index/better-prompt-caching-for-gpt-6",
+    "published_at": "2026-09-22",
+    "license": "OpenAI blog"
+  },
+  "topic_ids": [
+    "inference",
+    "lab-updates"
+  ],
+  "tags": [
+    "inference",
+    "efficiency",
+    "news"
+  ],
+  "importance": 3,
+  "difficulty": "intro",
+  "created_at": "2026-09-24",
+  "date": "2026-09-22",
+  "related": [
+    {
+      "id": "card_688904",
+      "slug": "kv-cache-and-batching",
+      "type": "concept",
+      "title": "The KV Cache \u0026 Continuous Batching",
+      "hook": "Generating one token reuses every prior key and value - that growing cache is why LLM inference is memory-bound, and continuous batching is how servers fight back.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-11-09"
+    },
+    {
+      "id": "card_73461b",
+      "slug": "gpt-6-sol-and-luna",
+      "type": "news",
+      "title": "GPT-6 Sol and Luna",
+      "hook": "OpenAI adds two more GPT-6 models below Astra, each striking a different balance between capability and cost for everyday work.",
+      "importance": 3,
+      "difficulty": "intro",
+      "date": "2026-09-22"
+    },
+    {
+      "id": "card_26ff49",
+      "slug": "pask-parser-aware-kv-persistence",
+      "type": "paper",
+      "title": "Your Parser Already Knows Which Tokens Matter",
+      "hook": "Constrained decoding tracks grammar state to keep JSON valid. PASK reuses that same signal to decide what to keep in the KV cache — and a wrong field is a failed tool call, not a stylistic blemish.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-08-28"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_688904",
+      "slug": "kv-cache-and-batching",
+      "type": "concept",
+      "title": "The KV Cache \u0026 Continuous Batching",
+      "hook": "Generating one token reuses every prior key and value - that growing cache is why LLM inference is memory-bound, and continuous batching is how servers fight back.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-11-09"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_f9027d#0",
+      "format": "flip",
+      "prompt": "Which workloads benefit most from prompt caching?",
+      "back_html": "\u003cp\u003eOnes that reuse a long identical prefix across calls — system prompts, tool schemas, retrieved context — since the cached prefix skips recomputation.\u003c/p\u003e"
+    },
+    {
+      "id": "card_f9027d#1",
+      "format": "quiz",
+      "prompt": "What do explicit cache breakpoints give you over implicit prefix matching?",
+      "choices": [
+        {
+          "text": "Control over where the reusable prefix ends, instead of leaving it to automatic matching",
+          "correct": true
+        },
+        {
+          "text": "A guarantee that every request is a cache hit",
+          "correct": false
+        },
+        {
+          "text": "Permanent storage of the cache across accounts",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eBreakpoints let you mark the boundary yourself, which matters when a small tail change would otherwise invalidate a long shared prefix.\u003c/p\u003e"
+    }
+  ]
+}

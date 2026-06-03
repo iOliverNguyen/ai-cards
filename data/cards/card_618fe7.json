@@ -1,0 +1,107 @@
+{
+  "id": "card_618fe7",
+  "slug": "hidden-model-selection-leaderboards",
+  "type": "paper",
+  "title": "How Sensitive Are Leaderboard Claims to Hidden Model Selection?",
+  "hook": "A provider can evaluate many private variants and publish only the winner. This asks how many hidden tries a given margin can absorb before the claim stops meaning anything.",
+  "key_points": [
+    "Leaderboard gains may reflect selection among privately evaluated variants; neither the number of variants nor their correlation is public.",
+    "Under a Gaussian margin model, the authors derive a sensitivity curve: the maximum hidden-variant count a published margin can support, as a function of a lower bound on within-family correlation.",
+    "The relevant correlation depends on the ranking score and sampling model — pooled item correlation is 0.90 in a controlled family.",
+    "The same family's composite-score correlation is 0.46 under item resampling but 0.92 when MMLU subjects are resampled.",
+    "An item-based audit of 394 adjacent-rank claims on the Open LLM Leaderboard finds 391 lack statistical support even before accounting for selection.",
+    "For the few claims that survive the uncorrected test, certification can hinge on assumptions about the hidden family's correlation."
+  ],
+  "content_html": "\u003cp\u003eWhen a provider posts a new state-of-the-art number, you don't know how many candidates were evaluated privately to produce it. Yang, Zhang, and Chen turn that into a quantitative question: how many hidden variants can a published margin support and still count as statistical evidence of an advantage over a fixed comparator?\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe sensitivity curve\u003c/h2\u003e\n\u003cp\u003eFor a fixed candidate family under a Gaussian margin model, they derive a curve reporting that maximum count as a function of a lower bound on within-family correlation. The correlation has to match the score used for ranking and the sampling model, and this is not a detail — in a controlled family, pooled item correlation comes out at 0.90, while the composite-score correlation is 0.46 under item resampling and 0.92 when MMLU subjects are resampled. Which number you plug in changes the answer substantially.\u003c/p\u003e\n\u003ch2\u003eThe audit\u003c/h2\u003e\n\u003cp\u003eApplying an item-based test to 394 adjacent-rank claims on the Open LLM Leaderboard, 391 lack statistical support \u003cem\u003ebefore\u003c/em\u003e any correction for hidden selection. Among the survivors, whether the claim certifies can depend on what you assume about the hidden family's correlation. The contribution is less a verdict than a tool: the curves make those assumptions explicit without requiring anyone to estimate the unobserved search size.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Chen Yang",
+      "Xianyang Zhang",
+      "Jun Chen"
+    ],
+    "url": "https://arxiv.org/abs/2609.28177",
+    "published_at": "2026-09-23",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evaluation",
+    "papers-this-week"
+  ],
+  "tags": [
+    "benchmark",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-09-24",
+  "date": "2026-09-23",
+  "related": [
+    {
+      "id": "card_7f92e0",
+      "slug": "budget-dependent-rankings",
+      "type": "paper",
+      "title": "Who Thinks Best Depends on How Long You Let Them",
+      "hook": "Change the token budget and the leaderboard changes with it. Model rankings reversed on every benchmark tested — which means a single-budget eval is measuring the budget as much as the model.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-12"
+    },
+    {
+      "id": "card_dc93d8",
+      "slug": "phantom-gains-measured-null",
+      "type": "paper",
+      "title": "Phantom Gains: Auditing Self-Improvement Against a Measured Null",
+      "hook": "Run a frozen, untrained model through your self-improvement pipeline and it appears to gain and lose capabilities. Without that control, seven common measurement habits invert their own findings.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-08-20"
+    },
+    {
+      "id": "card_9328c5",
+      "slug": "chatbot-arena",
+      "type": "paper",
+      "title": "Chatbot Arena: Ranking LLMs by Human Preference",
+      "hook": "How do you rank chatbots when there's no single right answer? Let people pick the better of two anonymous replies, then aggregate the votes into a leaderboard.",
+      "importance": 4,
+      "difficulty": "intro",
+      "date": "2024-03-07"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_618fe7#0",
+      "format": "flip",
+      "prompt": "What is the 'hidden model selection' problem on leaderboards?",
+      "back_html": "\u003cp\u003eA provider may evaluate many private variants and publish only the best, so a reported margin partly reflects selection — and neither the variant count nor their correlation is public.\u003c/p\u003e"
+    },
+    {
+      "id": "card_618fe7#1",
+      "format": "quiz",
+      "prompt": "What did the audit of 394 adjacent-rank claims on the Open LLM Leaderboard find?",
+      "choices": [
+        {
+          "text": "391 of them lack statistical support even before accounting for hidden selection",
+          "correct": true
+        },
+        {
+          "text": "391 of them survive once hidden selection is corrected for",
+          "correct": false
+        },
+        {
+          "text": "The claims were all supported, but only under the highest correlation assumption",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eNearly all adjacent-rank claims fail an item-based test on their own terms; selection effects only make the picture worse.\u003c/p\u003e"
+    },
+    {
+      "id": "card_618fe7#2",
+      "format": "flip",
+      "prompt": "Why does the choice of sampling model matter so much here?",
+      "back_html": "\u003cp\u003eWithin-family correlation drives the sensitivity curve, and it swings with the sampling model — 0.46 under item resampling versus 0.92 when MMLU subjects are resampled in the same family.\u003c/p\u003e"
+    }
+  ]
+}

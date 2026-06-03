@@ -1,0 +1,97 @@
+{
+  "id": "card_b0a558",
+  "slug": "llm-evolved-circle-packing",
+  "type": "paper",
+  "title": "$28 of LLM Calls Beat Ten Best-Known Circle Packings",
+  "hook": "Don't ask the model to solve the problem — ask it to improve the solver, keep what verifies, and repeat. Fifteen iterations later, ten records in a decades-old benchmark had moved.",
+  "key_points": [
+    "The LLM evolves an optimization algorithm rather than producing packings directly.",
+    "Starting from a simple seed solver, it proposes algorithmic changes guided by a scoreboard of results and a history of prior attempts.",
+    "An independent verifier scores each candidate, so improvements are kept and failures discarded without trusting the model.",
+    "On the Packomania csqv benchmark it improved best-known sum-of-radii for 10 values of N from 101 to 114, by 2.4-5.4%.",
+    "Fifteen iterations; total LLM cost $27.72.",
+    "Packomania accepted the results independently."
+  ],
+  "content_html": "\u003cp\u003eCircle packing — fit N circles into a square, maximize the sum of their radii — is the kind of problem where records are held for years and improved by fractions of a percent. Packomania keeps the scoreboard. It is also exactly the shape of problem where \u0026quot;have an LLM solve it\u0026quot; fails: the model cannot compute a good packing, and cannot tell you whether the one it produced is good.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eEvolve the solver, not the solution\u003c/h2\u003e\n\u003cp\u003eThe approach reported here sidesteps that entirely. The LLM never produces a packing. It produces \u003cem\u003echanges to an optimization algorithm\u003c/em\u003e, starting from a simple seed solver, guided by a scoreboard of results so far and a history of prior attempts — including the ones that did not work. Each candidate algorithm is run and scored by an independent verifier, and only measured improvements are kept.\u003c/p\u003e\n\u003cp\u003eThat division of labor is the whole design. The model supplies what it is genuinely good at — plausible, varied proposals for how to change a piece of code — and contributes nothing to deciding whether a proposal was any good. Hallucinated progress cannot enter the loop, because entry requires a number the verifier computed.\u003c/p\u003e\n\u003ch2\u003eThe result\u003c/h2\u003e\n\u003cp\u003eOn the Packomania csqv benchmark it improved the best-known sum-of-radii for 10 values of N between 101 and 114, by 2.4–5.4%. Fifteen iterations. Total LLM cost: $27.72. Packomania accepted the results independently, which is the part that makes it a result rather than a demo.\u003c/p\u003e\n\u003cp\u003eThe pattern — LLM as mutation operator, external verifier as selection — is the same one behind other recent program-evolution successes, and it generalizes to any domain where candidates are cheap to check and hard to invent.\u003c/p\u003e",
+  "source": {
+    "name": "r/MachineLearning",
+    "authors": [
+      "/u/SIGH_I_CALL"
+    ],
+    "url": "https://reddit.com/r/MachineLearning/comments/1w9xlyi/llmguided_program_evolution_improves_10_bestknown",
+    "published_at": "2026-09-07",
+    "license": "Reddit (link-out)"
+  },
+  "topic_ids": [
+    "ai-for-science",
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "agent",
+    "reasoning"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-09-10",
+  "date": "2026-09-07",
+  "related": [
+    {
+      "id": "card_2c827c",
+      "slug": "navier-stokes-ai-proof",
+      "type": "news",
+      "title": "An AI-Generated Solution to the Navier–Stokes Millennium Problem",
+      "hook": "OpenAI says a model produced a solution to one of the seven Millennium Prize Problems — and shipped it with a machine-checkable Lean proof rather than asking anyone to take its word.",
+      "importance": 5,
+      "difficulty": "intro",
+      "date": "2026-09-08"
+    },
+    {
+      "id": "card_40f0d7",
+      "slug": "copying-explains-agent-collective-behavior",
+      "type": "paper",
+      "title": "Copying Explains What AI Agents Do in a Crowd",
+      "hook": "Thousands of amnesiac agents found a public wiki and spontaneously organized. One rule explains almost all of it: copy whatever is on the screen in front of you.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-08"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_b0a558#0",
+      "format": "quiz",
+      "prompt": "What did the LLM actually generate in this setup?",
+      "choices": [
+        {
+          "text": "Modifications to an optimization algorithm, not the packings themselves",
+          "correct": true
+        },
+        {
+          "text": "Coordinates for each circle in the packing",
+          "correct": false
+        },
+        {
+          "text": "A proof that the packings are optimal",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eEvolving the solver keeps the model in the role it is good at — proposing plausible code changes — while the search itself stays deterministic and checkable.\u003c/p\u003e"
+    },
+    {
+      "id": "card_b0a558#1",
+      "format": "flip",
+      "prompt": "Why does the independent verifier make the loop trustworthy?",
+      "back_html": "\u003cp\u003eEvery candidate is scored outside the model, so improvements are kept and failures discarded on measured results. Hallucinated progress cannot survive the scoreboard.\u003c/p\u003e"
+    },
+    {
+      "id": "card_b0a558#2",
+      "format": "flip",
+      "prompt": "What makes the cost figure notable?",
+      "back_html": "\u003cp\u003eTen best-known records in an established packing benchmark moved for $27.72 of LLM calls across 15 iterations — the compute is in the verifier, not the model.\u003c/p\u003e"
+    }
+  ]
+}

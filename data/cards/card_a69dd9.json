@@ -1,0 +1,109 @@
+{
+  "id": "card_a69dd9",
+  "slug": "data-and-lr-schedules-together",
+  "type": "paper",
+  "title": "Data Schedules and Learning-Rate Schedules Should Be Designed Together",
+  "hook": "Should high-value mid-training data go all at the end, or be mixed in early? The answer flips depending on your learning-rate schedule.",
+  "key_points": [
+    "Mid-training (MT) continues pretraining on smaller, higher-value data; the usual recipe switches fully from PT to MT data.",
+    "The authors treat that hard switch as one point in a family of PT/MT mixing schedules, under fixed compute and MT budgets.",
+    "With an LR that decays throughout, mixing MT data in earlier gives lower final MT loss than saving it all for the end.",
+    "With a constant LR the ranking reverses — so data-schedule ablations run under one LR schedule may not transfer.",
+    "Practical rule from their ablations: decay the learning rate only after MT data has entered training."
+  ],
+  "content_html": "\u003cp\u003eModern LLM pipelines often add a \u0026quot;mid-training\u0026quot; phase: after broad pretraining, continue on a smaller pile of higher-value data (code, math, curated text). The default is a hard switch — PT data, then all MT data. This arXiv paper (October 2026) asks whether that switch is actually optimal, and finds the answer depends on a knob usually tuned separately: the learning-rate schedule.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe finding\u003c/h2\u003e\n\u003cp\u003eHolding total compute and the MT token budget fixed, the authors compare schedules that vary the PT/MT proportion over training. When the LR decays throughout, blending MT data in earlier beats back-loading it. With a constant LR, back-loading wins instead. Their joint ablations suggest starting the LR decay only once MT data is in the batch.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eMany data-mixture ablations are run under a single LR schedule and their conclusions are then reused elsewhere. This work argues those conclusions may not survive a schedule change, and offers a theoretical model for why the optimal data schedule depends on the LR schedule.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Haodong Wen",
+      "Kairong Luo",
+      "Tingkai Yan",
+      "Wenguang Chen",
+      "Kaifeng Lyu"
+    ],
+    "url": "https://arxiv.org/abs/2610.29348",
+    "published_at": "2026-10-21",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "pretraining",
+    "training-intuition",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-22",
+  "date": "2026-10-21",
+  "related": [
+    {
+      "id": "card_be0137",
+      "slug": "learning-rate-and-schedules",
+      "type": "concept",
+      "title": "Learning Rate \u0026 Schedules",
+      "hook": "The single most important hyperparameter: set it too high and training diverges, too low and it crawls — so we warm it up, then decay it.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-06-03"
+    },
+    {
+      "id": "card_a18682",
+      "slug": "openeurollm-lr-batch-scaling-laws",
+      "type": "paper",
+      "title": "Scaling Laws for Learning Rate and Batch Size",
+      "hook": "Chinchilla told you how many tokens. This tells you what learning rate and batch size to use as you get there — including whether the optimum survives the decay phase.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-08-28"
+    },
+    {
+      "id": "card_7ec72a",
+      "slug": "safety-mid-training",
+      "type": "paper",
+      "title": "Safety Mid-Training: Teach Safety as Reasoning, Before Post-Training",
+      "hook": "Safety bolted on in post-training fades and costs capability. Training it alongside general reasoning in a mid-training stage cut attack success 72–81% and made it stick.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-19"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_a69dd9#0",
+      "format": "quiz",
+      "prompt": "Under a learning rate that decays throughout continued training, where should mid-training data go?",
+      "choices": [
+        {
+          "text": "Introduced earlier and mixed with pretraining data",
+          "correct": true
+        },
+        {
+          "text": "All placed at the very end of training",
+          "correct": false
+        },
+        {
+          "text": "Only at the start, before any decay",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eWith a decaying LR, mixing MT data in earlier lowered final MT loss versus saving it for the end. Under a constant LR the result reversed.\u003c/p\u003e"
+    },
+    {
+      "id": "card_a69dd9#1",
+      "format": "flip",
+      "prompt": "Why can't you pick a data schedule independently of the learning-rate schedule?",
+      "back_html": "\u003cp\u003eBecause changing only the LR schedule can reverse which data schedule wins. The two interact, so they have to be tuned jointly.\u003c/p\u003e"
+    },
+    {
+      "id": "card_a69dd9#2",
+      "format": "flip",
+      "prompt": "What ordering of LR decay and MT data did the ablations favor?",
+      "back_html": "\u003cp\u003eDecay the learning rate only after the mid-training data has entered the mix.\u003c/p\u003e"
+    }
+  ]
+}

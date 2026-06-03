@@ -1,0 +1,111 @@
+{
+  "id": "card_26ca99",
+  "slug": "opd-then-rl-sequential",
+  "type": "paper",
+  "title": "Distill First, Then RL",
+  "hook": "Fusing on-policy distillation into the RL objective makes both signals worse. Run them as two stages and the same ingredients beat every joint recipe tested.",
+  "key_points": [
+    "OPD-then-RL beats pure OPD, pure RLVR, and both joint schemes across logic and math reasoning benchmarks.",
+    "The joint schemes fuse signals in one step — weighted-additive, or teacher-modulated rescaling of the RL advantage.",
+    "Explanation via pass@k: OPD expands coverage of teacher-supported solutions, RL sharpens within that support.",
+    "Optimizing both at once makes the signals interfere rather than complement each other.",
+    "The OPD validation score is the practical trigger for when to switch to RL; OPD is a better cold start than SFT."
+  ],
+  "content_html": "\u003cp\u003ePost-training a reasoning model gives you two dominant tools: RL with verifiable rewards (RLVR), whose signal is sparse and arrives at the end, and on-policy distillation (OPD), whose signal is dense and per-token. The natural instinct is to add them together — and a body of work does exactly that, either as a weighted sum or by letting the teacher modulate the RL advantage. Li and colleagues show the instinct is wrong.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eWhat they do\u003c/h2\u003e\n\u003cp\u003eThey compare a plain two-stage scheme — \u003cstrong\u003eOPD, then RL\u003c/strong\u003e — against pure OPD, pure RLVR, and the joint fusions, across logic and math reasoning benchmarks. The sequential version wins consistently.\u003c/p\u003e\n\u003cp\u003eThe explanation is the interesting part, and it lines up across pass@k behaviour, learning dynamics, and parameter updates. OPD \u003cem\u003eexpands\u003c/em\u003e the student's coverage of solutions the teacher supports; RL \u003cem\u003esharpens\u003c/em\u003e the policy within that support. Those are different jobs, and running them simultaneously makes them interfere — each is pulling the same weights toward an incompatible shape. Sequenced, they compose: broaden, then concentrate.\u003c/p\u003e\n\u003cp\u003eFor practice, two findings matter. The OPD validation score is the signal for when to hand off to RL, and OPD is a better cold start for RL than SFT is.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003e\u0026quot;Combine two good signals into one loss\u0026quot; is the default move in post-training, and this is a clean case where the default is worse than doing one thing at a time. It also gives a mechanistic reason why, rather than just a leaderboard — which makes it more likely to transfer to recipes the authors didn't test.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Boyan Li",
+      "Bingsen Chen",
+      "Chenghao Yang",
+      "Ping Nie",
+      "Chen Zhao",
+      "Xi Ye"
+    ],
+    "url": "https://arxiv.org/abs/2609.04108",
+    "published_at": "2026-09-03",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "distillation",
+    "rlhf",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "reasoning",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-09-07",
+  "date": "2026-09-03",
+  "related": [
+    {
+      "id": "card_63a204",
+      "slug": "direct-on-policy-distillation",
+      "type": "paper",
+      "title": "Weak-to-Strong Generalization via Direct On-Policy Distillation",
+      "hook": "RL post-training gets pricier as models scale, since it needs the strong model's own rollouts. Direct-OPD reuses a cheap RL run on a small model instead, transferring the direction RL moved it.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-07-06"
+    },
+    {
+      "id": "card_822dbf",
+      "slug": "geometry-of-on-policy-distillation",
+      "type": "paper",
+      "title": "On the Geometry of On-Policy Distillation",
+      "hook": "On-policy distillation isn't a midpoint between fine-tuning and RL — it carves its own narrow path through parameter space, locking into a low-dimensional subspace early in training.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-06-05"
+    },
+    {
+      "id": "card_9bc413",
+      "slug": "sft-conflicts-rl-coexists",
+      "type": "paper",
+      "title": "Why Multi-Task SFT Fights Itself and Multi-Task RL Doesn't",
+      "hook": "Train a model on several tasks with SFT and they interfere; with RL they coexist. The difference is a bound: SFT interference scales with gradient magnitude, RL's only with variance.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-06"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_26ca99#0",
+      "format": "quiz",
+      "prompt": "What division of labour does the pass@k analysis reveal between OPD and RL?",
+      "choices": [
+        {
+          "text": "OPD expands coverage of teacher-supported solutions; RL sharpens within that support",
+          "correct": true
+        },
+        {
+          "text": "OPD sharpens the policy; RL expands it to new solutions",
+          "correct": false
+        },
+        {
+          "text": "Both expand coverage, which is why they interfere",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eDense token-level teacher supervision broadens what the student can reach; verifiable reward then concentrates probability mass inside that reachable set. Doing both at once puts the two objectives in conflict.\u003c/p\u003e"
+    },
+    {
+      "id": "card_26ca99#1",
+      "format": "flip",
+      "prompt": "What signal tells you when to switch from OPD to RL?",
+      "back_html": "\u003cp\u003eThe OPD validation score — the paper identifies it as the key indicator for the handoff point in the two-stage recipe.\u003c/p\u003e"
+    },
+    {
+      "id": "card_26ca99#2",
+      "format": "flip",
+      "prompt": "Is SFT or OPD the better cold start for RL, per this paper?",
+      "back_html": "\u003cp\u003eOPD. It gives RL a better-covered starting policy than supervised fine-tuning does.\u003c/p\u003e"
+    }
+  ]
+}

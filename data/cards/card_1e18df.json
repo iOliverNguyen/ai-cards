@@ -1,0 +1,122 @@
+{
+  "id": "card_1e18df",
+  "slug": "diffusion-lm-parallelism-separations",
+  "type": "paper",
+  "title": "Not All Diffusion LMs Parallelize Equally",
+  "hook": "Masked, uniform and Gaussian diffusion all promise parallel text generation. A first provable separation shows masked diffusion can need quadratically more forward passes — for a surprising reason.",
+  "key_points": [
+    "Diffusion LMs sell parallelism: many tokens per forward pass, instead of one as in autoregressive decoding.",
+    "The authors compare the three leading paradigms — masked, uniform, and Gaussian diffusion — on how much parallelism each can actually achieve.",
+    "Uniform and Gaussian diffusion can sample in passes scaling with the distribution's dual total correlation, which can be far below context length.",
+    "On a family of random empirical measures, uniform/Gaussian need about sqrt(d) passes while masked diffusion can require about d.",
+    "The cause is not masked diffusion's commitment to token values but its asymptotically narrower critical windows during sampling."
+  ],
+  "content_html": "\u003cp\u003eDiffusion language models are pitched as the parallel alternative to autoregressive decoding: instead of one forward pass per token, generate many at once. But \u0026quot;diffusion LM\u0026quot; covers at least three distinct paradigms — masked, uniform, and Gaussian — and there has been little principled account of how they compare on exactly the property being sold.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eChen and Wang prove two results. First, uniform and Gaussian diffusion can sample in a number of forward passes that scales with the dual total correlation of the target distribution, a complexity measure that can sit far below the context length; this guarantee was previously known only for masked diffusion. Second, on a family of random empirical measures they show a genuine gap: uniform and Gaussian diffusion need roughly sqrt(d) passes, while there exist approximate score oracles under which masked diffusion needs about d — the first provable parallelism separation among the three.\u003c/p\u003e\n\u003cp\u003eThe explanation is the part worth remembering. The intuitive story is that masked diffusion parallelizes worse because it must commit to actual token values as it unmasks. The authors argue that's not it. The gap comes instead from masked diffusion's \u003cem\u003ecritical windows\u003c/em\u003e — the phases of sampling where the outcome is decided — being asymptotically narrower than in the continuous variants.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Sitan Chen",
+      "Liye Wang"
+    ],
+    "url": "https://arxiv.org/abs/2609.20539",
+    "published_at": "2026-09-17",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "diffusion",
+    "papers-this-week"
+  ],
+  "tags": [
+    "architecture",
+    "efficiency",
+    "generative",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "deep",
+  "created_at": "2026-09-21",
+  "date": "2026-09-17",
+  "related": [
+    {
+      "id": "card_ce916a",
+      "slug": "dqwen3-5-hybrid-attention-diffusion-lms",
+      "type": "paper",
+      "title": "dQwen3.5: Turning Hybrid Attention-RNN Models Into Diffusion LMs",
+      "hook": "Converting an autoregressive model into a diffusion one is cheap — unless it has RNN layers, which are causal by construction. It works anyway, and converges in half the tokens.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-17"
+    },
+    {
+      "id": "card_cf3048",
+      "slug": "illada-diffusion-language-model",
+      "type": "paper",
+      "title": "iLLaDA: Improved Large Language Diffusion Models",
+      "hook": "An 8B language model trained from scratch with full bidirectional attention and a masked-diffusion objective — no autoregression — that holds its own against same-size autoregressive LLMs.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-06-24"
+    },
+    {
+      "id": "card_7f2461",
+      "slug": "discrete-diffusion-oracle-distance",
+      "type": "paper",
+      "title": "What Does a Discrete Diffusion Model Learn?",
+      "hook": "A discrete diffusion model can be read as a denoiser, a score, or a bridge predictor. This paper proves they're the same optimum in different coordinates — with one exact best solution.",
+      "importance": 5,
+      "difficulty": "deep",
+      "date": "2026-07-06"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_cf3048",
+      "slug": "illada-diffusion-language-model",
+      "type": "paper",
+      "title": "iLLaDA: Improved Large Language Diffusion Models",
+      "hook": "An 8B language model trained from scratch with full bidirectional attention and a masked-diffusion objective — no autoregression — that holds its own against same-size autoregressive LLMs.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-06-24"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_1e18df#0",
+      "format": "flip",
+      "prompt": "What quantity bounds how many forward passes uniform and Gaussian diffusion need?",
+      "back_html": "\u003cp\u003eThe dual total correlation of the underlying distribution — a measure of its intrinsic complexity, which can be much smaller than the context length. Previously this was only known to be achievable with masked diffusion.\u003c/p\u003e"
+    },
+    {
+      "id": "card_1e18df#1",
+      "format": "quiz",
+      "prompt": "What does the paper identify as the real source of masked diffusion's parallelism disadvantage?",
+      "choices": [
+        {
+          "text": "Its critical windows during sampling are asymptotically narrower",
+          "correct": true
+        },
+        {
+          "text": "It must commit to concrete token values as it unmasks",
+          "correct": false
+        },
+        {
+          "text": "It requires a larger score network than the continuous variants",
+          "correct": false
+        },
+        {
+          "text": "It cannot use approximate score oracles at all",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe commitment story is the popular intuition, and it's the one the paper rules out. The separation traces instead to how narrow the sampling process's critical windows become.\u003c/p\u003e"
+    },
+    {
+      "id": "card_1e18df#2",
+      "format": "flip",
+      "prompt": "Why does a separation result like this matter in practice?",
+      "back_html": "\u003cp\u003eParallelism is the main selling point of diffusion LMs over autoregressive decoding. Showing one paradigm can need quadratically more forward passes than another turns a paradigm choice into a concrete efficiency decision.\u003c/p\u003e"
+    }
+  ]
+}

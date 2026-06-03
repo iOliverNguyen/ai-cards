@@ -1,0 +1,117 @@
+{
+  "id": "card_8fbf36",
+  "slug": "evosafeharness",
+  "type": "paper",
+  "title": "EvoSafeHarness: Evolving Safety Harnesses per Model and Domain",
+  "hook": "A safety harness strict enough for one model over-blocks another. This work evolves the harness itself, fitting enforcement to the specific model and deployment domain.",
+  "key_points": [
+    "System-level safety harnesses sit outside the model, enforcing policy on agent actions against prompt injection and direct harmful requests.",
+    "Existing harnesses are hand-designed once and reused across heterogeneous models and domains — a poor fit in both directions.",
+    "Models differ in how much enforcement they need before utility declines; domains differ in which effects, state, and action sequences must be governed.",
+    "EvoSafeHarness evolves model- and domain-specific harnesses instead of shipping one expert-written policy.",
+    "Frames harness design as a search problem, not a one-time authoring task."
+  ],
+  "content_html": "\u003cp\u003eLLM agents turn language into real-world effects — files written, money moved, emails sent — so safety can't stop at the model's refusal behavior. A \u003cem\u003esafety harness\u003c/em\u003e is the enforcement layer around the agent: code that inspects and gates actions at runtime. Nanxi Li and colleagues, including Bo Li, Dawn Song and Chaowei Xiao, point out that these harnesses are usually written once by experts and then applied to whatever model and domain shows up.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThat mismatch cuts both ways. Models differ in how much external enforcement they need before the added strictness starts eating into usefulness, so a harness tuned for a weak model will over-block a stronger one. Domains differ in what actually needs governing — the effects, persistent state, and action sequences that matter in a coding agent aren't the ones that matter in a customer-support agent — so a policy that transfers across domains will miss things.\u003c/p\u003e\n\u003cp\u003eEvoSafeHarness responds by \u003cem\u003eevolving\u003c/em\u003e the harness: generating and refining model- and domain-specific enforcement rather than treating harness design as a one-time authoring job. The framing is the durable takeaway here — harness quality is a search problem with a per-deployment optimum, not a fixed artifact. Li and colleagues, arXiv 2026 (25 HF community upvotes).\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Nanxi Li",
+      "Yingzi Ma",
+      "Yulong Cao",
+      "Edward Suh",
+      "Bo Li",
+      "Dawn Song",
+      "Chaowei Xiao"
+    ],
+    "url": "https://arxiv.org/abs/2609.05903",
+    "published_at": "2026-09-05",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evals-safety",
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "safety",
+    "agent",
+    "alignment",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-09-14",
+  "date": "2026-09-05",
+  "related": [
+    {
+      "id": "card_1be11a",
+      "slug": "agent-safety-runtime-contract",
+      "type": "paper",
+      "title": "Agent Safety Should Be a Runtime Contract",
+      "hook": "Safety trained into the weights can't stop an agent that deletes a file or claims a test passed. This position paper argues the unit of safety is the trajectory, not the model.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-11"
+    },
+    {
+      "id": "card_fc2988",
+      "slug": "openskillrisk-agent-safety",
+      "type": "paper",
+      "title": "OpenSkillRisk: Benchmarking Agent Safety with Risky Third-Party Skills",
+      "hook": "Give an AI agent a third-party 'skill' and even the safest setups still run unsafe actions about 17% of the time — a benchmark of 263 risky skills shows exactly how they slip through.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-22"
+    },
+    {
+      "id": "card_4bdc1f",
+      "slug": "layered-llm-defenses-ensemble",
+      "type": "paper",
+      "title": "Stacked Defenses Only Multiply If They Fail Independently",
+      "hook": "A seven-layer defense stack refuses four in five benign prompts and is statistically indistinguishable from its single best layer — because the layers all fail on the same inputs.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-08-28"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_8fbf36#0",
+      "format": "flip",
+      "prompt": "What is a system-level safety harness, and how does it differ from model-level defenses?",
+      "back_html": "\u003cp\u003eIt's an enforcement layer outside the model that governs an agent's actions at runtime, adding protection beyond whatever refusal behavior was trained into the model itself.\u003c/p\u003e"
+    },
+    {
+      "id": "card_8fbf36#1",
+      "format": "quiz",
+      "prompt": "Why does the paper argue a single expert-designed harness is a poor default?",
+      "choices": [
+        {
+          "text": "Effective protection is deployment-dependent — models need different enforcement levels and domains govern different effects",
+          "correct": true
+        },
+        {
+          "text": "Expert-written policies are always less accurate than model-written ones",
+          "correct": false
+        },
+        {
+          "text": "Harnesses add too much inference latency to be practical",
+          "correct": false
+        },
+        {
+          "text": "Prompt injection cannot be defended against at the system level",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eA harness strict enough for one model over-blocks another, and a policy that transfers across domains misses domain-specific state and action sequences.\u003c/p\u003e"
+    },
+    {
+      "id": "card_8fbf36#2",
+      "format": "flip",
+      "prompt": "What two attack classes does the harness layer target?",
+      "back_html": "\u003cp\u003eIndirect prompt injections (malicious instructions arriving through content the agent reads) and direct harmful requests from the user.\u003c/p\u003e"
+    }
+  ]
+}

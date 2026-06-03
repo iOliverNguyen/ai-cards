@@ -1,0 +1,120 @@
+{
+  "id": "card_8c5239",
+  "slug": "diffusionart-stable-diffusion-rl",
+  "type": "paper",
+  "title": "DiffusionART: Efficient, Stable and Scalable Reinforcement of Diffusion Models",
+  "hook": "RL for image and video diffusion has been either slow or fragile. DiffusionART pins down why the fast methods wobble, and matches rivals on a 13B video model with about 12x fewer GPU hours.",
+  "key_points": [
+    "Two camps: reverse-process RL (Flow-GRPO) suffers poor credit assignment; forward-process RL (DiffusionNFT) is efficient but unstable.",
+    "The authors find NFT-style losses hide a forward-reverse consistency force that joint positive-negative training only partly cancels.",
+    "They also argue EMA helps by restoring drifted weights, not because of the off-policy rollouts it is usually credited with.",
+    "DiffusionART aggregates each prompt's rewards into one shared reward-improving direction, removing that force by construction.",
+    "A trust-region-masked second update handles drift restoration without hand-tuned EMA; no differentiable reward model is needed.",
+    "On HunyuanVideo-13B it reaches rivals' late-stage reward levels with about 12x fewer GPU hours, per the paper."
+  ],
+  "content_html": "\u003cp\u003eFine-tuning a diffusion model with reinforcement learning means rewarding the images or videos it produces, often with a black-box scorer. Existing methods force a choice. Reverse-process methods such as Flow-GRPO are slow because it's hard to tell which denoising step earned the reward. Forward-process methods such as DiffusionNFT are fast but unstable unless you carefully tune an exponential moving average (EMA) of the weights. DiffusionART, from Zhenglin Wan, Yang You and colleagues (arXiv, October 2026), sets out to get speed and stability together.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eWhat goes wrong, and the fix\u003c/h2\u003e\n\u003cp\u003eThe authors make two diagnostic claims. First, NFT-style objectives contain a hidden \u0026quot;forward-reverse consistency force\u0026quot; that training on positive and negative samples together only partly cancels. Second, EMA stabilizes training by \u003cem\u003erestoring\u003c/em\u003e drifted weights, not because of the off-policy rollouts it introduces. DiffusionART (Diffusion Reinforcement with Aggregation-First Reward Tilting) acts on both. It aggregates each prompt's rewards into one shared reward-improving direction, so the troublesome force is gone by construction. It then adds a trust-region-masked second update that restores drift adaptively, with no EMA schedule to tune. It doesn't need a differentiable reward model, works with fewer samples per prompt, and has a variant for pairwise reward models.\u003c/p\u003e\n\u003ch2\u003eResults\u003c/h2\u003e\n\u003cp\u003eThe paper reports efficient, stable training on both image and video generation without per-task tuning. On HunyuanVideo-13B, with visual and motion quality rewards weighted equally, DiffusionART reaches the late-stage reward levels of DiffusionNFT and Flow-GRPO-Fast using about 12x fewer GPU hours. Its mean training reward is also higher, by 28.8% and 53.0% respectively. These are the authors' own measurements; see the paper for the setups.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Zhenglin Wan",
+      "Jiayu Chen",
+      "Zhengfeiyang Zhang",
+      "Pengfei Zhou",
+      "Wangbo Zhao",
+      "Fangyuan Kong",
+      "Pengfei Wan",
+      "Kun Gai",
+      "Yang You"
+    ],
+    "url": "https://arxiv.org/abs/2610.12572",
+    "published_at": "2026-10-08",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "text-to-image",
+    "rlhf",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "generative",
+    "training",
+    "efficiency"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-12",
+  "date": "2026-10-08",
+  "related": [
+    {
+      "id": "card_cdf4c8",
+      "slug": "qwen-image-2-rl",
+      "type": "paper",
+      "title": "Qwen-Image-2.0-RL: RLHF for a Diffusion Model",
+      "hook": "Qwen's team applied RLHF and on-policy distillation to a text-to-image diffusion model — the same post-training playbook that shaped chat models, now tuning image generation and editing.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-06-25"
+    },
+    {
+      "id": "card_3e0124",
+      "slug": "group-relative-policy-optimization",
+      "type": "paper",
+      "title": "GRPO: Group Relative Policy Optimization",
+      "hook": "GRPO dropped the value network from PPO and scored each answer against a group of sampled siblings — the cheap RL recipe that made DeepSeek-R1's reasoning trainable.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2024-02-05"
+    },
+    {
+      "id": "card_2b95b6",
+      "slug": "denoising-diffusion-probabilistic-models",
+      "type": "paper",
+      "title": "Denoising Diffusion Probabilistic Models (DDPM)",
+      "hook": "Wreck an image into pure static one tiny step at a time, then train a network to undo it. Run the undo from random noise and you get a brand-new image.",
+      "importance": 5,
+      "difficulty": "deep",
+      "date": "2020-06-19"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_8c5239#0",
+      "format": "flip",
+      "prompt": "What trade-off between existing diffusion-RL methods does DiffusionART target?",
+      "back_html": "\u003cp\u003eReverse-process methods like Flow-GRPO are stable but inefficient because credit assignment across denoising steps is poor; forward-process methods like DiffusionNFT are efficient but unstable without carefully tuned EMA.\u003c/p\u003e"
+    },
+    {
+      "id": "card_8c5239#1",
+      "format": "quiz",
+      "prompt": "According to the authors, why does EMA stabilize NFT-style diffusion RL?",
+      "choices": [
+        {
+          "text": "It restores weights that have drifted, acting as a restoration mechanism",
+          "correct": true
+        },
+        {
+          "text": "Its off-policy rollouts give more diverse training samples",
+          "correct": false
+        },
+        {
+          "text": "It lowers the effective learning rate of the reward model",
+          "correct": false
+        },
+        {
+          "text": "It averages rewards across prompts to reduce variance",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe paper argues EMA works through restoration rather than off-policy rollouts, which is why DiffusionART swaps it for a trust-region-masked second update that restores drift adaptively.\u003c/p\u003e"
+    },
+    {
+      "id": "card_8c5239#2",
+      "format": "flip",
+      "prompt": "How does DiffusionART remove the hidden consistency force found in NFT-style objectives?",
+      "back_html": "\u003cp\u003eIt aggregates each prompt's rewards first into a single shared reward-improving direction for the reverse-process states, so the force never appears instead of being partly cancelled by joint positive-negative training.\u003c/p\u003e"
+    }
+  ]
+}

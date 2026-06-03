@@ -1,0 +1,137 @@
+{
+  "id": "card_4ef1fa",
+  "slug": "looped-transformers-hidden-reasoning",
+  "type": "blog",
+  "title": "Looped Transformers and the Hidden-Reasoning Worry",
+  "hook": "Reusing the same transformer blocks buys depth without buying parameters. Raschka walks through the designs — and argues shorter reasoning traces are competence, not concealment.",
+  "key_points": [
+    "A looped transformer applies the same blocks several times: 22 blocks run twice acts like 44 layers with half the block parameters.",
+    "Variants differ in how they decide loop count: Universal Transformers halt per token, Mixture-of-Recursions routes per token, Ouro learns exit gates.",
+    "Savings are in parameters only — KV cache needs an entry per pass, and training still backprops through every pass.",
+    "Looping helps reasoning more than memorization; memorization capacity tracks distinct parameters, not reuse.",
+    "Raschka argues shrinking reasoning traces reflect more efficient problem-solving, not deliberate hiding of chain-of-thought."
+  ],
+  "content_html": "\u003cp\u003eSebastian Raschka's September 2026 issue of \u003cem\u003eAhead of AI\u003c/em\u003e uses the release of GPT-6 Astra as a hook for a longer explainer on looped transformers — architectures that apply the same blocks several times rather than stacking distinct ones. The payoff is depth without parameter count: a 22-block model run twice behaves roughly like a 44-layer network while carrying about half the block parameters.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe design space\u003c/h2\u003e\n\u003cp\u003eThe variants differ mainly in who decides how many loops to run. Universal Transformers let each token halt on its own via a learned probability. Mixture-of-Recursions routes tokens to different loop counts. ByteDance's Ouro applies its blocks repeatedly with learned exit gates picking which pass produces the output. Raschka is careful about what looping actually buys: parameters, yes, but not KV cache (each pass needs its own entries) and not training cost (gradients flow through every pass).\u003c/p\u003e\n\u003ch2\u003eThe hidden-reasoning question\u003c/h2\u003e\n\u003cp\u003eThe interesting part is the interpretability worry — if a model does more computation internally, does its visible chain-of-thought stop reflecting what it's doing? Raschka's read is that shrinking reasoning traces are a capability effect rather than an architectural one: stronger models simply need fewer tokens to get to the same answer, and he sees no established evidence that looped architectures produce deliberately misleading traces. He also points to work suggesting looping mainly buys reasoning, while memorization capacity still scales with the count of distinct parameters. Read the full issue for his walkthrough of the individual papers.\u003c/p\u003e",
+  "source": {
+    "name": "Ahead of AI (Sebastian Raschka)",
+    "authors": [
+      "Sebastian Raschka"
+    ],
+    "url": "https://magazine.sebastianraschka.com/p/gpt-6-astra-looped-transformers-and",
+    "published_at": "2026-09-09",
+    "license": "Author's blog (linked, not reproduced)"
+  },
+  "topic_ids": [
+    "transformers",
+    "lab-updates"
+  ],
+  "tags": [
+    "architecture",
+    "reasoning",
+    "efficiency",
+    "interpretability"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-09-10",
+  "date": "2026-09-09",
+  "related": [
+    {
+      "id": "card_058e15",
+      "slug": "loopie",
+      "type": "paper",
+      "title": "Loop the Loopies!",
+      "hook": "Looping a Transformer instead of growing it usually loses to just adding more parameters — Loopie is the looped MoE model that finally breaks that pattern, with IMO/IPhO gold-level reasoning.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-17"
+    },
+    {
+      "id": "card_01a1d7",
+      "slug": "cot-scaling-trap-latent-reasoning",
+      "type": "blog",
+      "title": "Chain of Thought Is a Scaling Trap? The Case for Latent Reasoning",
+      "hook": "A visible chain of thought reads like the model's thinking — but it can be an unfaithful, expensive trace. The next wave reasons in hidden state instead of tokens.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-13"
+    },
+    {
+      "id": "card_2ecdfd",
+      "slug": "looped-language-models-tool-calling",
+      "type": "paper",
+      "title": "Looped Language Models Improve Compositional Tool Calling",
+      "hook": "Recurrent depth helps most where tool use is actually hard: chaining calls, holding intermediate state, keeping dependencies straight. Single API calls barely notice.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-17"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_a7468c",
+      "slug": "attention-is-all-you-need",
+      "type": "paper",
+      "title": "Attention Is All You Need",
+      "hook": "Drop recurrence and convolution, keep only attention — and you get a model that trains in parallel and powers nearly every LLM since.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2017-06-12"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_4ef1fa#0",
+      "format": "flip",
+      "prompt": "What does a looped transformer reuse, and what does that save?",
+      "back_html": "\u003cp\u003eIt applies the same transformer blocks multiple times instead of stacking distinct ones — so 22 blocks run twice behaves like 44 layers while holding roughly half the block parameters.\u003c/p\u003e"
+    },
+    {
+      "id": "card_4ef1fa#1",
+      "format": "quiz",
+      "prompt": "Which cost does looping a transformer NOT reduce?",
+      "choices": [
+        {
+          "text": "The KV cache, which still needs separate entries for each pass",
+          "correct": true
+        },
+        {
+          "text": "The number of distinct transformer-block parameters",
+          "correct": false
+        },
+        {
+          "text": "The storage needed for the model's weights",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eLooping saves parameters, but each pass through the blocks still produces its own KV cache entries, and training backpropagates through every pass.\u003c/p\u003e"
+    },
+    {
+      "id": "card_4ef1fa#2",
+      "format": "flip",
+      "prompt": "Why does Raschka doubt that looped models are hiding their reasoning?",
+      "back_html": "\u003cp\u003eShorter traces track capability, not architecture — a stronger model simply needs fewer tokens to reach the same accuracy, and there's no evidence of deliberately misleading traces.\u003c/p\u003e"
+    },
+    {
+      "id": "card_4ef1fa#3",
+      "format": "quiz",
+      "prompt": "What does looping appear to help with, according to the research Raschka cites?",
+      "choices": [
+        {
+          "text": "Reasoning performance, while memorization tracks distinct parameter count",
+          "correct": true
+        },
+        {
+          "text": "Memorization capacity, while reasoning is unaffected",
+          "correct": false
+        },
+        {
+          "text": "Both memorization and reasoning, equally",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eMemorization capacity grows with the number of distinct parameters; reusing blocks in a loop is what improves reasoning.\u003c/p\u003e"
+    }
+  ]
+}

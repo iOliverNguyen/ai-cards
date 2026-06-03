@@ -1,0 +1,111 @@
+{
+  "id": "card_a750d4",
+  "slug": "critique-conditioned-self-distillation",
+  "type": "paper",
+  "title": "A Privileged Teacher That Only Scores Cannot Search: Critique-Conditioned Self-Distillation",
+  "hook": "On-policy self-distillation is supposed to give dense, token-level credit. This paper finds the teacher's scores don't actually locate errors — until it writes a critique first.",
+  "key_points": [
+    "Self-distillation has a teacher, given the reference solution, score the student's rollout token by token.",
+    "Tested against gold error spans, the KL and token log-ratio signals neither localize errors nor push probability off wrong tokens.",
+    "Authors argue it's structural: finding an error in a reasoning trace is a search problem, and a scoring teacher never searches.",
+    "Fix: have the teacher generate a critique, then score conditioned on it — the signal becomes corrective within error spans.",
+    "The critique-conditioned signal favors backtracking tokens like 'Wait' and 'Actually', and helps at test time and in cold-start GRPO."
+  ],
+  "content_html": "\u003cp\u003eOn-policy self-distillation is pitched as a fix for the sparse signal of verifiable-reward RL: a teacher conditioned on the reference solution scores the student's own rollout, giving dense per-token credit. Mayug Maniparambil and colleagues check whether that credit is actually corrective — and find it mostly isn't.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eUsing gold error spans in student rollouts, they test the two signals self-distillation objectives consume — the full-distribution KL and the token log-ratio. Neither localizes errors, neither pushes probability away from the erroneous tokens, and neither reliably separates correct from incorrect rollouts of the same problem. Their diagnosis: spotting the mistake is a search, and a teacher asked only to score never does it. Given the same privileged information but allowed to \u003cem\u003ewrite a critique\u003c/em\u003e, the same model localizes errors far better.\u003c/p\u003e\n\u003cp\u003eThat motivates critique-conditioned self-distillation: critique the rollout first, then condition the scoring teacher on the critique. The resulting signal is corrective inside error spans and boosts backtracking tokens. The critique also helps at test time — resuming a wrong rollout with it in context solves problems sampling couldn't — and gives cold-start GRPO an advantage signal where verifiable rewards give none. arXiv, October 2026.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Mayug Maniparambil",
+      "Ayush Rai",
+      "Ekansh Verma",
+      "Noel E. O'Connor",
+      "Fergal Reid"
+    ],
+    "url": "https://arxiv.org/abs/2610.13744",
+    "published_at": "2026-10-09",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "distillation",
+    "rlhf",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "reasoning",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-12",
+  "date": "2026-10-09",
+  "related": [
+    {
+      "id": "card_3dde74",
+      "slug": "rethinking-on-policy-self-distillation-thinking-models",
+      "type": "paper",
+      "title": "Rethinking On-Policy Self-Distillation for Thinking Models",
+      "hook": "Giving a model the answer as privileged context sounds like it should only help. For thinking models on long reasoning traces, it backfires — accuracy drops up to 17%, and this explains why.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-06"
+    },
+    {
+      "id": "card_d2f29c",
+      "slug": "opd-teacher-as-implicit-reward",
+      "type": "paper",
+      "title": "Gains and Collapse in On-Policy Distillation: A Reinforcement Learning Perspective",
+      "hook": "On-policy distillation can lift a student or send it into endless repetition. Read the teacher as a reward model and both outcomes make sense — the collapse is reward hacking.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-02"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_c31cb7",
+      "slug": "knowledge-distillation",
+      "type": "paper",
+      "title": "Distilling the Knowledge in a Neural Network",
+      "hook": "A big model's softened probabilities say more than hard labels - they reveal how classes relate, so training a small model to mimic them transfers knowledge a one-hot target never could.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2015-03-09"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_a750d4#0",
+      "format": "flip",
+      "prompt": "Why does a privileged teacher that only scores fail to give corrective credit?",
+      "back_html": "\u003cp\u003eLocating an error in a reasoning trace is itself a search problem. Scoring tokens never asks the teacher to perform that search, so its signal doesn't single out the mistake.\u003c/p\u003e"
+    },
+    {
+      "id": "card_a750d4#1",
+      "format": "quiz",
+      "prompt": "What changes in critique-conditioned self-distillation?",
+      "choices": [
+        {
+          "text": "The teacher first writes a critique of the rollout, then scores conditioned on that critique",
+          "correct": true
+        },
+        {
+          "text": "The teacher is replaced by a larger external model",
+          "correct": false
+        },
+        {
+          "text": "Token scores are replaced by a single outcome reward per rollout",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eSame model, same privileged information — but generating a critique forces it to search for the error, and the resulting scores localize and correct it.\u003c/p\u003e"
+    },
+    {
+      "id": "card_a750d4#2",
+      "format": "flip",
+      "prompt": "Which tokens does the critique-conditioned signal shift probability toward?",
+      "back_html": "\u003cp\u003eTokens that start backtracking — \u0026quot;Wait\u0026quot;, \u0026quot;But\u0026quot;, \u0026quot;Actually\u0026quot; — so the student learns to catch and revise its own mistakes.\u003c/p\u003e"
+    }
+  ]
+}

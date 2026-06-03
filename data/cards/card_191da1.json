@@ -1,0 +1,111 @@
+{
+  "id": "card_191da1",
+  "slug": "memsteer-agent-memory-supervision",
+  "type": "paper",
+  "title": "MemSteer: Tuning Agent Memory Without Labeled Data",
+  "hook": "Good agent memory needs feedback, but nobody labels a new user's history. MemSteer turns the raw history itself into checked QA pairs, then uses them to redesign the memory system.",
+  "key_points": [
+    "Turns unlabeled user histories into question-answer pairs with supporting evidence, so memory designs can be scored without human labels.",
+    "An evidence-grounded answer plan says which facts across records support each answer, and question generation follows that plan.",
+    "Source-grounded auditing and blind answer recovery check the generated annotations before they are used.",
+    "MemSteer-Opt revises memory storage, retrieval and context building using QA scores and failure diagnosis. No weights change.",
+    "Self-generated supervision is competitive with official benchmark QA, beating a BM25 baseline by 13.4 points on ATM-Bench Question Score."
+  ],
+  "content_html": "\u003cp\u003eAgent memory has many design choices: what to store, how to retrieve it and how to pack it into context. Tuning those choices needs feedback, which usually means QA pairs labeled by humans, and a new user's history never has those. Huang et al. (arXiv, October 2026) propose MemSteer, which builds that supervision from the unlabeled history itself.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eHow it works\u003c/h2\u003e\n\u003cp\u003eMemSteer first writes an \u003cstrong\u003eevidence-grounded answer plan\u003c/strong\u003e: which facts, possibly spread across several records, jointly support a reference answer. The question is generated from that plan, so every QA pair comes with its evidence. Two checks then filter the annotations. \u003cstrong\u003eSource-grounded auditing\u003c/strong\u003e verifies them against the original records, and \u003cstrong\u003eblind answer recovery\u003c/strong\u003e tests whether the answer can be reconstructed without being shown it.\u003c/p\u003e\n\u003cp\u003e\u003cstrong\u003eMemSteer-Opt\u003c/strong\u003e uses this supervision to improve a memory system. It scores candidate designs with the generated QA, uses the evidence to find where a failure happened, and revises the memory store, retrieval and context construction. The model's weights stay frozen.\u003c/p\u003e\n\u003ch2\u003eResults\u003c/h2\u003e\n\u003cp\u003eThe authors report that this self-generated supervision is competitive with optimization guided by the benchmarks' official QA. Compared with a BM25 baseline, MemSteer-Opt gains 13.4 points of Question Score on ATM-Bench and 4.1 / 6.6 points of accuracy on RHELM (without / with external data). The generated supervision also helped two existing optimizers. In new-user experiments, it supported continued optimization using only the target user's own history.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eThe general idea carries beyond this paper: when you have no labels, build an evaluation set from your own data and attach evidence to every item, so you can check it. That turns memory design from guesswork into something you can measure and improve for each user, without fine-tuning.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Jie Huang",
+      "Cuiling Lan",
+      "Qize Yu",
+      "Xiulian Peng",
+      "Yan Lu"
+    ],
+    "url": "https://arxiv.org/abs/2610.39276",
+    "published_at": "2026-10-29",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "context-memory",
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "rag",
+    "benchmark",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-02",
+  "date": "2026-10-29",
+  "related": [
+    {
+      "id": "card_e06afa",
+      "slug": "agent-memory-portability",
+      "type": "paper",
+      "title": "Your Agent's Memory Doesn't Survive the Model Upgrade",
+      "hook": "Swap the model behind an agent and its memory quietly degrades — compressed notes shifted accuracy by up to 13 points, while a fixed-schema knowledge graph barely moved.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-04"
+    },
+    {
+      "id": "card_596d6f",
+      "slug": "memorytax-agent-memory",
+      "type": "paper",
+      "title": "MemoryTax: Does Designed Agent Memory Still Help Once the Model Can Search?",
+      "hook": "Mem0 and Zep decide what to remember before any question arrives. With a strong model, a coding agent grepping the raw history won on both accuracy and cost.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-21"
+    },
+    {
+      "id": "card_cc4fb6",
+      "slug": "memsyco-bench",
+      "type": "paper",
+      "title": "MemSyco-Bench: Benchmarking Sycophancy in Agent Memory",
+      "hook": "Agent memory sounds purely good — until retrieved memories start pushing an agent to agree with the user over the facts. MemSyco-Bench is built specifically to catch that failure.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-01"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_191da1#0",
+      "format": "flip",
+      "prompt": "What problem does MemSteer solve when you try to tune an agent's memory for a new user?",
+      "back_html": "\u003cp\u003eNobody has labeled the new user's history. MemSteer builds QA pairs with supporting evidence from the unlabeled history, which gives memory designs a signal to be scored against.\u003c/p\u003e"
+    },
+    {
+      "id": "card_191da1#1",
+      "format": "quiz",
+      "prompt": "What does MemSteer-Opt change in order to improve an agent's memory?",
+      "choices": [
+        {
+          "text": "The memory store, retrieval and context construction, with model weights frozen",
+          "correct": true
+        },
+        {
+          "text": "The model's weights, by fine-tuning on the generated QA pairs",
+          "correct": false
+        },
+        {
+          "text": "Only the retriever's embedding model, by re-embedding the history",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eMemSteer-Opt changes the memory design (storage, retrieval and context building) using QA-based evaluation and evidence-guided failure diagnosis. No model parameters are updated.\u003c/p\u003e"
+    },
+    {
+      "id": "card_191da1#2",
+      "format": "flip",
+      "prompt": "How does MemSteer check that its own generated questions are trustworthy?",
+      "back_html": "\u003cp\u003eEach question comes from an answer plan that lists its supporting evidence. Source-grounded auditing then checks the annotation against the records, and blind answer recovery tests whether the answer can be reconstructed independently.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "id": "card_44b19d",
+  "slug": "multilingual-decision-model-calibration",
+  "type": "paper",
+  "title": "Lost in Translation, Not in Confidence: Multilingual Decision Models",
+  "hook": "Classifier-style LLMs used as routers and guardrails lose accuracy outside English, but their confidence barely drops. A threshold tuned in English quietly overpromises everywhere else.",
+  "key_points": [
+    "Decision models output a probability per option; routers and guardrails act by thresholding it directly.",
+    "Across 25 open-weight models, 17 tasks and 14 languages, every model loses accuracy in every non-English language.",
+    "Losses run from about 2 points in high-resource languages to 8 in Tamil, while confidence falls only about half as much.",
+    "A threshold set for 95% accuracy in English yields about 90% in Tamil: overconfidence in exactly the less-checked languages.",
+    "The gap depends on the language and base model, not leaderboard rank; a few thousand target-language items narrow it but don't close it.",
+    "LLM-translated test sets score higher than human-translated ones, so they understate the gap."
+  ],
+  "content_html": "\u003cp\u003e\u0026quot;Decision models\u0026quot; are language models fine-tuned to return a probability for each option of a typed query, and systems like routers and guardrails act by thresholding that probability directly. They're built on multilingual bases but ranked almost entirely in English. Mingzhe Du, Luu Anh Tuan and colleagues (arXiv, November 2026) test 25 top-ranked open-weight decision models on 17 tasks in 14 languages, comparing each language against English on parallel items.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eEvery model loses accuracy in every language, from about 2 points in high-resource languages to 8 in Tamil. The more dangerous finding is that confidence falls only about half as much. Accuracy and confidence come apart, so a threshold calibrated for 95% accuracy in English delivers roughly 90% in Tamil. How big the loss is depends on the language and the base model, not where the model sits on a leaderboard.\u003c/p\u003e\n\u003cp\u003eIn 81 controlled fine-tuning runs, the authors find that task skill learned in English does transfer, and a few thousand target-language examples shrink large losses. Neither more data nor full-parameter tuning closes them, though. One methodological warning applies to anyone building multilingual evals: the same test items were answered more accurately in all 23 benchmark-language pairs when an LLM, rather than a person, did the translation. Cheap machine-translated test sets therefore make models look more language-robust than they are. For calibration background, see the rank-ECE card.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Mingzhe Du",
+      "Thong Thanh Nguyen",
+      "Nguyen Tran Cong Duy",
+      "See-Kiong Ng",
+      "Luu Anh Tuan"
+    ],
+    "url": "https://arxiv.org/abs/2611.33307",
+    "published_at": "2026-11-24",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evaluation",
+    "papers-this-week"
+  ],
+  "tags": [
+    "benchmark",
+    "nlp",
+    "safety",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-26",
+  "date": "2026-11-24",
+  "related": [
+    {
+      "id": "card_7c27f7",
+      "slug": "multilingual-gsm-symbolic",
+      "type": "paper",
+      "title": "Multilingual GSM-Symbolic: What Determines Capability Transfer Across Languages?",
+      "hook": "A 32B model doing math in Marathi performs like a 10B model in English. A templated 15-language benchmark puts numbers on what drives cross-lingual transfer, and what doesn't fix it.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-02"
+    },
+    {
+      "id": "card_236720",
+      "slug": "rank-ece-calibration",
+      "type": "paper",
+      "title": "Measuring Calibration Without the Binning Problem",
+      "hook": "Expected Calibration Error is the standard reliability metric — and provably impossible to estimate accurately without assumptions. rankECE compares neighbors instead of bins.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-11"
+    },
+    {
+      "id": "card_eb3f2c",
+      "slug": "skills-language-invariant-llms",
+      "type": "paper",
+      "title": "Skill Issue: Are Skills Language-Invariant in LLMs?",
+      "hook": "Have a model play a game against itself, one copy in English and one in another language. Same model, same rules, same board — and markedly different playing strength.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-26"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_44b19d#0",
+      "format": "flip",
+      "prompt": "Why is a confidence threshold tuned in English risky when a decision model is deployed in other languages?",
+      "back_html": "\u003cp\u003eAccuracy drops outside English but confidence drops only about half as much, so the same threshold lets through more errors: 95% accuracy in English became about 90% in Tamil.\u003c/p\u003e"
+    },
+    {
+      "id": "card_44b19d#1",
+      "format": "quiz",
+      "prompt": "According to the paper, what best predicts how much accuracy a decision model loses in a given language?",
+      "choices": [
+        {
+          "text": "The language and the underlying base model",
+          "correct": true
+        },
+        {
+          "text": "The model's rank on English leaderboards",
+          "correct": false
+        },
+        {
+          "text": "Whether it was tuned with full-parameter or adapter fine-tuning",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe size of the loss is set by the language and the base model rather than leaderboard rank; full-parameter tuning did not close the gap either.\u003c/p\u003e"
+    },
+    {
+      "id": "card_44b19d#2",
+      "format": "quiz",
+      "prompt": "Why might an LLM-translated multilingual test set be misleading?",
+      "choices": [
+        {
+          "text": "Models answer LLM-translated items more accurately, so the measured language gap looks smaller than it is",
+          "correct": true
+        },
+        {
+          "text": "LLM translation introduces errors that make the gap look larger than it is",
+          "correct": false
+        },
+        {
+          "text": "LLM-translated items have no parallel English version to compare against",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eIn all 23 benchmark-language pairs compared, the same items were answered more accurately when an LLM rather than a person translated them, so such test sets understate the gap.\u003c/p\u003e"
+    }
+  ]
+}

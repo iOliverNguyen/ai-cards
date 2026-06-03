@@ -1,0 +1,109 @@
+{
+  "id": "card_5eddb1",
+  "slug": "360-jepa-panoramic-latent-prediction",
+  "type": "paper",
+  "title": "360°-JEPA: Latent Prediction Is All You Need",
+  "hook": "Ordinary image encoders stumble on 360° panoramas. Teaching them to predict their own features along matching camera rays fixes it in 1.5 GPU-hours, with no new architecture.",
+  "key_points": [
+    "On a sphere, rotating the camera never hides a surface, so every viewing ray keeps its identity even as the 2D panorama warps.",
+    "The objective: predict a momentum teacher's representation for the same physical ray in a rotated frame, JEPA-style.",
+    "One pass over 85k unlabeled panoramas takes about 1.5 GPU-hours and leaves inference cost unchanged.",
+    "Most of the gain comes from predicting already-visible rays, which suppresses feature drift caused by the projection.",
+    "Works on 15 of 16 pretrained backbones and scales from 21M to 6.7B DINOv3 models, nearly closing the upright-vs-rotated gap."
+  ],
+  "content_html": "\u003cp\u003eStandard visual encoders like DINOv3 are trained on ordinary photos, so the heavy distortion of equirectangular 360° images, especially near the poles and under rotation, degrades their features. Yao Zhang and colleagues (arXiv, December 2026; the top-voted paper on Hugging Face Daily that week) show that a plain self-supervised objective is enough to fix this: rotate the panorama, and train the encoder to predict a momentum teacher's representation for the same physical ray.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eWhy it works\u003c/h2\u003e\n\u003cp\u003eSpherical geometry hands you exact correspondences. Unlike two photos of a scene, two rotations of a panorama show the same rays, just warped differently on the 2D grid. The authors find that predicting rays that are already visible in both frames, rather than inferring missing content, drives most of the gain, because it directly penalizes features that shift when only the projection changes.\u003c/p\u003e\n\u003ch2\u003eResults and scope\u003c/h2\u003e\n\u003cp\u003eWithout task priors or architectural changes, the recipe improved rotated segmentation for 15 of 16 backbones and scaled steadily across DINOv3 sizes, reaching about 55 mIoU both upright and rotated. The paper also releases 360RepBench, which evaluates frozen panoramic representations across 14 tracks. The broader lesson is a JEPA theme: when you can define what should stay invariant, predicting in latent space is often all the supervision you need.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv (Hugging Face Daily Papers)",
+    "authors": [
+      "Yao Zhang",
+      "Shijie Lian",
+      "Bin Yu",
+      "et al."
+    ],
+    "url": "https://arxiv.org/abs/2612.22573",
+    "published_at": "2026-12-14",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "vision-transformers",
+    "multimodal-vision",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "vision",
+    "training"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-12-17",
+  "date": "2026-12-14",
+  "related": [
+    {
+      "id": "card_9f7fa7",
+      "slug": "dino",
+      "type": "paper",
+      "title": "DINO: Self-Supervised Vision Transformers",
+      "hook": "Train a Vision Transformer with no labels at all, and something surprising happens: its attention maps trace out object boundaries on their own.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2021-04-29"
+    },
+    {
+      "id": "card_db2f2e",
+      "slug": "platonic-representation-theorem-jepa",
+      "type": "paper",
+      "title": "Turning the Platonic Representation Hypothesis Into a Theorem",
+      "hook": "Do models trained on different modalities converge on the same picture of the world? Balestriero and LeCun prove that JEPAs do, and show next-token prediction is a very slow route there.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-10-29"
+    },
+    {
+      "id": "card_162a5c",
+      "slug": "mop-jepa-hard-assigned-predictors",
+      "type": "paper",
+      "title": "MoP-JEPA: Fixing JEPA's Blind Spot for Branching Futures",
+      "hook": "A single deterministic predictor can't represent a fork in the road — it averages the branches into a state that matches nowhere. This paper proves it, then fixes it with one head per future.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-07-06"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_5eddb1#0",
+      "format": "flip",
+      "prompt": "Why do panoramas give 360°-JEPA an exact training signal for free?",
+      "back_html": "\u003cp\u003eRotating a camera on a sphere neither occludes surfaces nor depends on depth, so each viewing ray maps exactly to a ray in the rotated frame. That correspondence is the prediction target.\u003c/p\u003e"
+    },
+    {
+      "id": "card_5eddb1#1",
+      "format": "quiz",
+      "prompt": "According to the authors, what drives most of 360°-JEPA's improvement?",
+      "choices": [
+        {
+          "text": "Predicting already-visible rays across rotated frames, which suppresses projection-induced feature drift",
+          "correct": true
+        },
+        {
+          "text": "A new spherical attention architecture replacing the encoder's patches",
+          "correct": false
+        },
+        {
+          "text": "Supervised depth and segmentation labels added during adaptation",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe method keeps encoders unmodified and uses no labels; the ablation shows consistency on visible rays does the heavy lifting.\u003c/p\u003e"
+    },
+    {
+      "id": "card_5eddb1#2",
+      "format": "flip",
+      "prompt": "What does adapting an encoder with 360°-JEPA cost at deployment?",
+      "back_html": "\u003cp\u003eNothing extra — inference cost is unchanged, because it's the same encoder with updated weights. Training is about 1.5 GPU-hours on 85k panoramas.\u003c/p\u003e"
+    }
+  ]
+}

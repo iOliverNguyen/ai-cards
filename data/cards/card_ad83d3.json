@@ -1,0 +1,126 @@
+{
+  "id": "card_ad83d3",
+  "slug": "recreationworld",
+  "type": "paper",
+  "title": "RecreationWorld: Agents That Click, Code, and Check Their Own Work",
+  "hook": "Real digital work interleaves GUI clicking with writing code. RecreationWorld trains agents on a task that forces both: watch a running app, then rebuild it.",
+  "key_points": [
+    "Computer-use agents have developed along two separate tracks — GUI interaction and command-line/code work — but real tasks interleave them.",
+    "The task is recreation: given a running reference app, discover its behavior and build a faithful implementation, with no prescribed workflow.",
+    "The running reference doubles as an oracle for hidden behavioral tests, giving execution-grounded rewards instead of human labels.",
+    "Environments are reproducible across five platforms: Ubuntu, macOS, Windows, Android, and Web.",
+    "RecreationBench holds out 250 tasks; GPT-6 Astra leads at 58.1% overall but passes every programmatic test on only 2.8% of them.",
+    "Agents copy static interface structure far more reliably than interactions and computed outputs."
+  ],
+  "content_html": "\u003cp\u003eComputer-use agents grew up in two camps. One learned to see a screen and click through it; the other learned to write code and drive a terminal. Actual digital work mixes the two constantly — you poke at an interface to learn what it does, write something, run it, then look at the result. A team at Alibaba built RecreationWorld to train and measure agents that do exactly that.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe recreation task\u003c/h2\u003e\n\u003cp\u003eGive the agent a running reference application and tell it to build a faithful copy. No workflow is prescribed: the agent decides when to explore the interface, when to write code, and when to visually check what it rendered. The clever part is the reward. Because the reference is still running, it serves as an oracle for hidden behavioral tests — so every task ships with execution-grounded scoring rather than human labels. Environments are reproducible across Ubuntu, macOS, Windows, Android, and Web, behind one harness with both native GUI control and coding tools.\u003c/p\u003e\n\u003ch2\u003eWhat it found\u003c/h2\u003e\n\u003cp\u003eModels trained on recreation trajectories improved on five out-of-distribution coding and hybrid benchmarks, and verified their own rendered output more often — evidence the skill transfers rather than overfitting to recreation. For evaluation the authors froze RecreationBench: 250 tasks whose assertions were validated against the reference and reviewed by humans first. GPT-6 Astra scores highest at 58.1% overall, but passes \u003cem\u003eall\u003c/em\u003e programmatic tests on just 2.8% of tasks. The failure pattern is consistent and instructive: agents get the static layout right and the interactive behavior wrong. Benchmark, environments, and test suites are released.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Shuai Bai",
+      "Chang Gao",
+      "Dayiheng Liu",
+      "An Yang",
+      "Haiyang Xu",
+      "Bowen Zhou"
+    ],
+    "url": "https://arxiv.org/abs/2609.22000",
+    "published_at": "2026-09-18",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "benchmark",
+    "paper",
+    "multimodal"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-09-21",
+  "date": "2026-09-18",
+  "related": [
+    {
+      "id": "card_3a0d83",
+      "slug": "gui-vs-cli-computer-use-agents",
+      "type": "paper",
+      "title": "GUI vs. CLI: Where Computer-Use Agents Get Stuck",
+      "hook": "Should an agent click buttons or type commands? A matched benchmark giving both the same 440 tasks finds GUI agents win by default — but CLI agents leap ahead once their skill library is filled in.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-06-22"
+    },
+    {
+      "id": "card_5af72a",
+      "slug": "agentmercury-synthesized-environments",
+      "type": "paper",
+      "title": "AgentMercury: Synthesizing Worlds, Not Tasks",
+      "hook": "Instead of building an environment per task, build a persistent business world with entities, services and invariants — and let the tasks fall out of it.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-21"
+    },
+    {
+      "id": "card_72286a",
+      "slug": "gemini-3-5-flash-computer-use",
+      "type": "news",
+      "title": "Computer Use in Gemini 3.5 Flash",
+      "hook": "DeepMind put computer-use agents — reading the screen, then clicking, typing, and scrolling through real UIs — into its fast, low-cost Flash tier.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-06-24"
+    },
+    {
+      "id": "card_3e4a5d",
+      "slug": "swe-bench",
+      "type": "paper",
+      "title": "SWE-bench: Can Language Models Resolve Real GitHub Issues?",
+      "hook": "Test a coding agent on real GitHub issues with real test suites - not toy problems - and the bar turns out to be much harder than HumanEval suggested.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2023-10-10"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_ad83d3#0",
+      "format": "flip",
+      "prompt": "What makes 'recreate this running app' a self-verifying training task?",
+      "back_html": "\u003cp\u003eThe reference application is still running, so it can be queried as an oracle. Hidden behavioral tests compare the agent's build against it — the reward is grounded in execution, not human judgment.\u003c/p\u003e"
+    },
+    {
+      "id": "card_ad83d3#1",
+      "format": "quiz",
+      "prompt": "What does the paper mean by a 'hybrid' computer-use agent?",
+      "choices": [
+        {
+          "text": "One that interleaves GUI interaction with writing and running code, deciding for itself when to do which",
+          "correct": true
+        },
+        {
+          "text": "One that combines a vision model with a separate language model at inference time",
+          "correct": false
+        },
+        {
+          "text": "One that runs partly on-device and partly in the cloud",
+          "correct": false
+        },
+        {
+          "text": "One that first explores the whole interface, then writes all the code at the end",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe point is interleaving rather than stacking: the agent explores the interface, implements, runs, and visually verifies its artifact in whatever order the task demands.\u003c/p\u003e"
+    },
+    {
+      "id": "card_ad83d3#2",
+      "format": "flip",
+      "prompt": "What capability gap did RecreationBench expose in current agents?",
+      "back_html": "\u003cp\u003eThey reproduce static interface structure much better than interactive behavior and computed outputs, and their generated apps stay smaller and more monolithic than the references.\u003c/p\u003e"
+    }
+  ]
+}

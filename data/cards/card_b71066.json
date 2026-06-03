@@ -1,0 +1,118 @@
+{
+  "id": "card_b71066",
+  "slug": "tides-time-aware-selective-ssm",
+  "type": "paper",
+  "title": "TIDES: Implicit Time-Awareness in Selective State Space Models",
+  "hook": "Mamba learns its own step size, so it forgets how much real time passed between observations. TIDES moves the selectivity elsewhere and gets the clock back.",
+  "key_points": [
+    "Selective SSMs like Mamba make the discretization step an input-dependent learned value, which is the source of their expressivity.",
+    "Side effect: the learned step no longer equals the real time gap between observations, which hurts on irregularly sampled series.",
+    "Continuous-time SSMs like S5 keep the true time gap and handle irregular timestamps natively, but their dynamics are linear time-invariant.",
+    "TIDES moves input dependence off the step size and onto the diagonal state matrix, so the step can stay equal to the real time gap.",
+    "Reported best average rank on UEA classification and Physiome ODE regression, and matches or beats the baseline on 6 of 8 irregular datasets."
+  ],
+  "content_html": "\u003cp\u003eState space models update a hidden state using a discretization step that says how far to advance the dynamics between tokens. Mamba made that step a learned function of the input, and that selectivity is a big part of why it works. Taylan Soydan and colleagues point out the cost: once the step is learned, it stops meaning \u0026quot;time elapsed.\u0026quot; Continuous-time models like S5 keep the real time gap and so handle irregular timestamps natively, but their linear time-invariant dynamics can't adapt per token.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eTIDES reconciles the two. It moves input dependence off the step size and onto the diagonal state matrix, so the step can stay equal to the physical time gap while each token still shapes the dynamics. The authors introduce a small diagnostic benchmark, Fading Flash, which jointly tests input dependence and extrapolation to time gaps outside the training range. They say it isolates the distinct ways current architectures fail and that TIDES avoids those failures by construction. On larger benchmarks they report the best average rank on UEA time-series classification and Physiome ODE regression, and results that match or exceed the reference baseline on 6 of 8 natively irregular datasets spanning astronomy, agriculture, neuromorphic sensing, and climate events. Code is linked from the arXiv page.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Taylan Soydan",
+      "Miguel A. Bessa",
+      "Dirk Mohr",
+      "Rui Barreira"
+    ],
+    "url": "https://arxiv.org/abs/2605.09742",
+    "published_at": "2026-10-05",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "ssm-mamba",
+    "papers-this-week"
+  ],
+  "tags": [
+    "architecture",
+    "paper"
+  ],
+  "importance": 2,
+  "difficulty": "deep",
+  "created_at": "2026-10-08",
+  "date": "2026-10-05",
+  "related": [
+    {
+      "id": "card_5dd64e",
+      "slug": "mamba",
+      "type": "paper",
+      "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+      "hook": "Make the state-space transitions depend on the input itself, add a hardware-aware scan, and you get a linear-time sequence model that matches Transformers on language - with no KV cache.",
+      "importance": 5,
+      "difficulty": "deep",
+      "date": "2023-12-01"
+    },
+    {
+      "id": "card_e74a78",
+      "slug": "s4-structured-state-spaces",
+      "type": "paper",
+      "title": "S4: Efficiently Modeling Long Sequences with Structured State Spaces",
+      "hook": "A clever matrix parameterization turns the notoriously unstable state-space recurrence into a stable, fast sequence model that handles sequences 100x longer than Transformers.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2021-10-31"
+    },
+    {
+      "id": "card_4dd05a",
+      "slug": "frac-fractional-state-space-memory",
+      "type": "paper",
+      "title": "FRAC: Fractional State Space Transition for Long Sequence Modeling",
+      "hook": "Most SSMs forget exponentially fast by construction. FRAC gives them power-law memory by summing a few log-spaced exponential decays, and still decodes with a bounded state.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-28"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_f58fe4",
+      "slug": "what-are-state-space-models",
+      "type": "concept",
+      "title": "What Are State-Space Models?",
+      "hook": "A compact hidden state summarizes everything seen so far - update it with each new input and you get sequence modeling that scales linearly, not quadratically.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-06-03"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_b71066#0",
+      "format": "flip",
+      "prompt": "Why do selective SSMs like Mamba struggle with irregularly sampled time series?",
+      "back_html": "\u003cp\u003eTheir discretization step is a learned function of the input, so it no longer equals the real time gap between consecutive observations. The model loses track of how much time actually passed.\u003c/p\u003e"
+    },
+    {
+      "id": "card_b71066#1",
+      "format": "quiz",
+      "prompt": "How does TIDES keep selectivity while respecting real time gaps?",
+      "choices": [
+        {
+          "text": "It makes the diagonal state matrix input-dependent and sets the step size to the true time gap",
+          "correct": true
+        },
+        {
+          "text": "It adds the timestamp as an extra input feature to Mamba's learned step size",
+          "correct": false
+        },
+        {
+          "text": "It resamples irregular series onto a uniform grid before a standard SSM",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eTIDES moves input dependence off the step size and onto the diagonal state matrix. The step can then stay equal to the physical time gap, as in S5.\u003c/p\u003e"
+    },
+    {
+      "id": "card_b71066#2",
+      "format": "flip",
+      "prompt": "What do continuous-time SSMs like S5 give up compared to selective SSMs?",
+      "back_html": "\u003cp\u003ePer-token expressivity. They keep the true time gap and handle irregular timestamps natively, but their dynamics are linear time-invariant, so they can't adapt to each input.\u003c/p\u003e"
+    }
+  ]
+}

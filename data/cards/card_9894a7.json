@@ -1,0 +1,107 @@
+{
+  "id": "card_9894a7",
+  "slug": "sanskrit-tokenization-penalty",
+  "type": "paper",
+  "title": "The Tokenizer Tax, Measured Per Idea Instead of Per Word",
+  "hook": "Sanskrit packs more meaning into each word than English. Under the tokenizers people actually ship, it still costs up to 2.9x the tokens for the same proposition.",
+  "key_points": [
+    "Sanskrit fuses case, number, person and tense into endings and chains clauses into compounds, so it is dense per word.",
+    "The right question is cost per unit of meaning, not per word — density can vanish under subword tokenization.",
+    "On identical FLORES-200 content, Sanskrit costs 1.774-2.187x the English tokens under deployed tokenizers with 200k+ vocabularies.",
+    "Against a matched control (same algorithm and vocabulary trained on the English side of the same corpus), all 8 matched pairs sit above 1.0.",
+    "The ratio factorizes into character-length and tokens-per-character; the second stays near 1, so what survives is character-level length.",
+    "The deployed-practice number: 1.831-2.899 English tokens per proposition on prose and FLORES."
+  ],
+  "content_html": "\u003cp\u003eToken cost is not a neutral engineering detail. It sets the price of an API call, how much fits in\na context window, and which languages are cheap to serve — so \u0026quot;how many tokens does this language\ncost?\u0026quot; is a fairness question as much as a technical one. Sharma's contribution is mostly\nmethodological: measure it per \u003cem\u003eproposition\u003c/em\u003e, and against a proper control.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eSanskrit makes a good stress test because it is genuinely information-dense per word — case,\nnumber, person and tense fuse into endings, and clauses chain into compounds. Whether that density\nsurvives subword tokenization is a separate question. On identical FLORES-200 devtest content,\nSanskrit costs 1.774–2.187× the English tokens under deployed tokenizers with 200k+ vocabularies,\nand 1.325–1.353× the Hindi tokens.\u003c/p\u003e\n\u003cp\u003eThe interesting part is where a naive comparison misleads. Measured against a \u003cem\u003edeployed\u003c/em\u003e English\ntokenizer, Sanskrit-trained BPE looks cheaper per proposition on contemporary prose (0.887) — an\napparent win. Swap in a matched control (same algorithm, same vocabulary size, trained on the\nEnglish half of the same corpus) and the flip vanishes: at 32k and 64k pieces, all 8 matched pairs\nsit above 1.0 with 95% intervals excluding it. The gap narrows as vocabulary grows, reading 0.983\nin-domain at 128k while staying above parity out of domain. Decomposing the ratio, tokens-per-\ncharacter stays near 1 throughout, so what actually survives matched tokenization is character-level\nlength. The robust claim is about shipped practice: against the deployed o200k English pivot,\nSanskrit costs 1.831–2.899 English tokens per proposition. Code and tables are public; paper on\n\u003ca href=\"https://arxiv.org/abs/2609.12960\"\u003earXiv\u003c/a\u003e.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Devansh Sharma"
+    ],
+    "url": "https://arxiv.org/abs/2609.12960",
+    "published_at": "2026-09-11",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "tokenization",
+    "papers-this-week"
+  ],
+  "tags": [
+    "nlp",
+    "efficiency",
+    "benchmark",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-09-14",
+  "date": "2026-09-11",
+  "related": [
+    {
+      "id": "card_a2690e",
+      "slug": "byte-pair-encoding",
+      "type": "paper",
+      "title": "Subword Tokenization with Byte-Pair Encoding",
+      "hook": "Whole words make a giant vocabulary; single characters make long sequences. Subwords split the difference — and let models read words they've never seen.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2015-08-31"
+    },
+    {
+      "id": "card_9ff16f",
+      "slug": "sentencepiece",
+      "type": "paper",
+      "title": "SentencePiece: Language-Independent Tokenization",
+      "hook": "Most tokenizers assume you can split on spaces first. SentencePiece drops that assumption and tokenizes raw text directly — in any language.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2018-08-19"
+    },
+    {
+      "id": "card_7bdd52",
+      "slug": "rate-utility-tokens-bytes-pixels",
+      "type": "paper",
+      "title": "Rate-Utility Frontiers for Language Encodings: Comparing Tokens, Bytes, and Pixels",
+      "hook": "Tokens, bytes, or pixels — which encodes language best? A controlled head-to-head across 13 languages finds no single winner: each encoding trades off differently by task.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-17"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_9894a7#0",
+      "format": "flip",
+      "prompt": "Why measure tokenization cost per proposition rather than per word?",
+      "back_html": "\u003cp\u003eLanguages package meaning differently. Sanskrit fuses grammar into endings and chains clauses into compounds, so per-word comparisons flatter it; the fair unit is meaning.\u003c/p\u003e"
+    },
+    {
+      "id": "card_9894a7#1",
+      "format": "quiz",
+      "prompt": "Why does Sanskrit-trained BPE only *appear* cheaper per proposition than English?",
+      "choices": [
+        {
+          "text": "The English comparison used a deployed tokenizer, not a matched control trained on the same corpus",
+          "correct": true
+        },
+        {
+          "text": "The Sanskrit corpus was smaller, so its vocabulary covered more of the text",
+          "correct": false
+        },
+        {
+          "text": "Sanskrit propositions were counted differently from English ones",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eAgainst a matched English control — same algorithm and vocabulary size, trained on the English side of the same corpus — all 8 matched pairs sit above parity.\u003c/p\u003e"
+    },
+    {
+      "id": "card_9894a7#2",
+      "format": "flip",
+      "prompt": "What does the cost ratio factorize into, and which factor dominates?",
+      "back_html": "\u003cp\u003eA character-length ratio and a tokens-per-character ratio. The second stays near 1 throughout, so what survives matched tokenization is character-level length.\u003c/p\u003e"
+    }
+  ]
+}

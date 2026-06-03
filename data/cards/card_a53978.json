@@ -1,0 +1,107 @@
+{
+  "id": "card_a53978",
+  "slug": "cover-coverage-token-pruning",
+  "type": "paper",
+  "title": "CoVeR: Prune Visual Tokens by Coverage, Not Importance",
+  "hook": "Feed a VLM twenty views of a room and it drowns in near-duplicate tokens. Ranking them by learned importance keeps the duplicates; picking for spatial coverage keeps the room.",
+  "key_points": [
+    "Representing a 3D scene as multi-view images lets 2D VLMs reason in 3D, sidestepping scarce annotated 3D data — at the cost of thousands of redundant tokens.",
+    "Learned-importance pruners rank tokens by attention or encoder features, so they keep near-duplicates from a few prominent regions.",
+    "Voxelization pruners cover space better but cannot hit an exact token budget and saturate as views overlap.",
+    "The paper shows spatial coverage is associated with 3D reasoning performance.",
+    "CoVeR is deterministic and training-free, selecting tokens from coordinates alone so they collectively cover every region.",
+    "With about 8% of visual tokens it preserves 93.5% of full-token performance, beating prior SOTA by 3.9 points on average across three benchmarks and four VLMs."
+  ],
+  "content_html": "\u003cp\u003eThere is a cheap trick for getting 3D reasoning out of a vision-language model that never saw 3D data: hand it many 2D views of the scene and let its pretrained image priors do the work. It sidesteps the scarcity of annotated 3D training data. It also produces thousands of visual tokens, and the count grows with every view you add.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eTwo families, two failures\u003c/h2\u003e\n\u003cp\u003eExisting visual token pruners split into two camps, and Bui and colleagues show both break here.\u003c/p\u003e\n\u003cp\u003e\u003cstrong\u003eLearned importance\u003c/strong\u003e methods rank tokens by attention or encoder features. But redundancy in multi-view input is fundamentally \u003cem\u003espatial\u003c/em\u003e — the same chair appears in eight views, and all eight copies look important. The budget fills with near-duplicates from a few prominent regions while most of the scene goes unrepresented.\u003c/p\u003e\n\u003cp\u003e\u003cstrong\u003eVoxelization\u003c/strong\u003e methods improve spatial coverage but cannot enforce an exact token budget, and they saturate as observations overlap in 3D, capping retention well below the target.\u003c/p\u003e\n\u003ch2\u003eCoverage as the objective\u003c/h2\u003e\n\u003cp\u003eThe paper's empirical starting point is that spatial coverage is associated with 3D reasoning performance. CoVeR takes that literally: a deterministic, training-free selector that uses only token \u003cem\u003ecoordinates\u003c/em\u003e — no learned signals at all — and picks a set that collectively covers every region of the scene. That formulation fixes both failures at once. It hits an exact per-scene budget, breaks the voxelization saturation plateau, and by construction will not spend the budget on duplicates.\u003c/p\u003e\n\u003ch2\u003eResults\u003c/h2\u003e\n\u003cp\u003eAcross three 3D reasoning benchmarks CoVeR outperforms prior state of the art, and works plug-and-play across four VLMs. The number that sells it: with roughly 8% of the visual tokens it preserves 93.5% of full-token performance, 3.9 percentage points above SOTA on average.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Nhat-Tan Bui",
+      "Varshini Elangovan",
+      "Arun Reddy Anugu",
+      "Sreyas Mohan",
+      "Wei Ye",
+      "Dilin Wang",
+      "JQ Huang",
+      "Rakesh Ranjan",
+      "Aviral Chharia",
+      "Fernando De la Torre"
+    ],
+    "url": "https://arxiv.org/abs/2609.08345",
+    "published_at": "2026-09-08",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "vlms",
+    "inference",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "vision",
+    "multimodal",
+    "efficiency"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-09-10",
+  "date": "2026-09-08",
+  "related": [
+    {
+      "id": "card_0ce55a",
+      "slug": "vlm-plots-cut-token-costs",
+      "type": "paper",
+      "title": "Plot the Numbers Instead of Tokenizing Them",
+      "hook": "Feeding a multivariate time series to an LLM as text explodes into thousands of float tokens. Render it as a 2D plot and hand it to a VLM instead: 3.6–10.4x fewer input tokens, and better accuracy.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-07"
+    },
+    {
+      "id": "card_61f6fa",
+      "slug": "ziptok3d-token-prefixes",
+      "type": "paper",
+      "title": "ZipTok3D: A 3D Tokenizer Where the First Token Already Says a Lot",
+      "hook": "Most 3D tokenizers fall apart when squeezed to a handful of tokens. ZipTok3D trains the leading tokens to carry the essential geometry — matching a 32-token baseline with one token.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-09-01"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_a53978#0",
+      "format": "quiz",
+      "prompt": "Why do learned-importance token pruners fail in the multi-view 3D setting?",
+      "choices": [
+        {
+          "text": "Redundancy there is spatial, so importance ranking keeps near-duplicate tokens from a few prominent regions",
+          "correct": true
+        },
+        {
+          "text": "Attention scores are unavailable in multi-view encoders",
+          "correct": false
+        },
+        {
+          "text": "They cannot process more than one image at a time",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eEvery duplicate view of a salient object scores highly, so the budget goes to one part of the scene while the rest goes unrepresented.\u003c/p\u003e"
+    },
+    {
+      "id": "card_a53978#1",
+      "format": "flip",
+      "prompt": "What signal does CoVeR use to select tokens?",
+      "back_html": "\u003cp\u003eOnly token coordinates. It is deterministic and training-free — no attention scores, no learned importance — choosing a set that collectively covers every region of the scene.\u003c/p\u003e"
+    },
+    {
+      "id": "card_a53978#2",
+      "format": "flip",
+      "prompt": "What limitation of voxelization pruners does CoVeR fix?",
+      "back_html": "\u003cp\u003eVoxelization cannot enforce an exact token budget and saturates as multi-view observations overlap in 3D, capping retention below target. CoVeR hits an exact per-scene budget.\u003c/p\u003e"
+    }
+  ]
+}

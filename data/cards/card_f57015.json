@@ -1,0 +1,93 @@
+{
+  "id": "card_f57015",
+  "slug": "apriel-voice-27b",
+  "type": "paper",
+  "title": "Apriel Voice 27B: One Open Model That Hears, Reasons and Calls Tools",
+  "hook": "Instead of chaining speech recognition, a dialogue LLM and text-to-speech logic, Apriel Voice takes speech straight into a reasoning backbone that can also call tools.",
+  "key_points": [
+    "Open speech-language model built on the post-trained Gemma 4 26B-A4B checkpoint, keeping text and image input.",
+    "Processes speech directly and emits responses and tool calls without a separate dialogue model.",
+    "Two-stage training: first build the speech interface, then jointly adapt projector and backbone.",
+    "Stage two mixes SFT, text replay and distillation losses to keep the backbone's text skills.",
+    "Thinking mode: 81.13 on Speech-BFCL tool calling and 65.51% task success on tau-Voice, at 1.91 s mean latency."
+  ],
+  "content_html": "\u003cp\u003eA useful voice assistant has to do more than transcribe: it must understand, reason, hold a conversation and act through tools. Aman Tiwari, Sai Rajeswar Mudumba and colleagues present Apriel Voice 27B Preview, an open speech-language model that does all of that in one backbone, built on the post-trained Gemma 4 26B-A4B checkpoint and keeping its text and image inputs.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eTraining happens in two stages. The first establishes the speech interface; the second jointly adapts the projector and backbone with supervised fine-tuning, text replay, and cross-entropy plus forward-KL distillation from a teacher. Conversational training data comes from automatically constructed speech-conditioned dialogues, and engineering tricks such as overlapping teacher and student computation make online distillation efficient.\u003c/p\u003e\n\u003cp\u003eIn thinking mode the authors report 98.90 on Big Bench Audio, 81.13 on Speech-BFCL tool calling and 65.51% task success on tau-Voice, with 1.91 seconds mean latency. It is labelled a preview, and the team deploys it on a custom serving platform for live voice interaction.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Aman Tiwari",
+      "Akshay Kalkunte",
+      "Sai Rajeswar Mudumba",
+      "et al."
+    ],
+    "url": "https://arxiv.org/abs/2610.40738",
+    "published_at": "2026-10-29",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "video-audio",
+    "releases"
+  ],
+  "tags": [
+    "paper",
+    "speech",
+    "open-source",
+    "agent"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-02",
+  "date": "2026-10-29",
+  "related": [
+    {
+      "id": "card_e4a022",
+      "slug": "hf-cerebras-gemma4-voice-ai",
+      "type": "news",
+      "title": "Hugging Face and Cerebras Bring Gemma 4 to Real-Time Voice AI",
+      "hook": "Multi-second delays are why voice assistants feel like phone menus. Running Gemma 4 on Cerebras hardware in a modular speech pipeline already powers 9,000+ Reachy Mini robots in production.",
+      "importance": 3,
+      "difficulty": "intro",
+      "date": "2026-07-01"
+    },
+    {
+      "id": "card_b00363",
+      "slug": "nemotronlabs-voicechat",
+      "type": "paper",
+      "title": "NemotronLabs VoiceChat: Full-Duplex Speech That Can Call Tools",
+      "hook": "Most voice models take turns. This open one listens and speaks at the same time — handling interruptions, backchannels, and function calls inside a single streaming stack.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-09-18"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_f57015#0",
+      "format": "flip",
+      "prompt": "What does Apriel Voice remove from a typical voice-assistant pipeline?",
+      "back_html": "\u003cp\u003eThe separate dialogue model: speech goes directly into one reasoning backbone that produces both responses and tool calls.\u003c/p\u003e"
+    },
+    {
+      "id": "card_f57015#1",
+      "format": "quiz",
+      "prompt": "Why does Apriel Voice's second training stage include text replay?",
+      "choices": [
+        {
+          "text": "To adapt the backbone to speech while preserving its existing text abilities",
+          "correct": true
+        },
+        {
+          "text": "To teach the model to generate audio waveforms",
+          "correct": false
+        },
+        {
+          "text": "To remove the image input modality",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe second stage jointly adapts projector and backbone; replaying text data and distilling from a teacher keeps the backbone's original skills intact.\u003c/p\u003e"
+    }
+  ]
+}

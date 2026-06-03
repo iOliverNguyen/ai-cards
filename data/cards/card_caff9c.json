@@ -1,0 +1,133 @@
+{
+  "id": "card_caff9c",
+  "slug": "veriharness-agentic-verification",
+  "type": "paper",
+  "title": "VeriHarness: Scaling Agentic Verification for Long-Horizon Tasks",
+  "hook": "Majority vote trusts what rollouts agree on. VeriHarness flips that: disagreement often exposes the right answer, while consensus can hide shared mistakes — so verify both with evidence.",
+  "key_points": [
+    "Repeated rollouts of a long-horizon agent task contain complementary correct claims; the hard part is deciding which to trust.",
+    "Key observation: disagreement between rollouts often exposes correct alternatives, while consensus can conceal errors.",
+    "Turns the generator's own LLM into an agentic verifier with a workspace, evidence tools, and reusable verification skills.",
+    "A disagreement resolver checks competing claims against the environment; a consensus challenger probes shared claims and missing requirements.",
+    "Selection plus evidence-backed revision beats a single rollout by about 6 points on average across five benchmarks and two models.",
+    "Needs no reference answers or rubrics at test time; verification skills can self-improve from failure feedback."
+  ],
+  "content_html": "\u003cp\u003eWhen an LLM agent works on a long, multi-step task, sampling several rollouts often produces a pile of partially right attempts, and no answer key to grade them. A team from Google Cloud AI Research and Cambridge (Zhang et al., October 2026) studies how to pick and repair the best result using only the same base model, and finds a twist on the usual majority-vote intuition: disagreement between rollouts often points to a correct alternative, while consensus can hide errors every rollout shares.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eHow it works\u003c/h2\u003e\n\u003cp\u003eVeriHarness turns the generator's own LLM into an \u003cem\u003eagentic\u003c/em\u003e verifier: it gets a workspace, tools for gathering evidence from the environment, and reusable verification skills. Two roles split the job. A disagreement resolver takes claims where rollouts conflict and checks each against real evidence. A consensus challenger goes after the claims everyone agrees on, testing them and looking for requirements the rollouts all missed. What they find drives which artifact gets selected and how it is revised.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eAcross five long-horizon workspace benchmarks and two frontier models (Gemini 3.5 Flash and Claude Opus 4.8), the authors report the best selection scores among the baselines they tested. Evidence-backed revision adds more, reaching roughly 6 points over a single rollout on average. They also show the verification skills can improve themselves from failure feedback. The broader lesson complements self-consistency: agreement is a weak signal when samples can fail in the same way, so verification should look for evidence rather than count votes. The team released about 26,000 rollouts for follow-up research.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Caiqi Zhang",
+      "Rujun Han",
+      "Zifeng Wang",
+      "Zoey CuiZhu",
+      "Nigel Collier",
+      "Tomas Pfister",
+      "Chen-Yu Lee"
+    ],
+    "url": "https://arxiv.org/abs/2610.00972",
+    "published_at": "2026-10-01",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "reasoning",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-05",
+  "date": "2026-10-01",
+  "related": [
+    {
+      "id": "card_f4c73d",
+      "slug": "llm-as-a-verifier",
+      "type": "paper",
+      "title": "LLM-as-a-Verifier: Verification as a New Scaling Axis",
+      "hook": "Everyone scales pretraining, post-training, and test-time compute. This paper argues verification — checking if a solution is correct — is its own scaling axis, and hits SOTA on four agentic benchmarks.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-06"
+    },
+    {
+      "id": "card_812537",
+      "slug": "self-consistency",
+      "type": "paper",
+      "title": "Self-Consistency Improves Chain-of-Thought Reasoning",
+      "hook": "Sample the model many times, let each run reason its own way, then take the majority answer - diverse reasoning paths vote out individual errors.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2022-03-21"
+    },
+    {
+      "id": "card_ad5b9e",
+      "slug": "claim-level-reliability-assessment",
+      "type": "paper",
+      "title": "Refute, Don't Resample: Claim-Level Reliability Assessment",
+      "hook": "Refuting a wrong claim needs one decisive flaw; building a right answer needs a flawless path. CLR spends test-time compute on that asymmetry instead of on more samples.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-12"
+    },
+    {
+      "id": "card_9f80ef",
+      "slug": "modal-ceiling-test-time-scaling",
+      "type": "paper",
+      "title": "When More Sampling Hurts: The Modal Ceiling and Correlation Ceiling of Test-Time Scaling",
+      "hook": "Sample a reasoning model dozens of times and coverage keeps climbing — but picking the right answer from the pile plateaus fast, and extra samples past that point can backfire.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-06-27"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_812537",
+      "slug": "self-consistency",
+      "type": "paper",
+      "title": "Self-Consistency Improves Chain-of-Thought Reasoning",
+      "hook": "Sample the model many times, let each run reason its own way, then take the majority answer - diverse reasoning paths vote out individual errors.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2022-03-21"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_caff9c#0",
+      "format": "quiz",
+      "prompt": "Why does VeriHarness not simply trust the claims most rollouts agree on?",
+      "choices": [
+        {
+          "text": "Consensus can conceal shared errors, while disagreement often exposes correct alternatives",
+          "correct": true
+        },
+        {
+          "text": "Agreement between rollouts is too expensive to measure on long-horizon tasks",
+          "correct": false
+        },
+        {
+          "text": "Majority vote only works when reference answers are available at test time",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe authors found that rollouts can agree on the same mistake, and that the minority claim in a disagreement is often the correct one, so both cases need checking against evidence.\u003c/p\u003e"
+    },
+    {
+      "id": "card_caff9c#1",
+      "format": "flip",
+      "prompt": "What are VeriHarness's two verification roles, and what does each check?",
+      "back_html": "\u003cp\u003eA \u003cstrong\u003edisagreement resolver\u003c/strong\u003e checks competing claims against environmental evidence; a \u003cstrong\u003econsensus challenger\u003c/strong\u003e tests claims the rollouts share and searches for requirements they all omitted.\u003c/p\u003e"
+    },
+    {
+      "id": "card_caff9c#2",
+      "format": "flip",
+      "prompt": "How does VeriHarness strengthen verification without a bigger model or grading rubrics?",
+      "back_html": "\u003cp\u003eIt gives the same base LLM an agentic setup — a workspace, evidence tools, and reusable verification skills — so it checks claims against the environment instead of judging text alone.\u003c/p\u003e"
+    }
+  ]
+}

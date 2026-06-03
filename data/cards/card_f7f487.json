@@ -1,0 +1,119 @@
+{
+  "id": "card_f7f487",
+  "slug": "muon-continual-learning",
+  "type": "paper",
+  "title": "Muon Can Outperform Dedicated Continual Learning Methods",
+  "hook": "Methods that fight forgetting by penalizing overlap with past weights may be redoing work the optimizer already does. Plain LoRA with Muon keeps up — and the reason is geometry.",
+  "key_points": [
+    "Continual learning with LoRA usually mitigates forgetting by penalizing overlap between a new update and accumulated past weights.",
+    "The authors ask whether that restriction has to be task-aware, or whether a generic one from the optimizer suffices.",
+    "Plain incremental LoRA trained with Muon, which orthogonalizes each update, matches O-LoRA and ELLA on the Standard CL Benchmark and beats every AdamW configuration on TRACE.",
+    "One update-constraining mechanism appears to be enough; adding a second doesn't help, and for the most restrictive method costs 8.4 points of accuracy and task plasticity.",
+    "The difference is not update size — Muon's updates are 0.91 to 2.06 times AdamW's — but how the update is distributed.",
+    "AdamW confines updates to 1.4–1.8 effective singular directions; Muon spreads them over 7.0, with no overlap between the two in any tracked run."
+  ],
+  "content_html": "\u003cp\u003eContinual learning with LoRA usually works by penalizing how much a new update overlaps with the accumulated past weights. That discourages certain directions but says nothing about how an update spends its energy over the directions that remain. Sincari and colleagues ask whether the restriction has to be task-aware at all, or whether a generic one supplied by the optimizer will do.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe experiment\u003c/h2\u003e\n\u003cp\u003eThey train a plain incremental LoRA with Muon — an optimizer that orthogonalizes each update — and compare against O-LoRA and ELLA across five seeds and three task orders on the Standard CL Benchmark, plus three seeds on TRACE. IncLoRA+Muon lands in the accuracy band of the dedicated methods on Standard CL and improves on every AdamW configuration on TRACE.\u003c/p\u003e\n\u003ch2\u003eWhy\u003c/h2\u003e\n\u003cp\u003eThe mechanism isn't update magnitude: under Muon updates are 0.91 to 2.06 times the AdamW ones. It's distribution. AdamW confines its updates to between 1.4 and 1.8 effective singular directions; Muon spreads them over 7.0, and across every tracked run the two ranges never overlap. Stacking a dedicated CL penalty on top doesn't add anything, and with the most restrictive method it costs 8.4 accuracy points and the plasticity to fit each new task. One update-constraining mechanism is enough, whether it comes from the loss or from the optimizer — which suggests part of the credit given to dedicated continual-learning methods really belongs to the geometry of the optimizer's updates.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Sebastian George Sincari",
+      "Bogdan Alexandru Gheorghe",
+      "Antonio Barbalau"
+    ],
+    "url": "https://arxiv.org/abs/2609.24678",
+    "published_at": "2026-09-21",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "optimization",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-09-24",
+  "date": "2026-09-21",
+  "related": [
+    {
+      "id": "card_f399a5",
+      "slug": "muon-optimizer",
+      "type": "blog",
+      "title": "Muon: An Optimizer for Hidden Layers",
+      "hook": "Muon orthogonalizes each gradient update before applying it — and trained networks faster than AdamW, the first serious challenger to Adam's reign in years.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2024-12-08"
+    },
+    {
+      "id": "card_8e09e5",
+      "slug": "muon-saddle-to-saddle-dynamics",
+      "type": "paper",
+      "title": "Why Muon Skips Gradient Descent's Slow Start",
+      "hook": "Small-init gradient descent crawls through a 'saddle-to-saddle' bottleneck — Muon skips it, learning every mode at once and staying stable past where gradient descent blows up.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-06-29"
+    },
+    {
+      "id": "card_c31cb7",
+      "slug": "knowledge-distillation",
+      "type": "paper",
+      "title": "Distilling the Knowledge in a Neural Network",
+      "hook": "A big model's softened probabilities say more than hard labels - they reveal how classes relate, so training a small model to mimic them transfers knowledge a one-hot target never could.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2015-03-09"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_f399a5",
+      "slug": "muon-optimizer",
+      "type": "blog",
+      "title": "Muon: An Optimizer for Hidden Layers",
+      "hook": "Muon orthogonalizes each gradient update before applying it — and trained networks faster than AdamW, the first serious challenger to Adam's reign in years.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2024-12-08"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_f7f487#0",
+      "format": "flip",
+      "prompt": "What property of Muon do the authors credit for its continual-learning performance?",
+      "back_html": "\u003cp\u003eIt orthogonalizes each update, spreading the update's energy over many singular directions instead of concentrating it in a few.\u003c/p\u003e"
+    },
+    {
+      "id": "card_f7f487#1",
+      "format": "quiz",
+      "prompt": "What separated Muon from AdamW in these continual-learning runs?",
+      "choices": [
+        {
+          "text": "How the update was distributed across singular directions, not how large it was",
+          "correct": true
+        },
+        {
+          "text": "Muon's updates were an order of magnitude smaller",
+          "correct": false
+        },
+        {
+          "text": "Muon used a task-aware penalty that AdamW lacked",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eUpdate magnitude was comparable (0.91x–2.06x), but AdamW confined updates to 1.4–1.8 effective directions while Muon spread them over 7.0.\u003c/p\u003e"
+    },
+    {
+      "id": "card_f7f487#2",
+      "format": "flip",
+      "prompt": "What happened when a dedicated CL penalty was stacked on top of Muon's constraint?",
+      "back_html": "\u003cp\u003eIt didn't help on Standard CL, and with the most restrictive method it cost 8.4 points of accuracy and the plasticity to fit each task — one constraining mechanism is enough.\u003c/p\u003e"
+    }
+  ]
+}

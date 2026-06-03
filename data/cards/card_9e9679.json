@@ -1,0 +1,118 @@
+{
+  "id": "card_9e9679",
+  "slug": "virtual-head-attention",
+  "type": "paper",
+  "title": "Virtual Head Attention: Fewer KV Heads, Better Quality, and It Folds Back Into Plain GQA",
+  "hook": "Two linear tricks improve KV-cache size, compute and quality at once, then fold away at inference to leave a plain two-KV-head GQA model.",
+  "key_points": [
+    "The 'impossible triangle': KV cache size vs training/prefill FLOPs vs quality. GQA, MLA and MFA each sacrifice one.",
+    "Q Premix recovers head diversity from halved query heads; Linear Postmix fuses heads via a low-rank residual.",
+    "Both are linear, so they fold into the Q and output projections: inference is plain GQA-2.",
+    "Matches or beats GQA at four scales with 4x less KV cache than GQA-8 (dense) and 2x less than GQA-4 (MoE).",
+    "In a matched 10B-A1B MoE, RULER average over 8K to 128K was 84.4 vs 73.0 for GQA."
+  ],
+  "content_html": "\u003cp\u003eAttention design for long-context LLMs faces what Ding et al. call an \u0026quot;impossible triangle\u0026quot;: KV-cache size, training and prefill FLOPs, and model quality. Grouped-query attention keeps quality but has a large cache. MLA compresses the cache but loses quality, and MFA compresses it while adding compute.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eVirtual Head Attention adds two lightweight linear operations. \u003cem\u003eQ Premix\u003c/em\u003e applies a near-identity transform to the queries within each KV group, recovering \u0026quot;virtual\u0026quot; head diversity even though the number of physical query heads is halved. \u003cem\u003eLinear Postmix\u003c/em\u003e fuses features across heads through a low-rank residual. Because neither is nonlinear, both fold into the existing projections at inference. The deployed model is plain GQA with two KV heads, so all existing GQA optimizations still apply, and the large group size keeps Tensor Cores busy during decoding.\u003c/p\u003e\n\u003cp\u003eIn 50B-token pretraining at four scales, VHA edged out GQA every time while using 4x less KV cache than GQA-8 (dense) or 2x less than GQA-4 (MoE), and about 7.9% fewer training and prefill FLOPs. On a 30B-A3B MoE trained on 500B tokens, it beat both MLA and GQA-4. In a matched 10B-A1B long-context comparison, its RULER average was 84.4, against 73.0 for GQA.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Xibo Ding",
+      "Guoxia Wang",
+      "Jinle Zeng",
+      "Jiabin Yang",
+      "Sirui Tao",
+      "Chao Yang",
+      "Dianhai Yu"
+    ],
+    "url": "https://arxiv.org/abs/2610.17959",
+    "published_at": "2026-10-13",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "attention-mechanisms",
+    "inference",
+    "papers-this-week"
+  ],
+  "tags": [
+    "attention",
+    "efficiency",
+    "architecture",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-19",
+  "date": "2026-10-13",
+  "related": [
+    {
+      "id": "card_a114e8",
+      "slug": "grouped-query-attention",
+      "type": "paper",
+      "title": "Grouped-Query Attention (GQA)",
+      "hook": "Split the difference between multi-head and multi-query attention: share KV heads across groups of query heads and get most of the memory savings with little quality loss.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2023-05-22"
+    },
+    {
+      "id": "card_eb40d3",
+      "slug": "multi-head-attention",
+      "type": "resource",
+      "title": "The Annotated Transformer",
+      "hook": "Want to truly get multi-head attention? Read the Transformer paper line by line — next to runnable PyTorch that implements every equation.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2018-04-03"
+    },
+    {
+      "id": "card_688904",
+      "slug": "kv-cache-and-batching",
+      "type": "concept",
+      "title": "The KV Cache \u0026 Continuous Batching",
+      "hook": "Generating one token reuses every prior key and value - that growing cache is why LLM inference is memory-bound, and continuous batching is how servers fight back.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-11-09"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_a114e8",
+      "slug": "grouped-query-attention",
+      "type": "paper",
+      "title": "Grouped-Query Attention (GQA)",
+      "hook": "Split the difference between multi-head and multi-query attention: share KV heads across groups of query heads and get most of the memory savings with little quality loss.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2023-05-22"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_9e9679#0",
+      "format": "flip",
+      "prompt": "Why does Virtual Head Attention cost nothing extra at inference time?",
+      "back_html": "\u003cp\u003eIts two additions, Q Premix and Linear Postmix, are purely linear. They fold into the query and output projections, leaving a standard GQA-2 model that reuses existing GQA kernels.\u003c/p\u003e"
+    },
+    {
+      "id": "card_9e9679#1",
+      "format": "quiz",
+      "prompt": "What three-way trade-off does VHA claim to improve on all at once?",
+      "choices": [
+        {
+          "text": "KV cache size, training/prefill FLOPs, and model quality",
+          "correct": true
+        },
+        {
+          "text": "Vocabulary size, context length, and batch size",
+          "correct": false
+        },
+        {
+          "text": "Number of layers, hidden width, and learning rate",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eGQA keeps quality but has a large cache, MLA compresses the cache but loses quality, and MFA compresses it at higher compute. VHA aims to improve all three.\u003c/p\u003e"
+    }
+  ]
+}

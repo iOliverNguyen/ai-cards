@@ -1,0 +1,124 @@
+{
+  "id": "card_cbe470",
+  "slug": "denoising-objectives-limited-data",
+  "type": "paper",
+  "title": "Denoising Objectives Extend the Value of Limited Data",
+  "hook": "Now that compute outruns fresh text, labs repeat data — and next-token training overfits. Mixing in span-masking denoising nearly halves that overfitting for free.",
+  "key_points": [
+    "Causal LM won when data was plentiful; today recipes repeat data, and CLM overfits under repetition.",
+    "Adding denoising objectives like span masking resamples a new corruption every pass, resisting memorization.",
+    "Across sizes, data budgets and repeat counts, it cuts overfitting by nearly half.",
+    "Cost in single-epoch training is negligible, so models can train more epochs and reach lower loss.",
+    "Gains carry to downstream math when a small domain corpus is repeated in pre- or mid-training."
+  ],
+  "content_html": "\u003cp\u003eCausal language modeling — predict the next token — became the standard pretraining objective when high-quality data was abundant relative to compute. That's flipped: compute now outpaces fresh data, so training recipes repeat the same text, and next-token prediction overfits when it sees examples again.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe fix\u003c/h2\u003e\n\u003cp\u003eLovelace et al. supplement CLM with denoising objectives such as span masking, the T5-style task of filling in removed spans. Because the corruption is resampled on every pass, repeated data stays \u0026quot;new\u0026quot; to the model. A scaling study over model sizes, unique-data budgets and repetition counts shows overfitting drops by nearly half, with negligible cost in single-epoch training.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eIt's a drop-in change: models can run more epochs on limited data and reach lower loss than CLM alone, and the benefit extends to math reasoning when a small domain corpus is repeated in pre- or mid-training.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Justin Lovelace",
+      "Christian Belardi",
+      "Srivatsa Kundurthy",
+      "Shriya Sudhakar",
+      "Kilian Q. Weinberger"
+    ],
+    "url": "https://arxiv.org/abs/2612.16107",
+    "published_at": "2026-12-10",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "pretraining",
+    "language-models",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "nlp",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-12-14",
+  "date": "2026-12-10",
+  "related": [
+    {
+      "id": "card_297a83",
+      "slug": "domain-data-repetition-scaling",
+      "type": "paper",
+      "title": "How Many Times Should You Repeat Your Best Data?",
+      "hook": "Good domain data doesn't scale like web crawl, so it gets diluted as models grow. How often can you repeat it before overfitting? The answer tracks the domain's loss, not its size.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-14"
+    },
+    {
+      "id": "card_dbf89f",
+      "slug": "multi-epoch-pretraining-ensembles",
+      "type": "paper",
+      "title": "A Scaling Theory for When Pretraining Runs Out of Data",
+      "hook": "When there's no fresh data left, repeating epochs eventually hurts. Averaging an ensemble's logits delays that damage, and a theory says how to split compute between ensemble size and training time.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-11-02"
+    },
+    {
+      "id": "card_887da5",
+      "slug": "t5-text-to-text",
+      "type": "paper",
+      "title": "T5: Text-to-Text Transfer Transformer",
+      "hook": "What if translation, classification, and summarization were all just text-in, text-out? T5 makes one model and one recipe handle them all.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2019-10-23"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_cbe470#0",
+      "format": "flip",
+      "prompt": "Why do denoising objectives resist overfitting on repeated data?",
+      "back_html": "\u003cp\u003eThey resample the corruption (e.g. which spans are masked) on every pass, so the model never sees exactly the same training example twice.\u003c/p\u003e"
+    },
+    {
+      "id": "card_cbe470#1",
+      "format": "quiz",
+      "prompt": "What changed to make plain causal LM pretraining a weaker default?",
+      "choices": [
+        {
+          "text": "Compute now outpaces unique high-quality data, so recipes repeat data and CLM overfits",
+          "correct": true
+        },
+        {
+          "text": "Transformers stopped scaling with more parameters",
+          "correct": false
+        },
+        {
+          "text": "Tokenizers became too large for next-token prediction",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eCLM dominated when data was abundant relative to compute; under repetition it overfits, which denoising helps counter.\u003c/p\u003e"
+    },
+    {
+      "id": "card_cbe470#2",
+      "format": "quiz",
+      "prompt": "What is the practical payoff of supplementing CLM with denoising?",
+      "choices": [
+        {
+          "text": "Training for more epochs on the same data and reaching lower loss",
+          "correct": true
+        },
+        {
+          "text": "Faster inference from bidirectional attention",
+          "correct": false
+        },
+        {
+          "text": "No need for any unique data at all",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eOverfitting drops by nearly half at negligible single-epoch cost, so the same data supports more useful epochs.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "id": "card_c6c0df",
+  "slug": "two-clocks-rlvr-batch-size",
+  "type": "paper",
+  "title": "Two Clocks: Why Bigger RLVR Batches Learn Slower but Fail on Schedule",
+  "hook": "Scaling the rollout batch with a square-root learning rate is supposed to keep RL progress per sample constant. It doesn't, and the reason gives you a simple batch schedule.",
+  "key_points": [
+    "RLVR rollouts are expensive, so teams grow batches and scale the learning rate by the square root of the batch size.",
+    "One clock counts samples needed to make progress; a second counts samples consumed before training collapses.",
+    "Larger batches take fewer, longer steps and lose more to curvature: past a critical batch, sample efficiency drops.",
+    "The failure clock stays roughly fixed in samples along the square-root rule, so collapse arrives on schedule.",
+    "Ratio clipping delays failure but the progress gap persists; held on Qwen2.5-Math-1.5B, another dataset and a 7B model.",
+    "Recipe: start below the critical batch, then switch to a larger batch before the failure point."
+  ],
+  "content_html": "\u003cp\u003eReinforcement learning with verifiable rewards (RLVR) burns compute generating rollouts, so a common move is to grow the rollout batch and scale the learning rate by its square root. That is meant to keep progress per sample roughly constant. Yuante Li and colleagues (arXiv, October 2026) show it holds for a single optimizer step, but not over real multi-step training.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eTheir \u003cstrong\u003etwo-clock\u003c/strong\u003e framework separates the samples needed to make progress from the samples consumed before training collapses. Under a local quadratic model, bigger batches take fewer, longer steps and lose more to curvature, which creates a learning-rate-dependent critical batch beyond which efficiency degrades. Meanwhile the failure clock stays roughly fixed in samples, so bigger batches learn less before they break.\u003c/p\u003e\n\u003cp\u003eControlled GRPO runs on Qwen2.5-Math-1.5B across a 16x batch range back both predictions. Ratio clipping delays collapse (especially at large batch) but doesn't close the progress gap. Widening the clip buys a brief speed-up at the cost of stability. The gap reappears on another dataset, a general-purpose checkpoint and a 7B model. The practical upshot is a schedule: begin small, switch to a larger batch before failure. Code is on GitHub.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Yuante Li",
+      "Junwei Quan",
+      "Kai Qiu",
+      "Kate Zhang",
+      "Yicheng Tao"
+    ],
+    "url": "https://arxiv.org/abs/2610.18853",
+    "published_at": "2026-10-13",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "rlhf",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "reasoning",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-15",
+  "date": "2026-10-13",
+  "related": [
+    {
+      "id": "card_19d697",
+      "slug": "spurious-advantage-grpo",
+      "type": "paper",
+      "title": "GRPO Rewards Lucky Guesses",
+      "hook": "GRPO's advantage estimator can't tell reasoning from guessing — a rollout that stumbles onto the right answer gets the same high magnitude, quietly training the policy to gamble.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-03"
+    },
+    {
+      "id": "card_8a1aa9",
+      "slug": "evolution-strategies-vs-grpo",
+      "type": "paper",
+      "title": "Evolution Strategies Beat GRPO on Reasoning Coverage",
+      "hook": "GRPO sharpens one answer and collapses entropy. Evolution strategies keep the population diverse — improving pass@1 while also raising pass@k, which GRPO gives up.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-08-27"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_c6c0df#0",
+      "format": "flip",
+      "prompt": "Why do larger rollout batches lose sample efficiency even under the square-root learning-rate rule?",
+      "back_html": "\u003cp\u003eThe rule preserves first-order drift per sample but not progress. Bigger batches take fewer, longer updates that lose more to curvature, so past a critical batch each sample buys less progress.\u003c/p\u003e"
+    },
+    {
+      "id": "card_c6c0df#1",
+      "format": "quiz",
+      "prompt": "What do the two 'clocks' in this RLVR framework measure?",
+      "choices": [
+        {
+          "text": "Samples needed to make progress, and samples consumed before collapse",
+          "correct": true
+        },
+        {
+          "text": "Wall-clock time for rollouts, and wall-clock time for gradient steps",
+          "correct": false
+        },
+        {
+          "text": "Steps for the policy, and steps for the reward model",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eSeparating the progress clock from the failure clock shows that bigger batches slow the first while leaving the second roughly unchanged in samples.\u003c/p\u003e"
+    },
+    {
+      "id": "card_c6c0df#2",
+      "format": "quiz",
+      "prompt": "What batch schedule does the two-clock analysis suggest for multi-step RLVR?",
+      "choices": [
+        {
+          "text": "Start below the critical batch, then switch to a larger batch before failure",
+          "correct": true
+        },
+        {
+          "text": "Use the largest batch the hardware allows from the start",
+          "correct": false
+        },
+        {
+          "text": "Shrink the batch steadily as training proceeds",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eSmall batches make progress efficiently early on. Moving to a larger batch before the failure clock runs out extends stable training.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "id": "card_02cb45",
+  "slug": "glance-forcing-causal-video-distillation",
+  "type": "paper",
+  "title": "Glance Forcing: Turning Video Diffusion Causal for One GPU-Hour",
+  "hook": "Converting a bidirectional video diffusion model into a fast causal streamer used to cost tens of thousands of GPU-hours of teacher trajectories. Glance Forcing does it with a single trajectory.",
+  "key_points": [
+    "Causal video students are usually distilled from PF-ODE teacher trajectories that cost thousands of GPU-hours and terabytes to collect.",
+    "Cutting supervision to one trajectory collapses a single student: high-noise and low-noise denoising behave too differently.",
+    "Glance Forcing splits the trajectory into slow and fast experts, each with its own objective, with the teacher kept frozen.",
+    "The split suggests PF-ODE distillation mainly straightens trajectory geometry; distribution matching sets output quality.",
+    "With one trajectory (~1 A100-hour) it edges past the fully trained baseline on VBench Total (84.04 to 84.22)."
+  ],
+  "content_html": "\u003cp\u003eReal-time video generation and video world models need autoregressive, causal output: frames produced in order, without peeking ahead. The standard recipe distills a bidirectional diffusion model into a few-step causal student, but it leans on offline Probability Flow ODE (PF-ODE) trajectories from the teacher, which cost tens of thousands of GPU-hours and terabytes of storage. Dong et al. show that cost can almost vanish.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003ePushing to the extreme of one supervising trajectory breaks a standard student, and the authors trace why: early high-noise steps decide semantic layout and motion, late low-noise steps decide texture, and the two have different curvature and optimization behavior. Glance Forcing gives each regime its own expert (a slow and a fast one) with tailored objectives, leaving the teacher frozen. That separation also exposes a general mechanism, per the authors: PF-ODE distillation mostly straightens few-step trajectories, while distribution matching separately controls sample quality. Using one trajectory, roughly one A100-hour of collection, they report a slightly higher VBench Total than the fully trained state of the art (84.22 vs 84.04), larger gains in dynamic degree, VisionReward, and instruction-following, and a human-rater preference over strong baselines. Dong et al., arXiv 2026 (arxiv.org/abs/2610.20220).\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Zhuobai Dong",
+      "Junchao Yi",
+      "Hu Jian Guo",
+      "Linjie Li",
+      "Rui Zhao",
+      "Alex Jinpeng Wang"
+    ],
+    "url": "https://arxiv.org/abs/2610.20220",
+    "published_at": "2026-10-14",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "video-audio",
+    "distillation",
+    "diffusion",
+    "papers-this-week"
+  ],
+  "tags": [
+    "generative",
+    "efficiency",
+    "vision",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-15",
+  "date": "2026-10-14",
+  "related": [
+    {
+      "id": "card_c84948",
+      "slug": "flex-forcing-unified-video-diffusion",
+      "type": "paper",
+      "title": "Flex-Forcing: One Video Diffusion Model, Two Inference Modes",
+      "hook": "Video diffusion models used to force a choice: globally coherent but slow, or fast streaming that drifts apart. Flex-Forcing chunks time and denoising steps together so one model does both.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-07-03"
+    },
+    {
+      "id": "card_9a39ed",
+      "slug": "memory-in-autoregressive-video-generation",
+      "type": "paper",
+      "title": "Memory for Autoregressive Video Generation: A Survey",
+      "hook": "Generate video frame by frame long enough and the context window forgets what the scene contained. This survey maps how the field is trying to make video models remember.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-09-23"
+    },
+    {
+      "id": "card_c31cb7",
+      "slug": "knowledge-distillation",
+      "type": "paper",
+      "title": "Distilling the Knowledge in a Neural Network",
+      "hook": "A big model's softened probabilities say more than hard labels - they reveal how classes relate, so training a small model to mimic them transfers knowledge a one-hot target never could.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2015-03-09"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_2b95b6",
+      "slug": "denoising-diffusion-probabilistic-models",
+      "type": "paper",
+      "title": "Denoising Diffusion Probabilistic Models (DDPM)",
+      "hook": "Wreck an image into pure static one tiny step at a time, then train a network to undo it. Run the undo from random noise and you get a brand-new image.",
+      "importance": 5,
+      "difficulty": "deep",
+      "date": "2020-06-19"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_02cb45#0",
+      "format": "flip",
+      "prompt": "Why does a single student fail when distilled from just one teacher trajectory?",
+      "back_html": "\u003cp\u003eThe high-noise regime (layout, motion) and low-noise regime (fine texture) have very different curvature and optimization behavior, so one monolithic student suffers representation interference trying to fit both.\u003c/p\u003e"
+    },
+    {
+      "id": "card_02cb45#1",
+      "format": "quiz",
+      "prompt": "According to Glance Forcing's analysis, what does the PF-ODE distillation stage mainly do?",
+      "choices": [
+        {
+          "text": "Straightens the few-step trajectory geometry",
+          "correct": true
+        },
+        {
+          "text": "Sets the final distributional quality of samples",
+          "correct": false
+        },
+        {
+          "text": "Teaches the student fine texture detail",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe authors find PF-ODE distillation mostly straightens trajectories, while the later distribution-matching stage independently governs distributional quality.\u003c/p\u003e"
+    },
+    {
+      "id": "card_02cb45#2",
+      "format": "quiz",
+      "prompt": "How does Glance Forcing avoid interference between denoising regimes?",
+      "choices": [
+        {
+          "text": "Two experts, slow and fast, each with a stage-specific objective",
+          "correct": true
+        },
+        {
+          "text": "Fine-tuning the teacher jointly with the student",
+          "correct": false
+        },
+        {
+          "text": "Collecting many more PF-ODE trajectories",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eIt decouples the trajectory into complementary slow and fast experts while keeping the pretrained teacher entirely frozen.\u003c/p\u003e"
+    }
+  ]
+}

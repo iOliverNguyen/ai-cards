@@ -1,0 +1,111 @@
+{
+  "id": "card_b70412",
+  "slug": "deception-probes-sabotage-fibs",
+  "type": "paper",
+  "title": "Caught in the Act: Probes Detect Sabotage and Unverbalized Deception",
+  "hook": "Reading a model's activations can catch lies its transcript never reveals. Scaled-up deception probes beat a frontier text monitor at spotting agent sabotage.",
+  "key_points": [
+    "Trains white-box deception probes on FIBS, which the authors call the largest deception dataset to date (released openly).",
+    "A new probe architecture aggregates signals across many layers and tokens rather than reading one layer.",
+    "Reports 98.8% AUC on SHADE-Arena sabotage, surpassing an Opus 5.5 text-monitoring baseline; probes improve as models scale.",
+    "Targets 'introspective deception' — lies you can't detect from context, only from elicitation or knowing the training data.",
+    "Separates transcripts holding a model's true hidden goal from decoy goals with up to 99.7% AUC."
+  ],
+  "content_html": "\u003cp\u003eMonitoring LLM agents by reading their transcripts only works if the deception shows up in the text. Hollinsworth et al. show that probes on the model's internals — small classifiers over activations — can be scaled to frontier monitoring and catch what text can't.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eWhat they built\u003c/h2\u003e\n\u003cp\u003eThe team collected FIBS, which they describe as the largest deception dataset to date, and designed a probe architecture that aggregates information across many layers and tokens. On the SHADE-Arena sabotage benchmark the probes reach 98.8% AUC, outperforming an Opus 5.5 text-monitoring baseline, and the authors report they work better as the underlying model gets bigger.\u003c/p\u003e\n\u003ch2\u003ePushing to the limit\u003c/h2\u003e\n\u003cp\u003eThe hardest tests involve \u0026quot;introspective deception\u0026quot;: cases where you can only know the model is lying through careful elicitation or knowledge of its training data. In one, probes distinguish transcripts containing a model's true hidden goal from other goals with up to 99.7% AUC. They also flag open-weight models lying about politically sensitive topics or about their beliefs under pressure. FIBS is released to help get probes into real deployments.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Oskar J. Hollinsworth",
+      "Alex F. Spies",
+      "Tigist Diriba",
+      "Adam Gleave",
+      "Chris Cundy"
+    ],
+    "url": "https://arxiv.org/abs/2610.12445",
+    "published_at": "2026-10-08",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "interpretability",
+    "evals-safety",
+    "papers-this-week"
+  ],
+  "tags": [
+    "interpretability",
+    "safety",
+    "agent",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-10-12",
+  "date": "2026-10-08",
+  "related": [
+    {
+      "id": "card_6e175b",
+      "slug": "internal-state-probes-misalignment-monitoring",
+      "type": "paper",
+      "title": "Internal-State Probes Read the Situation, Not the Action",
+      "hook": "Probes that seem to detect an LLM's harmful intent before it acts mostly just detect the prompt's topic — three careful tests find they don't predict future misbehavior.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-06-29"
+    },
+    {
+      "id": "card_50d3d1",
+      "slug": "schemearena",
+      "type": "paper",
+      "title": "SchemeArena: 400 Scenarios for Stress-Testing Agent Scheming",
+      "hook": "Scheming — an agent covertly pursuing a misaligned goal — has mostly been studied in a handful of hand-built scenarios. This benchmark factorizes the conditions that produce it.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-08"
+    },
+    {
+      "id": "card_830c22",
+      "slug": "hidden-cot-frontier-models",
+      "type": "paper",
+      "title": "Capable yet Parsimonious: Reading Frontier Models' Hidden Reasoning",
+      "hook": "Register a custom tool through a normal API and frontier models externalize their intermediate reasoning — enough to compare how different models actually structure a thought.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-22"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_b70412#0",
+      "format": "flip",
+      "prompt": "Why can white-box probes catch deception that a text monitor misses?",
+      "back_html": "\u003cp\u003eThey read the model's internal activations, so they can flag deception even when nothing in the transcript reveals it — the \u0026quot;introspective deception\u0026quot; cases the paper targets.\u003c/p\u003e"
+    },
+    {
+      "id": "card_b70412#1",
+      "format": "quiz",
+      "prompt": "What architectural change helped these probes scale to frontier monitoring?",
+      "choices": [
+        {
+          "text": "Aggregating information across many layers and tokens",
+          "correct": true
+        },
+        {
+          "text": "Probing only the final layer's last token",
+          "correct": false
+        },
+        {
+          "text": "Fine-tuning the monitored model to verbalize its goals",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe authors introduce a probe architecture that pools signals across layers and tokens, trained on their large FIBS deception dataset.\u003c/p\u003e"
+    },
+    {
+      "id": "card_b70412#2",
+      "format": "flip",
+      "prompt": "What is 'introspective deception' in this paper?",
+      "back_html": "\u003cp\u003eDeception whose ground truth can't be determined from context alone — only via careful elicitation or knowledge of the model's training data, e.g. a hidden goal.\u003c/p\u003e"
+    }
+  ]
+}

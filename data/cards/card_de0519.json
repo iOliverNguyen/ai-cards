@@ -1,0 +1,100 @@
+{
+  "id": "card_de0519",
+  "slug": "non-penetrating-world-models",
+  "type": "paper",
+  "title": "Non-penetrating World Models",
+  "hook": "Video world models happily let you walk through walls, yet their hidden states already know when a move will clip an obstacle. A small probe reads that out and swaps the action before it happens.",
+  "key_points": [
+    "NoPeBench tests whether interactive video world models stop objects or the camera from passing through physical obstacles.",
+    "None of the open-source world models evaluated reliably prevents penetration.",
+    "Even so, a frozen diffusion transformer's hidden states can predict whether a candidate action will penetrate an obstacle.",
+    "NoPeWorld trains a small head on those hidden states, flags unsafe actions, and replaces them with safe ones that best keep the original intent.",
+    "Averaged over six world models, the violation rate falls from 74% to 16%, with zero-shot transfer to open-domain images, third-person views, and moving obstacles."
+  ],
+  "content_html": "\u003cp\u003eInteractive video world models generate the next frames in response to actions, like moving forward or turning. A common failure is that the camera or an object simply passes through a wall. Dai et al. (November 2026) introduce \u003cstrong\u003eNoPeBench\u003c/strong\u003e to measure this and find that none of the open-source models they tested reliably prevents it.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe model knows more than it shows\u003c/h2\u003e\n\u003cp\u003eThe interesting result is that the models already \u003cem\u003eencode\u003c/em\u003e the answer. A diffusion transformer's hidden states can predict whether a candidate action is about to penetrate an obstacle, even though the generated video goes ahead and penetrates anyway. This fits a recurring pattern in interpretability: a model can represent something internally that its outputs ignore.\u003c/p\u003e\n\u003ch2\u003eNoPeWorld\u003c/h2\u003e\n\u003cp\u003eThe fix is deliberately simple. A small prediction head is trained on the frozen DiT's hidden states to label each candidate action as safe or unsafe. Unsafe actions are swapped for safe ones that best preserve what the user meant to do. Across six video world models, the authors report the physical-violation rate dropping from 74% to 16%, and the method transfers zero-shot to open-domain imagery, third-person viewpoints, and moving obstacles. Code, benchmark, and weights are public.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Yuhang Dai",
+      "Yinwei Wu",
+      "Ziyue Lin",
+      "Han Ji",
+      "Xingyi Yang"
+    ],
+    "url": "https://arxiv.org/abs/2611.27963",
+    "published_at": "2026-11-20",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "video-audio",
+    "papers-this-week"
+  ],
+  "tags": [
+    "generative",
+    "vision",
+    "interpretability",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-11-23",
+  "date": "2026-11-20",
+  "related": [
+    {
+      "id": "card_7e087b",
+      "slug": "world-models-persistent-state",
+      "type": "paper",
+      "title": "World Models Lack a Persistent State",
+      "hook": "Today's video world models render great frames but treat the world like a tracking shot: look away and back, and off-screen events freeze instead of running on — the moon keeps orbiting unwatched.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-06-18"
+    },
+    {
+      "id": "card_957531",
+      "slug": "egocentric-video-world-model-limits",
+      "type": "paper",
+      "title": "What 30,000 Hours of Egocentric Video Does Not Teach",
+      "hook": "Scale first-person video 100x and a world model learns the person well — but the objects they touch barely improve. Data alone won't close the gap.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-08"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_de0519#0",
+      "format": "quiz",
+      "prompt": "What surprising finding makes NoPeWorld possible?",
+      "choices": [
+        {
+          "text": "Frozen world-model hidden states already predict whether an action will pass through an obstacle",
+          "correct": true
+        },
+        {
+          "text": "Existing open-source world models already avoid penetration once fine-tuned on more video",
+          "correct": false
+        },
+        {
+          "text": "Penetration can only be detected by an external physics simulator",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe models fail to \u003cem\u003eprevent\u003c/em\u003e penetration, but their DiT hidden states encode enough to \u003cem\u003epredict\u003c/em\u003e it, so a small probe on top can catch unsafe actions.\u003c/p\u003e"
+    },
+    {
+      "id": "card_de0519#1",
+      "format": "flip",
+      "prompt": "What does NoPeWorld do once it flags an action as unsafe?",
+      "back_html": "\u003cp\u003eIt replaces the action with a safe one that best preserves the original intent, rather than just blocking the move.\u003c/p\u003e"
+    },
+    {
+      "id": "card_de0519#2",
+      "format": "flip",
+      "prompt": "Why is NoPeWorld called lightweight?",
+      "back_html": "\u003cp\u003eThe world model stays frozen. Only a small prediction head is trained on its hidden states to classify candidate actions as safe or unsafe.\u003c/p\u003e"
+    }
+  ]
+}

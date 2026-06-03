@@ -1,0 +1,100 @@
+{
+  "id": "card_faec5a",
+  "slug": "stale-agent-instruction-files",
+  "type": "paper",
+  "title": "When CLAUDE.md Goes Stale: The Hidden Cost of Outdated Agent Instructions",
+  "hook": "A moved test folder, an old path still in AGENTS.md — coding agents follow stale instructions, recover, finish the task, and never fix the file. Task success hides the interest you keep paying.",
+  "key_points": [
+    "Repo instruction files (AGENTS.md, CLAUDE.md) are read every session; when they fall behind the code they become documentation debt.",
+    "Study: 22 maintenance tasks x 3 versions of each instruction (stale, corrected, removed), 732 trajectories, two models.",
+    "Agents follow stale guidance when relevant — sometimes even when correct information is available elsewhere.",
+    "Stale test command cost Claude Sonnet 5.5 about two extra tool calls per run, a third more than with the corrected one.",
+    "Agents usually recovered from the failure, but none repaired the underlying instruction file.",
+    "Correcting instructions eliminated operations on obsolete paths; deleting them prevented most."
+  ],
+  "content_html": "\u003cp\u003eCoding agents like Claude Code read a repository instruction file — CLAUDE.md, AGENTS.md — at the start of every session. Like any documentation, it drifts: a test folder moves, but the file still points to the old one. Tural Mehtiyev and colleagues frame this as documentation debt whose interest is paid on every subsequent agent session, and measure what it actually costs.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThey take three real stale instructions from active open-source repos — a test command, a code location, and a procedure for adding a component — and have agents fix 22 maintenance tasks with each instruction left stale, corrected, or removed, holding code and task fixed. Across 732 trajectories from two models, analyzed call by call, agents followed stale guidance whenever it was relevant, sometimes even when the correct information was visible elsewhere. The clearest cost: on the stale test command, Claude Sonnet 5.5 needed about two extra tool calls per run, a third more than with the fixed command; in the other cases no difference was detectable.\u003c/p\u003e\n\u003cp\u003eThe more telling finding is behavioral: agents generally recovered and finished, but none went back and repaired the instruction file. So the debt keeps accruing silently. Correcting the file eliminated operations on obsolete paths; simply deleting the stale line prevented most of them. Takeaway for practitioners: treat instruction files as code that needs maintenance, and evaluate agents on how they get there, not just whether they finish.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Tural Mehtiyev",
+      "Biruk Tadesse",
+      "Lawrence Arkoh",
+      "Wesley Assunção"
+    ],
+    "url": "https://arxiv.org/abs/2611.09802",
+    "published_at": "2026-11-06",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "agents",
+    "ai-for-code",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "benchmark",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "intro",
+  "created_at": "2026-11-09",
+  "date": "2026-11-06",
+  "related": [
+    {
+      "id": "card_012056",
+      "slug": "catastrophic-remembering-claude-md",
+      "type": "paper",
+      "title": "Why Does CLAUDE.md Keep Growing?",
+      "hook": "Agent instruction files only ever get longer. The reason is asymmetric cost: adding a line is free, but deleting one whose rationale is lost risks a regression you can't cheaply check.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-11"
+    },
+    {
+      "id": "card_99ec55",
+      "slug": "agent-skill-regression-tax",
+      "type": "paper",
+      "title": "The Regression Tax on Agent Skills",
+      "hook": "Handing an agent a procedural skill doesn't only add wins — it also breaks tasks it used to solve. The best skills win by regressing less, not by gaining more.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-24"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_faec5a#0",
+      "format": "flip",
+      "prompt": "Why can stale agent instruction files persist even when agents still complete their tasks?",
+      "back_html": "\u003cp\u003eAgents recover from the immediate failure and succeed, so success-only evaluations miss the extra cost — and the agents never repair the file itself.\u003c/p\u003e"
+    },
+    {
+      "id": "card_faec5a#1",
+      "format": "quiz",
+      "prompt": "In this study, what happened when the stale instruction was removed rather than corrected?",
+      "choices": [
+        {
+          "text": "It prevented most operations on obsolete paths, though correcting eliminated them",
+          "correct": true
+        },
+        {
+          "text": "Agents performed worse than with the stale instruction",
+          "correct": false
+        },
+        {
+          "text": "It had no measurable effect on agent behavior",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eCorrecting the instruction eliminated obsolete-path operations; removing it prevented most of them — both beat leaving it stale.\u003c/p\u003e"
+    },
+    {
+      "id": "card_faec5a#2",
+      "format": "flip",
+      "prompt": "In technical-debt terms, what is the 'interest' on a stale instruction file?",
+      "back_html": "\u003cp\u003eThe extra cost it adds to every later agent session that reads it — e.g. wasted tool calls on obsolete paths.\u003c/p\u003e"
+    }
+  ]
+}

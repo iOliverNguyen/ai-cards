@@ -1,0 +1,109 @@
+{
+  "id": "card_98cbb0",
+  "slug": "universal-textual-teaching",
+  "type": "paper",
+  "title": "Universal Textual Teaching: Distilling a Teacher into a Reusable Primer",
+  "hook": "Instead of baking a teacher's knowledge into a student's weights, UTT writes it down as a natural-language Primer — readable, editable, and portable to students that never helped write it.",
+  "key_points": [
+    "Classic distillation trains the student's parameters, binding the transferred knowledge to one architecture and checkpoint.",
+    "UTT updates no parameters: it distills Teacher-Student knowledge gaps into a text artifact called a Primer.",
+    "Paired evaluations find representative gap cases where the Student fails and the Teacher succeeds.",
+    "Four roles iterate: Student attempts, Prompter turns feedback into a teaching instruction, Teacher demonstrates, Synthesizer consolidates validated lessons.",
+    "Reported gains: KernelBench accuracy 9.4% to 48.6%, math reasoning (Omni-MATH-2) 27.6% to 51.7%.",
+    "A Primer built for one Teacher-Student pair also helped other Students that took no part in synthesizing it."
+  ],
+  "content_html": "\u003cp\u003eKnowledge distillation usually means training a smaller Student to imitate a stronger Teacher, so whatever it learns ends up stored in the Student's weights. Zhanyi Lu and Huan Wang (arXiv, October 2026) take a different route: write the lesson down. Universal Textual Teaching (UTT) changes no parameters. It distills the gap between Teacher and Student into a natural-language \u003cem\u003ePrimer\u003c/em\u003e that the Student reads at inference time.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eHow the Primer is built\u003c/h2\u003e\n\u003cp\u003eUTT starts with paired evaluations to find representative cases where the Student falls short of the Teacher. It then loops through four roles. The Student attempts a task. A Prompter turns the evaluation feedback into a teaching instruction. The Teacher gives a targeted demonstration. A Synthesizer folds the lessons that held up into the Primer. The output is interpretable text, so you can inspect it, edit it, and hand it to an API-only model you could never fine-tune.\u003c/p\u003e\n\u003ch2\u003eWhat the authors report\u003c/h2\u003e\n\u003cp\u003eOn code generation (KernelBench), the authors say Student accuracy rose from 9.4% to 48.6% and Fast1 accuracy from 9% to 35%. On Omni-MATH-2, math reasoning rose from 27.6% to 51.7%. They also report beating representative prompt-engineering and parameter-based distillation baselines. The most interesting claim is portability: a Primer synthesized for one Teacher-Student pair also helped Students that weren't part of building it. The idea is close to teacher-built harnesses and automated prompt optimization; what UTT adds is framing the artifact as distilled Teacher knowledge. These are the authors' results, and the paper has all the setups.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Zhanyi Lu",
+      "Huan Wang"
+    ],
+    "url": "https://arxiv.org/abs/2610.12114",
+    "published_at": "2026-10-08",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "distillation",
+    "prompting",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "reasoning",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-12",
+  "date": "2026-10-08",
+  "related": [
+    {
+      "id": "card_c31cb7",
+      "slug": "knowledge-distillation",
+      "type": "paper",
+      "title": "Distilling the Knowledge in a Neural Network",
+      "hook": "A big model's softened probabilities say more than hard labels - they reveal how classes relate, so training a small model to mimic them transfers knowledge a one-hot target never could.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2015-03-09"
+    },
+    {
+      "id": "card_c2a6f7",
+      "slug": "test-time-harness-transfer",
+      "type": "paper",
+      "title": "Distillation Without Training: Let a Strong Model Build the Weak One a Harness",
+      "hook": "A strong model writes the scaffolding — code, routing, format rules — and a weak model runs inside it. Average performance nearly doubled, 0.49 to 0.91, with no parameter updates at all.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-12"
+    },
+    {
+      "id": "card_65ee0d",
+      "slug": "naive-prompt-optimization",
+      "type": "paper",
+      "title": "Naive Prompt Optimization Beats the Fancy Search",
+      "hook": "Prompt optimizers have grown elaborate search machinery. A single-lineage loop that just asks a teacher model to revise the prompt matches or beats GEPA with fewer rollouts.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-27"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_98cbb0#0",
+      "format": "flip",
+      "prompt": "What limitation of parameter-based distillation does UTT target?",
+      "back_html": "\u003cp\u003eTraining the student's weights ties the distilled knowledge to one architecture and checkpoint, makes it hard to interpret or reuse, and rules out API-only or costly-to-train students. UTT stores the knowledge as text instead.\u003c/p\u003e"
+    },
+    {
+      "id": "card_98cbb0#1",
+      "format": "quiz",
+      "prompt": "In UTT, what is the job of the Synthesizer role?",
+      "choices": [
+        {
+          "text": "Consolidating validated lessons into the Primer",
+          "correct": true
+        },
+        {
+          "text": "Turning evaluation feedback into a teaching instruction",
+          "correct": false
+        },
+        {
+          "text": "Providing a targeted demonstration of the task",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe Prompter writes the teaching instruction and the Teacher demonstrates; the Synthesizer folds lessons that proved useful into the Primer.\u003c/p\u003e"
+    },
+    {
+      "id": "card_98cbb0#2",
+      "format": "flip",
+      "prompt": "Why does it matter that a Primer transfers to Students that didn't help build it?",
+      "back_html": "\u003cp\u003eIt suggests the Primer captures general lessons rather than patches for one model, so the same text artifact can be reused across models, unlike weights-bound distillation.\u003c/p\u003e"
+    }
+  ]
+}

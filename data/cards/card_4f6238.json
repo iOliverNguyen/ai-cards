@@ -1,0 +1,141 @@
+{
+  "id": "card_4f6238",
+  "slug": "rirope-native-position-reindexing",
+  "type": "paper",
+  "title": "Native Position Reindexing for Sparse Attention (RiRoPE)",
+  "hook": "Sparse attention reads only a few keys but still labels them with huge original-sequence distances. Renumber the selected tokens consecutively and train that way, and long context holds up.",
+  "key_points": [
+    "Sparse attention usually inherits dense-attention position encodings, so it sees long distances rarely covered in training.",
+    "RiRoPE gives each query's selected tokens consecutive positions in original order, in training and inference.",
+    "Relative distances are then bounded by the attention budget, not the full sequence length.",
+    "Structure-aware rotation reuse and fused kernels keep tensor-core speed despite query-dependent rotations.",
+    "On OLMo-3-7B it beats a RoPE+YaRN sparse baseline at 64K and keeps ~90% of its RULER score at 512K."
+  ],
+  "content_html": "\u003cp\u003eSparse attention lets each query look at only a limited set of keys, but those keys usually keep their original positions, so a model trained at 64K still meets relative distances it never saw once context stretches further. Lei Zhu and colleagues argue that positional encoding should be co-designed with sparsity rather than borrowed from dense attention.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eTheir rule is simple: for each query, the selected tokens get consecutive positions in their original order, during both training and inference. Applied to rotary encoding, this gives ReIndexing RoPE (RiRoPE), where long-range and short-range interactions share the same positional representations. Because rotations now depend on the query, rotated keys can't simply be cached and reused. Structure-aware rotation reuse and fused kernels keep tensor-core matrix multiplication without materializing per-pair rotated keys.\u003c/p\u003e\n\u003cp\u003eIn matched OLMo-3-7B continued pretraining, RiRoPE beats a sparse baseline using RoPE with YaRN at 64K by 6.14 RULER and 4.40 HELMET points. At 512K, eight times the training length, it retains about 90% of its 64K RULER score with no retuning, and native training beats inference-only reindexing by 21.24 RULER points at 256K. Zhu et al., arXiv, November 2026.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Lei Zhu",
+      "Zexuan Qiu",
+      "Zhiwei Li",
+      "Zhongwei Wan",
+      "Tong Che",
+      "Huayang Li",
+      "Tian Liang",
+      "Hao Gu",
+      "Zhijiang Guo",
+      "Irwin King",
+      "Leo Liang"
+    ],
+    "url": "https://arxiv.org/abs/2611.37952",
+    "published_at": "2026-11-27",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "attention-mechanisms",
+    "papers-this-week"
+  ],
+  "tags": [
+    "attention",
+    "architecture",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-11-30",
+  "date": "2026-11-27",
+  "related": [
+    {
+      "id": "card_832133",
+      "slug": "rotary-position-embedding",
+      "type": "paper",
+      "title": "RoPE: Rotary Position Embedding",
+      "hook": "Encode position by rotating query/key vectors - relative distances then fall out of the dot product for free, no extra tokens or additive embeddings needed.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2021-04-20"
+    },
+    {
+      "id": "card_cf6cda",
+      "slug": "minimax-sparse-attention",
+      "type": "paper",
+      "title": "MiniMax Sparse Attention (MSA)",
+      "hook": "Quadratic attention chokes at a million tokens. MiniMax runs exact attention over only a Top-k of key-value blocks per query group — cutting per-token attention compute ~28x at 1M context.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-06-11"
+    },
+    {
+      "id": "card_4088cd",
+      "slug": "sparsepr-training-free-sparse-attention",
+      "type": "paper",
+      "title": "SparsePR: Training-Free Sparse Attention for Video Generation",
+      "hook": "Skipping attention blocks in a video model is cheap; knowing what you threw away is the hard part. SparsePR partitions queries by response and then reconstructs the missing residual.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-08-19"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_832133",
+      "slug": "rotary-position-embedding",
+      "type": "paper",
+      "title": "RoPE: Rotary Position Embedding",
+      "hook": "Encode position by rotating query/key vectors - relative distances then fall out of the dot product for free, no extra tokens or additive embeddings needed.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2021-04-20"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_4f6238#0",
+      "format": "flip",
+      "prompt": "What does RiRoPE do to the positions of tokens a sparse-attention query selects?",
+      "back_html": "\u003cp\u003eReassigns them consecutive positions in their original order, so relative distances are capped by the attention budget instead of the sequence length.\u003c/p\u003e"
+    },
+    {
+      "id": "card_4f6238#1",
+      "format": "quiz",
+      "prompt": "Why does it matter that reindexing is used during training, not only at inference?",
+      "choices": [
+        {
+          "text": "The model learns to use query-dependent positions instead of merely tolerating them",
+          "correct": true
+        },
+        {
+          "text": "Inference-time reindexing is impossible with RoPE",
+          "correct": false
+        },
+        {
+          "text": "Training-time reindexing removes the need for sparse attention",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eUnlike StreamingLLM-style inference-only reindexing, native training lets the model adapt; it beat inference-only switching by 21.24 RULER points at 256K.\u003c/p\u003e"
+    },
+    {
+      "id": "card_4f6238#2",
+      "format": "quiz",
+      "prompt": "What efficiency problem do query-dependent rotations create, and how is it solved?",
+      "choices": [
+        {
+          "text": "Rotated keys can't be reused; structure-aware rotation reuse and fused kernels fix it",
+          "correct": true
+        },
+        {
+          "text": "The KV cache grows quadratically; it is solved by quantization",
+          "correct": false
+        },
+        {
+          "text": "Gradients vanish; it is solved by layer norm",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003ePer-query rotations would erase sparse attention's savings, so the authors reuse rotations by structure and keep tensor-core matmuls.\u003c/p\u003e"
+    }
+  ]
+}

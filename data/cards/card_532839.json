@@ -1,0 +1,120 @@
+{
+  "id": "card_532839",
+  "slug": "model-carving",
+  "type": "paper",
+  "title": "Model Carving: Training Transformers That Optimize Their Own Topology",
+  "hook": "Why give every transformer layer the same blocks? Model Carving lets training delete the sublayers it doesn't need, yielding a smaller, faster model that beats dense ones at equal compute.",
+  "key_points": [
+    "A standard transformer repeats identical attention + MLP sublayers in every layer; the authors argue that uniformity is convention, not principle.",
+    "Model Carving puts a learnable scalar gate on each sublayer, so the training loss itself can switch components off.",
+    "At equal training compute, carved models reach lower validation loss than dense models trained with up to 1.7x more compute.",
+    "Carved models beat size-matched models made by pruning or distillation, and the edge grows with scale (140M to 2.7B tested).",
+    "Removed sublayers don't run: up to 34% fewer FLOPs per token and up to 1.6x faster decoding, without losing quality."
+  ],
+  "content_html": "\u003cp\u003eA classic transformer stacks the same pair of sublayers, attention then MLP, at every layer, and training only tunes the weights inside that fixed shape. Kaden Zheng and Pratyusha Sharma (November 2026) argue this uniformity is a habit, not a design decision, and that the best network for a task is probably smaller and lopsided. Their fix: let training decide the shape too.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eHow carving works\u003c/h2\u003e\n\u003cp\u003eModel Carving attaches a learnable scalar gate to every sublayer. As training proceeds, the loss can push gates toward zero and effectively remove components, so a smaller, heterogeneous network emerges from inside the dense one. Weights and architecture come out of a single run.\u003c/p\u003e\n\u003ch2\u003eWhat they found\u003c/h2\u003e\n\u003cp\u003eThe authors pre-trained standard transformers from 140M to 2.7B parameters and looped transformers from 140M to 1.3B. At equal training compute, carved models reached lower validation loss than dense models given up to 1.7x more compute, and beat size-matched models obtained by pruning or distillation. The gap grew with scale and carried over to few-shot evaluation and generation. Because removed sublayers no longer execute, carved models use up to 34% fewer FLOPs per token and decode up to 1.6x faster. It echoes the lottery-ticket intuition that a better small network hides inside a big one, except here training finds it on the way rather than after the fact.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Kaden Zheng",
+      "Pratyusha Sharma"
+    ],
+    "url": "https://arxiv.org/abs/2611.27962",
+    "published_at": "2026-11-20",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "transformers",
+    "pretraining",
+    "systems-efficiency",
+    "papers-this-week"
+  ],
+  "tags": [
+    "architecture",
+    "efficiency",
+    "training",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-11-23",
+  "date": "2026-11-20",
+  "related": [
+    {
+      "id": "card_0eb81a",
+      "slug": "lottery-ticket-hypothesis",
+      "type": "paper",
+      "title": "The Lottery Ticket Hypothesis",
+      "hook": "You can prune over 90% of a trained network and keep its accuracy. The catch: a tiny 'winning ticket' subnetwork was hiding inside the dense one from the start.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2018-03-09"
+    },
+    {
+      "id": "card_9d31c5",
+      "slug": "elastic-transformers-retraining-free",
+      "type": "paper",
+      "title": "Your Transformer Is Secretly Elastic",
+      "hook": "Instead of picking S, B, or L, rank every neuron and attention head once — and one pretrained transformer can shrink on the fly to whatever compute budget you have.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-14"
+    },
+    {
+      "id": "card_a7468c",
+      "slug": "attention-is-all-you-need",
+      "type": "paper",
+      "title": "Attention Is All You Need",
+      "hook": "Drop recurrence and convolution, keep only attention — and you get a model that trains in parallel and powers nearly every LLM since.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2017-06-12"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_a7468c",
+      "slug": "attention-is-all-you-need",
+      "type": "paper",
+      "title": "Attention Is All You Need",
+      "hook": "Drop recurrence and convolution, keep only attention — and you get a model that trains in parallel and powers nearly every LLM since.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2017-06-12"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_532839#0",
+      "format": "flip",
+      "prompt": "How does Model Carving let training change a transformer's architecture?",
+      "back_html": "\u003cp\u003eEach attention and MLP sublayer gets a learnable scalar gate. The training loss can drive gates to remove sublayers, so weights and topology are learned in one run.\u003c/p\u003e"
+    },
+    {
+      "id": "card_532839#1",
+      "format": "quiz",
+      "prompt": "According to the authors, what's the best way to get a small, strong model for edge devices?",
+      "choices": [
+        {
+          "text": "Carve it during training rather than compressing a large model afterwards",
+          "correct": true
+        },
+        {
+          "text": "Train a large dense model, then prune it",
+          "correct": false
+        },
+        {
+          "text": "Distill a large dense model into a small uniform one",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eCarved models outperformed size-matched models produced by pruning or distillation, and the advantage grew with scale.\u003c/p\u003e"
+    },
+    {
+      "id": "card_532839#2",
+      "format": "flip",
+      "prompt": "Why are carved models faster at inference, not just smaller on paper?",
+      "back_html": "\u003cp\u003eSublayers the gates removed simply don't run, cutting up to 34% of FLOPs per token and speeding decoding up to 1.6x.\u003c/p\u003e"
+    }
+  ]
+}

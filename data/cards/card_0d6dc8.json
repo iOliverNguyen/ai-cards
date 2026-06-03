@@ -1,0 +1,135 @@
+{
+  "id": "card_0d6dc8",
+  "slug": "physevo-frozen-model-physical-self-improvement",
+  "type": "paper",
+  "title": "PhysEvo: Physical Self-Improvement Around a Frozen Model",
+  "hook": "No weight updates, no trained action policy: PhysEvo lets a meta-agent rewrite a frozen model's robot tools and skills from its own failures — and its own diagnostic tools too.",
+  "key_points": [
+    "A task agent runs robot tasks; a meta-agent reads the trajectories, diagnoses failures, revises tools and skills, and tests the fixes.",
+    "The meta-agent can also improve its own diagnostic tools, so revisions help both later action and later self-improvement.",
+    "Joint-level control, evidence-seeking observation, and reusable skills emerge with the model's weights frozen.",
+    "On 42 RoboDojo tasks: 62.00% success vs 47.17% for the strongest published one-shot reference agent.",
+    "Moving the sim-evolved harness to a real AgileX PiPER arm reached 84.00% success over 25 trials on five tasks."
+  ],
+  "content_html": "\u003cp\u003eA capable model can reason about acting, but whether a robot actually succeeds depends on the system it observes and controls the world through. PhysEvo, from Wenqing Tian and colleagues, makes that system the thing that learns. A task agent executes robot tasks with a single frozen model; a meta-agent studies the resulting trajectories, diagnoses what went wrong, revises tools and skills, and tests the corrections before keeping them.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eHow it works\u003c/h2\u003e\n\u003cp\u003eThe recursive part: the meta-agent can also upgrade its own diagnostic tools, so each retained revision helps both future action and future self-improvement. Over rounds this produced joint-level control, observation that actively seeks evidence, and reusable manipulation skills — all without updating weights or training a separate action policy.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eOn 42 RoboDojo tasks with held-out layouts, the evolved versions reached 62.00% success, against 47.17% for the strongest published reference, a one-shot agent on the same model. On eight tasks the model handled badly when driven directly, success went from 1.25% to 55.00%. The authors then moved the sim-evolved harness to a real AgileX PiPER arm and kept revising skills, reporting 84.00% success over 25 trials on five tasks. Like other recent harness-evolution work, it bets that robot capability can grow in the scaffold, not just the policy.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Wenqing Tian",
+      "Zeyu Zhang",
+      "Zhaocheng Liu",
+      "Fengwei Liu",
+      "Qiang Liu",
+      "Liang Wang"
+    ],
+    "url": "https://arxiv.org/abs/2610.08995",
+    "published_at": "2026-10-06",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "robotics",
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-08",
+  "date": "2026-10-06",
+  "related": [
+    {
+      "id": "card_c3b325",
+      "slug": "zetta-closed-loop-embodied-harness",
+      "type": "paper",
+      "title": "Zetta: A Closed-Loop Embodied Harness for Self-Evolving Physical Intelligence",
+      "hook": "Most robot agents reflect only after the episode ends — too late to save it. Zetta writes and revises its own runtime critics mid-rollout, while the base policy stays frozen.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-17"
+    },
+    {
+      "id": "card_4f43b7",
+      "slug": "skill2real-agentic-sim-to-real",
+      "type": "paper",
+      "title": "Skill2Real: LLM Agents Learn Robot Skills in Sim, Then Ship Them Frozen",
+      "hook": "Instead of fine-tuning a robot policy, Skill2Real has an LLM agent write and refine executable skills against a shared robot API in simulation — then ships that skill memory to a real robot untouched.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-02"
+    },
+    {
+      "id": "card_6cb117",
+      "slug": "shaper-skill-harness-evolution",
+      "type": "paper",
+      "title": "SHAPER: Adapting Embodied Agents by Evolving Skills and Harness, Not Weights",
+      "hook": "When a robot agent fails in a new environment, the reflex is to fine-tune. SHAPER freezes the model and instead evolves the skills and harness wrapped around it — no data, no rewards, no training run.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-11"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_c24f1d",
+      "slug": "harness-handbook",
+      "type": "paper",
+      "title": "Harness Handbook: Making Evolving Agent Harnesses Readable, Navigable, and Editable",
+      "hook": "An agent is only as good as its harness — the code that builds prompts, manages state, calls tools. The real bottleneck isn't editing that code, it's finding where a behavior lives in a huge codebase.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-14"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_0d6dc8#0",
+      "format": "flip",
+      "prompt": "In PhysEvo, what gets better over time if the model's weights never change?",
+      "back_html": "\u003cp\u003eThe system around it: the tools and skills the task agent uses to observe and control the robot, plus the meta-agent's own diagnostic tools.\u003c/p\u003e"
+    },
+    {
+      "id": "card_0d6dc8#1",
+      "format": "quiz",
+      "prompt": "What makes PhysEvo's improvement loop recursive?",
+      "choices": [
+        {
+          "text": "The meta-agent can revise its own diagnostic tools, not just the task agent's skills",
+          "correct": true
+        },
+        {
+          "text": "The model is fine-tuned on its own successful trajectories each round",
+          "correct": false
+        },
+        {
+          "text": "A separately trained action policy replaces the model after each round",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eRetained revisions improve both later action and later self-improvement, because the meta-agent upgrades the tools it uses to diagnose failures.\u003c/p\u003e"
+    },
+    {
+      "id": "card_0d6dc8#2",
+      "format": "quiz",
+      "prompt": "What does PhysEvo's real-robot result suggest?",
+      "choices": [
+        {
+          "text": "A harness evolved in simulation can transfer to a real arm and keep improving there",
+          "correct": true
+        },
+        {
+          "text": "Simulation results don't transfer, so real-world training is required from scratch",
+          "correct": false
+        },
+        {
+          "text": "Real-robot success depends on retraining the frozen model's weights",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe sim-evolved harness was deployed on an AgileX PiPER with continued skill revision, reaching 84.00% success across 25 trials on five real tasks.\u003c/p\u003e"
+    }
+  ]
+}

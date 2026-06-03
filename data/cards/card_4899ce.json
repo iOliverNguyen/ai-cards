@@ -1,0 +1,109 @@
+{
+  "id": "card_4899ce",
+  "slug": "mech-interp-agent-hallucinated-actions",
+  "type": "paper",
+  "title": "Can Mechanistic Interpretability Explain Agent Failures?",
+  "hook": "A probe can predict when a web agent is about to invent a button that doesn't exist, and steering fixes most cases. But a small prompt-format change breaks the explanation.",
+  "key_points": [
+    "Case study: web agents hallucinating actions not available on the site, analysed in Qwen2.5-7B-Instruct on live websites.",
+    "A linear probe on the last prompt token predicts hallucinations before generation begins (0.80 AUC).",
+    "Steering along the probe direction corrects 85% of hallucinations but disrupts 7% of valid actions.",
+    "The probe direction is fragile: a minor change in how actions are represented removes much of its steering effect.",
+    "Circuits are hard to find because computation spreads across components and positions and varies by example."
+  ],
+  "content_html": "\u003cp\u003eAghzal, Geva, Stein and Yao (arXiv, Nov 2026) test whether standard mechanistic interpretability tools can explain a realistic agent failure: a web agent choosing an action the website doesn't offer. Working with Qwen2.5-7B-Instruct on live sites, they get encouraging early numbers and then show where those numbers stop explaining anything.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eA linear probe on the final prompt token flags upcoming hallucinations before the agent generates anything, and pushing activations along that direction repairs most of them at a small cost to valid actions. But the direction depends on prompt formatting, losing much of its effect after a minor change to how the action list is written, echoing other recent warnings that probe directions can be properties of the prompt. Circuit identification also struggles because the relevant computation is spread out and differs by example. The authors argue these observations challenge assumptions behind circuit discovery and feature identification, and sketch directions for adapting the methods to agents.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Mohamed Aghzal",
+      "Mor Geva",
+      "Gregory J. Stein",
+      "Ziyu Yao"
+    ],
+    "url": "https://arxiv.org/abs/2611.18514",
+    "published_at": "2026-11-13",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "interpretability",
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "interpretability",
+    "agent",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-16",
+  "date": "2026-11-13",
+  "related": [
+    {
+      "id": "card_6db282",
+      "slug": "probe-direction-property-of-prompt",
+      "type": "paper",
+      "title": "A Probe Direction Is a Property of Its Prompt",
+      "hook": "Two published studies disagree about whether bigger models better sense they're being evaluated. Both trends are reproducible from one design — by changing only the prompt.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-08-13"
+    },
+    {
+      "id": "card_e2857d",
+      "slug": "sae-interventions-unreliable",
+      "type": "paper",
+      "title": "SAE Interventions Are Unreliable",
+      "hook": "Clamping a 'harmful' sparse-autoencoder feature looks like it stops bad behavior — but this paper recovers it 95.8% of the time, exposing the gap between feature-level and real control.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-06-16"
+    },
+    {
+      "id": "card_346b15",
+      "slug": "circuits-zoom-in",
+      "type": "resource",
+      "title": "Zoom In: An Introduction to Circuits",
+      "hook": "What if neural networks aren't black boxes but circuits you can read? This piece argues their features and weights form algorithms we can reverse-engineer.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2020-03-10"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_4899ce#0",
+      "format": "quiz",
+      "prompt": "What happened when the authors steered the agent along the hallucination probe direction?",
+      "choices": [
+        {
+          "text": "It corrected most hallucinations but also disrupted some valid actions",
+          "correct": true
+        },
+        {
+          "text": "It corrected every hallucination with no side effects",
+          "correct": false
+        },
+        {
+          "text": "It had no effect, since the probe could not predict hallucinations",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eSteering fixed 85% of hallucinated actions but broke 7% of valid ones, a useful but imperfect intervention.\u003c/p\u003e"
+    },
+    {
+      "id": "card_4899ce#1",
+      "format": "flip",
+      "prompt": "Why do the authors say the probe gives only a partial explanation of the hallucinations?",
+      "back_html": "\u003cp\u003eThe direction is sensitive to prompt formatting: a minor change in how actions are represented strips much of its steering effect, so it isn't capturing a stable cause.\u003c/p\u003e"
+    },
+    {
+      "id": "card_4899ce#2",
+      "format": "flip",
+      "prompt": "Why is circuit discovery hard for these agent failures?",
+      "back_html": "\u003cp\u003eThe computation is distributed across many components and positions, and the information the agent relies on varies from example to example.\u003c/p\u003e"
+    }
+  ]
+}

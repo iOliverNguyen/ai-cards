@@ -1,0 +1,110 @@
+{
+  "id": "card_e31686",
+  "slug": "representational-alignment-safety",
+  "type": "paper",
+  "title": "Align the Representations, Not the Answers",
+  "hook": "Standard alignment teaches a model the right answers while leaving its moral category structure untouched — and, the authors measure, actually more vulnerable to adversarial rephrasing.",
+  "key_points": [
+    "Across 23 LLMs, models often failed to distinguish opposed moral categories or preserve typicality within them.",
+    "These deficits persisted across parameter sizes and across alignment stages.",
+    "Representational similarity optimization aligns latent representations to human moral judgements, without supervising responses.",
+    "Matched on 251,334 moral annotations, behavioral alignment learned response-level judgements but increased adversarial vulnerability.",
+    "Reorganizing the categorization gave more modest explicit gains but consistently better adversarial robustness across scales."
+  ],
+  "content_html": "\u003cp\u003eAlignment methods almost all optimize what the model \u003cem\u003esays\u003c/em\u003e. That works until someone recasts the same harmful intent in an unfamiliar form — a framing any human would see through, but which the model treats as new. Li and colleagues ask whether the problem is that the model never learned the underlying category structure in the first place.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eWhat they do\u003c/h2\u003e\n\u003cp\u003eTheir hypothesis comes from prototype theory: human concepts are organized around central cases, and new instances are judged by how typical they are relative to those prototypes. That structure is what lets a person recognize a disguised version of a familiar wrong.\u003c/p\u003e\n\u003cp\u003eTesting 23 LLMs, they find this structure is only weakly present. Models often fail to distinguish opposed moral categories at all, and fail to preserve fine-grained typicality within a category. The deficits persist across parameter counts and across alignment stages — scale does not fix it, and neither does more RLHF.\u003c/p\u003e\n\u003cp\u003eSo they train for it directly. \u003cstrong\u003eRepresentational similarity optimization\u003c/strong\u003e aligns the model's latent representations with the categorization expressed in human moral judgements, with no supervision of generated responses. The key comparison is matched: same 251,334 moral annotations, two methods. Standard behavioral alignment learned the intended judgements at the response level, left the categorization structure largely unchanged — and \u003cem\u003eincreased\u003c/em\u003e vulnerability across adversarial evaluations. The representational method produced more modest gains on explicit judgements but consistently better adversarial robustness, across model scales, benchmarks, and attack strategies.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eIt is a concrete instance of a worry that usually stays abstract: optimizing the observable behaviour can leave the internal structure untouched, or worse. And it suggests a measurable proxy — does the model's representation space carry the category structure? — that you can check before you find out the hard way.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Lingyu Li",
+      "Yan Teng",
+      "Yingchun Wang",
+      "Xia Hu"
+    ],
+    "url": "https://arxiv.org/abs/2609.04022",
+    "published_at": "2026-09-03",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evals-safety",
+    "interpretability",
+    "papers-this-week"
+  ],
+  "tags": [
+    "alignment",
+    "safety",
+    "interpretability",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "deep",
+  "created_at": "2026-09-07",
+  "date": "2026-09-03",
+  "related": [
+    {
+      "id": "card_f16914",
+      "slug": "moral-foundations-geometry",
+      "type": "paper",
+      "title": "How Language Models Organize Moral Knowledge",
+      "hook": "Six moral foundations, six linear probes: the directions neither collapse into one 'morality detector' nor sit independently — they span near-maximal dimensions while sharing a common component.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-08-27"
+    },
+    {
+      "id": "card_683aef",
+      "slug": "constitutional-ai",
+      "type": "paper",
+      "title": "Constitutional AI",
+      "hook": "What if a model could critique and improve its own answers against a written set of principles, instead of relying on humans to label every harmful case?",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-12-15"
+    },
+    {
+      "id": "card_d00713",
+      "slug": "emergent-misalignment-persona-subspace",
+      "type": "paper",
+      "title": "The Bad Persona Was Already In There",
+      "hook": "Fine-tuning on narrow bad advice doesn't build a misaligned character — it recruits a persona subspace the aligned model was already carrying, visible before the first optimizer step.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-07-23"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_e31686#0",
+      "format": "quiz",
+      "prompt": "What did behavioral alignment do to adversarial robustness in the matched experiment?",
+      "choices": [
+        {
+          "text": "It increased vulnerability, while learning the intended judgements at the response level",
+          "correct": true
+        },
+        {
+          "text": "It improved robustness in proportion to explicit judgement accuracy",
+          "correct": false
+        },
+        {
+          "text": "It left both unchanged",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eGiven the same 251,334 annotations, response-level alignment got the surface judgements right but left categorization structure largely unchanged — and measured worse under adversarial evaluation.\u003c/p\u003e"
+    },
+    {
+      "id": "card_e31686#1",
+      "format": "flip",
+      "prompt": "What is representational similarity optimization?",
+      "back_html": "\u003cp\u003eTraining that aligns a model's latent representations with the categorization structure of human moral judgements, rather than supervising the text it generates.\u003c/p\u003e"
+    },
+    {
+      "id": "card_e31686#2",
+      "format": "flip",
+      "prompt": "What is the trade-off the representational method shows?",
+      "back_html": "\u003cp\u003eSmaller gains on explicit judgements, but consistently better adversarial robustness across model scales, benchmarks, and attack strategies.\u003c/p\u003e"
+    }
+  ]
+}

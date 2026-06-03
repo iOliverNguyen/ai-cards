@@ -1,0 +1,140 @@
+{
+  "id": "card_e9f33f",
+  "slug": "m2r-mesh-to-remember",
+  "type": "paper",
+  "title": "A Mesh to Remember: Persistent Appearance for Interactive Video Worlds",
+  "hook": "Video world models forget what a wall looked like the moment you turn away. M2R stores appearance on the mesh itself, so surfaces look the same when you come back.",
+  "key_points": [
+    "Video world models look photorealistic but drift over long interactions; explicit 3D worlds persist but look far from real.",
+    "Hybrid methods render 3D worlds into coarse proxies to guide a video model, but proxies say where things are, not what they look like.",
+    "Key insight: a mesh tells you which surface each pixel shows across frames and views, so it can serve as an address for generated appearance.",
+    "M2R stores its own features on the surfaces they depict, in each object's frame, and retrieves them by rasterizing the mesh on revisit.",
+    "Memory grows with surfaces seen, not frames generated, and every agent observing the world shares the same appearance.",
+    "Authors report over 2x object permanence and nearly 2x cross-agent consistency, rendering 720p in real time (40 FPS)."
+  ],
+  "content_html": "\u003cp\u003eInteractive video world models have a memory problem: they synthesize convincing frames in response to actions, but look away from a surface long enough and it comes back different. Shin, Turki, and colleagues (arXiv, November 2026) attack this by borrowing what explicit 3D worlds are good at — persistence by construction — without giving up a video model's photorealism.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe address trick\u003c/h2\u003e\n\u003cp\u003eRecent hybrids already render a 3D world (from a text-to-3D model or a coding agent) into coarse guidance for a video model. The gap the authors identify is that this guidance only fixes geometry; appearance is still improvised each time. Their observation is that a mesh identifies which surface every pixel shows, across frames, views, and even object motion. That makes it a natural \u003cem\u003eaddress\u003c/em\u003e for anything the renderer generates.\u003c/p\u003e\n\u003ch2\u003eHow M2R uses it\u003c/h2\u003e\n\u003cp\u003eM2R is a few-step causal video renderer that writes its own features onto the surfaces they depict, stored in each object's local frame, and reads them back by rasterizing the mesh whenever those surfaces reappear. Appearance therefore travels with moving objects, persists across revisits, and is shared by every agent viewing the same world. Memory scales with surfaces seen rather than frames rendered.\u003c/p\u003e\n\u003cp\u003eThe authors train only on synthetic data and report zero-shot transfer to real indoor scans and agent-authored worlds, with large gains in object permanence and cross-agent consistency over prior methods while running at 40 FPS at 720p. Magpie takes a related approach, letting an explicit world stay authoritative while a model handles the look.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Joonghyuk Shin",
+      "Alex Trevithick",
+      "Katarína Tóthová",
+      "Liyuan Zhu",
+      "Shengyu Huang",
+      "Jaesik Park",
+      "Shalini De Mello",
+      "Laura Leal-Taixé",
+      "Riccardo de Lutio",
+      "Haithem Turki"
+    ],
+    "url": "https://arxiv.org/abs/2611.32445",
+    "published_at": "2026-11-24",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "video-audio",
+    "context-memory",
+    "papers-this-week"
+  ],
+  "tags": [
+    "generative",
+    "vision",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-11-30",
+  "date": "2026-11-24",
+  "related": [
+    {
+      "id": "card_af8ce6",
+      "slug": "magpie-generative-game-renderer",
+      "type": "paper",
+      "title": "Magpie: Let the Engine Run the Game, Let the Model Render It",
+      "hook": "Games need reproducible rules, which generative video cannot promise. Magpie splits the difference: the engine resolves gameplay on white-box frames, a render server paints them in real time.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-27"
+    },
+    {
+      "id": "card_16d19f",
+      "slug": "stateflow-3d-world-state-previsualization",
+      "type": "paper",
+      "title": "StateFlow: A Persistent 3D World State for Previsualization",
+      "hook": "One-shot video generation re-invents the whole scene for every edit. StateFlow keeps an editable 3D world as the working state and regenerates only what changed.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-12"
+    },
+    {
+      "id": "card_69be15",
+      "slug": "spatial-memory-intelligence-world-models",
+      "type": "paper",
+      "title": "Spatial Memory Intelligence: Endowing World Models with Understanding-Driven Long-Term Memory",
+      "hook": "World models that remember everything end up remembering nothing useful. SMI hands memory management to a multimodal LLM that understands the scene, deciding what to keep and what to recall.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-01"
+    },
+    {
+      "id": "card_9a39ed",
+      "slug": "memory-in-autoregressive-video-generation",
+      "type": "paper",
+      "title": "Memory for Autoregressive Video Generation: A Survey",
+      "hook": "Generate video frame by frame long enough and the context window forgets what the scene contained. This survey maps how the field is trying to make video models remember.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-09-23"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_e9f33f#0",
+      "format": "flip",
+      "prompt": "Why do proxy-guided video renderers still lose consistency when a surface comes back into view?",
+      "back_html": "\u003cp\u003eThe proxy only specifies \u003cem\u003ewhere\u003c/em\u003e things are, not what they look like. The renderer invents appearance as you explore, and anything it forgets gets reinvented differently on revisit.\u003c/p\u003e"
+    },
+    {
+      "id": "card_e9f33f#1",
+      "format": "quiz",
+      "prompt": "In M2R, what plays the role of the memory's lookup key?",
+      "choices": [
+        {
+          "text": "The mesh surface each pixel shows, found by rasterizing the mesh",
+          "correct": true
+        },
+        {
+          "text": "The frame index in a sliding window of recent frames",
+          "correct": false
+        },
+        {
+          "text": "A text caption describing each object",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eFeatures are stored on the surfaces they depict, in each object's frame, and fetched by rasterizing the mesh — so appearance moves with objects and survives revisits.\u003c/p\u003e"
+    },
+    {
+      "id": "card_e9f33f#2",
+      "format": "quiz",
+      "prompt": "How does M2R's memory size scale?",
+      "choices": [
+        {
+          "text": "With the amount of surface seen",
+          "correct": true
+        },
+        {
+          "text": "With the number of frames generated",
+          "correct": false
+        },
+        {
+          "text": "With the number of agents observing the world",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eBecause features live on surfaces rather than in a frame history, long sessions don't grow memory unless new surfaces are revealed; agents share one store.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "id": "card_010852",
+  "slug": "pretraining-familiarity-survives-holdout",
+  "type": "paper",
+  "title": "A Later Test Set Is Not a New Domain",
+  "hook": "The standard fix for benchmark contamination is testing on data that postdates the model. It removes memorization of a specific window — and leaves familiarity with the domain completely intact.",
+  "key_points": [
+    "Time-series foundation models are usually evaluated on public archives that predate them, so scores cannot be separated from having trained on the test set.",
+    "The authors build a contamination-free hold-out: 13 forecasters, 7 groups from 5 domains, every observation published after the last model's release.",
+    "Pretrained models win 5 of 7 groups, lose one to a Theta baseline, and on daily exchange rates match a seasonal naive forecast — as does everything else.",
+    "Negative result: seasonal strength and spectral entropy of the input window do not explain which groups pretrained models win.",
+    "Corpus familiarity does. The biggest gain — 28% lower MASE than the best classical method — is on weekly Wikipedia pageviews, described by TimesFM's authors as the bulk of its pretraining corpus.",
+    "Within the pretrained family, TimesFM outranks Chronos by -0.53 ranks on Wikipedia vs -0.09 elsewhere (Mann-Whitney p \u003c 1e-5)."
+  ],
+  "content_html": "\u003cp\u003eFoundation models for time series are almost always evaluated on the same public archives — and those archives predate the models, which means they may well be inside the pretraining data. A strong score is then unreadable: is the model forecasting, or remembering?\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe obvious fix, done carefully\u003c/h2\u003e\n\u003cp\u003eTest on data that postdates the models. Naser Moghadasi and Ghaderi build exactly that: thirteen forecasters (four classical, three trained per dataset, six pretrained) across seven groups drawn from five domains, where every observation was published after the last model was released, and every dataset can be rebuilt without an API key.\u003c/p\u003e\n\u003cp\u003eUnder this protocol pretrained models win 5 of 7 groups. They lose one to a Theta baseline. And on daily exchange rates they are indistinguishable from a seasonal naive forecast — along with every other method tested, which is a fair reminder that some series are simply unforecastable.\u003c/p\u003e\n\u003ch2\u003eWhat separates a win from a loss\u003c/h2\u003e\n\u003cp\u003eHere the paper gets interesting. The two intrinsic properties you would reach for — seasonal strength and spectral entropy, measured on the input window — do not account for the pattern. Seasonal strength is, if anything, \u003cem\u003enegatively\u003c/em\u003e associated with the pretrained advantage. That is a clean negative result about the \u0026quot;some series are just easier\u0026quot; story.\u003c/p\u003e\n\u003cp\u003eWhat does track it is \u003cstrong\u003ecorpus familiarity\u003c/strong\u003e. The largest gain, 28% lower MASE than the best classical method, lands on weekly Wikipedia pageviews — the domain TimesFM's own authors describe as the bulk of its pretraining corpus, at the same granularities, differing only in time window. Within the pretrained family, where every model forecasts identical series so difficulty cancels out, TimesFM outranks Chronos by −0.53 ranks on Wikipedia against −0.09 everywhere else (1,500 vs 754 series, Mann-Whitney p \u0026lt; 1e-5).\u003c/p\u003e\n\u003ch2\u003eThe conclusion that generalizes\u003c/h2\u003e\n\u003cp\u003eA temporal hold-out removes memorization of a \u003cem\u003ewindow\u003c/em\u003e, not familiarity with a \u003cem\u003edomain\u003c/em\u003e. Benchmarks therefore need domain hold-outs stated relative to disclosed corpora — which requires labs to disclose them. And for a practitioner the useful question is not which model tops the leaderboard, but whether their domain is one the model was raised on. The finding is demonstrated on time series, but the reasoning transfers to any foundation model evaluated on a later slice of a familiar distribution.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Mahdi Naser Moghadasi",
+      "Faezeh Ghaderi"
+    ],
+    "url": "https://arxiv.org/abs/2609.10357",
+    "published_at": "2026-09-09",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evaluation",
+    "data",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "benchmark",
+    "dataset"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-09-10",
+  "date": "2026-09-09",
+  "related": [
+    {
+      "id": "card_3fbed3",
+      "slug": "zer0fit-tabfm-timesfm-mcp-server",
+      "type": "resource",
+      "title": "Zer0Fit: Zero-Shot Tabular ML and Forecasting, Callable by Any LLM",
+      "hook": "Instead of training a model on your spreadsheet, an agent can now just ask a foundation model to guess — and get scores close to a tuned one, no training loop involved.",
+      "importance": 2,
+      "difficulty": "intro",
+      "date": "2026-07-12"
+    },
+    {
+      "id": "card_f0dc85",
+      "slug": "double-blind-frontier-evaluations",
+      "type": "news",
+      "title": "Piloting the World's First Double-Blind AI Evaluations",
+      "hook": "Benchmarks only mean something if the model hasn't seen the answers. DeepMind's pilot hides the test from the lab and the weights from the evaluators — enforced by cryptography, not a contract.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-27"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_010852#0",
+      "format": "quiz",
+      "prompt": "What does a temporal hold-out remove, and what does it leave behind?",
+      "choices": [
+        {
+          "text": "It removes memorization of a specific time window but not familiarity with the domain",
+          "correct": true
+        },
+        {
+          "text": "It removes both memorization and domain familiarity",
+          "correct": false
+        },
+        {
+          "text": "It removes domain familiarity but not memorization",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eNew observations from an old domain are still drawn from a distribution the model was raised on — the contamination that matters survives the date cutoff.\u003c/p\u003e"
+    },
+    {
+      "id": "card_010852#1",
+      "format": "flip",
+      "prompt": "What is the paper's negative result about explaining pretrained-model wins?",
+      "back_html": "\u003cp\u003eSeasonal strength and spectral entropy measured on the input window do not account for where pretrained models win — and seasonal strength is if anything negatively associated with their advantage.\u003c/p\u003e"
+    },
+    {
+      "id": "card_010852#2",
+      "format": "flip",
+      "prompt": "What is the evidence that corpus familiarity drives the advantage?",
+      "back_html": "\u003cp\u003eThe largest gain lands on Wikipedia pageviews, which TimesFM's authors describe as the bulk of its pretraining corpus, and TimesFM outranks Chronos there far more than elsewhere.\u003c/p\u003e"
+    },
+    {
+      "id": "card_010852#3",
+      "format": "flip",
+      "prompt": "What practical question do the authors say practitioners should be asking?",
+      "back_html": "\u003cp\u003eNot \u0026quot;which model is better\u0026quot; but \u0026quot;is my domain one this model was raised on\u0026quot; — which requires benchmarks to state domain hold-outs relative to disclosed corpora.\u003c/p\u003e"
+    }
+  ]
+}

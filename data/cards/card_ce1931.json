@@ -1,0 +1,94 @@
+{
+  "id": "card_ce1931",
+  "slug": "constrained-decoding-revisited",
+  "type": "paper",
+  "title": "Does Constrained Decoding Hurt Reasoning? Mostly, the Prompt Does",
+  "hook": "Forcing an LLM's output into a grammar is widely blamed for worse answers. Careful ablations suggest the culprit is usually mismatched prompts and formats, not the decoder masking.",
+  "key_points": [
+    "Splits constraints into three types: format (structure), validity (mask invalid answers), reasoning (restrict trajectories).",
+    "Across 11 open models from four families, apparent drops came mostly from non-equivalent prompts and formats.",
+    "Validity constraints improve reliability and extractability by removing invalid answers.",
+    "Reasoning constraints can raise accuracy when they enforce a beneficial trajectory.",
+    "Whether constraints help depends on the constraint type and what part of the output space it removes."
+  ],
+  "content_html": "\u003cp\u003eConstrained decoding masks the model's next-token choices so the output always matches a format such as JSON or a fixed answer set. It guarantees parseable output, but folk wisdom says it makes the model reason worse. Nguyen, Silva, Aghasaryan and Alam (October 2026) test that assumption and mostly reject it.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThey sort constraints into three kinds: \u003cstrong\u003eformat\u003c/strong\u003e constraints that enforce structure, \u003cstrong\u003evalidity\u003c/strong\u003e constraints that mask invalid answers, and \u003cstrong\u003ereasoning\u003c/strong\u003e constraints that restrict the reasoning trajectory. In theory, a constraint that only removes invalid paths can't hurt and may help. In causal ablations across eleven open-source models from four families, the apparent degradation mostly came from comparing non-equivalent prompts and output formats, not from the masking itself.\u003c/p\u003e\n\u003cp\u003eBeyond that, validity constraints made answers more reliable and easier to extract, and reasoning constraints raised accuracy when they enforced a good trajectory. The lesson for practitioners: when constrained output looks worse, first check that the constrained and free-form runs use the same prompt and answer format.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Ngoc Trinh Hung Nguyen",
+      "Alonso Silva",
+      "Armen Aghasaryan",
+      "Mehwish Alam"
+    ],
+    "url": "https://arxiv.org/abs/2610.35328",
+    "published_at": "2026-10-26",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "inference",
+    "prompting",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "inference",
+    "nlp",
+    "benchmark"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-29",
+  "date": "2026-10-26",
+  "related": [
+    {
+      "id": "card_bce41d",
+      "slug": "structured-output-failure-taxonomy",
+      "type": "paper",
+      "title": "Why Structured Output Fails: It's Often Just Markdown Fences, and What They Hide",
+      "hook": "Two models with the same JSON validity rate can fail in completely different ways. The most common failure is JSON wrapped in markdown fences, and stripping them often reveals deeper violations.",
+      "importance": 3,
+      "difficulty": "intro",
+      "date": "2026-10-24"
+    },
+    {
+      "id": "card_a139f8",
+      "slug": "grpo-structured-outputs-350m",
+      "type": "blog",
+      "title": "100 GRPO Steps to Make a 350M Model Respect Your Schema",
+      "hook": "Small models are cheap but sloppy about output format. Three simple programmatic rewards and about 500 samples nearly doubled a 350M model's JSON pass rate.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-09-03"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_ce1931#0",
+      "format": "flip",
+      "prompt": "According to this study, what usually explains accuracy drops blamed on constrained decoding?",
+      "back_html": "\u003cp\u003eNon-equivalent prompting and output formats between the constrained and unconstrained runs, not the decoder-level masking itself.\u003c/p\u003e"
+    },
+    {
+      "id": "card_ce1931#1",
+      "format": "quiz",
+      "prompt": "Which constraint type removes invalid answers and improves extractability?",
+      "choices": [
+        {
+          "text": "Validity constraints",
+          "correct": true
+        },
+        {
+          "text": "Format constraints",
+          "correct": false
+        },
+        {
+          "text": "Reasoning constraints",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eValidity constraints mask invalid answers outright. Format constraints enforce structure, and reasoning constraints restrict the reasoning path.\u003c/p\u003e"
+    }
+  ]
+}

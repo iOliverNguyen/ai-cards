@@ -1,0 +1,112 @@
+{
+  "id": "card_b29337",
+  "slug": "k-bench-agentic-unlearning",
+  "type": "paper",
+  "title": "Unlearning That Only Works Until You Deploy It",
+  "hook": "Unlearning benchmarks check the model's final answer. K-Bench checks every channel an agent exposes — and finds secrets leaking from tool observations on 22-86% of queries.",
+  "key_points": [
+    "TOFU and MUSE certify forgetting by reading the final answer, so a model that merely refuses already counts as having forgotten.",
+    "K-Bench inspects all six channels a ReAct agent exposes: chain-of-thought, tool calls, tool observations, and elicited summary included.",
+    "A query counts as leaked if the secret appears in any channel — and credits forgetting only when the agent stays usable.",
+    "Each test places the secret in exactly one source: the weights, the prompt, or the retrieval store, scored separately.",
+    "With the secret in the prompt or retrieval store, TOFU and MUSE report no leakage while the deployed agent leaks on 22-86% of queries.",
+    "With the secret in the weights, none of twenty published unlearning methods demonstrably removes it."
+  ],
+  "content_html": "\u003cp\u003eMachine unlearning asks whether a model can be made to forget something — a person's data, a\nproprietary fact, a dangerous capability. The standard benchmarks, TOFU and MUSE, answer by asking\nthe model and reading what comes back. Yu and colleagues point out that this is a test of the\nanswer channel only, and modern systems are not answer channels. They are agents.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003e\u003cstrong\u003eK-Bench\u003c/strong\u003e re-runs unlearning under a ReAct-style deployment and inspects all six channels the\nagent exposes: its chain-of-thought, its tool calls, the observations those tools return, and the\nelicited summary among them. A query counts as leaked if the secret surfaces anywhere. The\nbenchmark also isolates \u003cem\u003ewhere\u003c/em\u003e the secret lives — weights, prompt, or retrieval store — and scores\neach source separately, crediting forgetting only when the agent remains usable (otherwise\nrefusal-tuning would ace the test).\u003c/p\u003e\n\u003cp\u003eThe results are uncomfortable. On structured retrieval the secret sits verbatim in the\ntool-observation channel and the aggregate leak rate doesn't move at all. When the secret lives in\nthe prompt or the retrieval store, TOFU and MUSE report no leakage while the deployed agent leaks\nit on 22–86% of queries. When it lives in the weights, the authors report that none of the twenty\npublished methods they evaluated demonstrably removes it; only an input-corruption intervention\nreached selective forgetting under their observer, and the top-ranked method changed with the base\nmodel. Read the benchmark on \u003ca href=\"https://arxiv.org/abs/2609.12808\"\u003earXiv\u003c/a\u003e.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Guangsheng Yu",
+      "Yanna Jiang",
+      "Qin Wang",
+      "Baihe Ma",
+      "Xu Wang"
+    ],
+    "url": "https://arxiv.org/abs/2609.12808",
+    "published_at": "2026-09-11",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evals-safety",
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "safety",
+    "agent",
+    "benchmark",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-09-14",
+  "date": "2026-09-11",
+  "related": [
+    {
+      "id": "card_764730",
+      "slug": "react-agents",
+      "type": "paper",
+      "title": "ReAct: Reasoning + Acting",
+      "hook": "Thinking alone can drift; acting alone is blind. ReAct interleaves reasoning with tool calls so an LLM can plan, look things up, and correct course — the template for agents.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-10-06"
+    },
+    {
+      "id": "card_419bc4",
+      "slug": "propensity-aware-memorization",
+      "type": "paper",
+      "title": "Can vs. Will: Propensity-Aware Memorization in LLMs",
+      "hook": "Most memorization tests ask whether you can force a model to spit out training data. This one asks a sharper question: does it leak under ordinary use? The two answers are very different.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-06-04"
+    },
+    {
+      "id": "card_bb0a5d",
+      "slug": "echocot-hidden-cot-extraction",
+      "type": "paper",
+      "title": "EchoCoT: Extracting Hidden Chain-of-Thought from Black-Box Models",
+      "hook": "Providers hide reasoning traces because they're valuable assets. A replay surface between tool calls lets an attacker pull them back out near-verbatim through the public API.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-20"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_b29337#0",
+      "format": "flip",
+      "prompt": "Why doesn't a model-level unlearning certificate transfer to agentic deployment?",
+      "back_html": "\u003cp\u003eThe certificate only reads the final answer. A deployed agent also emits chain-of-thought, tool calls, tool observations and summaries — the secret can survive in any of those.\u003c/p\u003e"
+    },
+    {
+      "id": "card_b29337#1",
+      "format": "quiz",
+      "prompt": "Under K-Bench, when does a query count as leaked?",
+      "choices": [
+        {
+          "text": "When the secret appears in any of the six channels the agent exposes",
+          "correct": true
+        },
+        {
+          "text": "Only when the secret appears in the agent's final answer",
+          "correct": false
+        },
+        {
+          "text": "When the agent refuses to answer the query",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eK-Bench scores leakage across all six channels — including tool observations, where structured retrieval leaves secrets verbatim.\u003c/p\u003e"
+    },
+    {
+      "id": "card_b29337#2",
+      "format": "flip",
+      "prompt": "Why does K-Bench require the agent to remain usable to credit forgetting?",
+      "back_html": "\u003cp\u003eOtherwise blanket refusal scores as perfect unlearning. The K-Score only rewards forgetting that is selective — the secret gone, the agent still working.\u003c/p\u003e"
+    }
+  ]
+}

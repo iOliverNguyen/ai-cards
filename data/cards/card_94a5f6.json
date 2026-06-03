@@ -1,0 +1,106 @@
+{
+  "id": "card_94a5f6",
+  "slug": "kumo-relational-foundation-model",
+  "type": "news",
+  "title": "Kumo Relational: A Foundation Model That Predicts Straight From Your Database",
+  "hook": "Most enterprise ML starts by flattening a database into one table and hand-building features. NVIDIA's Kumo Relational skips both and predicts in-context, with no task-specific training.",
+  "key_points": [
+    "A pre-trained relational foundation model that reads tables, foreign keys, and timestamps directly.",
+    "For each query it gathers up to 10,000 past examples — entity subgraphs paired with outcomes — and predicts in one forward pass.",
+    "Pre-trained once on synthetic relational databases; adapts per task via in-context learning, with optional fine-tuning.",
+    "NVIDIA reports it beats expert-engineered gradient-boosted tree pipelines on RelBench classification by nearly 4 AUROC points.",
+    "Open weights on Hugging Face, Apache-2.0 code; vendor caveats: very large training sets can still favor supervised models."
+  ],
+  "content_html": "\u003cp\u003eTabular foundation models like TabPFN showed that one pre-trained model can predict on a new table in-context. NVIDIA's Kumo Relational (Hugging Face blog, October 2026) pushes the idea to whole relational databases: multiple linked tables, keys, and time.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eHow it works\u003c/h2\u003e\n\u003cp\u003eGiven a predictive query — say, will this customer churn — the model samples the entity's local neighborhood in the database graph at a point in time, collects up to 10,000 historical examples with known outcomes as context, and predicts in a single forward pass. It was pre-trained once on synthetic relational databases, so no per-task training is needed, though fine-tuning can add accuracy.\u003c/p\u003e\n\u003ch2\u003eClaimed results\u003c/h2\u003e\n\u003cp\u003eNVIDIA reports that across 41 tasks on 15 databases it outperforms the strongest supervised models, beats GBDTs on expert-engineered features by nearly 4 AUROC points on RelBench classification, and leads AutoGluon ensembles on SAP's SALT benchmark. These are vendor numbers, not independently verified.\u003c/p\u003e\n\u003ch2\u003eLimits\u003c/h2\u003e\n\u003cp\u003eIt works best when relationships and temporal dynamics carry the signal, and the useful signal must be within a few hops. Weights are on Hugging Face and the code is Apache-2.0.\u003c/p\u003e",
+  "source": {
+    "name": "Hugging Face Blog (NVIDIA)",
+    "authors": [
+      "NVIDIA"
+    ],
+    "url": "https://huggingface.co/blog/nvidia/kumo-relational",
+    "published_at": "2026-10-21",
+    "license": "Hugging Face blog (link out)"
+  },
+  "topic_ids": [
+    "trees-ensembles",
+    "data",
+    "releases"
+  ],
+  "tags": [
+    "classic-ml",
+    "open-source",
+    "news"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-22",
+  "date": "2026-10-21",
+  "related": [
+    {
+      "id": "card_15ce4a",
+      "slug": "tabpfn-3-5",
+      "type": "news",
+      "title": "TabPFN-3.5: Tabular Foundation Models Keep Winning",
+      "hook": "Gradient boosting owned tabular data for a decade. Prior Labs says TabPFN-3.5 now tops both TabArena and BeyondArena — and scales to a million rows and 20k features.",
+      "importance": 3,
+      "difficulty": "intro",
+      "date": "2026-09-15"
+    },
+    {
+      "id": "card_07fbce",
+      "slug": "beyond-iid-tabular-foundation-models",
+      "type": "paper",
+      "title": "Beyond IID: How General Are Tabular Foundation Models, Really?",
+      "hook": "Tabular foundation models look great on standard IID benchmarks — but on temporal, grouped, high-dimensional, and non-IID data, plain tree-based models still win.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-06-29"
+    },
+    {
+      "id": "card_820bce",
+      "slug": "gradient-boosting-xgboost",
+      "type": "paper",
+      "title": "XGBoost: Scalable Tree Boosting",
+      "hook": "Boosting builds an ensemble one tree at a time, each tree correcting the mistakes of all the ones before it - XGBoost made this fast enough to dominate competitions.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2016-03-09"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_94a5f6#0",
+      "format": "flip",
+      "prompt": "What step of the usual enterprise ML workflow does Kumo Relational remove?",
+      "back_html": "\u003cp\u003eFlattening the relational database into a single table and hand-engineering features. It reads tables, foreign keys, and timestamps directly.\u003c/p\u003e"
+    },
+    {
+      "id": "card_94a5f6#1",
+      "format": "quiz",
+      "prompt": "How does Kumo Relational adapt to a new prediction task by default?",
+      "choices": [
+        {
+          "text": "In-context: it conditions on historical example subgraphs with known outcomes",
+          "correct": true
+        },
+        {
+          "text": "It trains a fresh gradient-boosted model per task",
+          "correct": false
+        },
+        {
+          "text": "It fine-tunes on the target table before every query",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eIt's pre-trained once on synthetic databases and then predicts from up to 10,000 in-context examples in a single forward pass; fine-tuning is optional.\u003c/p\u003e"
+    },
+    {
+      "id": "card_94a5f6#2",
+      "format": "flip",
+      "prompt": "When might a supervised model still beat Kumo Relational, per NVIDIA?",
+      "back_html": "\u003cp\u003eOn tasks with very large training sets, or where the predictive signal sits beyond the few relational hops the model looks at.\u003c/p\u003e"
+    }
+  ]
+}

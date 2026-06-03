@@ -1,0 +1,122 @@
+{
+  "id": "card_ed7af2",
+  "slug": "dloop-looped-speculative-decoding",
+  "type": "paper",
+  "title": "DLoop: Looped Speculative Decoding",
+  "hook": "Today's drafters are good enough that the big model often accepts every draft token. DLoop stops verifying after every round and keeps drafting while the drafter is confident.",
+  "key_points": [
+    "With strong drafters, the target model often accepts a drafting stage in full, so verifying after every stage wastes forward passes.",
+    "DLoop runs several drafting stages back to back while the drafter stays confident, then verifies all accumulated tokens at once.",
+    "Parallel drafters need target hidden states for unverified tokens; DLoop's loop-aware training feeds them their own hidden states instead.",
+    "It trades extra cheap draft passes for fewer expensive target passes, and decoding stays lossless.",
+    "Reported wall-clock gains of 5–41% on top of EAGLE-3, DFlash, Domino, DSpark and multi-token prediction modules."
+  ],
+  "content_html": "\u003cp\u003eIn speculative decoding, a small draft model proposes a few tokens and the large target model checks them in one forward pass. Drafters have gotten good enough that the target often accepts an entire drafting stage. Even so, the standard loop still runs a verification after every stage, paying for a target forward pass when the drafter could simply have kept going. DLoop, from NAVER AI researchers (Gu et al., October 2026), makes that loop adaptive: keep drafting while the drafter is confident, then verify everything in one batch.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eHow it works\u003c/h2\u003e\n\u003cp\u003eEarlier adaptive-draft-length methods only help autoregressive drafters. The newer parallel drafters (EAGLE-3-style and block drafters) condition on the target model's hidden states, and tokens that haven't been verified don't have any. DLoop handles this with \u003cem\u003eloop-aware training\u003c/em\u003e: during training, the drafter sees its own hidden states for unverified draft tokens, so it stays reliable over several drafting stages in a row. At inference it loops through drafting stages while confidence stays high, then sends the whole accumulated draft to the target for a single verification.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eDLoop works as an add-on to many drafters rather than replacing one. The authors report 5–41% better wall-clock speedup across EAGLE-3, DFlash, Domino, DSpark and multi-token prediction modules, and decoding remains lossless. The broader lesson: as drafters improve, the bottleneck moves from draft quality to how often you pay for verification. Code is promised at github.com/naver-ai/DLoop.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Geonmo Gu",
+      "Byeongho Heo",
+      "HeeJae Jun",
+      "Yoohoon Kang",
+      "Sangmin Lee",
+      "Sangdoo Yun",
+      "Dongyoon Han"
+    ],
+    "url": "https://arxiv.org/abs/2610.07659",
+    "published_at": "2026-10-06",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "inference",
+    "papers-this-week"
+  ],
+  "tags": [
+    "efficiency",
+    "inference",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-08",
+  "date": "2026-10-06",
+  "related": [
+    {
+      "id": "card_b570de",
+      "slug": "domino-speculative-decoding",
+      "type": "paper",
+      "title": "Domino: Decoupling Causal Modeling from Autoregressive Drafting",
+      "hook": "Speculative decoding is stuck between fast-but-sloppy parallel drafters and accurate-but-slow autoregressive ones. Domino splits the difference and hits up to 5.8× throughput.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-05-28"
+    },
+    {
+      "id": "card_ad2c60",
+      "slug": "dspark-speculative-decoding",
+      "type": "paper",
+      "title": "DSpark: The Speculative Decoder Behind DeepSeek's Production Serving",
+      "hook": "Parallel drafters draft fast, but verifying all of it wastes capacity on likely rejects. DSpark schedules verification by confidence — and cut DeepSeek-V4's per-user latency 60-85% in production.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-07-06"
+    },
+    {
+      "id": "card_69407e",
+      "slug": "windowed-mtp-draft-kv-tax",
+      "type": "paper",
+      "title": "The Draft Isn't Free at a Million Tokens",
+      "hook": "Speculative decoding assumes the draft is cheap. At million-token context the draft head reads the entire KV cache every step — and can end up slower than no speculation at all.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-07-23"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_951958",
+      "slug": "speculative-decoding",
+      "type": "paper",
+      "title": "Speculative Decoding",
+      "hook": "Let a small, fast model guess the next few words, then have the big model check them all in one shot. Same output, fewer slow steps.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2022-11-30"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_ed7af2#0",
+      "format": "flip",
+      "prompt": "What waste in standard speculative decoding does DLoop target?",
+      "back_html": "\u003cp\u003eA target-model verification after every drafting stage, even when the drafter is good enough that the whole stage gets accepted. Drafting could have just kept going.\u003c/p\u003e"
+    },
+    {
+      "id": "card_ed7af2#1",
+      "format": "quiz",
+      "prompt": "Why can't a parallel draft model simply keep drafting past one stage?",
+      "choices": [
+        {
+          "text": "It needs target-model hidden states for draft tokens that haven't been verified yet",
+          "correct": true
+        },
+        {
+          "text": "Its draft length is fixed by the tokenizer",
+          "correct": false
+        },
+        {
+          "text": "Drafting further would make decoding lossy",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eParallel drafters condition on the target's hidden states. Unverified tokens don't have any, so DLoop's loop-aware training teaches the drafter to use its own hidden states.\u003c/p\u003e"
+    },
+    {
+      "id": "card_ed7af2#2",
+      "format": "flip",
+      "prompt": "What trade does DLoop make to speed up decoding?",
+      "back_html": "\u003cp\u003eIt spends extra cheap draft-model passes to cut the number of expensive target-model verification passes. Output stays identical (lossless).\u003c/p\u003e"
+    }
+  ]
+}

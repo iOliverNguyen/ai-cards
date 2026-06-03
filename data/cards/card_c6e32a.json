@@ -1,0 +1,135 @@
+{
+  "id": "card_c6e32a",
+  "slug": "smaller-models-better-rejects",
+  "type": "paper",
+  "title": "Smaller Models, Better Rejects: Preference Distillation Scaling",
+  "hook": "In preference distillation, the 'bad' answers don't have to come from the student. Cheaper, smaller frozen models make better rejects — and train stronger students.",
+  "key_points": [
+    "Preference distillation usually pairs a teacher answer (chosen) with the student's own answer (rejected).",
+    "Across students from 7B to 72B, rejects from smaller frozen models trained stronger students than self-generated rejects.",
+    "Smaller-model rejects also cost less inference compute to generate.",
+    "Rejects need task structure: shuffled code tokens still beat length-matched gibberish.",
+    "Choosing rejects with lower likelihood under the reference policy improves transfer for every source."
+  ],
+  "content_html": "\u003cp\u003ePreference distillation trains a student with DPO-style pairs: a teacher response marked as preferred, the student's own response marked as rejected. Rui Cai and colleagues question both halves of the usual recipe for the rejected side — that the student's own failures are the most informative negatives, and that rejects must come from a model at least as large as the student.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eWhat they found\u003c/h2\u003e\n\u003cp\u003eNeither holds. Across students from 7B to 72B, on code generation and math reasoning, rejects from \u003cem\u003esmaller\u003c/em\u003e frozen models cost less to generate yet trained stronger students than self-generated ones, before and after sequence-level knowledge distillation. A theoretical bound for DPO in a linearized feature model explains which reject distributions help, and motivates three checks: mixing in more small-model rejects helps; reassigned or token-shuffled rejects still beat length-matched gibberish (so task structure matters); and picking candidates with lower likelihood under the reference policy improves transfer for every source.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eGood negatives keep the task's structure while staying loosely coupled to the reference policy — and a cheap small model is a fine way to get them. That makes preference distillation cheaper to scale.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Rui Cai",
+      "Wenhui Zhu",
+      "Xiwen Chen",
+      "Jincheng Cao",
+      "Han Yu",
+      "Shayan Mohajer Hamidi",
+      "Zelin He",
+      "Qiyao Ma",
+      "Daiwei Chen",
+      "Xuanzhao Dong",
+      "Yuanda Xu",
+      "Jelena Markovic-Voronov",
+      "Kayhan Behdin",
+      "Zhengze Zhou",
+      "Ran He",
+      "Alborz Geramifard",
+      "Rohit Jain",
+      "Zhe Zhao"
+    ],
+    "url": "https://arxiv.org/abs/2609.38987",
+    "published_at": "2026-09-30",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "distillation",
+    "rlhf",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "alignment",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-05",
+  "date": "2026-09-30",
+  "related": [
+    {
+      "id": "card_d5a521",
+      "slug": "direct-preference-optimization",
+      "type": "paper",
+      "title": "Direct Preference Optimization (DPO)",
+      "hook": "RLHF works but is fiddly: a separate reward model and a finicky RL loop. DPO reaches the same goal with one simple loss — and became a popular default.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2023-05-29"
+    },
+    {
+      "id": "card_c31cb7",
+      "slug": "knowledge-distillation",
+      "type": "paper",
+      "title": "Distilling the Knowledge in a Neural Network",
+      "hook": "A big model's softened probabilities say more than hard labels - they reveal how classes relate, so training a small model to mimic them transfers knowledge a one-hot target never could.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2015-03-09"
+    },
+    {
+      "id": "card_0500e9",
+      "slug": "sequence-level-distillation",
+      "type": "paper",
+      "title": "Sequence-Level Knowledge Distillation",
+      "hook": "Match the teacher's whole output sequence, not just word-by-word probabilities, and the student translation model can drop beam search while running about 10x faster.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2016-06-25"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_d5a521",
+      "slug": "direct-preference-optimization",
+      "type": "paper",
+      "title": "Direct Preference Optimization (DPO)",
+      "hook": "RLHF works but is fiddly: a separate reward model and a finicky RL loop. DPO reaches the same goal with one simple loss — and became a popular default.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2023-05-29"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_c6e32a#0",
+      "format": "flip",
+      "prompt": "What two assumptions about rejected responses does this paper overturn?",
+      "back_html": "\u003cp\u003eThat the student's own failures are the most informative negatives, and that rejects must come from a model at least as large as the student. Smaller frozen models' rejects worked better.\u003c/p\u003e"
+    },
+    {
+      "id": "card_c6e32a#1",
+      "format": "quiz",
+      "prompt": "Which rejects gave better transfer when selecting among candidates?",
+      "choices": [
+        {
+          "text": "Those with lower likelihood under the reference policy",
+          "correct": true
+        },
+        {
+          "text": "Those with higher likelihood under the reference policy",
+          "correct": false
+        },
+        {
+          "text": "Length-matched gibberish",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eLower-likelihood selections outperformed higher-likelihood ones for every source; effective rejects keep task structure while limiting coupling to the reference policy.\u003c/p\u003e"
+    },
+    {
+      "id": "card_c6e32a#2",
+      "format": "flip",
+      "prompt": "Why did shuffled-code rejects still beat length-matched gibberish?",
+      "back_html": "\u003cp\u003eBecause task structure itself contributes to a reject's usefulness — even scrambled or reassigned rejects preserve some of it, while gibberish doesn't.\u003c/p\u003e"
+    }
+  ]
+}

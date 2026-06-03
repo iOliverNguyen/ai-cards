@@ -1,0 +1,112 @@
+{
+  "id": "card_e3aed2",
+  "slug": "fomo-forking-moment-perceptual-distance",
+  "type": "paper",
+  "title": "FoMo: Forking Moment in Generative Trajectory as a Perceptual Distance",
+  "hook": "Diffusion models draw coarse structure first and fine detail last — so the moment two generations fork tells you how different they'll look, with no human labels.",
+  "key_points": [
+    "Reference-based image quality metrics usually learn from human labels, which are expensive (MOS scores) or only relative (2AFC pairs).",
+    "FoMo labels image pairs automatically: fork a diffusion trajectory at some timestep and generate two images from there.",
+    "Early fork = only coarse structure shared = perceptually far apart; late fork = differ only in fine detail = close.",
+    "The forking moment becomes a pointwise distance label, so any two pairs can be compared — richer than pairwise preferences.",
+    "Authors report metrics trained on these labels beat ones trained on human-annotated datasets on multiple benchmarks."
+  ],
+  "content_html": "\u003cp\u003eMetrics that judge how different two images look — reference-based image quality assessment — learn what humans notice from human-labeled data. That data is costly: per-image opinion scores are expensive and noisy, and the more reliable pairwise \u0026quot;which is closer?\u0026quot; labels only give relative answers. Lew, Yoon, and colleagues get the labels from a diffusion model instead.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe forking trick\u003c/h2\u003e\n\u003cp\u003eA diffusion model builds an image coarse-to-fine: early denoising steps set the layout and structure, later steps fill in texture and detail. So take one generation trajectory, fork it at some timestep, and let two images finish from there. Fork early and the pair shares only coarse structure, so they look far apart; fork late and they differ only in fine details. The forking moment — FoMo — becomes a distance label for the pair.\u003c/p\u003e\n\u003ch2\u003eWhy it's useful\u003c/h2\u003e\n\u003cp\u003eThe authors show this trajectory-based distance aligns well with human perception, and use it to train reference-based IQA metrics. Because each label is a pointwise distance rather than a pairwise preference, any two pairs can be compared, giving a richer training signal. Across several backbone architectures, they report metrics trained this way outperform those trained on human-annotated datasets on multiple benchmarks. The broader idea is worth keeping: a generative model's internal dynamics can stand in for expensive human supervision.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Jaihyun Lew",
+      "Mingi Jung",
+      "Minjun Park",
+      "Wooseok Song",
+      "Sungroh Yoon"
+    ],
+    "url": "https://arxiv.org/abs/2609.25716",
+    "published_at": "2026-09-22",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "diffusion",
+    "evaluation",
+    "papers-this-week"
+  ],
+  "tags": [
+    "vision",
+    "generative",
+    "dataset",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-09-28",
+  "date": "2026-09-22",
+  "related": [
+    {
+      "id": "card_2b95b6",
+      "slug": "denoising-diffusion-probabilistic-models",
+      "type": "paper",
+      "title": "Denoising Diffusion Probabilistic Models (DDPM)",
+      "hook": "Wreck an image into pure static one tiny step at a time, then train a network to undo it. Run the undo from random noise and you get a brand-new image.",
+      "importance": 5,
+      "difficulty": "deep",
+      "date": "2020-06-19"
+    },
+    {
+      "id": "card_c66321",
+      "slug": "diffusion-models-concept-formation",
+      "type": "paper",
+      "title": "A Diffusion Model Is Secretly Building a Concept Hierarchy",
+      "hook": "Humans name objects at a 'basic level' of abstraction. The argument here: a diffusion model's noise schedule encodes the same hierarchy, with the basic level at intermediate noise.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-11"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_2b95b6",
+      "slug": "denoising-diffusion-probabilistic-models",
+      "type": "paper",
+      "title": "Denoising Diffusion Probabilistic Models (DDPM)",
+      "hook": "Wreck an image into pure static one tiny step at a time, then train a network to undo it. Run the undo from random noise and you get a brand-new image.",
+      "importance": 5,
+      "difficulty": "deep",
+      "date": "2020-06-19"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_e3aed2#0",
+      "format": "flip",
+      "prompt": "Why does an earlier forking point mean two images are perceptually farther apart?",
+      "back_html": "\u003cp\u003eDiffusion generates coarse structure in early timesteps and fine detail later. Forking early means the images share only coarse structure; forking late means they differ only in fine detail.\u003c/p\u003e"
+    },
+    {
+      "id": "card_e3aed2#1",
+      "format": "quiz",
+      "prompt": "What advantage do FoMo's labels have over 2AFC pairwise human labels?",
+      "choices": [
+        {
+          "text": "They are pointwise distances, so arbitrary image pairs can be compared",
+          "correct": true
+        },
+        {
+          "text": "They record which image humans prefer in a pair",
+          "correct": false
+        },
+        {
+          "text": "They assign an absolute quality score to each single image",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003e2AFC captures only relative comparisons within a pair. The forking moment gives each pair a distance value, enabling universal comparison and a more information-rich training objective.\u003c/p\u003e"
+    },
+    {
+      "id": "card_e3aed2#2",
+      "format": "flip",
+      "prompt": "What role do human annotators play in FoMo's data pipeline?",
+      "back_html": "\u003cp\u003eNone — the pipeline is fully automated, using the diffusion trajectory itself as the source of perceptual distance labels.\u003c/p\u003e"
+    }
+  ]
+}

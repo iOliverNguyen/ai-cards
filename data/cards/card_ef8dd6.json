@@ -1,0 +1,111 @@
+{
+  "id": "card_ef8dd6",
+  "slug": "stoploss-early-failure-prediction",
+  "type": "paper",
+  "title": "StopLoss: A Cheap Monitor That Kills Doomed Agent Runs Early",
+  "hook": "Coding agents burn compute on runs that will fail anyway. A small model trained on past outcomes can spot those runs early and stop them — for far less than a frontier judge.",
+  "key_points": [
+    "StopLoss is a small external monitor that scores the latest tool steps and aborts runs likely to fail verification.",
+    "Final verifier outcomes label earlier windows of each trajectory, so the monitor learns failure recognition from completed runs.",
+    "An abort threshold calibrated on successful runs keeps 99% of successes on SWE-bench Verified.",
+    "Each check costs one to two orders of magnitude less than the general-purpose LLM judges it was compared with.",
+    "Cuts cost per retained solve 4.5% on Verified and up to 31% (48% with a Qwen3-8B backbone) on a costlier SWE-bench Pro subset."
+  ],
+  "content_html": "\u003cp\u003eCoding agents keep grinding on runs that will ultimately fail verification, and paying a frontier model to watch for that is costly in its own right. Jiarong Liang, Wenhu Chen and colleagues (arXiv, October 2026) borrow the stop-loss order from finance: exit a losing position early.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eHow it works\u003c/h2\u003e\n\u003cp\u003eStopLoss is a small fine-tuned language model sitting outside the agent. Trained on GPT-family SWE-rebench trajectories, it learns from final outcomes which earlier stretches of a run predict failure, then scores the most recent tool steps in one forward pass. A threshold set on successful runs converts the score into an abort decision without changing the executor.\u003c/p\u003e\n\u003ch2\u003eResults\u003c/h2\u003e\n\u003cp\u003eEvaluated on SWE-bench Verified and a SWE-bench Pro subset with GPT and Claude executors, outcome supervision lifts failure prediction from near chance to a useful signal at the first check, at one to two orders of magnitude lower cost per check than six general-purpose judges reading the same windows. It lowers cost per retained solve by 4.5% on Verified while keeping 99% of successful runs, and by up to 31% on the costlier Pro subset (48% with a Qwen3-8B backbone). The broader point: failure recognition can be cheap enough for early stopping to pay for itself.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Jiarong Liang",
+      "Xueguang Ma",
+      "Dongfu Jiang",
+      "Yuxuan Zhang",
+      "Ping Nie",
+      "Wenhu Chen"
+    ],
+    "url": "https://arxiv.org/abs/2610.25525",
+    "published_at": "2026-10-18",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "agents",
+    "ai-for-code",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-22",
+  "date": "2026-10-18",
+  "related": [
+    {
+      "id": "card_45c9df",
+      "slug": "agentic-abstention",
+      "type": "paper",
+      "title": "Agentic Abstention: Do Agents Know When to Stop?",
+      "hook": "Across 28,000+ tasks, agents often can't tell when to quit — some never give up when they should, others bail out only after dozens of wasted tool calls.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-06-27"
+    },
+    {
+      "id": "card_f32b73",
+      "slug": "cli-coding-agent-failure-anatomy",
+      "type": "paper",
+      "title": "Failure as a Process: An Anatomy of CLI Coding Agent Trajectories",
+      "hook": "A 3,843-trajectory autopsy of coding agents finds most failures aren't slips — they're wrong beliefs formed in the first few steps, invisible until it's too late to recover.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-10"
+    },
+    {
+      "id": "card_e3c5bc",
+      "slug": "skip-the-compressor-whole-file-selection",
+      "type": "paper",
+      "title": "Skip the Compressor: Coding Agents Do Better With Whole Files",
+      "hook": "When a repo won't fit in context, don't prune tokens or retrieve chunks. Spend the budget choosing which files to show verbatim — agents fix more issues that way.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-15"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_ef8dd6#0",
+      "format": "flip",
+      "prompt": "How does StopLoss get training labels for predicting failure mid-run?",
+      "back_html": "\u003cp\u003eIt uses each completed trajectory's final verifier outcome to label earlier windows of that run, so a small model learns what failing runs look like along the way.\u003c/p\u003e"
+    },
+    {
+      "id": "card_ef8dd6#1",
+      "format": "quiz",
+      "prompt": "Why not just ask a frontier model to watch agent runs for signs of failure?",
+      "choices": [
+        {
+          "text": "It's expensive per check, which eats the savings early stopping is supposed to provide",
+          "correct": true
+        },
+        {
+          "text": "Frontier models can't read tool outputs",
+          "correct": false
+        },
+        {
+          "text": "Frontier judges always abort successful runs",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eStopLoss's checks are 1–2 orders of magnitude cheaper than the judges tested, and its cost per retained solve beat every judge policy.\u003c/p\u003e"
+    },
+    {
+      "id": "card_ef8dd6#2",
+      "format": "flip",
+      "prompt": "How does StopLoss avoid killing runs that would have succeeded?",
+      "back_html": "\u003cp\u003eIts abort threshold is calibrated on successful runs; on SWE-bench Verified it preserved 99% of successes.\u003c/p\u003e"
+    }
+  ]
+}

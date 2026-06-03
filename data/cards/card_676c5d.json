@@ -1,0 +1,123 @@
+{
+  "id": "card_676c5d",
+  "slug": "world-modeling-in-transformers",
+  "type": "paper",
+  "title": "Bad Behavior Doesn't Mean There's No World Model",
+  "hook": "A transformer trained on Manhattan taxi routes fails at navigation — and was read as having no internal map. Open it up and the map is there; something else is breaking.",
+  "key_points": [
+    "TaxiGPT, trained on random walks through Manhattan, was cited as evidence that transformers form incoherent internal maps.",
+    "Mechanistic analysis and causal interventions show it does represent intersections and streets, track its position, and use a goal compass.",
+    "The failures trace to interference between superposed intersection features, which corrupts localization within the map.",
+    "Affordance packing — grouping intersections that share the same legal moves — limits how badly those errors hurt.",
+    "The authors propose mechanistic indicators for comparing models, and find world-modeling capacities emerge at different training stages.",
+    "Takeaway: stop asking whether a model has a world model; study the interacting capacities that make up its world modeling."
+  ],
+  "content_html": "\u003cp\u003eA popular way to test whether a transformer builds a real internal model is to train it on something with known structure — street layouts, board games — and then check whether it behaves coherently. TaxiGPT, trained on random walks through Manhattan, fails that test often enough that its failures have been read as evidence of an incoherent internal map. Beckmann, Queloz and Freitas went and looked inside instead.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eWhat's actually in there\u003c/h2\u003e\n\u003cp\u003eThrough mechanistic analysis and causal interventions they find the model represents intersections and streets, tracks where it currently is, and uses a goal compass to steer toward its destination. The map exists and it is used. The failures come from somewhere else: interference between superposed intersection features — different locations sharing the same dimensions — which disrupts the model's ability to localize itself within a map it genuinely has. A partial mitigation shows up on its own: affordance packing, where intersections that permit the same legal moves get grouped together, so confusing two of them still yields a legal action.\u003c/p\u003e\n\u003ch2\u003eWhy the framing matters\u003c/h2\u003e\n\u003cp\u003eBehavior is a lossy readout of internal structure, and \u0026quot;the model failed, therefore it has no world model\u0026quot; throws away the interesting question. The authors propose mechanistic indicators you can use to compare models, and find that different world-modeling capacities — representing the environment, tracking position, using the representation to act — emerge at different points in training. Their argument is that \u0026quot;has a world model\u0026quot; was never a yes/no property to begin with.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Pierre Beckmann",
+      "Matthieu Queloz",
+      "Andre Freitas"
+    ],
+    "url": "https://arxiv.org/abs/2609.21748",
+    "published_at": "2026-09-18",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "interpretability",
+    "papers-this-week"
+  ],
+  "tags": [
+    "interpretability",
+    "paper",
+    "architecture",
+    "reasoning"
+  ],
+  "importance": 4,
+  "difficulty": "deep",
+  "created_at": "2026-09-21",
+  "date": "2026-09-18",
+  "related": [
+    {
+      "id": "card_321aee",
+      "slug": "toy-models-superposition",
+      "type": "paper",
+      "title": "Toy Models of Superposition",
+      "hook": "Why is a single neuron so hard to interpret? It may be doing several jobs at once. Networks pack more features than they have neurons by overlapping them.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2022-09-14"
+    },
+    {
+      "id": "card_006aa1",
+      "slug": "concept-guided-spatial-regularization-world-models",
+      "type": "paper",
+      "title": "Concept-Guided Spatial Regularization for World Models in Atari Pong",
+      "hook": "Five world-model RL agents can master Atari Pong on paper — but freeze their world models and watch closely: the ball vanishes, bounces wrong, or phases through the paddle.",
+      "importance": 2,
+      "difficulty": "core",
+      "date": "2026-07-16"
+    },
+    {
+      "id": "card_bf6459",
+      "slug": "code-as-worlds-executable-world-representations",
+      "type": "paper",
+      "title": "Writing the Physical World Down as Runnable Code",
+      "hook": "A VLM can describe a falling object without holding any model of what governs the fall. Code-as-World makes the model emit executable code as its world representation — then runs it to check itself.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-27"
+    },
+    {
+      "id": "card_3cca45",
+      "slug": "probe-of-internal-recognition",
+      "type": "paper",
+      "title": "A Lie Detector for Language Models",
+      "hook": "A model's output can't tell you whether it's hiding an answer or simply doesn't have one. Reading its internal states can — by borrowing a forensic interrogation trick.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-18"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_676c5d#0",
+      "format": "flip",
+      "prompt": "Why is inferring 'no world model' from navigation failures a mistake, per this paper?",
+      "back_html": "\u003cp\u003eTaxiGPT does represent streets, intersections and its own position, and uses a goal compass. The failures come from interference between superposed features corrupting localization — not from a missing or incoherent map.\u003c/p\u003e"
+    },
+    {
+      "id": "card_676c5d#1",
+      "format": "quiz",
+      "prompt": "What is 'affordance packing' as described in the paper?",
+      "choices": [
+        {
+          "text": "Grouping representations of intersections that share the same legal moves, which limits the damage from localization errors",
+          "correct": true
+        },
+        {
+          "text": "Compressing the map into fewer dimensions to save parameters",
+          "correct": false
+        },
+        {
+          "text": "Pre-computing every route the model might need at inference time",
+          "correct": false
+        },
+        {
+          "text": "Packing multiple training trajectories into one context window",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eIf you confuse two intersections that permit the same moves, the resulting action is still legal — so packing by affordance makes localization errors less costly.\u003c/p\u003e"
+    },
+    {
+      "id": "card_676c5d#2",
+      "format": "flip",
+      "prompt": "What reframing do the authors argue for?",
+      "back_html": "\u003cp\u003eFrom the binary question \u0026quot;does this model have a world model?\u0026quot; to a mechanistic study of world \u003cem\u003emodeling\u003c/em\u003e — the interacting capacities by which a model represents its environment and uses those representations to act.\u003c/p\u003e"
+    }
+  ]
+}

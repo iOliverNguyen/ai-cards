@@ -1,0 +1,139 @@
+{
+  "id": "card_834c7f",
+  "slug": "replay-dont-resample-mrpd",
+  "type": "paper",
+  "title": "Replay, Don't Resample: Off-Policy Consolidation of RL Experts",
+  "hook": "Merging RL-trained specialists into one model usually means resampling everything. Replaying the experts' own training logs does it better at about a seventh of their training compute.",
+  "key_points": [
+    "Standard recipe: RL-train one expert per domain, then merge them via multi-teacher on-policy distillation (MOPD), which is costly.",
+    "MRPD instead replays the experts' RL logs — rollouts, sampling probabilities, rewards — through the student in the experts' order.",
+    "It samples nothing and calls no environment or reward model; consolidation costs ~1/7 of expert training.",
+    "Following the experts' trajectory keeps updates quasi-on-policy despite off-policy data.",
+    "On reasoning, search and SQL agents, MRPD beat online RL baselines and MOPD from the same experts.",
+    "Log order mattered more than amount or rewards: training logs act as a curriculum, not a data mix."
+  ],
+  "content_html": "\u003cp\u003eFrontier post-training often trains one RL expert per domain, then consolidates them into a single model with multi-teacher on-policy distillation (MOPD). That's expensive: the student samples every environment again and an expert scores every token. Zhenrui Yue and colleagues argue the experts' RL runs already produced what's needed — scored rollouts with their sampling probabilities, in the order the experts learned from them.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eTheir method, multi-expert replay policy distillation (MRPD), replays those logs through the student in order, recomputing the policy gradient on the logged trajectories and distilling the final experts' distributions at logged prefixes. Nothing is sampled and no environment or reward model is called; the trainer is the only process, and consolidation costs about a seventh of the compute used to train the experts. On long-horizon agentic domains (reasoning, search, SQL) MRPD produced the best student, beating online RL baselines and MOPD from the same experts. The most interesting ablation: the order of the logs mattered more than their amount or rewards.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Zhenrui Yue",
+      "Gongxiaohui Chen",
+      "Huimin Zeng",
+      "Honglei Zhuang",
+      "Jiashuo Sun",
+      "Zhen Han",
+      "Dong Wang"
+    ],
+    "url": "https://arxiv.org/abs/2611.24059",
+    "published_at": "2026-11-18",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "distillation",
+    "rlhf",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "agent",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "deep",
+  "created_at": "2026-11-23",
+  "date": "2026-11-18",
+  "related": [
+    {
+      "id": "card_3e3b8d",
+      "slug": "domain-normalized-multi-teacher-opd",
+      "type": "paper",
+      "title": "Domain-Normalized Multi-Teacher On-Policy Distillation",
+      "hook": "Merging math, code, and instruction-following specialists into one student fails quietly: the loudest teacher wins. Normalizing each teacher's feedback fixes it.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-09-28"
+    },
+    {
+      "id": "card_78c27d",
+      "slug": "mopd-router-token-level-teacher-routing",
+      "type": "paper",
+      "title": "MOPD-Router: Pick the Teacher Per Token, Not Per Prompt",
+      "hook": "Multi-teacher distillation usually sends each prompt to one domain expert. MOPD-Router lets every teacher weigh in on every token — no domain labels needed.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-25"
+    },
+    {
+      "id": "card_dc0a43",
+      "slug": "rlvr-domain-fusion-merge-mix-mopd",
+      "type": "paper",
+      "title": "Three Ways to Fuse Domain Experts, Compared",
+      "hook": "Merge task vectors, pool the RL data, or distil from multiple teachers? Average scores differ by 1.4 points — but on a single benchmark the gap hits 8.6.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-08-27"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_c31cb7",
+      "slug": "knowledge-distillation",
+      "type": "paper",
+      "title": "Distilling the Knowledge in a Neural Network",
+      "hook": "A big model's softened probabilities say more than hard labels - they reveal how classes relate, so training a small model to mimic them transfers knowledge a one-hot target never could.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2015-03-09"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_834c7f#0",
+      "format": "flip",
+      "prompt": "What data does MRPD reuse instead of sampling fresh rollouts?",
+      "back_html": "\u003cp\u003eThe experts' own RL training logs: rollouts with their sampling probabilities and rewards, replayed in the order the experts learned from them.\u003c/p\u003e"
+    },
+    {
+      "id": "card_834c7f#1",
+      "format": "quiz",
+      "prompt": "Why does MRPD stay close to on-policy even though its data is off-policy?",
+      "choices": [
+        {
+          "text": "Replaying logs in the experts' order keeps the student within the clip range",
+          "correct": true
+        },
+        {
+          "text": "It periodically resamples rollouts from the student",
+          "correct": false
+        },
+        {
+          "text": "It filters logs to only the highest-reward trajectories",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eFollowing the experts' learning trajectory reduces training-inference mismatch, so the replay is \u0026quot;quasi-on-policy\u0026quot;.\u003c/p\u003e"
+    },
+    {
+      "id": "card_834c7f#2",
+      "format": "quiz",
+      "prompt": "Which property of the logs mattered most for the student's gains?",
+      "choices": [
+        {
+          "text": "Their order",
+          "correct": true
+        },
+        {
+          "text": "Their total amount",
+          "correct": false
+        },
+        {
+          "text": "Their reward values",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eOrder beat amount and rewards — the authors read expert training logs as a curriculum, not a data mixture.\u003c/p\u003e"
+    }
+  ]
+}

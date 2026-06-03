@@ -1,0 +1,121 @@
+{
+  "id": "card_3659c9",
+  "slug": "intbmoe-block-conditioned-experts",
+  "type": "paper",
+  "title": "IntBMoE: Full-Participation Mixture-of-Experts via Block Conditioning",
+  "hook": "Sparse MoE cuts compute by letting only a few experts see each token. IntBMoE argues you can have full participation and sparse execution at once.",
+  "key_points": [
+    "Separates three quantities MoE designs usually conflate: participation (experts contributing), execution (experts computed), materialization (expert-sized parameter sets stored).",
+    "Sparse routing keeps execution and memory low but shrinks participation; dense mixing restores participation but execution grows with expert count.",
+    "IntBMoE composes every expert in a layer's pool into one expert via a lightweight hypernetwork — so participation is full.",
+    "Execution stays sparse because a router sends each token to only a few blocks drawn from a small learned codebook.",
+    "Materialization is bounded by the codebook size rather than by the number of routing decisions.",
+    "Reported gains over sparse and dense MoE baselines on image classification, with language modeling and recommendation as generalization checks."
+  ],
+  "content_html": "\u003cp\u003eMixture-of-Experts scales a model's parameter count without scaling per-token compute, but the usual designs force a trade. Cheng and colleagues at AMap frame the trade precisely: for any token, \u003cem\u003eparticipation\u003c/em\u003e is how many experts contribute knowledge, \u003cem\u003eexecution\u003c/em\u003e is how many are actually computed, and \u003cem\u003ematerialization\u003c/em\u003e is how many expert-sized parameter sets must be built and held in memory. Sparse routing keeps the last two small at the cost of the first; dense output-mixing does the reverse.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe trick\u003c/h2\u003e\n\u003cp\u003eIntBMoE pairs dense expert \u003cem\u003ecomposition\u003c/em\u003e with sparse block \u003cem\u003eexecution\u003c/em\u003e. At each layer, a small hypernetwork merges the whole expert pool into a single composed expert, so participation is full by construction. What the router actually dispatches to are blocks drawn from a small learned codebook — a few per token — which keeps execution sparse. Because the codebook, not the input, determines how many blocks exist, memory stays bounded. A Dual-Path Residual Gating module couples two independently composed paths through multiplicative gating.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eMost MoE work argues about routing; this argues the categories themselves are wrong, and that three separate knobs are available once you stop treating \u0026quot;which experts contribute\u0026quot; and \u0026quot;which experts run\u0026quot; as the same question. The authors report consistent gains over sparse and dense baselines on image classification, plus language modeling and sequential recommendation as generalization checks, and say the design is deployed in AMap's production recommendation system. Code is on GitHub.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Ran Cheng",
+      "Longfei Xu",
+      "Zheng Liu",
+      "Kaikui Liu",
+      "Xiangxiang Chu"
+    ],
+    "url": "https://arxiv.org/abs/2609.21346",
+    "published_at": "2026-09-18",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "moe",
+    "papers-this-week"
+  ],
+  "tags": [
+    "architecture",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "deep",
+  "created_at": "2026-09-24",
+  "date": "2026-09-18",
+  "related": [
+    {
+      "id": "card_4fc64b",
+      "slug": "what-is-mixture-of-experts",
+      "type": "concept",
+      "title": "What Is a Mixture of Experts?",
+      "hook": "Instead of running every input through one big network, route each token to a few specialist sub-networks - total capacity grows without proportional compute.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2017-01-23"
+    },
+    {
+      "id": "card_bf9cd2",
+      "slug": "switch-transformer",
+      "type": "paper",
+      "title": "Switch Transformer: Scaling to Trillion-Parameter Models",
+      "hook": "Route every token to exactly one expert instead of many - this single simplification made trillion-parameter MoE models stable enough to train at scale.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2021-01-11"
+    },
+    {
+      "id": "card_4401f8",
+      "slug": "mixture-of-depths",
+      "type": "paper",
+      "title": "Mixture-of-Depths",
+      "hook": "Mixture-of-Depths lets a transformer spend more compute on some tokens than others — routing each token through, or around, layers within a fixed budget.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2024-04-02"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_4fc64b",
+      "slug": "what-is-mixture-of-experts",
+      "type": "concept",
+      "title": "What Is a Mixture of Experts?",
+      "hook": "Instead of running every input through one big network, route each token to a few specialist sub-networks - total capacity grows without proportional compute.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2017-01-23"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_3659c9#0",
+      "format": "flip",
+      "prompt": "What three quantities does IntBMoE argue existing MoE designs can't set independently?",
+      "back_html": "\u003cp\u003eParticipation (how many experts contribute to a token), execution (how many are actually computed), and materialization (how many expert-sized parameter sets must be built and stored).\u003c/p\u003e"
+    },
+    {
+      "id": "card_3659c9#1",
+      "format": "quiz",
+      "prompt": "How does IntBMoE keep execution sparse while participation stays full?",
+      "choices": [
+        {
+          "text": "A hypernetwork composes all experts into one, and a router sends each token to only a few codebook blocks",
+          "correct": true
+        },
+        {
+          "text": "It computes every expert but drops the low-scoring outputs afterwards",
+          "correct": false
+        },
+        {
+          "text": "It shrinks each expert so running all of them is cheap",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eComposition draws on the entire expert pool (full participation) while the router still touches only a few blocks, so compute stays sparse.\u003c/p\u003e"
+    },
+    {
+      "id": "card_3659c9#2",
+      "format": "flip",
+      "prompt": "Why is materialization bounded in IntBMoE but not in parameter-merging MoE?",
+      "back_html": "\u003cp\u003eThe number of blocks is fixed by a learned codebook, not by the input — whereas merging approaches grow their stored parameter sets with the number of routing decisions.\u003c/p\u003e"
+    }
+  ]
+}

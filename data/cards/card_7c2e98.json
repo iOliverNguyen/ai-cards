@@ -1,0 +1,96 @@
+{
+  "id": "card_7c2e98",
+  "slug": "conditional-no-hair-theorem-transformers",
+  "type": "paper",
+  "title": "A 'No-Hair Theorem' for Transformers: How Fast Models Forget Their Prompt",
+  "hook": "Give two prompts the same continuation and their hidden states converge as a power law. Past a point, whatever survives of the prompt must be carried by the generated text itself.",
+  "key_points": [
+    "Two different prompts + identical continuation: the gap between their hidden states decays roughly as t^-alpha.",
+    "Trained models forget fast (alpha about 0.55–0.7); untrained ones slowly (about 0.2–0.5).",
+    "Proved bound: the prompt's offset is O(P (log t)^(L-1) / t) for prompt length P and depth L, under stated conditions.",
+    "Mechanism: the prompt's share of attention gets diluted as context grows; relay through later tokens adds only log factors.",
+    "Cancelling dilution with a logit bias stops the decay — dilution is necessary for this forgetting."
+  ],
+  "content_html": "\u003cp\u003eHow much of its prompt does an autoregressive transformer retain after generating t tokens? Shuyang Xiang (arXiv, October 2026) sets up a clean test: take two different prompts followed by the same continuation, so any difference in hidden states comes from the prompt alone. That distance decays approximately as a power law, t^-alpha, where alpha = 1 is the rate at which a fixed prompt's share of uniform attention shrinks.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eTheory and measurements\u003c/h2\u003e\n\u003cp\u003eTrained models forget fast (alpha about 0.55–0.7) and untrained ones slowly (about 0.2–0.5). The paper proves the offset is O(P (log t)^(L-1) / t) for a prompt of length P and depth L, for finite-depth pre-LN softmax transformers with bounded attention logits, provided pre-norm activations stay away from zero. The mechanism is geometric: the prompt's direct influence is diluted as context grows, and relay — continuation tokens passing on what earlier tokens read from the prompt — adds only logarithmic factors. An exactly solvable linear relay model shows the bound is tight.\u003c/p\u003e\n\u003ch2\u003eThe name\u003c/h2\u003e\n\u003cp\u003eLike the black-hole no-hair theorem, the prompt's distinguishing details fade: given the text so far, its influence on the next token vanishes, so any surviving property must be carried by the text. Cancelling dilution with a logit bias stops the decay early in training and reverses it later, showing dilution is necessary for the forgetting measured.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Shuyang Xiang"
+    ],
+    "url": "https://arxiv.org/abs/2610.24133",
+    "published_at": "2026-10-16",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "transformers",
+    "interpretability",
+    "papers-this-week"
+  ],
+  "tags": [
+    "attention",
+    "interpretability",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-22",
+  "date": "2026-10-16",
+  "related": [
+    {
+      "id": "card_c356e9",
+      "slug": "attention-sinks-self-concentration",
+      "type": "paper",
+      "title": "It's Not RoPE That Creates Attention Sinks",
+      "hook": "The first token of a sequence hoards attention and grows enormous activations, whatever token it happens to be. The culprit isn't positional encoding — it's the causal mask itself.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-09-08"
+    },
+    {
+      "id": "card_036bfb",
+      "slug": "distance-generalization-positional-encoding",
+      "type": "paper",
+      "title": "Distance Generalization: Why Bother With Positional Encoding?",
+      "hook": "Length generalization is well studied. This paper isolates a different axis — changing the distance between tokens while holding context length fixed — and asks what RoPE and ALiBi actually buy.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-10"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_7c2e98#0",
+      "format": "flip",
+      "prompt": "What does the 'conditional no-hair theorem' say about a prompt's influence on later tokens?",
+      "back_html": "\u003cp\u003eGiven the text generated so far, the prompt's direct influence on the next token vanishes as generation grows, so any surviving prompt property (like its language) must be carried by the text itself.\u003c/p\u003e"
+    },
+    {
+      "id": "card_7c2e98#1",
+      "format": "quiz",
+      "prompt": "What mechanism drives the prompt forgetting the paper measures?",
+      "choices": [
+        {
+          "text": "Attention dilution: the prompt's share of attention shrinks as the context grows",
+          "correct": true
+        },
+        {
+          "text": "Positional encodings that zero out early tokens",
+          "correct": false
+        },
+        {
+          "text": "Weight decay during training",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eRelay through continuation tokens adds only logarithmic factors; cancelling dilution with a logit bias stops the decay.\u003c/p\u003e"
+    },
+    {
+      "id": "card_7c2e98#2",
+      "format": "flip",
+      "prompt": "Do trained or untrained transformers forget their prompt faster?",
+      "back_html": "\u003cp\u003eTrained models forget faster (alpha about 0.55–0.7) than untrained ones (about 0.2–0.5).\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "id": "card_b4f816",
+  "slug": "mamba-retrieval-relevance-arrives-late",
+  "type": "paper",
+  "title": "Beyond State Capacity: Why Retrieval Breaks in Mamba",
+  "hook": "Mamba's retrieval gap isn't only a too-small memory. Its selection gates can solve the task, but they act before the model has worked out which tokens are relevant.",
+  "key_points": [
+    "Usual story: Mamba loses at in-context retrieval because its fixed-size recurrent state can't hold the whole context.",
+    "Test: put the query before the context, so capacity shouldn't bind. Mamba still lags Transformers substantially.",
+    "Intervening on specific selection gates alone can swing accuracy between extremes, so the gates are expressive enough.",
+    "Catch: gates are input-dependent, so each token must already encode its relevance to the query when it arrives.",
+    "Probes show the relevance signal emerges gradually with depth; gates in retrieval-critical layers aren't yet aligned with it."
+  ],
+  "content_html": "\u003cp\u003eMamba-style state space models are cheap at long context, but they underperform Transformers at pulling a specific fact back out of the prompt. The standard explanation is capacity: a fixed-size recurrent state has to compress everything it has read. Nir Yarden, Amit Ben-Artzy and Roy Schwartz (arXiv, Oct 2026) argue that capacity is only part of the story.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eRemoving the capacity excuse\u003c/h2\u003e\n\u003cp\u003eThe authors use \u003cstrong\u003equery-first retrieval\u003c/strong\u003e: the question comes before the context, so the model knows what to keep while it reads. In principle Mamba's \u003cem\u003eselection mechanism\u003c/em\u003e, the input-dependent gates that decide what to write into the state, should filter out distractors. Mamba still lags well behind Transformers here.\u003c/p\u003e\n\u003ch2\u003eThe relevance signal arrives late\u003c/h2\u003e\n\u003cp\u003eThe gates are not the weak point. Intervening on specific gates alone can swing accuracy between extremes. But because each gate reads only the current token's representation, that representation must already say \u0026quot;I'm relevant to the query.\u0026quot; Layer-by-layer probes show the relevance signal builds up gradually with depth, and the gates only start reflecting it several layers later. In the layers where retrieval actually happens, the gates aren't yet aligned with relevance.\u003c/p\u003e\n\u003cp\u003eThe takeaway: in recurrent models, \u003cem\u003ewhen\u003c/em\u003e information becomes available across depth matters as much as how much the state can store. This echoes interpretability findings that features can be encoded early but used late.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Nir Yarden",
+      "Amit Ben-Artzy",
+      "Roy Schwartz"
+    ],
+    "url": "https://arxiv.org/abs/2610.19709",
+    "published_at": "2026-10-14",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "ssm-mamba",
+    "papers-this-week"
+  ],
+  "tags": [
+    "architecture",
+    "interpretability",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "deep",
+  "created_at": "2026-10-15",
+  "date": "2026-10-14",
+  "related": [
+    {
+      "id": "card_5dd64e",
+      "slug": "mamba",
+      "type": "paper",
+      "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+      "hook": "Make the state-space transitions depend on the input itself, add a hardware-aware scan, and you get a linear-time sequence model that matches Transformers on language - with no KV cache.",
+      "importance": 5,
+      "difficulty": "deep",
+      "date": "2023-12-01"
+    },
+    {
+      "id": "card_bdcf21",
+      "slug": "encoded-early-used-late",
+      "type": "paper",
+      "title": "Encoded Early, Used Late: When a Model Starts Acting on What It Knows",
+      "hook": "A transformer can infer how expert you are in its first few layers, then not let that inference touch its output until past the midpoint. Reading a feature and steering it are different addresses.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-09-07"
+    },
+    {
+      "id": "card_811596",
+      "slug": "subquadratic-architectures",
+      "type": "paper",
+      "title": "Subquadratic Architectures: xLSTM vs. Mamba-2 vs. Gated DeltaNet",
+      "hook": "Transformers pay a quadratic tax on sequence length. Pitting xLSTM, Mamba-2, and Gated DeltaNet head-to-head on hard tasks, xLSTM comes out ahead — and the paper explains why.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-06-10"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_5dd64e",
+      "slug": "mamba",
+      "type": "paper",
+      "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+      "hook": "Make the state-space transitions depend on the input itself, add a hardware-aware scan, and you get a linear-time sequence model that matches Transformers on language - with no KV cache.",
+      "importance": 5,
+      "difficulty": "deep",
+      "date": "2023-12-01"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_b4f816#0",
+      "format": "quiz",
+      "prompt": "Why does the query-first setup matter for diagnosing Mamba's retrieval weakness?",
+      "choices": [
+        {
+          "text": "With the query first, state capacity shouldn't be the binding constraint, so any remaining gap must have another cause",
+          "correct": true
+        },
+        {
+          "text": "It gives Mamba a longer context window than the Transformer",
+          "correct": false
+        },
+        {
+          "text": "It turns retrieval into a pure memorization task with no distractors",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eIf the model knows what to look for before reading, it only needs to keep the relevant bits. Mamba still lags, which points past capacity to how its gates get their relevance signal.\u003c/p\u003e"
+    },
+    {
+      "id": "card_b4f816#1",
+      "format": "flip",
+      "prompt": "If Mamba's selection gates are expressive enough to solve retrieval, why do they still fail?",
+      "back_html": "\u003cp\u003eThe gates depend on the incoming token's representation. The signal for whether a token is relevant to the query only emerges deeper in the network, so gates in retrieval-critical layers act on a signal that hasn't arrived yet.\u003c/p\u003e"
+    },
+    {
+      "id": "card_b4f816#2",
+      "format": "flip",
+      "prompt": "What evidence shows the gates have enough control over the output?",
+      "back_html": "\u003cp\u003eIntervening on specific selection gates alone swings retrieval accuracy between extremes, so the mechanism can steer the answer when it gets the right relevance signal.\u003c/p\u003e"
+    }
+  ]
+}

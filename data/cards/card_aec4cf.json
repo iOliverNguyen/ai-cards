@@ -1,0 +1,129 @@
+{
+  "id": "card_aec4cf",
+  "slug": "nemotron-3-5-super-lightning",
+  "type": "paper",
+  "title": "Nemotron 3.5 Super and Lightning: NVIDIA's Open Hybrid Mamba-Transformer MoEs",
+  "hook": "NVIDIA's open 120B Super uses only 12B active parameters, yet beats its own much larger Nemotron 3 Ultra on SWE-bench Pro. The secret is a hybrid Mamba-Transformer MoE built for agents.",
+  "key_points": [
+    "Super: 120B total, 12B active, multimodal. Lightning: 30B total, 3B active, text-only. Both are open.",
+    "Architecture mixes Mamba (state-space) layers with Transformer attention inside a mixture-of-experts.",
+    "Post-training: SFT, then RL (RLVR and RLHF), plus multi-teacher on-policy distillation for Super.",
+    "Super scores 51.78% on SWE-bench Pro, above Nemotron 3 Ultra with about 4.6x fewer active parameters.",
+    "Native speculative decoding and NVFP4 quantization (99.62% median accuracy recovery vs BF16) target cheap serving."
+  ],
+  "content_html": "\u003cp\u003eNVIDIA's Nemotron 3.5 report introduces two open models built for reasoning, long context and agentic work. Super is a 120B-parameter multimodal mixture-of-experts with 12B active parameters. Lightning is a 30B text model with 3B active. Both interleave Mamba state-space layers with Transformer attention, which keeps long-context inference cheap while preserving attention's precise recall.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe recipe combines large-scale distillation, long-context training and native speculative decoding. Super also gets Indic-language continued pretraining (up to +9.82 points on Indian-language benchmarks) and agentic software-engineering mid-training. Post-training runs SFT and then RL with both verifiable rewards and human feedback, and Super adds multi-teacher on-policy distillation to turn a text base into a multimodal agent.\u003c/p\u003e\n\u003cp\u003eNVIDIA reports 51.78% on SWE-bench Pro for Super, beating Nemotron 3 Ultra with roughly 4.6x fewer active parameters. Serving numbers matter too: NVFP4 quantization recovers 99.62% median accuracy relative to BF16, and the team cites up to 4,856 output tokens/s per GB200 GPU at 50+ tokens/s per user. These are vendor-reported figures.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "NVIDIA"
+    ],
+    "url": "https://arxiv.org/abs/2610.38095",
+    "published_at": "2026-10-28",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "moe",
+    "ssm-mamba",
+    "releases",
+    "lab-updates"
+  ],
+  "tags": [
+    "open-source",
+    "architecture",
+    "efficiency",
+    "agent"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-11-02",
+  "date": "2026-10-28",
+  "related": [
+    {
+      "id": "card_78704e",
+      "slug": "nemotron-3-5-bolt",
+      "type": "news",
+      "title": "Nemotron 3.5 Bolt: A 74B MoE Squeezed Into 24GB With Native 2-Bit Weights",
+      "hook": "NVIDIA packs a 74B, 9B-active vision-language MoE into 24GB by training for 2-bit weights from the start, not compressing them afterward.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-15"
+    },
+    {
+      "id": "card_3ac548",
+      "slug": "nemotron-3-puzzle-75b",
+      "type": "news",
+      "title": "Nemotron-Labs-3-Puzzle-75B-A9B: Shrinking a 120B Model Without Retraining From Scratch",
+      "hook": "NVIDIA compressed its 120B-A12B Nemotron model down to 75B-A9B using 'Iterative Puzzle,' a post-training framework aimed at squeezing more inference efficiency out of an already-trained model.",
+      "importance": 2,
+      "difficulty": "core",
+      "date": "2026-07-07"
+    },
+    {
+      "id": "card_5dd64e",
+      "slug": "mamba",
+      "type": "paper",
+      "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+      "hook": "Make the state-space transitions depend on the input itself, add a hardware-aware scan, and you get a linear-time sequence model that matches Transformers on language - with no KV cache.",
+      "importance": 5,
+      "difficulty": "deep",
+      "date": "2023-12-01"
+    },
+    {
+      "id": "card_951958",
+      "slug": "speculative-decoding",
+      "type": "paper",
+      "title": "Speculative Decoding",
+      "hook": "Let a small, fast model guess the next few words, then have the big model check them all in one shot. Same output, fewer slow steps.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2022-11-30"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_4fc64b",
+      "slug": "what-is-mixture-of-experts",
+      "type": "concept",
+      "title": "What Is a Mixture of Experts?",
+      "hook": "Instead of running every input through one big network, route each token to a few specialist sub-networks - total capacity grows without proportional compute.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2017-01-23"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_aec4cf#0",
+      "format": "flip",
+      "prompt": "What does \"120B total, 12B active\" mean for Nemotron 3.5 Super?",
+      "back_html": "\u003cp\u003eIt's a mixture-of-experts model: 120B parameters exist, but only about 12B are used for each token, so compute per token is closer to a 12B model.\u003c/p\u003e"
+    },
+    {
+      "id": "card_aec4cf#1",
+      "format": "quiz",
+      "prompt": "What does Nemotron 3.5 Super's SWE-bench Pro result mainly show?",
+      "choices": [
+        {
+          "text": "Strong agentic coding is reachable with far fewer active parameters than its larger predecessor",
+          "correct": true
+        },
+        {
+          "text": "Pure Transformers beat hybrid Mamba models on coding",
+          "correct": false
+        },
+        {
+          "text": "Quantizing to NVFP4 improves benchmark accuracy over BF16",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eSuper beat Nemotron 3 Ultra on SWE-bench Pro with about 4.6x fewer active parameters. NVFP4 recovers accuracy, it doesn't raise it.\u003c/p\u003e"
+    },
+    {
+      "id": "card_aec4cf#2",
+      "format": "flip",
+      "prompt": "Which two serving tricks does the Nemotron 3.5 report lean on for efficient deployment?",
+      "back_html": "\u003cp\u003eNative speculative decoding (boosted by MTP post-training) and NVFP4 4-bit quantization that keeps about 99.6% median accuracy versus BF16.\u003c/p\u003e"
+    }
+  ]
+}

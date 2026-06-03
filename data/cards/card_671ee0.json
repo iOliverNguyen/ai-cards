@@ -1,0 +1,104 @@
+{
+  "id": "card_671ee0",
+  "slug": "vlm-capabilities-to-vla-performance",
+  "type": "paper",
+  "title": "What Transfers to Action: Linking VLM Capabilities to VLA Performance",
+  "hook": "Does a smarter vision-language backbone make a better robot policy? This study finds it can, and uses activation patching to show the VLM's skills survive fine-tuning and steer actions.",
+  "key_points": [
+    "VLA policies reuse a pretrained VLM backbone, betting its world knowledge helps manipulation.",
+    "VLM-VLA-Bench measures manipulation-relevant VLM capabilities; VLAs are then trained on those same backbones.",
+    "Higher VLM benchmark scores can correspond to higher closed-loop success, so the benchmark helps predict VLA quality.",
+    "Activation patching with counterfactual backbone features shifts VLA actions toward the counterfactual, a causal link.",
+    "A linear map from capability-linked VLM channels partially predicts which VLA channels are action-sensitive."
+  ],
+  "content_html": "\u003cp\u003eVision-language-action (VLA) models are built on a bet: a VLM pretrained on internet-scale images and text has world knowledge that helps a robot generalize across tasks, objects and scenes. Yan and colleagues test the bet directly with a framework they call VLM-VLA.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eFirst, VLM-VLA-Bench measures the capabilities of candidate backbones that should matter for manipulation. Then the same backbones are fine-tuned into VLA policies and evaluated in closed loop. The correlation analysis finds that higher VLM scores can correspond to higher robot success rates, which makes the benchmark a cheap predictor of which backbone to pick.\u003c/p\u003e\n\u003cp\u003eThe more interesting part is mechanistic. Using activation patching, the authors replace backbone features with counterfactual ones and watch the VLA's action predictions shift toward the counterfactual counterpart, evidence that capabilities learned in pretraining survive adaptation and actively shape actions. A simple linear map from the VLM channels tied to selected capabilities even partially predicts where the action-sensitive channels sit in the fine-tuned VLA. The study gives practical guidance for backbone selection and a template for asking what pretraining actually contributes to embodied policies.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Pengyu Yan",
+      "Yichen Zhu",
+      "Kaixuan Wang",
+      "et al."
+    ],
+    "url": "https://arxiv.org/abs/2612.05699",
+    "published_at": "2026-12-03",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "robotics",
+    "vlms",
+    "papers-this-week"
+  ],
+  "tags": [
+    "multimodal",
+    "interpretability",
+    "benchmark",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-12-10",
+  "date": "2026-12-03",
+  "related": [
+    {
+      "id": "card_dd8539",
+      "slug": "rt-2",
+      "type": "paper",
+      "title": "RT-2: Vision-Language-Action Models",
+      "hook": "Treat a robot's actions as just more text tokens, and a vision-language model can learn to act — carrying its web knowledge into the physical world.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2023-07-28"
+    },
+    {
+      "id": "card_bd7fa4",
+      "slug": "vla-life-cycle-survey",
+      "type": "paper",
+      "title": "Vision-Language-Action Models: A Life-Cycle Survey",
+      "hook": "In under four years robot foundation models went from RT-2 to VLAs that fine-tune on one consumer GPU. This survey maps the whole pipeline, from design to deployment.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-11-13"
+    },
+    {
+      "id": "card_504b03",
+      "slug": "vlact-representation-centric-vla-pretraining",
+      "type": "paper",
+      "title": "When Robot Data Can't Scale, Scale the Representation Instead",
+      "hook": "Web images scale; robot trajectories don't. VLAct argues the fix isn't more teleoperation but better use of it — and beats full-data baselines on an unseen humanoid using 20% of the trajectories.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-27"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_671ee0#0",
+      "format": "flip",
+      "prompt": "What two questions does the VLM-VLA study set out to answer?",
+      "back_html": "\u003cp\u003eWhether stronger VLM performance correlates with better VLA performance, and whether VLM capabilities persist through adaptation to influence action predictions.\u003c/p\u003e"
+    },
+    {
+      "id": "card_671ee0#1",
+      "format": "quiz",
+      "prompt": "How did the authors show VLM capabilities causally affect VLA actions, not just correlate with them?",
+      "choices": [
+        {
+          "text": "Activation patching with counterfactual backbone features shifted action predictions",
+          "correct": true
+        },
+        {
+          "text": "They retrained VLAs from scratch without a pretrained backbone",
+          "correct": false
+        },
+        {
+          "text": "They compared benchmark scores across more VLM sizes",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eSwapping in counterfactual backbone features moved the policy's actions toward the counterfactual, evidence that backbone features drive actions.\u003c/p\u003e"
+    }
+  ]
+}

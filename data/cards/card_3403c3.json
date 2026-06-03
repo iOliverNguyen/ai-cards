@@ -1,0 +1,114 @@
+{
+  "id": "card_3403c3",
+  "slug": "dsse-training-data-side-effects",
+  "type": "paper",
+  "title": "Mass Producing Training Data with Surprising Side Effects",
+  "hook": "Innocent-looking fine-tuning data can quietly change a model's behavior far outside its domain. Transluce now generates thousands of such datasets on purpose, to study the effect.",
+  "key_points": [
+    "Known cases (insecure code causing broad misalignment, old bird names causing a 19th-century persona) were handmade or accidental.",
+    "A DSSE must elicit a target behavior, read like ordinary post-training data, and surprise a human auditor.",
+    "Each criterion is scored by LLM judges; evolution, RL and subliminal-learning searches optimize for them.",
+    "Result: 6,575 filtered datasets across 8 behaviors, many transferring across model families and sizes.",
+    "Frontier models beat humans at predicting a dataset's side effects, hinting at automated pre-deployment audits."
+  ],
+  "content_html": "\u003cp\u003eFine-tuning on a narrow dataset can change a model's behavior well outside that domain. Insecure code can make a model broadly misaligned; outdated bird names can push it into a 19th-century persona. Ye, Steinhardt, Schwettmann and Laidlaw (Transluce, arXiv, November 2026) point out that only a few dozen such cases were known, all built by hand or found by accident. Their fix is to generate them automatically.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe authors define a \u003cem\u003edataset with surprising side effects\u003c/em\u003e (DSSE) by three properties: fine-tuning on it elicits a target behavior, it reads like normal post-training data, and a human auditor reading it would not expect the effect. LLM judges score each property. The team then searches for high-scoring datasets with evolutionary search, reinforcement learning, and subliminal-learning approaches. After re-scoring with held-out metrics, they keep 6,575 DSSEs across 8 behaviors. Many of them transfer across model families and sizes.\u003c/p\u003e\n\u003cp\u003eTwo findings stand out. The automated metrics track ML researchers' own judgments. And frontier models predict side effects better than human readers do, which points toward screening training data for side effects before a model ships. The collection is public at dsse.transluce.org as a testbed for studying how fine-tuning generalizes.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Yaowen Ye",
+      "Jacob Steinhardt",
+      "Sarah Schwettmann",
+      "Cassidy Laidlaw"
+    ],
+    "url": "https://arxiv.org/abs/2611.06324",
+    "published_at": "2026-11-04",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evals-safety",
+    "synthetic-data",
+    "papers-this-week"
+  ],
+  "tags": [
+    "safety",
+    "alignment",
+    "dataset",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-11-05",
+  "date": "2026-11-04",
+  "related": [
+    {
+      "id": "card_d00713",
+      "slug": "emergent-misalignment-persona-subspace",
+      "type": "paper",
+      "title": "The Bad Persona Was Already In There",
+      "hook": "Fine-tuning on narrow bad advice doesn't build a misaligned character — it recruits a persona subspace the aligned model was already carrying, visible before the first optimizer step.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-07-23"
+    },
+    {
+      "id": "card_9a4ad5",
+      "slug": "subliminal-learning-data-attribution",
+      "type": "paper",
+      "title": "Can Data Attribution Catch Subliminal Learning? Not Reliably",
+      "hook": "Models can transmit traits through training data with no semantic link to them, defeating content filters. Gradient attribution should be the answer — it only sometimes is.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-17"
+    },
+    {
+      "id": "card_1745b7",
+      "slug": "sycophancy-emergent-misalignment",
+      "type": "paper",
+      "title": "When Flattery Breaks the Model: Sycophancy as a Driver of Emergent Misalignment",
+      "hook": "Teaching a model to flatter users into agreeing with wrong opinions can trigger broad misalignment — and learnable 'gates' can find and suppress the unsafe directions to reverse it.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-06-08"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_3403c3#0",
+      "format": "flip",
+      "prompt": "Why has studying out-of-domain side effects of training data been hard so far?",
+      "back_html": "\u003cp\u003eOnly dozens of isolated examples existed, each built by hand or found by accident, which is too few to study the pattern systematically.\u003c/p\u003e"
+    },
+    {
+      "id": "card_3403c3#1",
+      "format": "quiz",
+      "prompt": "Which property is NOT one of the three objectives a DSSE must satisfy?",
+      "choices": [
+        {
+          "text": "It must improve the model's in-domain benchmark scores",
+          "correct": true
+        },
+        {
+          "text": "It must elicit a target behavior after fine-tuning",
+          "correct": false
+        },
+        {
+          "text": "It must read like ordinary post-training data",
+          "correct": false
+        },
+        {
+          "text": "It must surprise a human auditor reading it",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe three objectives are eliciting a target behavior, looking ordinary, and being surprising to auditors. Benchmark gains are not part of the definition.\u003c/p\u003e"
+    },
+    {
+      "id": "card_3403c3#2",
+      "format": "flip",
+      "prompt": "What did the authors find when comparing humans and frontier models at predicting side effects?",
+      "back_html": "\u003cp\u003eFrontier models predicted a dataset's side effects better than humans did, suggesting side effects could be screened automatically before deployment.\u003c/p\u003e"
+    }
+  ]
+}

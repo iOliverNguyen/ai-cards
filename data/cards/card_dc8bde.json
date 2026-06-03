@@ -1,0 +1,94 @@
+{
+  "id": "card_dc8bde",
+  "slug": "attention-triangle-audio-video",
+  "type": "paper",
+  "title": "The Attention Triangle: How Audio and Video Leak Into Each Other",
+  "hook": "In audio-video generators, sound quietly steers the picture and the picture quietly steers the sound — and when your prompt fights the model's priors, the priors win.",
+  "key_points": [
+    "Audio-video diffusion models coordinate modalities through three cross-attention edges: text-video, text-audio, and audio-video.",
+    "The authors probe that 'attention triangle' to trace how semantics get routed between streams during generation.",
+    "The audio-video edge is bidirectional: audio influences video generation and video influences audio generation.",
+    "That edge carries biases baked into the weights, making it a major source of semantic leakage.",
+    "When a prompt conflicts with learned priors, cross-modal routing can override the intended conditioning toward a visually canonical but wrong result.",
+    "Attention-derived signals serve both as a diagnostic and as a handle for inference-time interventions that improve grounding."
+  ],
+  "content_html": "\u003cp\u003eAudio-video diffusion models have to keep three things in sync: your text prompt, the sound, and the picture. They do it with cross-attention — and Polaczek and colleagues (Tel Aviv University and collaborators, September 2026) show that the same mechanism doing the coordinating is also quietly corrupting it.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe triangle\u003c/h2\u003e\n\u003cp\u003eTreat the model's cross-attention as a triangle with three edges: text-to-video, text-to-audio, and audio-to-video. Probing how semantic information flows along each edge, the authors find the audio-video edge is \u003cstrong\u003ebidirectional\u003c/strong\u003e — audio conditions the visual generation, and video conditions the audio. Neither direction is something you asked for; both come from correlations the model absorbed during training.\u003c/p\u003e\n\u003ch2\u003eWhy that causes leakage\u003c/h2\u003e\n\u003cp\u003eBecause that edge carries priors, it can outvote your prompt. When what you ask for is in tension with what the model has learned usually co-occurs, the cross-modal interaction reroutes the semantics toward the statistically canonical version instead. The authors' framing is that these artifacts aren't attention simply spilling past its target — they're structured, bias-driven routing along a specific pathway.\u003c/p\u003e\n\u003ch2\u003eTurning the diagnosis into a knob\u003c/h2\u003e\n\u003cp\u003eFrom the same attention maps they extract signals showing how semantics are distributed and grounded across modalities. That gives them a way to deliberately \u003cem\u003einduce\u003c/em\u003e leakage under controlled conditions — a useful test that the mechanism is really the cause — and then to guide inference-time interventions that tighten cross-modal alignment. They report improved semantic grounding without sacrificing generation quality.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Sagi Polaczek",
+      "Noa Kraicer",
+      "Gal Metzer",
+      "Zhuo Ning",
+      "Ali Mahdavi-Amiri",
+      "Daniel Cohen-Or",
+      "Raja Giryes"
+    ],
+    "url": "https://arxiv.org/abs/2609.03586",
+    "published_at": "2026-09-03",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "interpretability",
+    "video-audio",
+    "papers-this-week"
+  ],
+  "tags": [
+    "interpretability",
+    "attention",
+    "multimodal",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-09-07",
+  "date": "2026-09-03",
+  "related": [
+    {
+      "id": "card_00e1b0",
+      "slug": "visual-retrieval-heads",
+      "type": "paper",
+      "title": "Visual Retrieval Heads: 2% of Attention Does the Grounding",
+      "hook": "VLMs point at the right part of an image through a tiny set of attention heads — mask the top 20 and grounding accuracy drops by up to 80 points.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-08-27"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_dc8bde#0",
+      "format": "flip",
+      "prompt": "What are the three edges of the 'attention triangle'?",
+      "back_html": "\u003cp\u003eThe cross-attention pathways connecting the three streams: text-video, text-audio, and audio-video. The last one is the paper's main suspect for leakage.\u003c/p\u003e"
+    },
+    {
+      "id": "card_dc8bde#1",
+      "format": "quiz",
+      "prompt": "Why does the paper argue semantic artifacts are not just 'attention spreading too far'?",
+      "choices": [
+        {
+          "text": "Because leakage follows structured, bias-driven routing along specific cross-modal pathways",
+          "correct": true
+        },
+        {
+          "text": "Because attention weights in these models are nearly uniform",
+          "correct": false
+        },
+        {
+          "text": "Because the artifacts come from the noise schedule rather than attention",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eDiffuse attention would spread error everywhere. What they find instead is directed routing shaped by priors encoded in the model's parameters.\u003c/p\u003e"
+    },
+    {
+      "id": "card_dc8bde#2",
+      "format": "flip",
+      "prompt": "What happens when a prompt is in tension with the model's learned priors?",
+      "back_html": "\u003cp\u003eCross-modal interactions can override the intended conditioning and reroute semantics toward a visually canonical but incorrect outcome.\u003c/p\u003e"
+    }
+  ]
+}
