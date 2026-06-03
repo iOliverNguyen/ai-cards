@@ -1,0 +1,126 @@
+{
+  "id": "card_b16db3",
+  "slug": "scaling-discovery-requires-forgetting",
+  "type": "paper",
+  "title": "Scaling Discovery Requires Forgetting",
+  "hook": "Research agents plateau because they get anchored to their own history. Periodically wiping their memory and restarting from the best result pushes the same budget further.",
+  "key_points": [
+    "Three ways to scale automated research — iterate longer, run agents in parallel, let them communicate — all eventually plateau.",
+    "The cause: as history accumulates, each agent anchors to its past attempts and makes fewer, smaller edits.",
+    "Fix: periodically discard all search state (sessions and candidate history) and restart from the best candidate so far.",
+    "On heuristic programming, kernel optimization, and model training tasks: up to 15% better than parallel agents, 39% better than one agent.",
+    "Takeaway: for open-ended discovery, what an agent remembers matters as much as how much compute it gets."
+  ],
+  "content_html": "\u003cp\u003eAutomated research with LLM agents works by iterating against a scored verifier. You can scale it three ways: let one agent run longer, run several in parallel, or let parallel agents share candidates. This paper finds all three hit the same wall — as history piles up, each agent anchors to its own past attempts and starts making fewer, smaller edits.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe fix is almost embarrassingly simple: forget. Periodically throw away the entire search state — every agent's session and the candidate history — and restart from the best candidate found so far. Implemented in a communicating team of agents and tested on heuristic programming, kernel optimization, and model training, forgetting delivered up to 15% improvement over parallel agents and up to 39% over a single agent at the same budget. The authors' framing is worth keeping: for open-ended discovery, what an agent is \u003cem\u003eallowed to remember\u003c/em\u003e matters as much as how much compute it gets. Shangyin Tan, Matei Zaharia, and colleagues, arXiv, October 2026.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Shangyin Tan",
+      "Ben Zhou",
+      "Lakshya A Agrawal",
+      "Jialin Zhang",
+      "Yilin Chen",
+      "Qiuyang Mang",
+      "Donghyun Lee",
+      "Dennis Jacob",
+      "Koushik Sen",
+      "Alex Dimakis",
+      "Matei Zaharia"
+    ],
+    "url": "https://arxiv.org/abs/2610.20563",
+    "published_at": "2026-10-14",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "agents",
+    "context-memory",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "reasoning",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-10-15",
+  "date": "2026-10-14",
+  "related": [
+    {
+      "id": "card_5e917c",
+      "slug": "autoresearch-failure-taxonomy",
+      "type": "paper",
+      "title": "How Agents Fail at Autonomous Research: The Missing Metacognitive Loop",
+      "hook": "800 agent trajectories across 100 real frontier-science tasks converge on one deficit: agents don't check what they wrote against what they found.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-14"
+    },
+    {
+      "id": "card_2719cb",
+      "slug": "alphaevolve-matrix-multiplication-exponent",
+      "type": "paper",
+      "title": "AlphaEvolve Nudges Down the Matrix Multiplication Exponent",
+      "hook": "The theoretical limit on how fast you can multiply matrices just moved: ω \u003c 2.371177, beating 2.371339 — with ML-designed optimization and AlphaEvolve doing the refining.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-08-17"
+    },
+    {
+      "id": "card_493f5f",
+      "slug": "past-and-future-of-ai-scientists",
+      "type": "paper",
+      "title": "The Past and Future of AI Scientists",
+      "hook": "Ross King's survey of machines that do science: the components are all automatable now, and have been since Adam and Eve. The unsolved problem is integration.",
+      "importance": 4,
+      "difficulty": "intro",
+      "date": "2026-08-14"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_b16db3#0",
+      "format": "flip",
+      "prompt": "Why do LLM research agents stop improving as they run longer?",
+      "back_html": "\u003cp\u003eThey become anchored to their own accumulated attempts, making fewer and smaller edits — so extra budget yields little further progress.\u003c/p\u003e"
+    },
+    {
+      "id": "card_b16db3#1",
+      "format": "quiz",
+      "prompt": "What does the paper's 'forgetting' intervention actually do?",
+      "choices": [
+        {
+          "text": "Periodically discards every agent's session and candidate history, restarting from the best candidate so far",
+          "correct": true
+        },
+        {
+          "text": "Summarizes the history into a compact memory the agents keep reading",
+          "correct": false
+        },
+        {
+          "text": "Starts each restart from a random earlier candidate to increase diversity",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eForgetting wipes the search state but keeps the best result — unblocking exploration without losing progress.\u003c/p\u003e"
+    },
+    {
+      "id": "card_b16db3#2",
+      "format": "quiz",
+      "prompt": "Which scaling strategy did NOT avoid the plateau on its own?",
+      "choices": [
+        {
+          "text": "Letting parallel agents communicate and build on each other's candidates",
+          "correct": true
+        },
+        {
+          "text": "Periodic reset to the best candidate",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eLonger runs, parallel agents, and communicating agents all plateaued; only adding forgetting pushed the same budget further.\u003c/p\u003e"
+    }
+  ]
+}

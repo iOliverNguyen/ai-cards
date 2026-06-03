@@ -1,0 +1,108 @@
+{
+  "id": "card_02224c",
+  "slug": "slidedp-host-resident-multi-gpu-finetuning",
+  "type": "paper",
+  "title": "SlideDP: Scaling Host-Resident LLM Fine-Tuning Across Multiple GPUs",
+  "hook": "Streaming layers from CPU memory lets one GPU fine-tune a model far bigger than its VRAM — but add more GPUs and they fight over the same host. SlideDP makes them share it.",
+  "key_points": [
+    "Host-resident training keeps weights and optimizer state in CPU memory and streams layers to the GPU on demand.",
+    "Naive data parallelism replicates host transfers per GPU, so ranks contend for shared host bandwidth and CPU time.",
+    "SlideDP keeps one authoritative host copy and pipelines parameter delivery, gradient aggregation, and CPU updates across ranks.",
+    "An analytical step-time model plus runtime measurements pick communication, chunking, and activation policies under a VRAM budget.",
+    "Authors report 1.46-2.64x geometric-mean throughput over SlideFormer, MegaTrain, and ZeRO-Offload.",
+    "Fine-tunes Qwen2.5-72B on four RTX 4090s; on four H100s it nears or beats GPU-resident FSDP2 for Qwen3-14B."
+  ],
+  "content_html": "\u003cp\u003eHost-resident fine-tuning keeps a model's weights and optimizer state in CPU memory and streams layers to the GPU as they're needed, so full-parameter training isn't capped by VRAM. That works on one GPU. Add more, and every data-parallel rank pulls from the same host: replicated transfers multiply traffic, and as each GPU's compute window shrinks, host-side work stops hiding behind it. SlideDP is a synchronous data-parallel runtime built for that shared-host setting.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eRather than giving each rank its own copy, SlideDP keeps one authoritative host state, separates how data is routed from how state is laid out, and pipelines parameter delivery, gradient aggregation, and CPU optimizer updates across ranks and chunks. An analytical step-time model points to the bottleneck resource and how much of the pipeline is exposed, and runtime measurements set the communication, chunking, and activation policies under a given GPU memory budget.\u003c/p\u003e\n\u003cp\u003eIn matched-batch sweeps the authors report geometric-mean throughput 1.46-2.64x higher than SlideFormer, MegaTrain, and ZeRO-Offload. On four H100s it approaches GPU-resident FSDP2 for Qwen3-14B at a smaller batch, and with a larger batch it processes over a million tokens per step, beating FSDP2's measured peak throughput by 11.2%. It also handles 256K-token sequences for the same model and fine-tunes Qwen2.5-72B on four consumer RTX 4090s. Ruijia Yang and colleagues, arXiv 2026.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Ruijia Yang",
+      "Shiyuan Lin",
+      "Yulong Ao",
+      "Zhiyu Li",
+      "Yingli Zhao",
+      "Xianduo Li",
+      "Yonghua Lin",
+      "Zeyi Wen"
+    ],
+    "url": "https://arxiv.org/abs/2609.34162",
+    "published_at": "2026-09-28",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "distributed-training",
+    "finetuning",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 2,
+  "difficulty": "deep",
+  "created_at": "2026-10-01",
+  "date": "2026-09-28",
+  "related": [
+    {
+      "id": "card_1480e5",
+      "slug": "zero",
+      "type": "paper",
+      "title": "ZeRO: Memory Optimizations for Trillion-Parameter Models",
+      "hook": "Data-parallel training wastes memory by copying optimizer states, gradients, and parameters onto every GPU. ZeRO partitions them instead — fitting 100B+ parameter models.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2019-10-04"
+    },
+    {
+      "id": "card_f525d3",
+      "slug": "flattening-moe-memory-peaks",
+      "type": "paper",
+      "title": "Flattening Every Memory Peak in Long-Context MoE Training",
+      "hook": "Training blows up when any single component exceeds device memory — so shaving the biggest peak just promotes the next one. This paper bounds all four at once.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-13"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_02224c#0",
+      "format": "flip",
+      "prompt": "Why does plain data parallelism scale poorly for host-resident (CPU-offloaded) fine-tuning?",
+      "back_html": "\u003cp\u003eEvery GPU rank shares the same host. Replicated transfers multiply traffic over host links, and as per-GPU compute windows shrink, host-side work stops being hidden.\u003c/p\u003e"
+    },
+    {
+      "id": "card_02224c#1",
+      "format": "quiz",
+      "prompt": "What is SlideDP's core design choice for multi-GPU host-resident training?",
+      "choices": [
+        {
+          "text": "Keep one authoritative host copy of state and pipeline delivery, gradient aggregation, and CPU updates across ranks",
+          "correct": true
+        },
+        {
+          "text": "Give each GPU its own full replica of weights and optimizer state in host memory",
+          "correct": false
+        },
+        {
+          "text": "Move the optimizer state onto the GPUs so the CPU does no updates",
+          "correct": false
+        },
+        {
+          "text": "Quantize weights to 4-bit so they fit entirely in VRAM",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eInstead of replicating state per rank, SlideDP holds a single host state and overlaps transfers and CPU updates across ranks and chunks.\u003c/p\u003e"
+    },
+    {
+      "id": "card_02224c#2",
+      "format": "flip",
+      "prompt": "How does SlideDP choose its chunking, communication, and activation policies?",
+      "back_html": "\u003cp\u003eAn analytical step-time model identifies the bottleneck resource and pipeline exposure, and runtime measurements tune the policies to fit a GPU memory budget.\u003c/p\u003e"
+    }
+  ]
+}

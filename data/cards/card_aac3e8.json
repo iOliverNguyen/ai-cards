@@ -1,0 +1,129 @@
+{
+  "id": "card_aac3e8",
+  "slug": "dexengine-human-demos-to-robot-data",
+  "type": "paper",
+  "title": "DexEngine: Turning Human Hand Demos into Executable Robot Data",
+  "hook": "Retargeting human hand motions onto robot hands looks fine until you attach the arms and turn on physics. DexEngine fixes both, at scale, and shows policies need that correction.",
+  "key_points": [
+    "A simulation pipeline that converts human hand-object clips into physically executable arm-plus-hand robot trajectories.",
+    "Three stages: place the motion where arms can reach it, solve an arm motion that follows the hands, then correct it in physics with residual RL.",
+    "From nine human datasets: about 5,200 clips per hand for four dexterous hands, augmented to 325,000 episodes (578 h).",
+    "With arms attached it tracks objects more accurately than prior floating-hand methods and runs over 10x faster than RL-based ones.",
+    "Policies trained on uncorrected or floating-hand-corrected clips do far worse: fine-tuning data needs whole-robot physics correction."
+  ],
+  "content_html": "\u003cp\u003eHuman hand-object videos are a cheap, plentiful source of manipulation demonstrations, and plenty of recent work retargets them onto robot hands. But a real robot hand is attached to an arm, and the motion has to survive physics. DexEngine, from Wongyun Yu, Minsu Cho and colleagues (arXiv, November 2026), is a simulation pipeline that turns those human clips into train-ready, physically executable arm-hand trajectories.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe pipeline runs in three steps. It first relocates each clip's hand-object motion to where the robot's arms can reach it. It then finds an arm motion that follows the human hands. Finally it corrects the result in physics simulation with residual reinforcement learning. Run over nine human datasets, this yields about 5,200 clips for each of four dexterous hands, augmented into 65,000 trajectories and 325,000 episodes (578 hours) in total. The authors report that, even with arms attached, it tracks objects more accurately than prior floating-hand methods and runs over 10x faster than RL-based ones.\u003c/p\u003e\n\u003cp\u003eThe transferable lesson is in the ablation. Policies trained on the same clips without physics correction, or with the arms added only after a floating-hand correction, do far worse, so the correction has to happen on the whole robot. Mid-training on DexEngine data improves policies further at equal fine-tuning budget, both in simulation and on a real robot. It's a useful complement to approaches like RynnWorld-Teleop that generate robot data rather than correcting human data.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Wongyun Yu",
+      "Honggeun Kim",
+      "Donguk Lee",
+      "Minchan Kim",
+      "Kyoung Whan Choe",
+      "Minsu Cho"
+    ],
+    "url": "https://arxiv.org/abs/2611.33579",
+    "published_at": "2026-11-25",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "robotics",
+    "synthetic-data",
+    "papers-this-week"
+  ],
+  "tags": [
+    "dataset",
+    "training",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-26",
+  "date": "2026-11-25",
+  "related": [
+    {
+      "id": "card_c3d320",
+      "slug": "rynnworld-teleop",
+      "type": "paper",
+      "title": "RynnWorld-Teleop: Digital Teleoperation for Robot Data",
+      "hook": "Collecting robot demonstrations means binding an operator's time to one physical robot. RynnWorld-Teleop swaps in a world model: move your hands, and it generates the footage instead.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-07"
+    },
+    {
+      "id": "card_4f43b7",
+      "slug": "skill2real-agentic-sim-to-real",
+      "type": "paper",
+      "title": "Skill2Real: LLM Agents Learn Robot Skills in Sim, Then Ship Them Frozen",
+      "hook": "Instead of fine-tuning a robot policy, Skill2Real has an LLM agent write and refine executable skills against a shared robot API in simulation — then ships that skill memory to a real robot untouched.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-02"
+    },
+    {
+      "id": "card_76ccbf",
+      "slug": "touchscale-visual-tactile-dataset",
+      "type": "dataset",
+      "title": "TouchScale: 500 Hours of Human Vision and Touch",
+      "hook": "Video shows what hands do but not how hard they press. TouchScale records 500 hours of both with one wearable rig, and more of it keeps making robots better at contact-rich tasks.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-07"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_aac3e8#0",
+      "format": "flip",
+      "prompt": "Why isn't retargeting a human hand motion onto a robot hand enough to produce whole-robot training data?",
+      "back_html": "\u003cp\u003eThe motion must also be kinematically feasible for the attached arm and physically executable under contact and dynamics. A floating hand ignores both, so DexEngine adds arm solving and physics correction.\u003c/p\u003e"
+    },
+    {
+      "id": "card_aac3e8#1",
+      "format": "quiz",
+      "prompt": "What role does residual reinforcement learning play in DexEngine?",
+      "choices": [
+        {
+          "text": "It corrects the arm-hand motion in physics simulation so it actually executes",
+          "correct": true
+        },
+        {
+          "text": "It trains the final manipulation policy end to end from scratch",
+          "correct": false
+        },
+        {
+          "text": "It decides where to place the object so the arms can reach it",
+          "correct": false
+        },
+        {
+          "text": "It filters out human clips that are too hard to retarget",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eAfter placing the motion and solving an arm trajectory, DexEngine uses residual RL in simulation to adjust that motion so it becomes physically executable.\u003c/p\u003e"
+    },
+    {
+      "id": "card_aac3e8#2",
+      "format": "quiz",
+      "prompt": "Which training data gave the weakest policies in the paper's comparison?",
+      "choices": [
+        {
+          "text": "Clips with the arms attached only after a floating-hand correction",
+          "correct": true
+        },
+        {
+          "text": "Clips corrected in physics with the arms attached from the start",
+          "correct": false
+        },
+        {
+          "text": "Clips corrected by DexEngine and then used for mid-training",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003ePolicies trained on clips without physics correction, or with arms bolted on after floating-hand correction, did far worse than DexEngine's whole-robot corrected data.\u003c/p\u003e"
+    }
+  ]
+}

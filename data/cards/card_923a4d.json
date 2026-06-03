@@ -1,0 +1,119 @@
+{
+  "id": "card_923a4d",
+  "slug": "echo-vla-task-status-denoising",
+  "type": "paper",
+  "title": "Echo: Teaching a Robot Policy to Know When It's Done (or Failed)",
+  "hook": "A robot that can't tell success from failure keeps going either way. Echo adds stop and failure signals as two extra action dimensions, denoised together with the motion itself.",
+  "key_points": [
+    "Knowing when a task succeeded or failed lets a robot stop on time, or start recovery and replanning.",
+    "Echo represents task status as stop and failure signals added as two extra dimensions to each action chunk in a single VLA.",
+    "Together the two signals separate three states: still executing, succeeded, and failed.",
+    "It learns them without frame-level progress labels, using constructed successful, failed, and recovery trajectories.",
+    "Status signals are denoised faster than actions, so later action-denoising steps condition on cleaner status estimates.",
+    "In real-world manipulation it predicts status accurately and consistently improves policy performance, the authors report."
+  ],
+  "content_html": "\u003cp\u003eA robot policy that can't recognize its own success or failure has only one option: keep going. Previous fixes bolt status prediction onto vision-language-action (VLA) models using fine-grained progress labels, a separate monitoring model, or extra architecture. Yufeng Liu and colleagues fold it into the action itself.\u003c/p\u003e\n\u003cp\u003eIn Echo, each action chunk gets two extra dimensions, a stop signal and a failure signal, and they're denoised alongside the robot's motion. The combination tells apart ongoing execution, success, and failure. Training needs no frame-level progress labels; it uses constructed successful, failed, and recovery trajectories that cover different cases between them.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe neat trick is the schedule. Echo controls how the signals and actions interact, and it denoises the status signals faster than the actions. By the later denoising steps, the policy already has a fairly clean idea of whether the task is done or going wrong, and the remaining action steps can use it. The authors report accurate status prediction and consistent policy gains in real-world manipulation experiments. The transferable idea is that in a diffusion-style policy, \u0026quot;how is it going?\u0026quot; can be one more output channel, and the order in which channels are denoised is a design knob.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Yufeng Liu",
+      "Bohao Fan",
+      "Juntu Zhao",
+      "Xinyi Wang",
+      "Hang Yu",
+      "Wenzhuan Luo",
+      "Yingzhi Wang",
+      "Qinghai Li",
+      "Yingdong Hu",
+      "Junliang Guo",
+      "Richard Wang",
+      "Dequan Wang",
+      "Yang Gao",
+      "Cheng Ma"
+    ],
+    "url": "https://arxiv.org/abs/2610.31569",
+    "published_at": "2026-10-22",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "robotics",
+    "papers-this-week"
+  ],
+  "tags": [
+    "vision",
+    "multimodal",
+    "paper"
+  ],
+  "importance": 2,
+  "difficulty": "core",
+  "created_at": "2026-10-26",
+  "date": "2026-10-22",
+  "related": [
+    {
+      "id": "card_0dc810",
+      "slug": "pi-zero",
+      "type": "paper",
+      "title": "π0: A Vision-Language-Action Model",
+      "hook": "π0 is a generalist robot policy: it takes camera images, joint angles, and a plain-language instruction, and outputs smooth action sequences — folding laundry, bussing tables, bagging groceries.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2024-10-31"
+    },
+    {
+      "id": "card_fd07c4",
+      "slug": "atlasvla-persistent-world-ego-state",
+      "type": "paper",
+      "title": "AtlasVLA: Giving a Robot Policy a Memory of Where It Is and What It Has Done",
+      "hook": "A wrist camera forgets an object the moment it leaves frame. AtlasVLA keeps a persistent 3D map plus a record of task progress — and beats multi-view baselines with one camera.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-07"
+    },
+    {
+      "id": "card_f7b905",
+      "slug": "actioncache-vla-acceleration",
+      "type": "paper",
+      "title": "ActionCache: A Warm-Start Cache for Slow Robot Action Generation",
+      "hook": "Flow-matching robot policies denoise every action from scratch, which is precise but slow. ActionCache lets a new action warm-start from a similar past one instead — no retraining, up to 34x faster.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-07"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_923a4d#0",
+      "format": "quiz",
+      "prompt": "Where does Echo put its task-status prediction?",
+      "choices": [
+        {
+          "text": "As two extra dimensions (stop, failure) in each action chunk, denoised with the actions",
+          "correct": true
+        },
+        {
+          "text": "In a separate monitoring model that watches the robot's camera",
+          "correct": false
+        },
+        {
+          "text": "In a classification head trained on frame-level progress labels",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eEcho avoids external monitors and extra heads: stop and failure are just two more dimensions of the action chunk inside the same VLA.\u003c/p\u003e"
+    },
+    {
+      "id": "card_923a4d#1",
+      "format": "flip",
+      "prompt": "Why does Echo denoise the status signals faster than the actions?",
+      "back_html": "\u003cp\u003eSo the later action-denoising steps can condition on cleaner status estimates. Knowing \u0026quot;done\u0026quot; or \u0026quot;failed\u0026quot; early guides what motion gets generated.\u003c/p\u003e"
+    },
+    {
+      "id": "card_923a4d#2",
+      "format": "flip",
+      "prompt": "How does Echo learn status signals without frame-level progress annotations?",
+      "back_html": "\u003cp\u003eIt builds successful, failed, and recovery trajectories, which give complementary supervision over when a task is ongoing, complete, or failed.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "id": "card_f55e41",
+  "slug": "weight-space-programming",
+  "type": "blog",
+  "title": "Weight-Space Programming: LLMs That Read and Write Network Weights",
+  "hook": "Hand a frontier LLM the raw weights of a small network and it can tell you what the network does, and even write a working one from scratch. A first clinical audit shows the limits.",
+  "key_points": [
+    "Researchers report GPT-6 Astra can tell what a small network was trained to do just by reading its raw weights.",
+    "With no environment feedback, it wrote small game-playing networks that beat PPO-trained networks run for 100M steps.",
+    "A follow-up audit had Claude Opus 5.5 read tiny clinical screening nets blind: it named the broken rule in 16 of 18 flawed networks.",
+    "Its repairs changed a median of 3 parameters; fine-tuning also fixed every network but touched nearly every parameter.",
+    "It cleared only 2 of 5 healthy networks and found 1 of 3 hidden triggers, so it can locate flaws but not certify correctness."
+  ],
+  "content_html": "\u003cp\u003eA blog post titled \u0026quot;Sparks of Weight-Space Programming\u0026quot; (shared on r/MachineLearning, November 2026) reports something odd: frontier LLMs can read and write the raw weights of small neural networks. The authors say GPT-6 Astra can tell what a network was trained to do from its weights alone, and can write small game-playing networks from scratch, with no environment feedback, that beat networks trained with PPO for 100 million steps.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe claim spreads\u003c/h2\u003e\n\u003cp\u003eThe idea moved fast. Community posts on r/LocalLLaMA reported Astra editing Qwen weights to raise its MATH-500 score (a post title cites 7.9% to 48.1%), and others said the open Qwen 3.8 27B can also interpret weights. Treat those as early, unreviewed claims. The original blog is at rikiyat.github.io/blog/weight-space-programming.\u003c/p\u003e\n\u003ch2\u003eA careful first test\u003c/h2\u003e\n\u003cp\u003eNusrat and Nusrat (arXiv 2611.05341) asked a practical question: can such a model audit a medical model? They trained tiny networks (433 to 4,801 parameters) to screen radiotherapy planning requests against four rules, then planted flaws through the training data: confounds that hid a rule, a 3 Gy shift in a threshold, and a hidden trigger. Claude Opus 5.5 got only the protocol and the weights, with no tools, data or code execution.\u003c/p\u003e\n\u003cp\u003eIt named the broken rule in 16 of 18 flawed networks and repaired each by changing a median of 3 parameters. The caveats are just as clear. The flaws it found were visible in single units, and a simple per-flaw statistic found them too. Black-box testing found confounds faster. It cleared only 2 of 5 healthy networks and found 1 of 3 triggers. The authors' verdict: weight reading can locate and repair some flaws in small networks, but cannot yet certify one as correct.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eIf it scales, weights become something a model can inspect and edit directly. That would be a new tool for interpretability and optimization. For now it works on very small networks, and the evidence is early.\u003c/p\u003e",
+  "source": {
+    "name": "r/MachineLearning (blog: rikiyat.github.io)",
+    "authors": [
+      "/u/RobbinDeBank"
+    ],
+    "url": "https://reddit.com/r/MachineLearning/comments/1xm89ef/sparks_of_weightspace_programming_llms_can",
+    "published_at": "2026-11-02",
+    "license": "Link post; see original blog"
+  },
+  "topic_ids": [
+    "interpretability",
+    "language-models",
+    "papers-this-week"
+  ],
+  "tags": [
+    "interpretability",
+    "reasoning",
+    "news"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-11-05",
+  "date": "2026-11-02",
+  "related": [
+    {
+      "id": "card_3d67cb",
+      "slug": "training-leaves-traces-model-lineage",
+      "type": "paper",
+      "title": "Training Leaves Traces: Reading a Model's Ancestry From Its Weights",
+      "hook": "Open weights get fine-tuned, quantized, pruned and merged with no paper trail. This work finds a data-free signature in the weights that says whether two checkpoints share an ancestor.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-08-14"
+    },
+    {
+      "id": "card_346b15",
+      "slug": "circuits-zoom-in",
+      "type": "resource",
+      "title": "Zoom In: An Introduction to Circuits",
+      "hook": "What if neural networks aren't black boxes but circuits you can read? This piece argues their features and weights form algorithms we can reverse-engineer.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2020-03-10"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_f55e41#0",
+      "format": "flip",
+      "prompt": "What is \"weight-space programming\"?",
+      "back_html": "\u003cp\u003eAn LLM reading or writing the raw parameters of a small neural network directly, inferring what it does or authoring a working one, without running training or the environment.\u003c/p\u003e"
+    },
+    {
+      "id": "card_f55e41#1",
+      "format": "quiz",
+      "prompt": "In the clinical audit, how did the LLM's repairs differ from fixing the networks by fine-tuning?",
+      "choices": [
+        {
+          "text": "Both fixed every flawed network, but the LLM changed a median of 3 parameters while fine-tuning changed nearly all",
+          "correct": true
+        },
+        {
+          "text": "The LLM fixed every network; fine-tuning failed on the threshold shifts",
+          "correct": false
+        },
+        {
+          "text": "Fine-tuning made targeted edits; the LLM rewrote most of the weights",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eFine-tuning on protocol-labeled requests also repaired every network, but changed nearly every parameter. The LLM's edits were surgical: a median of 3 parameters.\u003c/p\u003e"
+    },
+    {
+      "id": "card_f55e41#2",
+      "format": "flip",
+      "prompt": "Why can't weight reading yet certify that a network is correct?",
+      "back_html": "\u003cp\u003eThe model found confounds and threshold shifts, but it cleared only 2 of 5 healthy networks and caught 1 of 3 hidden triggers. Finding some flaws does not prove the rest are absent.\u003c/p\u003e"
+    }
+  ]
+}

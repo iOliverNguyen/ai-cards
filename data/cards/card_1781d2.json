@@ -1,0 +1,125 @@
+{
+  "id": "card_1781d2",
+  "slug": "energy-based-reasoners",
+  "type": "paper",
+  "title": "Energy-Based Reasoners: Looped Models That Know When They're Done",
+  "hook": "Looped models can think longer, but nothing tells them whether they're making progress. Turn each loop into a gradient step on a learned energy, and the model gets a compass and a stop sign.",
+  "key_points": [
+    "Looped models iterate one block to gain depth, but lack an explicit measure of progress to guide refinement or decide when to stop.",
+    "EBRs learn an energy function over latent reasoning states; each loop is a gradient-descent step down that energy.",
+    "The energy scores how good a state is; its gradient says how to improve it and signals when to halt.",
+    "Exploration-based training finds extra modes so the energy landscape is shaped over a broader set of states.",
+    "Reported 99.9% on Sudoku-Extreme using 345x less inference compute than the next-best model, at comparable training compute.",
+    "On multi-solution tasks, EBRs cover more distinct valid answers while keeping near-100% single-sample accuracy."
+  ],
+  "content_html": "\u003cp\u003eLooped (recurrent-depth) models reuse one block many times to reason in latent space, but they have no built-in sense of whether a given iteration helped. Chen, Gladstone, Li, Ji and Du (Nov 2026) propose Energy-Based Reasoners: learn an energy over latent states and make each loop a gradient step downhill, so the same quantity tells the model how to improve and when it has converged.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe energy plays two roles. Its value scores a candidate reasoning state; its gradient gives the update direction, and a flattening energy is a natural stopping signal. Because an energy only guides well where it has been trained, the authors add exploration-based training that pushes the model into additional modes and shapes the landscape over more states than the training trajectories alone would cover.\u003c/p\u003e\n\u003cp\u003eOn four algorithmic reasoning benchmarks, the authors report EBRs match or beat prior recurrent reasoners — 99.9% on Sudoku-Extreme with 345x less inference compute than the next-best model — and, on tasks with many valid answers, cover more distinct solutions while staying near-perfect per sample. The evidence is on algorithmic puzzles; whether the recipe carries to language-scale reasoning is open.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "William Xingxu Chen",
+      "Alexi Gladstone",
+      "Zeyu Michael Li",
+      "Heng Ji",
+      "Yilun Du"
+    ],
+    "url": "https://arxiv.org/abs/2611.08977",
+    "published_at": "2026-11-06",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "transformers",
+    "papers-this-week"
+  ],
+  "tags": [
+    "reasoning",
+    "architecture",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "deep",
+  "created_at": "2026-11-09",
+  "date": "2026-11-06",
+  "related": [
+    {
+      "id": "card_4ef1fa",
+      "slug": "looped-transformers-hidden-reasoning",
+      "type": "blog",
+      "title": "Looped Transformers and the Hidden-Reasoning Worry",
+      "hook": "Reusing the same transformer blocks buys depth without buying parameters. Raschka walks through the designs — and argues shorter reasoning traces are competence, not concealment.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-09"
+    },
+    {
+      "id": "card_d96d86",
+      "slug": "recurrent-looped-transformer",
+      "type": "paper",
+      "title": "Recurrent Looped Transformer: Depth That Grows With the Sequence",
+      "hook": "A transformer gives every token the same fixed depth, so it can't keep a running tally. Feed each token's final state into the next and parity suddenly generalizes to 6x the training length.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-10-06"
+    },
+    {
+      "id": "card_0bbf02",
+      "slug": "what-makes-recurrence-effective-looped-lms",
+      "type": "paper",
+      "title": "What Makes Recurrence Effective in Looped Language Models?",
+      "hook": "Looping a model's layers more at inference can sharpen reasoning past what it was trained for, while quietly eroding what it knows. A controlled study maps when extra loops help and when they hurt.",
+      "importance": 2,
+      "difficulty": "deep",
+      "date": "2026-09-29"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_1781d2#0",
+      "format": "flip",
+      "prompt": "What does an Energy-Based Reasoner give a looped model that a plain looped model lacks?",
+      "back_html": "\u003cp\u003eAn explicit measure of progress: a learned energy that scores each latent state, whose gradient guides the next refinement and signals when to stop looping.\u003c/p\u003e"
+    },
+    {
+      "id": "card_1781d2#1",
+      "format": "quiz",
+      "prompt": "In an EBR, what is each iteration of the recurrent loop?",
+      "choices": [
+        {
+          "text": "A gradient-descent step on a learned energy over latent reasoning states",
+          "correct": true
+        },
+        {
+          "text": "A fresh sample of a chain-of-thought token sequence",
+          "correct": false
+        },
+        {
+          "text": "A fixed number of identical block applications chosen at training time",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eEBRs formulate looped updates as gradient descent on the energy, so the number of steps can adapt to when the energy stops improving.\u003c/p\u003e"
+    },
+    {
+      "id": "card_1781d2#2",
+      "format": "quiz",
+      "prompt": "Why do the authors add exploration-based training?",
+      "choices": [
+        {
+          "text": "To discover additional modes and shape the energy over a broader set of states",
+          "correct": true
+        },
+        {
+          "text": "To reduce the parameter count of the recurrent block",
+          "correct": false
+        },
+        {
+          "text": "To replace the energy function with a reward model",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eAn energy only guides well where it has been shaped; exploring more states (and modes) makes the landscape useful beyond the training trajectories.\u003c/p\u003e"
+    }
+  ]
+}

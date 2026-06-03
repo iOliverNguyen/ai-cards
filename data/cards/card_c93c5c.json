@@ -1,0 +1,113 @@
+{
+  "id": "card_c93c5c",
+  "slug": "lossless-speculative-decoding-precision",
+  "type": "paper",
+  "title": "How Lossless Is \"Lossless\" Speculative Decoding?",
+  "hook": "A reproduction of Orthrus finds its lossless guarantee holds exactly in FP32 and only 45% of the time in BF16 — while downstream benchmark scores stay flat either way.",
+  "key_points": [
+    "Its central claim: an intra-model consensus mechanism makes speculative decoding lossless — identical output to the backbone.",
+    "Under BF16 across 1,190 prompts from 12 domains, exact trajectory matching happened in only 45% of cases (43% for an independently trained model).",
+    "Repeating the same evaluation in FP32 yielded exact trajectory matching on every prompt.",
+    "Matching probability correlates with the reference model's response-conditional perplexity — harder responses diverge more.",
+    "Despite the divergence, no systematic degradation appeared on lm-eval-harness benchmarks.",
+    "Takeaway: exact trajectory equivalence and downstream task performance are separate claims and should be evaluated separately."
+  ],
+  "content_html": "\u003cp\u003e\u0026quot;Lossless\u0026quot; is a strong word. Orthrus, a hybrid autoregressive-diffusion architecture that speeds up inference by generating multiple tokens in parallel off a frozen autoregressive backbone, claims its intra-model consensus mechanism makes speculative decoding lossless — the accelerated output is the same sequence the backbone would have produced. This paper reproduces Orthrus independently and asks whether that holds in the precision people actually serve at.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eIt doesn't. Across 1,190 prompts from 12 domains under BF16 inference, exact trajectory matching occurred in 45% of cases for the authors' released checkpoint and 43% for an independently trained model. Which prompts survived wasn't random either: the probability of an exact match is strongly associated with the reference model's response-conditional perplexity, so divergence concentrates where the model is least certain. Re-running the same trajectory evaluation in FP32 restored exact matching on every evaluated prompt — pinning the failure on numerical precision rather than on the consensus mechanism itself. The practically reassuring part is that the divergence doesn't cost anything measurable: no systematic degradation showed up on lm-eval-harness. That combination is the real contribution. A system can be fine to deploy and still not be lossless, and reporting benchmark parity is not the same as demonstrating output equivalence. Ilya Koziev, Leonid Sinev, and Ivan Oseledets, arXiv 2026.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Ilya Koziev",
+      "Leonid Sinev",
+      "Ivan Oseledets"
+    ],
+    "url": "https://arxiv.org/abs/2609.15504",
+    "published_at": "2026-09-14",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "inference",
+    "papers-this-week"
+  ],
+  "tags": [
+    "inference",
+    "efficiency",
+    "benchmark",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "deep",
+  "created_at": "2026-09-17",
+  "date": "2026-09-14",
+  "related": [
+    {
+      "id": "card_951958",
+      "slug": "speculative-decoding",
+      "type": "paper",
+      "title": "Speculative Decoding",
+      "hook": "Let a small, fast model guess the next few words, then have the big model check them all in one shot. Same output, fewer slow steps.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2022-11-30"
+    },
+    {
+      "id": "card_b570de",
+      "slug": "domino-speculative-decoding",
+      "type": "paper",
+      "title": "Domino: Decoupling Causal Modeling from Autoregressive Drafting",
+      "hook": "Speculative decoding is stuck between fast-but-sloppy parallel drafters and accurate-but-slow autoregressive ones. Domino splits the difference and hits up to 5.8× throughput.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-05-28"
+    },
+    {
+      "id": "card_dfb069",
+      "slug": "asymspec-asymmetric-speculative-decoding",
+      "type": "paper",
+      "title": "AsymSpec: Context-Asymmetric Speculative Decoding for Agentic LLMs",
+      "hook": "Speculative decoding assumes drafter and verifier read the same context. Let the small drafter see everything while the big model reads a compressed view, and compression stops costing accuracy.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-26"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_c93c5c#0",
+      "format": "flip",
+      "prompt": "What does \"lossless\" normally promise in speculative decoding, and what broke it here?",
+      "back_html": "\u003cp\u003eThat the accelerated decoder produces the same output sequence as the plain autoregressive model. Numerical precision broke it: exact trajectory matching held for every prompt in FP32 but only ~45% of the time in BF16.\u003c/p\u003e"
+    },
+    {
+      "id": "card_c93c5c#1",
+      "format": "quiz",
+      "prompt": "BF16 trajectories diverged on most prompts, yet lm-eval-harness scores held up. What's the lesson?",
+      "choices": [
+        {
+          "text": "Exact trajectory equivalence and downstream task performance are different claims and need separate evaluation",
+          "correct": true
+        },
+        {
+          "text": "lm-eval-harness is too noisy to detect any decoding change",
+          "correct": false
+        },
+        {
+          "text": "Trajectory divergence always improves benchmark scores",
+          "correct": false
+        },
+        {
+          "text": "BF16 is unsuitable for any inference workload",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eBenchmark parity is weaker than output identity. A method can be practically fine and still not deliver the exactness it advertises — so a losslessness claim shouldn't be defended with task scores.\u003c/p\u003e"
+    },
+    {
+      "id": "card_c93c5c#2",
+      "format": "flip",
+      "prompt": "Which prompts were most likely to diverge under BF16?",
+      "back_html": "\u003cp\u003eMatching probability was strongly associated with the reference model's response-conditional perplexity — the harder the response is for the model, the less likely the trajectories matched exactly.\u003c/p\u003e"
+    }
+  ]
+}

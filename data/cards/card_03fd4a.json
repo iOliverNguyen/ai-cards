@@ -1,0 +1,134 @@
+{
+  "id": "card_03fd4a",
+  "slug": "continuous-depth-batching-looped-lms",
+  "type": "paper",
+  "title": "Continuous Depth Batching for Looped Language Models",
+  "hook": "Looped LMs promise less compute for easy tokens and more for hard ones, but standard batching can't serve tokens that loop different numbers of times. CDB rebatches between loop steps to fix that.",
+  "key_points": [
+    "Depth-adaptive looped LMs loop shared layers a variable number of times per token, which breaks uniform batched forward passes.",
+    "Continuous depth batching (CDB) forms new batches between loop steps rather than per full forward pass.",
+    "It schedules looped and non-looped parts separately, manages the looped KV cache, and predicts loop exits ahead of time.",
+    "Authors report CDB realizes up to 99% of the estimated maximum speedup on Ouro 1.4B and Huginn 3.5B.",
+    "Fully looped architectures suit adaptive depth best; large non-looped layers outside the core slow scheduling."
+  ],
+  "content_html": "\u003cp\u003eLooped language models reuse a block of shared layers several times, and a big part of their appeal is \u003cem\u003edepth-adaptive\u003c/em\u003e inference: easy tokens exit after a few loops, hard ones keep going. The catch is serving. Tokens at different loop depths can't ride through one uniform forward pass, so standard batching engines like vLLM can't exploit the savings. Schwethelm, Rueckert, and Kaissis (September 2026) call their method continuous depth batching (CDB) and describe it as the first efficient batching approach for these models.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eHow it works\u003c/h2\u003e\n\u003cp\u003eCDB takes the idea behind continuous batching, which regroups work at every token step, and applies it one level down: it forms new batches \u003cem\u003ebetween loop steps\u003c/em\u003e. It schedules the looped and non-looped parts of the network separately, handles KV caching for the looped layers, and predicts which tokens are about to exit the loop so the next batch can be prepared asynchronously.\u003c/p\u003e\n\u003ch2\u003eWhat they found\u003c/h2\u003e\n\u003cp\u003eOn Ouro 1.4B and Huginn 3.5B, the authors report that CDB captures up to 99% of the estimated maximum speedup. From there, they argue, further gains depend mostly on model architecture and exit behavior, not the scheduler. The architectural lesson is that fully looped models are the best fit. Big non-looped components outside the recurrent core (token embedding, LM head, unshared transformer blocks) slow down and complicate scheduling. That tells model designers something: if you want adaptive depth to pay off in production, keep as much of the model inside the loop as you can.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Kristian Schwethelm",
+      "Daniel Rueckert",
+      "Georgios Kaissis"
+    ],
+    "url": "https://arxiv.org/abs/2608.09444",
+    "published_at": "2026-09-25",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "inference",
+    "transformers",
+    "papers-this-week"
+  ],
+  "tags": [
+    "inference",
+    "efficiency",
+    "architecture",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-09-28",
+  "date": "2026-09-25",
+  "related": [
+    {
+      "id": "card_4ef1fa",
+      "slug": "looped-transformers-hidden-reasoning",
+      "type": "blog",
+      "title": "Looped Transformers and the Hidden-Reasoning Worry",
+      "hook": "Reusing the same transformer blocks buys depth without buying parameters. Raschka walks through the designs — and argues shorter reasoning traces are competence, not concealment.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-09"
+    },
+    {
+      "id": "card_688904",
+      "slug": "kv-cache-and-batching",
+      "type": "concept",
+      "title": "The KV Cache \u0026 Continuous Batching",
+      "hook": "Generating one token reuses every prior key and value - that growing cache is why LLM inference is memory-bound, and continuous batching is how servers fight back.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-11-09"
+    },
+    {
+      "id": "card_058e15",
+      "slug": "loopie",
+      "type": "paper",
+      "title": "Loop the Loopies!",
+      "hook": "Looping a Transformer instead of growing it usually loses to just adding more parameters — Loopie is the looped MoE model that finally breaks that pattern, with IMO/IPhO gold-level reasoning.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-17"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_688904",
+      "slug": "kv-cache-and-batching",
+      "type": "concept",
+      "title": "The KV Cache \u0026 Continuous Batching",
+      "hook": "Generating one token reuses every prior key and value - that growing cache is why LLM inference is memory-bound, and continuous batching is how servers fight back.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-11-09"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_03fd4a#0",
+      "format": "flip",
+      "prompt": "Why can't standard batching systems like vLLM efficiently serve depth-adaptive looped LMs?",
+      "back_html": "\u003cp\u003eTokens that loop a different number of times can't share one uniform forward pass, so a batch built per full pass no longer lines up.\u003c/p\u003e"
+    },
+    {
+      "id": "card_03fd4a#1",
+      "format": "quiz",
+      "prompt": "What is the core idea of continuous depth batching (CDB)?",
+      "choices": [
+        {
+          "text": "Forming new batches between loop steps, so tokens at different depths can be regrouped",
+          "correct": true
+        },
+        {
+          "text": "Forcing every token to run the maximum number of loops so batches stay uniform",
+          "correct": false
+        },
+        {
+          "text": "Swapping finished sequences in and out only at each new token step",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eCDB rebatches at loop-step granularity. Padding everything to max depth throws away the savings, and per-token-step swapping is ordinary continuous batching.\u003c/p\u003e"
+    },
+    {
+      "id": "card_03fd4a#2",
+      "format": "quiz",
+      "prompt": "Which architecture did the authors find best suited to depth-adaptive inference?",
+      "choices": [
+        {
+          "text": "Fully looped models, with little outside the shared recurrent core",
+          "correct": true
+        },
+        {
+          "text": "Models with large unshared blocks around a small looped core",
+          "correct": false
+        },
+        {
+          "text": "Models that loop only the embedding and LM head",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eLarge non-looped parts (embeddings, LM head, unshared blocks) slow down and complicate scheduling, so fully looped designs benefit most.\u003c/p\u003e"
+    }
+  ]
+}

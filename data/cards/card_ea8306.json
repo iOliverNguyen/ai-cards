@@ -1,0 +1,87 @@
+{
+  "id": "card_ea8306",
+  "slug": "mllm-benchmark-scoring-rules",
+  "type": "paper",
+  "title": "Same Outputs, Different Scores: The Hidden Scorer in Multimodal Benchmarks",
+  "hook": "Grade the exact same model answers with a different scoring rule and accuracy moves by up to 22 points. Every multiple-choice benchmark buries such a rule in its code.",
+  "key_points": [
+    "Every multimodal multiple-choice benchmark has a scoring rule that turns free-form text into right or wrong, and it's rarely examined.",
+    "Re-scoring identical outputs from 5 open VLMs on 8 benchmarks moved accuracy by up to 22 points.",
+    "The effect is exactly zero when a model emits clean option letters, so strong-model leaderboards hide it.",
+    "The fallback rule causes the damage, not rambling answers: a reasoning model with zero non-compliance still swung 9.5 points on regex choice.",
+    "No rule is reliable on its own. Benchmarks should report a non-compliance rate and at least two scoring rules."
+  ],
+  "content_html": "\u003cp\u003eMultiple-choice benchmarks look objective, but a vision-language model often answers in free-form text, not a clean \u0026quot;B\u0026quot;. Some piece of code has to turn that text into right or wrong, and that rule is chosen without justification and rarely examined. Hasan and Lwowski (arXiv, November 2026) examine it.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe audit\u003c/h2\u003e\n\u003cp\u003eThey reproduced the official scorers of eight peer-reviewed benchmarks on five open VLMs that fit on a 16 GB GPU. Then they built a blinded human-plus-LLM-judge adjudication (Cohen's κ = 0.956) to recover what each model actually answered. \u003cstrong\u003eThe scoring rule alone moved accuracy by up to 22 points on identical outputs.\u003c/strong\u003e The effect is exactly zero whenever a model emits clean option letters, which is why it doesn't show on leaderboards of strong models.\u003c/p\u003e\n\u003ch2\u003eWhere the error comes from\u003c/h2\u003e\n\u003cp\u003eThe fallback rule does the damage, not the rambling. The benchmark with the most non-compliant answers had an artifact of exactly zero, because its scorer abstains instead of guessing. A reasoning model with zero non-compliance still swung 9.5 points depending on which regex match in its reasoning trace the parser kept. Every standard rule has a failure mode. Snapping to the nearest option credits answers never given and buries correct ones, abstention throws away answers stated in words, and likelihood scoring follows answer-token priors.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eA single number from one scoring rule mixes up capability with luck. Their proposal is cheap to adopt: report the non-compliance rate and scores under at least two rules. Code, labels and protocol are released.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Ahmad Jarjis Hasan",
+      "Jonathan Lwowski"
+    ],
+    "url": "https://arxiv.org/abs/2611.03377",
+    "published_at": "2026-11-02",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evaluation",
+    "vlms",
+    "papers-this-week"
+  ],
+  "tags": [
+    "benchmark",
+    "multimodal",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-05",
+  "date": "2026-11-02",
+  "related": [
+    {
+      "id": "card_0d6ade",
+      "slug": "proper-scoring-rules-llm-forecasting",
+      "type": "paper",
+      "title": "Proper Scoring Rules Are Not Interchangeable as Training Objectives",
+      "hook": "Five scoring rules that all reward honest probabilities in theory produced five differently-behaved forecasters in practice — same accuracy, different shape of error.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-28"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_ea8306#0",
+      "format": "quiz",
+      "prompt": "Why does the scoring-rule effect stay invisible on leaderboards of strong models?",
+      "choices": [
+        {
+          "text": "Strong models usually emit clean option letters, and then the rule changes nothing",
+          "correct": true
+        },
+        {
+          "text": "Leaderboards average over several scoring rules",
+          "correct": false
+        },
+        {
+          "text": "Strong models never answer questions in free-form text",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eWhen a model gives clean option letters, the scoring-rule artifact is exactly zero. It only shows up when the scorer has to interpret free-form text.\u003c/p\u003e"
+    },
+    {
+      "id": "card_ea8306#1",
+      "format": "flip",
+      "prompt": "Name one way a standard fallback scoring rule goes wrong.",
+      "back_html": "\u003cp\u003eSnapping a non-answer to the closest option gives credit for answers never given. Abstaining throws away answers stated in words. Likelihood scoring follows answer-token priors.\u003c/p\u003e"
+    },
+    {
+      "id": "card_ea8306#2",
+      "format": "flip",
+      "prompt": "What do the authors want benchmarks to report?",
+      "back_html": "\u003cp\u003eA non-compliance rate (how often the model fails to give a clean answer) and scores under at least two scoring rules, not a single unexamined number.\u003c/p\u003e"
+    }
+  ]
+}

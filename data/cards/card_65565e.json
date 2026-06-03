@@ -1,0 +1,135 @@
+{
+  "id": "card_65565e",
+  "slug": "mid-harness-action-scaling",
+  "type": "paper",
+  "title": "Mid-Harness: Scaling Actions Between Model and Harness for Terminal Agents",
+  "hook": "One bad shell command can derail a whole agent run. Mid-Harness samples several candidate actions and verifies them before executing — and the verifier, not the sampler, is what counts.",
+  "key_points": [
+    "Mid-Harness sits between generator and harness: sample N candidate actions, verify them, forward only one for execution.",
+    "Neither the generator nor the harness changes — it's a drop-in layer that spends test-time compute per action.",
+    "More samples barely help under weak verification; a capable verifier extracts better alternatives from the same generator.",
+    "On TerminalBench-Lite, a strong verifier lifts a TMAX-9B agent's Pass@1 from 50.00% to 68.03% with 8 sampled actions.",
+    "Using the same 9B model as verifier, pairwise comparison works best; distilling a stronger verifier into it helps further.",
+    "Combining action and trajectory scaling beats generating more full trajectories alone, at lower estimated token cost."
+  ],
+  "content_html": "\u003cp\u003eTerminal agents act through stochastic generations, and a model that \u003cem\u003ecan\u003c/em\u003e write the right command doesn't always \u003cem\u003esample\u003c/em\u003e it. Mid-Harness spends test-time compute at the boundary between model and harness: draw several candidate actions, verify them, and execute only the chosen one.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe key finding is that verification is the bottleneck. With a TMAX-9B generator, sampling more actions does little if the verifier is weak, but a capable verifier exploits alternatives the same generator was already producing. On TerminalBench-Lite, a GPT-5.6 Sol verifier raises Pass@1 from 50.00% to 68.03% with 8 sampled actions. When the 9B model verifies its own candidates, pairwise comparison beats the other verification mechanisms the authors tried, and distilling the stronger verifier's responses into it improves results further — all without touching the action generator.\u003c/p\u003e\n\u003cp\u003eThe authors also report that mixing action-level and trajectory-level scaling reaches higher success at lower estimated token cost than simply running more trajectories, and that gains carry over to other models, benchmarks, and harnesses. It pairs naturally with LLM-as-a-Verifier: both treat checking, not generating, as the lever worth scaling. Minki Kang and colleagues, arXiv, September 2026.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Minki Kang",
+      "Ryo Hachiuma",
+      "Shaokun Zhang",
+      "Subhashree Radhakrishnan",
+      "Yonggan Fu",
+      "Jindong Jiang",
+      "Mingjie Liu",
+      "Ehsan Hosseini-Asl",
+      "Yi Dong",
+      "Yu-Chiang Frank Wang",
+      "Byung-Kwan Lee"
+    ],
+    "url": "https://arxiv.org/abs/2609.39982",
+    "published_at": "2026-09-30",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "inference",
+    "reasoning",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-01",
+  "date": "2026-09-30",
+  "related": [
+    {
+      "id": "card_f4c73d",
+      "slug": "llm-as-a-verifier",
+      "type": "paper",
+      "title": "LLM-as-a-Verifier: Verification as a New Scaling Axis",
+      "hook": "Everyone scales pretraining, post-training, and test-time compute. This paper argues verification — checking if a solution is correct — is its own scaling axis, and hits SOTA on four agentic benchmarks.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-06"
+    },
+    {
+      "id": "card_314a82",
+      "slug": "t1-terminal-agent-rl",
+      "type": "paper",
+      "title": "T1: Training a Terminal Agent with RL over 300+ Tool Calls",
+      "hook": "A 122B mixture-of-experts model trained by reinforcement learning to drive a real shell in a cloud sandbox — rewarded by running each task's own verifier.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-10"
+    },
+    {
+      "id": "card_488a94",
+      "slug": "long-horizon-terminal-bench",
+      "type": "paper",
+      "title": "Long-Horizon-Terminal-Bench: Testing the Limits of Agents on Long-Horizon Terminal Tasks",
+      "hook": "46 terminal tasks that take hours, not minutes — and today's best agent still only nails 15% of them, with the average model managing barely 4%.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-09"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_65565e#0",
+      "format": "flip",
+      "prompt": "Why can a single poor action hurt a terminal agent even when the model could have produced a better one?",
+      "back_html": "\u003cp\u003eActions change the environment — a wrong package install, say — so one bad sampled command can leave the state harder to recover from, hindering every later step.\u003c/p\u003e"
+    },
+    {
+      "id": "card_65565e#1",
+      "format": "quiz",
+      "prompt": "In Mid-Harness, what determines whether sampling more candidate actions actually helps?",
+      "choices": [
+        {
+          "text": "The quality of the verifier choosing among candidates",
+          "correct": true
+        },
+        {
+          "text": "Retraining the generator on the extra samples",
+          "correct": false
+        },
+        {
+          "text": "Changing the harness to execute all candidates in parallel",
+          "correct": false
+        },
+        {
+          "text": "Raising the sampling temperature for more diversity",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eWith weak verification, more samples yield little; a capable verifier can find the useful alternatives the same unchanged generator already produces.\u003c/p\u003e"
+    },
+    {
+      "id": "card_65565e#2",
+      "format": "quiz",
+      "prompt": "Compared with only generating more full trajectories, what did combining action and trajectory scaling achieve?",
+      "choices": [
+        {
+          "text": "Higher success at lower estimated token cost",
+          "correct": true
+        },
+        {
+          "text": "Equal success at much higher token cost",
+          "correct": false
+        },
+        {
+          "text": "Higher success, but only with a larger generator",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eCatching bad actions before execution saves trajectories from derailing, so mixing per-action verification with trajectory sampling was both more accurate and cheaper.\u003c/p\u003e"
+    }
+  ]
+}

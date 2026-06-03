@@ -1,0 +1,141 @@
+{
+  "id": "card_a79d3d",
+  "slug": "neo-vla-encoder-free-vla",
+  "type": "paper",
+  "title": "NEO-VLA: Robot Policies That Skip the Vision Encoder",
+  "hook": "Most robot policies only see what a vision encoder hands them at the end. NEO-VLA drops the encoder, and finds the signals that matter for acting often peak well before the final visual layer.",
+  "key_points": [
+    "Standard VLAs compress images with a visual encoder first; action reasoning only sees that fixed endpoint.",
+    "Manipulation hinges on fragile cues (local geometry, boundaries, depth, subtle state changes) that this compression can lose.",
+    "NEO-VLA tokenizes pixels with light patch-conv layers and lets them evolve jointly with language through the whole backbone.",
+    "A flow-matching action expert reads instruction-conditioned visual features from several depths, not just the last layer.",
+    "In controlled comparisons, native beats encoder-based; full fine-tuning narrows the gap and extra scale alone does not close it.",
+    "Layer-wise probing shows action-critical signals often peak before the final visual representation."
+  ],
+  "content_html": "\u003cp\u003eVision-language-action models usually follow a two-step recipe: a visual encoder turns the image into a compact representation, then the language backbone and action head reason over that output. Fan, Diao, Liu and colleagues (NTU S-Lab, SenseTime, and others) ask whether a robot policy should inherit that fixed visual endpoint at all, or tap into visual computation while it is still evolving.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eEncoder-free, multi-depth access\u003c/h2\u003e\n\u003cp\u003eNEO-VLA is structurally encoder-free. Lightweight patch-convolution layers tokenize the image, and those tokens are processed jointly with the instruction throughout the backbone, the same native design behind encoder-free multimodal models (see the scaling-laws card). A flow-matching action expert then reads instruction-conditioned visual representations from \u003cem\u003eseveral\u003c/em\u003e depths rather than only the top.\u003c/p\u003e\n\u003cp\u003eThe authors report a consistent pattern. Under controlled comparisons, native architectures outperform encoder-based counterparts. Full fine-tuning of the encoder-based models narrows the gap but does not erase it, and adding scale alone does not recover it. Layer-wise probing gives the likely reason: the signals that matter for control often peak well before the final visual representation, so a policy that sees only the end of the encoder is reading past its best information. Across manipulation settings and distribution shifts, the paper reports stronger and more robust control. The authors' broader claim is that embodied control benefits from access to the whole visual hierarchy, not just one compressed output.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Weichen Fan",
+      "Haiwen Diao",
+      "Penghao Wu",
+      "Dahua Lin",
+      "Ziwei Liu",
+      "et al."
+    ],
+    "url": "https://arxiv.org/abs/2611.06918",
+    "published_at": "2026-11-04",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "robotics",
+    "vlms",
+    "papers-this-week"
+  ],
+  "tags": [
+    "multimodal",
+    "architecture",
+    "vision",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-05",
+  "date": "2026-11-04",
+  "related": [
+    {
+      "id": "card_51315f",
+      "slug": "encoder-free-mllm-scaling-laws",
+      "type": "paper",
+      "title": "Scaling Laws for Encoder-Free Multimodal Pretraining",
+      "hook": "Do multimodal models need a pretrained vision encoder? Scaling laws suggest its head start fades — encoder-free models are predicted to catch up around 10^22 FLOPs.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-28"
+    },
+    {
+      "id": "card_0dc810",
+      "slug": "pi-zero",
+      "type": "paper",
+      "title": "π0: A Vision-Language-Action Model",
+      "hook": "π0 is a generalist robot policy: it takes camera images, joint angles, and a plain-language instruction, and outputs smooth action sequences — folding laundry, bussing tables, bagging groceries.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2024-10-31"
+    },
+    {
+      "id": "card_dd8539",
+      "slug": "rt-2",
+      "type": "paper",
+      "title": "RT-2: Vision-Language-Action Models",
+      "hook": "Treat a robot's actions as just more text tokens, and a vision-language model can learn to act — carrying its web knowledge into the physical world.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2023-07-28"
+    },
+    {
+      "id": "card_504b03",
+      "slug": "vlact-representation-centric-vla-pretraining",
+      "type": "paper",
+      "title": "When Robot Data Can't Scale, Scale the Representation Instead",
+      "hook": "Web images scale; robot trajectories don't. VLAct argues the fix isn't more teleoperation but better use of it — and beats full-data baselines on an unseen humanoid using 20% of the trajectories.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-27"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_a79d3d#0",
+      "format": "flip",
+      "prompt": "Why might a pretrained vision encoder be a bottleneck specifically for robot manipulation?",
+      "back_html": "\u003cp\u003eIt compresses the image before action reasoning starts, and manipulation depends on exactly the cues most at risk from that abstraction: local geometry, boundaries, depth, and subtle state changes.\u003c/p\u003e"
+    },
+    {
+      "id": "card_a79d3d#1",
+      "format": "quiz",
+      "prompt": "What does NEO-VLA's layer-wise probing reveal about where action-relevant visual information lives?",
+      "choices": [
+        {
+          "text": "It often peaks at intermediate depths, before the final visual representation",
+          "correct": true
+        },
+        {
+          "text": "It is concentrated almost entirely in the final layer's output",
+          "correct": false
+        },
+        {
+          "text": "It appears only in the patch-convolution tokenizer, before any language mixing",
+          "correct": false
+        },
+        {
+          "text": "It is spread evenly across all layers, so depth doesn't matter",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eAction-critical signals often peak well before the last layer, which is why the action expert draws on features from several depths instead of one fixed endpoint.\u003c/p\u003e"
+    },
+    {
+      "id": "card_a79d3d#2",
+      "format": "quiz",
+      "prompt": "In the paper's controlled comparisons, what happened to the gap between native and encoder-based VLAs?",
+      "choices": [
+        {
+          "text": "Full fine-tuning narrowed it, but neither fine-tuning nor extra scale erased it",
+          "correct": true
+        },
+        {
+          "text": "Scaling the encoder-based model up fully closed it",
+          "correct": false
+        },
+        {
+          "text": "Fully fine-tuning the encoder reversed it in favor of encoder-based models",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eNative architectures kept the edge: full fine-tuning reduced the gap without removing it, and the authors report that scale alone cannot recover it.\u003c/p\u003e"
+    }
+  ]
+}

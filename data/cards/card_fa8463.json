@@ -1,0 +1,106 @@
+{
+  "id": "card_fa8463",
+  "slug": "probing-vs-steering-directions",
+  "type": "paper",
+  "title": "Probing and Steering Favor Different Directions",
+  "hook": "The direction that best detects a concept in a model isn't the one that best pushes the model toward it. Reusing probe directions for steering leaves effect on the table.",
+  "key_points": [
+    "Probing reads a concept from hidden states; steering adds a direction to change behavior. They need not share a best direction.",
+    "Across three model families, the best probe was not the best steering direction for truthfulness or sentiment.",
+    "Steering favored directions closer to the plain mean difference; the split held in 59 of 60 layer-model-concept cases.",
+    "Probes transferred across models well (81–91% retained); transferred steering vectors kept less of their effect.",
+    "Steering toward 'unknown' raised abstention 18–44 points on uncertain errors but only 2–5 on confident ones."
+  ],
+  "content_html": "\u003cp\u003eA direction in a model's hidden state can be used two ways: as a probe to detect whether a concept is present, or as a steering vector added to the state to push the model toward it. Practitioners often reuse probe directions for steering. Afshin Sadeghi and Daniel Becker test whether that's justified, using three instruction-tuned models from different families.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThey build a one-parameter family of directions running from a covariance-adjusted discriminant (a classic probe) to the plain mean difference between classes, then measure probing accuracy and steering strength along it at a fixed side effect. For truthfulness and sentiment, in every model, the best probe was not the best steerer: steering favored directions closer to the mean difference. The split held in 59 of 60 layer-model-concept combinations. The exact steering optimum was less stable across layers and operators.\u003c/p\u003e\n\u003cp\u003eThe two uses also transfer differently. A probe mapped to another model kept 81–91% of its above-chance performance, while transferred mean-difference vectors kept less of their steering effect in 11 of 12 pairs, though most pairs were inconclusive by the authors' own criteria. In an application on PopQA, steering toward \u0026quot;unknown\u0026quot; mostly raised abstention where the model was already uncertain.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Afshin Sadeghi",
+      "Daniel Becker"
+    ],
+    "url": "https://arxiv.org/abs/2611.19499",
+    "published_at": "2026-11-14",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "interpretability",
+    "papers-this-week"
+  ],
+  "tags": [
+    "interpretability",
+    "alignment",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-11-19",
+  "date": "2026-11-14",
+  "related": [
+    {
+      "id": "card_6db282",
+      "slug": "probe-direction-property-of-prompt",
+      "type": "paper",
+      "title": "A Probe Direction Is a Property of Its Prompt",
+      "hook": "Two published studies disagree about whether bigger models better sense they're being evaluated. Both trends are reproducible from one design — by changing only the prompt.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-08-13"
+    },
+    {
+      "id": "card_8ba67b",
+      "slug": "activation-probes-few-positives",
+      "type": "paper",
+      "title": "Activation Probes Work With Only a Handful of Bad Examples",
+      "hook": "Rare misbehavior means few examples to learn from. Probes trained on 1-10 positives plus thousands of negatives still work, and get better on bigger models.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-29"
+    },
+    {
+      "id": "card_261997",
+      "slug": "bias-steering-captures-confidence",
+      "type": "paper",
+      "title": "LLM 'Bias Directions' Capture Confidence, Not Fairness",
+      "hook": "Steering a model along its 'debiasing direction' does cut measured bias, but mostly by making it less confident about everything, not by fixing its preferences.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-06"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_fa8463#0",
+      "format": "flip",
+      "prompt": "Why might a good probe direction be a poor steering direction?",
+      "back_html": "\u003cp\u003eDetecting a concept and changing it are different jobs. The paper finds steering works best with directions near the mean difference, while the best probe sits elsewhere along the family.\u003c/p\u003e"
+    },
+    {
+      "id": "card_fa8463#1",
+      "format": "quiz",
+      "prompt": "Which direction did steering consistently favor in this study?",
+      "choices": [
+        {
+          "text": "Directions closer to the mean difference between classes",
+          "correct": true
+        },
+        {
+          "text": "The covariance-adjusted discriminant that probes best",
+          "correct": false
+        },
+        {
+          "text": "A random direction of the same norm",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eAlong a family running from the covariance-adjusted discriminant to the mean difference, steering favored the mean-difference end in nearly every case.\u003c/p\u003e"
+    },
+    {
+      "id": "card_fa8463#2",
+      "format": "flip",
+      "prompt": "What did steering toward 'unknown' do on PopQA?",
+      "back_html": "\u003cp\u003eIt raised abstention by 18–44 points on uncertain errors but only 2–5 on confident errors, and rarely fixed answers the model could have gotten right.\u003c/p\u003e"
+    }
+  ]
+}

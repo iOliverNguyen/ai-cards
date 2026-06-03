@@ -1,0 +1,118 @@
+{
+  "id": "card_70f877",
+  "slug": "no-free-loop-retrofitted-looping",
+  "type": "paper",
+  "title": "There Is No Free Loop: Retrofitting Loops Rarely Pays",
+  "hook": "Re-running layers adds depth without adding parameters, but every token pays for it. Added after pretraining, loops only beat fair baselines at the smallest scale tested.",
+  "key_points": [
+    "Looping re-applies m of N layers, so each token costs about (N+m)/N as much compute.",
+    "Fair test: compare against the same model trained without the loop, and against the best unlooped use of equal FLOPs.",
+    "Across Qwen3 and Qwen3.5 models from 0.8B to 9B, only the looped 0.8B beat both baselines.",
+    "At 4B and 9B, the looped model didn't even beat the same model trained identically without a loop.",
+    "Benchmarks weren't saturated: the unlooped 9B still scored up to 13 points above the 4B."
+  ],
+  "content_html": "\u003cp\u003eLooped transformers pass each token through a block of layers more than once, gaining depth without new parameters. That makes retrofitting a loop onto an existing model tempting: same disk size, same memory. Rhea Sanjay Sukthanker and Pashmina Cameron point out the catch. Inference isn't free, because every generated token pays for the extra passes.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThey test loops added to already-trained Qwen3 and Qwen3.5 models (0.8B to 9B) against two fair baselines: the same model trained identically without the loop (equal parameters), and the best unlooped use of the same inference FLOPs. Only the looped 0.8B model beat both. At 4B and 9B, the loop didn't beat the equal-parameter baseline.\u003c/p\u003e\n\u003cp\u003eThe authors rule out benchmark saturation: the unlooped 9B still scored up to 13 points higher than the 4B on the same tasks, so there was headroom. Their conclusion is that loops learned during large-scale pretraining can justify their cost, but loops bolted on afterwards mainly pay off for small models where parameters are the binding constraint.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Rhea Sanjay Sukthanker",
+      "Pashmina Cameron"
+    ],
+    "url": "https://arxiv.org/abs/2610.42030",
+    "published_at": "2026-10-30",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "transformers",
+    "inference",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "architecture",
+    "efficiency"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-02",
+  "date": "2026-10-30",
+  "related": [
+    {
+      "id": "card_4ef1fa",
+      "slug": "looped-transformers-hidden-reasoning",
+      "type": "blog",
+      "title": "Looped Transformers and the Hidden-Reasoning Worry",
+      "hook": "Reusing the same transformer blocks buys depth without buying parameters. Raschka walks through the designs — and argues shorter reasoning traces are competence, not concealment.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-09"
+    },
+    {
+      "id": "card_0bbf02",
+      "slug": "what-makes-recurrence-effective-looped-lms",
+      "type": "paper",
+      "title": "What Makes Recurrence Effective in Looped Language Models?",
+      "hook": "Looping a model's layers more at inference can sharpen reasoning past what it was trained for, while quietly eroding what it knows. A controlled study maps when extra loops help and when they hurt.",
+      "importance": 2,
+      "difficulty": "deep",
+      "date": "2026-09-29"
+    },
+    {
+      "id": "card_fb5f91",
+      "slug": "looped-moe-scaling-laws",
+      "type": "paper",
+      "title": "Loop Scaling Laws: Recurrence and Sparsity, Modeled Together",
+      "hook": "Looping adds depth without parameters; MoE adds parameters without compute. The first scaling law to model both says they stack — a looped MoE matched one about twice its size on reasoning.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-30"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_4ef1fa",
+      "slug": "looped-transformers-hidden-reasoning",
+      "type": "blog",
+      "title": "Looped Transformers and the Hidden-Reasoning Worry",
+      "hook": "Reusing the same transformer blocks buys depth without buying parameters. Raschka walks through the designs — and argues shorter reasoning traces are competence, not concealment.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-09"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_70f877#0",
+      "format": "flip",
+      "prompt": "Why is looping a trained model attractive, and what does it cost?",
+      "back_html": "\u003cp\u003eIt keeps parameter count, memory footprint and training cost unchanged. But every generated token pays for the extra passes: re-applying m of N layers costs about (N+m)/N per token.\u003c/p\u003e"
+    },
+    {
+      "id": "card_70f877#1",
+      "format": "quiz",
+      "prompt": "Which baseline did looped 4B and 9B models fail to beat?",
+      "choices": [
+        {
+          "text": "The same model trained identically without the loop",
+          "correct": true
+        },
+        {
+          "text": "A smaller model with half the parameters",
+          "correct": false
+        },
+        {
+          "text": "The base model with no further training at all",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eAt 4B and 9B the loop didn't help even at equal parameters, let alone against the best unlooped use of the same inference FLOPs.\u003c/p\u003e"
+    },
+    {
+      "id": "card_70f877#2",
+      "format": "flip",
+      "prompt": "When does adding a loop after pretraining make sense, per this study?",
+      "back_html": "\u003cp\u003eOnly for small models with a fixed parameter budget: the looped 0.8B was the only one to beat both the equal-parameter and equal-FLOPs baselines.\u003c/p\u003e"
+    }
+  ]
+}

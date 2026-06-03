@@ -1,0 +1,142 @@
+{
+  "id": "card_784762",
+  "slug": "late-entry-looped-language-models",
+  "type": "paper",
+  "title": "Late Entry: Speeding Up Looped LMs by Skipping the First Passes",
+  "hook": "Early exit cuts a looped model's passes but leaves past tokens with shallow caches. Late entry flips it: new tokens skip the first passes and lean on a deep cache instead.",
+  "key_points": [
+    "Looped LMs run a shared layer stack T times per token, so recurrence depth turns directly into decoding latency.",
+    "Early exit stops after the first passes, so the KV cache for past tokens is only computed to shallow depth.",
+    "Late entry sends new tokens straight into the final K \u003c T passes, attending over a fully deep context cache.",
+    "After light fine-tuning to fix a hidden-state norm mismatch, late entry beats matched early exit across models and budgets.",
+    "Committed tokens finish all T passes in the background, so the deep cache costs no extra serial steps.",
+    "Authors report 5.2x greedy-exact speedup on Ouro-2.6B and up to 8.4x on Huginn-3.5B at 64 loops."
+  ],
+  "content_html": "\u003cp\u003eLooped language models get depth without extra parameters by running the same layer stack T times for every token. The catch is latency: each token waits for all T sequential passes. Ziqi Jin, Jiaxi Li, Weiwen Xu and Aixin Sun compare two shortcuts. The usual one, early exit, stops after the first few passes. Their alternative, late entry, skips the first passes and runs only the final K.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe two shortcuts differ in what happens to the cache. With early exit, the key-value cache for past tokens is only ever computed to shallow depth, so later tokens attend over weaker context. With late entry, each new token joins the last K passes and attends over a cache that is already deep. The authors find that this deep context can stand in for the passes the token skipped. Once light fine-tuning fixes a norm mismatch at the entry point, late entry beats early exit at matched speed across model families and pass budgets.\u003c/p\u003e\n\u003cp\u003eTo avoid stalling while the deep cache is built, previously committed tokens finish all T passes in the background alongside later decoding steps. A verification step called Wake checks drafted tokens against those finished states. One tolerance knob covers everything from exact greedy output to fast lossy decoding with no rollback. On Ouro-2.6B the authors report a 5.2x greedy-exact speedup. On Huginn-3.5B with 64 loops it reaches 8.4x, and up to 12.5x in the lossy setting. These figures come from the paper; independent replication is still to come.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Ziqi Jin",
+      "Jiaxi Li",
+      "Weiwen Xu",
+      "Aixin Sun"
+    ],
+    "url": "https://arxiv.org/abs/2611.24576",
+    "published_at": "2026-11-18",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "inference",
+    "transformers",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "inference",
+    "efficiency",
+    "architecture"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-11-19",
+  "date": "2026-11-18",
+  "related": [
+    {
+      "id": "card_03fd4a",
+      "slug": "continuous-depth-batching-looped-lms",
+      "type": "paper",
+      "title": "Continuous Depth Batching for Looped Language Models",
+      "hook": "Looped LMs promise less compute for easy tokens and more for hard ones, but standard batching can't serve tokens that loop different numbers of times. CDB rebatches between loop steps to fix that.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-25"
+    },
+    {
+      "id": "card_b34a2b",
+      "slug": "loopcd-looped-transformer-decoding",
+      "type": "paper",
+      "title": "LoopCD: Decoding Looped Transformers Better for Almost Free",
+      "hook": "Looped transformers compute the same token prediction again and again — then throw the early guesses away. LoopCD uses them as a built-in 'weak model' for contrastive decoding.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-01"
+    },
+    {
+      "id": "card_70f877",
+      "slug": "no-free-loop-retrofitted-looping",
+      "type": "paper",
+      "title": "There Is No Free Loop: Retrofitting Loops Rarely Pays",
+      "hook": "Re-running layers adds depth without adding parameters, but every token pays for it. Added after pretraining, loops only beat fair baselines at the smallest scale tested.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-30"
+    },
+    {
+      "id": "card_ed7af2",
+      "slug": "dloop-looped-speculative-decoding",
+      "type": "paper",
+      "title": "DLoop: Looped Speculative Decoding",
+      "hook": "Today's drafters are good enough that the big model often accepts every draft token. DLoop stops verifying after every round and keeps drafting while the drafter is confident.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-10-06"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_4ef1fa",
+      "slug": "looped-transformers-hidden-reasoning",
+      "type": "blog",
+      "title": "Looped Transformers and the Hidden-Reasoning Worry",
+      "hook": "Reusing the same transformer blocks buys depth without buying parameters. Raschka walks through the designs — and argues shorter reasoning traces are competence, not concealment.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-09"
+    },
+    {
+      "id": "card_688904",
+      "slug": "kv-cache-and-batching",
+      "type": "concept",
+      "title": "The KV Cache \u0026 Continuous Batching",
+      "hook": "Generating one token reuses every prior key and value - that growing cache is why LLM inference is memory-bound, and continuous batching is how servers fight back.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-11-09"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_784762#0",
+      "format": "flip",
+      "prompt": "What's the hidden cost of early exit in a looped language model?",
+      "back_html": "\u003cp\u003eTokens that exit early never get their deeper passes, so their cached key-value states stay shallow, and every later token attends over that weaker context.\u003c/p\u003e"
+    },
+    {
+      "id": "card_784762#1",
+      "format": "quiz",
+      "prompt": "In late entry, how does a new token use the model's T loops?",
+      "choices": [
+        {
+          "text": "It skips the first passes and runs only the final K, over a deep context cache",
+          "correct": true
+        },
+        {
+          "text": "It runs the first K passes, then exits and copies its state forward",
+          "correct": false
+        },
+        {
+          "text": "It runs all T passes, but on a smaller draft copy of the model",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eNew tokens enter directly into the last K \u0026lt; T passes. The deep cache of past tokens stands in for the passes they skipped.\u003c/p\u003e"
+    },
+    {
+      "id": "card_784762#2",
+      "format": "flip",
+      "prompt": "How does late entry keep the context cache deep without stalling decoding?",
+      "back_html": "\u003cp\u003eCommitted tokens complete passes 1 through T alongside later decoding steps, so the deep cache costs no extra serial calls on the critical path.\u003c/p\u003e"
+    }
+  ]
+}

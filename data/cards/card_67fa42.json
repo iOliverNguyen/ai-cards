@@ -1,0 +1,127 @@
+{
+  "id": "card_67fa42",
+  "slug": "on-policy-distillation-low-bit-reasoning",
+  "type": "paper",
+  "title": "Train Where the Quantized Model Goes",
+  "hook": "Sub-3-bit models recover short answers after quantization-aware distillation but still loop forever on math. The fix: supervise the prefixes the quantized model actually produces.",
+  "key_points": [
+    "Quantization-aware distillation (QAD) restores much short-form QA performance lost below 3 bits but leaves math and code reasoning impaired.",
+    "Long generations degenerate into repetitive loops that exhaust the decoding budget without finishing.",
+    "Diagnosis: quantization-amplified exposure bias — QAD trains on fixed corpus prefixes while quantization-induced deviations compound along the model's own trajectories.",
+    "The fix adds an on-policy distillation stage after QAD: the student generates through the deployment-time quantized forward path.",
+    "A frozen full-precision teacher gives dense token-level feedback on the student's own prefixes, combined with task-verifier rewards.",
+    "At 2.79 and 1.88 effective bits across four models, BF16 retention rises from 35% to 70% on MATH-500 and 66% to 91% on HumanEval, with short-form performance preserved."
+  ],
+  "content_html": "\u003cp\u003ePush a model below three bits and quantization-aware distillation will get most of its short-answer performance back. Chen and colleagues observe that math and code reasoning don't come back the same way — long generations degenerate into repetitive loops that burn the whole decoding budget without producing a solution.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe diagnosis\u003c/h2\u003e\n\u003cp\u003eThey trace it to exposure bias, amplified by quantization. QAD trains on fixed prefixes drawn from a corpus, but at deployment the quantized model walks its own autoregressive path, and the small deviations quantization introduces compound along that path. Short answers end before the drift matters; a long chain of reasoning does not.\u003c/p\u003e\n\u003ch2\u003eThe fix\u003c/h2\u003e\n\u003cp\u003eAn on-policy distillation stage is added after QAD. Starting from the QAD checkpoint, the student generates through the same quantized forward path it will use at deployment, and a frozen full-precision teacher gives feedback on the student's own prefixes — dense token-level guidance plus task-verifier rewards. Supervision now lands where the model actually goes.\u003c/p\u003e\n\u003cp\u003eAcross four models at 2.79 and 1.88 effective bits, average BF16 performance retention rises from 35% to 70% on MATH-500 and from 66% to 91% on HumanEval, with short-form performance preserved and reasoning gains well beyond what continued teacher-forced QAD achieves at matched budget.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Yuanteng Chen",
+      "Zhilei Liu",
+      "Peisong Wang",
+      "Yuantian Shao",
+      "Chuangyi Li",
+      "Weining Wang",
+      "Shuang Qiu",
+      "Gang Li",
+      "Jing Liu",
+      "Jian Cheng"
+    ],
+    "url": "https://arxiv.org/abs/2609.26708",
+    "published_at": "2026-09-22",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "quantization",
+    "papers-this-week"
+  ],
+  "tags": [
+    "efficiency",
+    "training",
+    "reasoning",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "deep",
+  "created_at": "2026-09-24",
+  "date": "2026-09-22",
+  "related": [
+    {
+      "id": "card_f56fb1",
+      "slug": "quantization-aware-distillation-lfm25",
+      "type": "blog",
+      "title": "Quantization-Aware Distillation: Train the 4-bit Model, Don't Squash It",
+      "hook": "Liquid AI distilled BF16 teachers straight into Q4_0 students and recovered 97% of the accuracy that post-training quantization was throwing away.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-19"
+    },
+    {
+      "id": "card_63a204",
+      "slug": "direct-on-policy-distillation",
+      "type": "paper",
+      "title": "Weak-to-Strong Generalization via Direct On-Policy Distillation",
+      "hook": "RL post-training gets pricier as models scale, since it needs the strong model's own rollouts. Direct-OPD reuses a cheap RL run on a small model instead, transferring the direction RL moved it.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-07-06"
+    },
+    {
+      "id": "card_26ca99",
+      "slug": "opd-then-rl-sequential",
+      "type": "paper",
+      "title": "Distill First, Then RL",
+      "hook": "Fusing on-policy distillation into the RL objective makes both signals worse. Run them as two stages and the same ingredients beat every joint recipe tested.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-03"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_c31cb7",
+      "slug": "knowledge-distillation",
+      "type": "paper",
+      "title": "Distilling the Knowledge in a Neural Network",
+      "hook": "A big model's softened probabilities say more than hard labels - they reveal how classes relate, so training a small model to mimic them transfers knowledge a one-hot target never could.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2015-03-09"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_67fa42#0",
+      "format": "flip",
+      "prompt": "What is quantization-amplified exposure bias?",
+      "back_html": "\u003cp\u003eQAD trains the student on fixed corpus prefixes, but at deployment the quantized model follows its own trajectories, where quantization-induced deviations compound.\u003c/p\u003e"
+    },
+    {
+      "id": "card_67fa42#1",
+      "format": "quiz",
+      "prompt": "What does the on-policy distillation stage change relative to QAD?",
+      "choices": [
+        {
+          "text": "The student generates through the quantized forward path and is corrected on its own prefixes",
+          "correct": true
+        },
+        {
+          "text": "The teacher is also quantized so both models match",
+          "correct": false
+        },
+        {
+          "text": "Training switches from token-level loss to sequence-level preference pairs only",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eSupervision is moved onto the trajectories the deployed model actually visits, combining dense token-level teacher feedback with task-verifier rewards.\u003c/p\u003e"
+    },
+    {
+      "id": "card_67fa42#2",
+      "format": "flip",
+      "prompt": "Why did the authors keep the QAD stage instead of going straight to on-policy distillation?",
+      "back_html": "\u003cp\u003eQAD gives a stable low-bit initialization; the on-policy stage then recovers long-form reasoning on top of it. The combination is what covers both regimes.\u003c/p\u003e"
+    }
+  ]
+}

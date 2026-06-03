@@ -1,0 +1,122 @@
+{
+  "id": "card_0ba1e3",
+  "slug": "registerwam-acting-through-registers",
+  "type": "paper",
+  "title": "Acting Through Registers: Cleaning Up World-Action Model Representations",
+  "hook": "World-action models hide action signals in a few high-norm outlier patches. RegisterWAM gives those signals dedicated register tokens and conditions the robot's actions on them.",
+  "key_points": [
+    "WAM visual features contain persistent high-norm spatial outliers that still carry action-relevant information after normalization.",
+    "RegisterWAM adds learnable non-spatial register tokens to the world model and conditions actions directly on them.",
+    "Registers alone don't remove the outliers; pairing them with an observation flow-matching loss moves the high-norm responses into the registers.",
+    "That observation loss helps action learning even without registers, which led the authors to add a noised-observation recovery objective.",
+    "Reported: 81.64% on LIBERO-Plus and 93.0% average on RoboTwin 2.0, with no extra embodied pretraining data or foundation models."
+  ],
+  "content_html": "\u003cp\u003eWorld Action Models (WAMs) condition robot actions on the generative visual features of a world model, but it's unclear how those features organize action-relevant information. Zhang, Yang, Zhang and colleagues (arXiv, October 2026) find a familiar transformer quirk inside them: a few spatial patches with extremely high norms that still carry information the policy relies on.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eGive the outliers a proper home\u003c/h2\u003e\n\u003cp\u003eIn vision transformers, registers are extra tokens that absorb the global information otherwise stashed in outlier patches. RegisterWAM applies the same idea to world-action models: it adds learnable non-spatial registers and conditions actions on them directly. The authors report that registers by themselves don't clean things up. The reorganization only happens when they're paired with an observation flow-matching loss, which suppresses the spatial outliers and pushes the high-norm responses into the registers.\u003c/p\u003e\n\u003ch2\u003eA bonus objective\u003c/h2\u003e\n\u003cp\u003eThe observation loss also improved action learning in models without registers. That result motivated a second objective: recovering the current scene from noised observations. The authors report 81.64% success on LIBERO-Plus and 93.0% average success on RoboTwin 2.0 without extra embodied pretraining data or foundation models, plus gains on real-world manipulation. All numbers are the authors' own claims.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Yiwei Zhang",
+      "Yantai Yang",
+      "Jin Gao",
+      "Weiming Hu",
+      "Zhipeng Zhang",
+      "et al."
+    ],
+    "url": "https://arxiv.org/abs/2610.17638",
+    "published_at": "2026-10-13",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "robotics",
+    "papers-this-week"
+  ],
+  "tags": [
+    "vision",
+    "interpretability",
+    "generative",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-15",
+  "date": "2026-10-13",
+  "related": [
+    {
+      "id": "card_31f9b2",
+      "slug": "register-tokens-diffusion-llms",
+      "type": "paper",
+      "title": "Register Tokens: Reasoning After the Context Is Cleared",
+      "hook": "A diffusion language model normally has to keep its earlier output in context to keep reasoning. Train a handful of fixed-position tokens to carry the state instead, and you can throw the text away.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-14"
+    },
+    {
+      "id": "card_737a23",
+      "slug": "massive-activations-hybrid-attention",
+      "type": "paper",
+      "title": "Massive Activations Line Up With the Attention Layers",
+      "hook": "Hybrid linear-attention models have huge outlier activations too — and they aren't random. They spike right before every full-attention layer and plateau across the linear ones in between.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-08-12"
+    },
+    {
+      "id": "card_2794e2",
+      "slug": "long-wam-world-action-model-context",
+      "type": "paper",
+      "title": "Long-WAM: Scaling the Context of World-Action Models",
+      "hook": "Giving a robot more video history only helps if its backbone learned to use the past. Long-WAM finds autoregressive pretraining is what makes long context pay off.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-07"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_b9d1db",
+      "slug": "world-action-models-survey",
+      "type": "paper",
+      "title": "World Action Models: A Survey",
+      "hook": "Robots are learning to imagine the future before acting. This survey untangles 'world action models' from video generators and VLA policies — and finds them converging on one idea.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-06-18"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_0ba1e3#0",
+      "format": "quiz",
+      "prompt": "What did the RegisterWAM authors find about high-norm spatial outliers in WAM representations?",
+      "choices": [
+        {
+          "text": "They stay action-relevant even after normalization and K/V projection shrink their magnitude",
+          "correct": true
+        },
+        {
+          "text": "They are pure noise and can be clipped away with no effect on actions",
+          "correct": false
+        },
+        {
+          "text": "They only show up when the model is trained without any video-generation objective",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe outliers' extreme magnitude gets attenuated, but their action relevance persists. That's why RegisterWAM gives the information a dedicated home instead of discarding it.\u003c/p\u003e"
+    },
+    {
+      "id": "card_0ba1e3#1",
+      "format": "flip",
+      "prompt": "Why weren't learnable registers enough on their own in RegisterWAM?",
+      "back_html": "\u003cp\u003eRegisters alone left spatial outliers in place. Adding observation flow-matching supervision suppressed those outliers and concentrated the high-norm responses in the registers.\u003c/p\u003e"
+    },
+    {
+      "id": "card_0ba1e3#2",
+      "format": "flip",
+      "prompt": "What does RegisterWAM's noised-observation objective train the model to do?",
+      "back_html": "\u003cp\u003eRecover the current scene from corrupted inputs. It was added after observation FM supervision turned out to improve action learning even without registers.\u003c/p\u003e"
+    }
+  ]
+}

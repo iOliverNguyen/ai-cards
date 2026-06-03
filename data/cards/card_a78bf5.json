@@ -1,0 +1,113 @@
+{
+  "id": "card_a78bf5",
+  "slug": "rrsi-regularized-harness-self-improvement",
+  "type": "paper",
+  "title": "RRSI: Regularizing an Agent That Rewrites Its Own Harness",
+  "hook": "Let an agent edit its own prompts, tools, and control flow and it improves fast — mostly by memorizing the benchmark. RRSI regularizes the evolution so the gains transfer.",
+  "key_points": [
+    "A harness is everything around the frozen model: prompts, control flow, tooling, memory, context management.",
+    "Automated harness editing is recursive self-improvement at the system level — and it overfits, with in-distribution gains that shrink or vanish out of distribution.",
+    "RRSI constrains proposal: a temporally annealed budget caps how many edits one candidate can bundle, and unexplored trajectories are encouraged.",
+    "RRSI constrains selection: a critic screens benchmark-specific proposals, a pruner drops edits that are too small, too expensive, or stale.",
+    "Across eight coding, agentic-workspace, and engineering-design benchmarks: up to +14.1 points in-distribution and up to +4.7 on five out-of-distribution benchmarks.",
+    "The regularized harness also runs on about 30% fewer policy tokens than unregularized evolution."
+  ],
+  "content_html": "\u003cp\u003eAn LLM agent's capability comes as much from its harness — prompts, control flow, tools, memory, context management — as from the model inside it. So a natural move is to let the agent edit its own harness and keep whatever scores better. Xia and colleagues at Google Research point out the obvious hazard: this is recursive self-improvement with a benchmark as the reward, and it behaves accordingly, posting large in-distribution gains that shrink or disappear elsewhere.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe regularizers\u003c/h2\u003e\n\u003cp\u003eRRSI applies constraints at both ends of the evolution loop. The proposer works under a temporally annealed budget that limits how many edits a single candidate may bundle, and is pushed toward trajectories the search hasn't tried. The selector pairs a critic, which screens proposals that look benchmark-specific, with a pruner that removes changes too small to matter, too expensive to keep, or no longer pulling weight. The bias is toward reusable mechanisms and away from benchmark-shaped ones.\u003c/p\u003e\n\u003ch2\u003eResults\u003c/h2\u003e\n\u003cp\u003eAcross eight benchmarks spanning coding, agentic workspace, and engineering design, RRSI reports up to 14.1 points of gain on the split it evolves against and up to 4.7 points on five out-of-distribution benchmarks — and the harness it produces is leaner, running on roughly 30% fewer policy tokens. Code and a project page are public.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Peng Xia",
+      "Rujun Han",
+      "Zifeng Wang",
+      "Yanfei Chen",
+      "Yufan Zhang",
+      "Yoonho Lee",
+      "et al."
+    ],
+    "url": "https://arxiv.org/abs/2609.24972",
+    "published_at": "2026-09-21",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "training",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-09-24",
+  "date": "2026-09-21",
+  "related": [
+    {
+      "id": "card_6cb117",
+      "slug": "shaper-skill-harness-evolution",
+      "type": "paper",
+      "title": "SHAPER: Adapting Embodied Agents by Evolving Skills and Harness, Not Weights",
+      "hook": "When a robot agent fails in a new environment, the reflex is to fine-tune. SHAPER freezes the model and instead evolves the skills and harness wrapped around it — no data, no rewards, no training run.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-11"
+    },
+    {
+      "id": "card_c2a6f7",
+      "slug": "test-time-harness-transfer",
+      "type": "paper",
+      "title": "Distillation Without Training: Let a Strong Model Build the Weak One a Harness",
+      "hook": "A strong model writes the scaffolding — code, routing, format rules — and a weak model runs inside it. Average performance nearly doubled, 0.49 to 0.91, with no parameter updates at all.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-12"
+    },
+    {
+      "id": "card_f56bda",
+      "slug": "taste-bench-long-horizon-decisions",
+      "type": "paper",
+      "title": "Taste-Bench: Measuring an Agent's Judgment at Decision Forks",
+      "hook": "Long agent runs are decided by a handful of forks — which hypothesis to chase, which implementation to build on. The best frontier model picks right only 59.7% of the time.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-22"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_a78bf5#0",
+      "format": "flip",
+      "prompt": "In this line of work, what is an agent's harness?",
+      "back_html": "\u003cp\u003eEverything surrounding the frozen backbone model — the prompts, control flow, tooling, memory, and context management that magnify what it can do.\u003c/p\u003e"
+    },
+    {
+      "id": "card_a78bf5#1",
+      "format": "quiz",
+      "prompt": "What failure mode does RRSI exist to counter?",
+      "choices": [
+        {
+          "text": "Self-improving harnesses memorize the training tasks, so gains don't survive out-of-distribution benchmarks",
+          "correct": true
+        },
+        {
+          "text": "Self-improving harnesses crash when the backbone model is updated",
+          "correct": false
+        },
+        {
+          "text": "Self-improving harnesses converge to a harness that is too small to be useful",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eUnregularized recursive evolution overfits to the benchmark it evolves against; RRSI constrains proposal and selection to favor reusable mechanisms.\u003c/p\u003e"
+    },
+    {
+      "id": "card_a78bf5#2",
+      "format": "flip",
+      "prompt": "What two jobs does RRSI's selector split into?",
+      "back_html": "\u003cp\u003eA critic that screens out benchmark-specific proposals, and a pruner that removes edits which are too small, too expensive, or no longer useful.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "id": "card_a57d51",
+  "slug": "milo-harness-discovery",
+  "type": "paper",
+  "title": "MILO: Automated Harness Discovery via Orchestrated Multi-Agent Evolution",
+  "hook": "The harness around a model can matter as much as the model. MILO evolves whole agent harnesses — and the search strategy itself — beating hand-built ones on Terminal-Bench.",
+  "key_points": [
+    "An agent 'harness' controls execution and environment interaction; designing it by hand is costly and must be redone as models change.",
+    "MILO co-evolves complete harnesses and the strategy used to search for them, rather than tuning only prompts or skills.",
+    "Island-based search with lineage memory treats rejected mutations as negative evidence.",
+    "Per-island mutator agents rewrite whole harnesses; an orchestrator grafts lineages, reassigns mutators and revises the curriculum.",
+    "With Opus 4.8 on Terminal-Bench 2.1 it reports 86.1%, above the leaderboard's top entry, using 26% fewer tokens than its starting harness."
+  ],
+  "content_html": "\u003cp\u003eModern agents are a model plus a harness — the code that decides how the model executes, calls tools and interacts with its environment. The harness strongly affects long-horizon performance, but hand-designing one is a large combinatorial chore that has to be redone with every model change. Prithwish Jana and colleagues introduce MILO (Meta-evolutionary Island Orchestration) to search that space automatically.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eHow it works\u003c/h2\u003e\n\u003cp\u003eMILO co-evolves harnesses \u003cem\u003eand\u003c/em\u003e the strategy used to find them. It keeps hierarchical lineage memory over island-based search trees, using rejected mutations as negative evidence; per-island mutator agents rewrite complete harnesses using global history and parent-specific feedback; and an orchestrator adapts the search via lineage grafting, speciation, mutator reassignment and curriculum revision.\u003c/p\u003e\n\u003ch2\u003eResults\u003c/h2\u003e\n\u003cp\u003eAcross Terminal-Bench 2.1, PaperBench and DeepSWE, the authors report MILO-found harnesses beating eight state-of-the-art harnesses and six search methods, with both a frontier model (Opus 4.8) and an open-weight one (gpt-oss-120b). On Terminal-Bench 2.1 with Opus 4.8, it reaches 86.1% — above the official leaderboard's top entry at the time — while using 26% fewer tokens than its initial harness. The authors also report small improvements to best-known bounds on a few open math problems.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Prithwish Jana",
+      "Mononito Goswami",
+      "Hao Liu",
+      "Xinyu Li",
+      "Langlin Huang",
+      "Zhehui Huang",
+      "Zhishen Huang",
+      "Patrick Blöbaum",
+      "Anoop Deoras",
+      "Purak Jain",
+      "Nikos Kanakaris",
+      "Sahika Genc"
+    ],
+    "url": "https://arxiv.org/abs/2609.38349",
+    "published_at": "2026-09-29",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-05",
+  "date": "2026-09-29",
+  "related": [
+    {
+      "id": "card_c24f1d",
+      "slug": "harness-handbook",
+      "type": "paper",
+      "title": "Harness Handbook: Making Evolving Agent Harnesses Readable, Navigable, and Editable",
+      "hook": "An agent is only as good as its harness — the code that builds prompts, manages state, calls tools. The real bottleneck isn't editing that code, it's finding where a behavior lives in a huge codebase.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-14"
+    },
+    {
+      "id": "card_a78bf5",
+      "slug": "rrsi-regularized-harness-self-improvement",
+      "type": "paper",
+      "title": "RRSI: Regularizing an Agent That Rewrites Its Own Harness",
+      "hook": "Let an agent edit its own prompts, tools, and control flow and it improves fast — mostly by memorizing the benchmark. RRSI regularizes the evolution so the gains transfer.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-21"
+    },
+    {
+      "id": "card_a75120",
+      "slug": "jit-agent-harness-generation",
+      "type": "paper",
+      "title": "JIT-Agent: Scaling Harness Intelligence via Just-in-Time Harness Evolution",
+      "hook": "If the harness matters as much as the model, why is it still hand-written? JIT-Agent trains a model whose whole job is to synthesize a fresh harness for whatever task shows up.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-26"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_a57d51#0",
+      "format": "flip",
+      "prompt": "What's the limitation of earlier automated harness-optimization methods that MILO targets?",
+      "back_html": "\u003cp\u003eThey explore narrowly — optimizing only components like prompts or skills — or get trapped by fixed, exploitative search strategies. MILO evolves whole harnesses and the search strategy too.\u003c/p\u003e"
+    },
+    {
+      "id": "card_a57d51#1",
+      "format": "quiz",
+      "prompt": "How does MILO use mutations that get rejected during search?",
+      "choices": [
+        {
+          "text": "As negative evidence stored in hierarchical lineage memory",
+          "correct": true
+        },
+        {
+          "text": "They are discarded so they don't bias future search",
+          "correct": false
+        },
+        {
+          "text": "They are retried with a different model until accepted",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eMILO keeps lineage memory over island-based trees and treats rejected mutations as negative evidence that informs later rewrites.\u003c/p\u003e"
+    },
+    {
+      "id": "card_a57d51#2",
+      "format": "flip",
+      "prompt": "Why automate harness design instead of doing it by hand?",
+      "back_html": "\u003cp\u003eHarness design strongly affects long-horizon performance, but its combinatorial search space demands lots of human effort that must be repeated whenever the underlying model changes.\u003c/p\u003e"
+    }
+  ]
+}

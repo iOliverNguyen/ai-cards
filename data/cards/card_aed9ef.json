@@ -1,0 +1,142 @@
+{
+  "id": "card_aed9ef",
+  "slug": "dmtp-mtp-first-token-block-drafting",
+  "type": "paper",
+  "title": "DMTP: Let MTP Pick the First Token, Let the Block Drafter Do the Rest",
+  "hook": "Parallel block drafters lose the whole block when the first guess is wrong. DMTP hands that one critical token to the model's native MTP head, then drafts the rest in parallel.",
+  "key_points": [
+    "Block drafters like DFlash propose several tokens in one pass, but left-to-right verification discards the block if token one is rejected.",
+    "Native Multi-Token Prediction (MTP) heads are accurate on the first token and generalize well, but get serially slow over many steps.",
+    "DMTP splits the job: MTP proposes the first token, DFlash drafts the remaining continuation in parallel.",
+    "MTP's hidden state is injected into DFlash via a lightweight residual on the first token's embedding.",
+    "Conditioning on a concrete first token shifts the block one step forward, making later tokens easier to predict.",
+    "On Qwen models, the authors report up to 35.64% longer accepted length than DFlash2 on long context and 17-24% higher serving throughput than DFlash."
+  ],
+  "content_html": "\u003cp\u003eSpeculative decoding speeds up LLM inference by letting a cheap drafter propose tokens that the big model verifies in parallel. Two drafter styles have trade-offs that mirror each other. Parallel block drafters like DFlash produce a whole block in one pass, but a wrong first token throws the block away. Native MTP heads, trained alongside the target model, nail the first token but slow down when chained over many steps. DMTP, from a Qwen-team group, combines them so each covers the other's weakness.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eHow it works\u003c/h2\u003e\n\u003cp\u003eThe native MTP head proposes the first token of each block. Its hidden state is passed into DFlash through a lightweight residual added to that token's embedding, so the block drafter gets MTP's extra predictive signal. DFlash then drafts the rest of the block in parallel, conditioned on a concrete first token. That gives two wins: the block inherits MTP's first-token accuracy, and every later position is now one step closer to known context, which makes it easier to predict.\u003c/p\u003e\n\u003ch2\u003eResults\u003c/h2\u003e\n\u003cp\u003eThe authors test on Qwen3.6-27B, Qwen3.6-35B-A3B, and Qwen3.8-Next-120B across short- and long-context benchmarks. They report that DMTP consistently beats DFlash and DFlash2 and beats native MTP on nearly all workloads. Accepted length rises by up to 35.64% over DFlash2 on long-context workloads, and serving throughput rises 17.10–23.75% over DFlash. They also describe it as orthogonal to existing MTP and DFlash optimizations, with further gains from checkpoint adaptation and joint fine-tuning. Shen et al., arXiv, November 2026.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Yuhao Shen",
+      "Jianuo Huang",
+      "Yi Zhang",
+      "Yang Xu",
+      "Hao Yu",
+      "Xin Wang",
+      "Yucheng Li",
+      "Huiqiang Jiang",
+      "Xi Lin",
+      "Di Liu",
+      "Jun Zhang",
+      "Tianyu Liu",
+      "Bo Zheng",
+      "Dayiheng Liu",
+      "Jianwei Zhang",
+      "Cong Wang"
+    ],
+    "url": "https://arxiv.org/abs/2611.37561",
+    "published_at": "2026-11-27",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "inference",
+    "papers-this-week"
+  ],
+  "tags": [
+    "inference",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-11-30",
+  "date": "2026-11-27",
+  "related": [
+    {
+      "id": "card_951958",
+      "slug": "speculative-decoding",
+      "type": "paper",
+      "title": "Speculative Decoding",
+      "hook": "Let a small, fast model guess the next few words, then have the big model check them all in one shot. Same output, fewer slow steps.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2022-11-30"
+    },
+    {
+      "id": "card_69407e",
+      "slug": "windowed-mtp-draft-kv-tax",
+      "type": "paper",
+      "title": "The Draft Isn't Free at a Million Tokens",
+      "hook": "Speculative decoding assumes the draft is cheap. At million-token context the draft head reads the entire KV cache every step — and can end up slower than no speculation at all.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-07-23"
+    },
+    {
+      "id": "card_fcabd9",
+      "slug": "xiaomi-mimo-v2-5-dflash",
+      "type": "news",
+      "title": "Xiaomi Quietly Ships MiMo-V2.5-DFlash",
+      "hook": "Xiaomi quietly uploaded a speculative-decoding-style variant of its 300B+ MiMo-V2.5 model that could roughly double consumer-hardware throughput - once software catches up.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-12"
+    },
+    {
+      "id": "card_ad2c60",
+      "slug": "dspark-speculative-decoding",
+      "type": "paper",
+      "title": "DSpark: The Speculative Decoder Behind DeepSeek's Production Serving",
+      "hook": "Parallel drafters draft fast, but verifying all of it wastes capacity on likely rejects. DSpark schedules verification by confidence — and cut DeepSeek-V4's per-user latency 60-85% in production.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-07-06"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_951958",
+      "slug": "speculative-decoding",
+      "type": "paper",
+      "title": "Speculative Decoding",
+      "hook": "Let a small, fast model guess the next few words, then have the big model check them all in one shot. Same output, fewer slow steps.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2022-11-30"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_aed9ef#0",
+      "format": "flip",
+      "prompt": "Why is the first drafted token so costly to get wrong in parallel block drafting?",
+      "back_html": "\u003cp\u003eVerification is strictly left-to-right, so if the first candidate is rejected the entire block is discarded, no matter how good the later tokens were.\u003c/p\u003e"
+    },
+    {
+      "id": "card_aed9ef#1",
+      "format": "quiz",
+      "prompt": "How does DMTP divide drafting work between the MTP head and DFlash?",
+      "choices": [
+        {
+          "text": "MTP proposes the first token; DFlash drafts the rest of the block in parallel, conditioned on it",
+          "correct": true
+        },
+        {
+          "text": "DFlash proposes the block; MTP re-ranks the candidates before verification",
+          "correct": false
+        },
+        {
+          "text": "MTP and DFlash each draft a full block and the target keeps the longer accepted one",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eEach does what it's best at: MTP's strong first-token accuracy starts the block, and DFlash's single-pass parallelism fills in the continuation without MTP's serial latency.\u003c/p\u003e"
+    },
+    {
+      "id": "card_aed9ef#2",
+      "format": "flip",
+      "prompt": "Besides inheriting MTP's accuracy, why does fixing a concrete first token help the rest of the block?",
+      "back_html": "\u003cp\u003eIt shifts the remaining block one step forward: DFlash now predicts tokens with one more real token of context, which makes them easier to predict.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "id": "card_19447d",
+  "slug": "loopvl-recurrent-vision-language",
+  "type": "paper",
+  "title": "LoopVL: Recurrent Visual Intelligence",
+  "hook": "Looped transformers have mostly been a text-only trick. LoopVL brings weight-shared recurrence to vision-language models, and finds its visual attention visibly shifting from one loop to the next.",
+  "key_points": [
+    "LoopVL asks whether Loop Transformers, which reuse the same blocks for extra depth, carry over to vision-language models.",
+    "It mixes Module-Loop and Model-Loop computation, repeatedly updating one shared vision-language state through shared modules.",
+    "Trained from scratch: language pre-training, then multimodal training, then post-training. It is not a retrofit of an existing VLM.",
+    "The authors report it beats similarly sized and larger non-recurrent models on multimodal understanding and visual reasoning benchmarks.",
+    "'Visual Aha Moments': across loops, the model's visual attention shifts sharply, hinting that later passes look at the image differently."
+  ],
+  "content_html": "\u003cp\u003eLooped transformers get extra depth by running the same blocks more than once, and so far that work has been mostly about language models. Zhe Qian, Junchi Yan, Jungong Han and colleagues (arXiv, September 2026) ask whether the idea carries over to vision-language models. Their LoopVL combines Module-Loop and Model-Loop computation so that one unified vision-language state is updated over and over by shared modules.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eLoopVL is not an existing VLM with loops added afterwards. The authors train it from scratch in three stages: language pre-training, multimodal training, then post-training. They report that it beats a range of non-recurrent models of similar size, and some larger ones, on multimodal understanding and visual reasoning benchmarks.\u003c/p\u003e\n\u003cp\u003eThe most memorable observation is what they call \u0026quot;Visual Aha Moments\u0026quot;: from one loop to the next, the model's visual attention shifts sharply, as if each pass re-reads the image with a new focus. The authors present this as evidence that shared parameters can support deeper multimodal computation over a changing state. Treat it as an interpretive claim from the paper, not an established mechanism. For background on why looping helps reasoning more than memorization, see the looped-transformers primer.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Zhe Qian",
+      "Ziyang Gong",
+      "Zhongxing Xu",
+      "Hehan Li",
+      "Zhonghua Wang",
+      "Fei Luo",
+      "Mingxuan Wang",
+      "Xue Yang",
+      "Shiwei liu",
+      "Yanbiao Ma",
+      "Junchi Yan",
+      "Jungong Han"
+    ],
+    "url": "https://arxiv.org/abs/2609.38426",
+    "published_at": "2026-09-29",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "vlms",
+    "transformers",
+    "papers-this-week"
+  ],
+  "tags": [
+    "multimodal",
+    "architecture",
+    "reasoning",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-01",
+  "date": "2026-09-29",
+  "related": [
+    {
+      "id": "card_4ef1fa",
+      "slug": "looped-transformers-hidden-reasoning",
+      "type": "blog",
+      "title": "Looped Transformers and the Hidden-Reasoning Worry",
+      "hook": "Reusing the same transformer blocks buys depth without buying parameters. Raschka walks through the designs — and argues shorter reasoning traces are competence, not concealment.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-09"
+    },
+    {
+      "id": "card_0bbf02",
+      "slug": "what-makes-recurrence-effective-looped-lms",
+      "type": "paper",
+      "title": "What Makes Recurrence Effective in Looped Language Models?",
+      "hook": "Looping a model's layers more at inference can sharpen reasoning past what it was trained for, while quietly eroding what it knows. A controlled study maps when extra loops help and when they hurt.",
+      "importance": 2,
+      "difficulty": "deep",
+      "date": "2026-09-29"
+    },
+    {
+      "id": "card_058e15",
+      "slug": "loopie",
+      "type": "paper",
+      "title": "Loop the Loopies!",
+      "hook": "Looping a Transformer instead of growing it usually loses to just adding more parameters — Loopie is the looped MoE model that finally breaks that pattern, with IMO/IPhO gold-level reasoning.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-17"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_4ef1fa",
+      "slug": "looped-transformers-hidden-reasoning",
+      "type": "blog",
+      "title": "Looped Transformers and the Hidden-Reasoning Worry",
+      "hook": "Reusing the same transformer blocks buys depth without buying parameters. Raschka walks through the designs — and argues shorter reasoning traces are competence, not concealment.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-09"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_19447d#0",
+      "format": "flip",
+      "prompt": "What does a looped (recurrent) transformer reuse, and what does that buy LoopVL?",
+      "back_html": "\u003cp\u003eIt runs the same shared modules several times, so a single vision-language state gets refined over multiple passes. That adds computational depth without adding a fresh set of parameters for each pass.\u003c/p\u003e"
+    },
+    {
+      "id": "card_19447d#1",
+      "format": "quiz",
+      "prompt": "What are LoopVL's 'Visual Aha Moments'?",
+      "choices": [
+        {
+          "text": "Sharp shifts in where the model's visual attention lands from one loop to the next",
+          "correct": true
+        },
+        {
+          "text": "Sudden jumps in benchmark accuracy partway through pre-training",
+          "correct": false
+        },
+        {
+          "text": "Moments when the model stops looping early because it is confident",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe authors use the term for pronounced changes in visual attention across loops. It suggests that later passes look at the image differently from earlier ones.\u003c/p\u003e"
+    },
+    {
+      "id": "card_19447d#2",
+      "format": "quiz",
+      "prompt": "How was LoopVL built?",
+      "choices": [
+        {
+          "text": "Trained from scratch through language pre-training, multimodal training, and post-training",
+          "correct": true
+        },
+        {
+          "text": "Made by adding loops to an existing pretrained VLM and fine-tuning it",
+          "correct": false
+        },
+        {
+          "text": "Made by distilling a larger non-recurrent VLM into a looped student",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eLoopVL is recurrent from the very first stage of training. That makes it a clean test of whether looping itself helps vision-language modeling.\u003c/p\u003e"
+    }
+  ]
+}

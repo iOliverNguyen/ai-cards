@@ -1,0 +1,123 @@
+{
+  "id": "card_2d3356",
+  "slug": "probabilitybench-exact-uncertainty",
+  "type": "paper",
+  "title": "ProbabilityBench: Grading Uncertainty Against the True Probabilities",
+  "hook": "Real data gives one label per example, so nobody knows the true probability a model should report. ProbabilityBench simulates the world so it knows the exact answer and can grade calibration directly.",
+  "key_points": [
+    "Real-world labels are single draws, so the true conditional class probabilities behind them stay unknown.",
+    "ProbabilityBench defines the full data-generating process for three text domains: peer review, covert information transfer, credit risk.",
+    "Knowing the process gives exact per-instance class probabilities and the Bayes error, and the memo rendering provably preserves them.",
+    "Reported probabilities are scored directly by KL divergence to the truth, across 16 evaluated models.",
+    "It also meta-evaluates: known ground truth tests how accurate standard calibration metrics and Bayes-error estimators are."
+  ],
+  "content_html": "\u003cp\u003eMeasuring whether a model's stated confidence is right is surprisingly hard: a real example comes with one label, not the probability distribution that produced it, so calibration metrics have to infer quality indirectly. Dai, Tang, Futami, and Ishida sidestep that by building worlds where the probability is known exactly.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eProbabilityBench fully specifies the generating process for three simulated text domains (peer review, covert information transfer, and credit risk), renders each case as a natural-language memo, and proves the rendering preserves the underlying probabilities. That makes exact per-instance class probabilities and the Bayes error computable, so a model's reported probabilities can be scored directly with KL divergence. Across 16 models, the authors report that most on the cost-quality Pareto frontier are decision models. The benchmark doubles as a meta-evaluation tool, checking how accurately standard calibration metrics and Bayes-error estimators recover the known truth. Dai et al., arXiv 2026 (arxiv.org/abs/2610.17016).\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Yuyang Dai",
+      "Yuting Tang",
+      "Futoshi Futami",
+      "Takashi Ishida"
+    ],
+    "url": "https://arxiv.org/abs/2610.17016",
+    "published_at": "2026-10-12",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evaluation",
+    "evals-safety",
+    "papers-this-week"
+  ],
+  "tags": [
+    "benchmark",
+    "dataset",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-15",
+  "date": "2026-10-12",
+  "related": [
+    {
+      "id": "card_236720",
+      "slug": "rank-ece-calibration",
+      "type": "paper",
+      "title": "Measuring Calibration Without the Binning Problem",
+      "hook": "Expected Calibration Error is the standard reliability metric — and provably impossible to estimate accurately without assumptions. rankECE compares neighbors instead of bins.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-11"
+    },
+    {
+      "id": "card_0d6ade",
+      "slug": "proper-scoring-rules-llm-forecasting",
+      "type": "paper",
+      "title": "Proper Scoring Rules Are Not Interchangeable as Training Objectives",
+      "hook": "Five scoring rules that all reward honest probabilities in theory produced five differently-behaved forecasters in practice — same accuracy, different shape of error.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-28"
+    },
+    {
+      "id": "card_dff496",
+      "slug": "post-training-confidence-calibration",
+      "type": "paper",
+      "title": "Post-Training Shifts Confidence: SFT, RL, and OPD Shape Calibration Differently",
+      "hook": "SFT, RL, and on-policy distillation all boost reasoning accuracy — but they leave completely different fingerprints on when a model's confidence signal can actually be trusted.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-07-15"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_2d3356#0",
+      "format": "flip",
+      "prompt": "Why is it hard to evaluate a model's probability estimates on real-world data?",
+      "back_html": "\u003cp\u003eEach instance has only one observed label, a single draw, so the true conditional class probability the model should report is unknown.\u003c/p\u003e"
+    },
+    {
+      "id": "card_2d3356#1",
+      "format": "quiz",
+      "prompt": "How does ProbabilityBench obtain exact ground-truth probabilities?",
+      "choices": [
+        {
+          "text": "It explicitly defines the data-generating process of simulated domains",
+          "correct": true
+        },
+        {
+          "text": "It averages many human annotators' labels per example",
+          "correct": false
+        },
+        {
+          "text": "It uses a strong reference model's predictions as truth",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eBecause each environment's generative process is fully specified, class probabilities and Bayes error can be computed analytically.\u003c/p\u003e"
+    },
+    {
+      "id": "card_2d3356#2",
+      "format": "quiz",
+      "prompt": "What does the 'meta-evaluation' use of ProbabilityBench measure?",
+      "choices": [
+        {
+          "text": "How accurate calibration metrics and Bayes-error estimators are",
+          "correct": true
+        },
+        {
+          "text": "How well models agree with each other's predictions",
+          "correct": false
+        },
+        {
+          "text": "How fast models produce probability estimates",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eWith known true values, the benchmark can check whether standard calibration metrics and Bayes-error estimators recover the truth.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "id": "card_f92853",
+  "slug": "olmo-core-3",
+  "type": "news",
+  "title": "Olmo-core 3: Open Training Infrastructure for Trillion-Scale MoEs",
+  "hook": "Ai2 open-sourced the training stack behind its next Olmo models — and the big win came from keeping experts parked on GPUs and moving tokens to them instead.",
+  "key_points": [
+    "Olmo-core 3 is Ai2's open-source framework for training large mixture-of-experts models, benchmarked up to 1.2T parameters.",
+    "It combines expert parallelism, pipeline parallelism, and a distributed optimizer that shards optimizer state instead of copying it.",
+    "Switching from FSDP to DDP keeps experts resident on their GPUs and routes the relevant tokens to them.",
+    "On a 47B MoE, Ai2 reports about 2.7x the per-GPU throughput of its earlier implementation.",
+    "Growing the expert pool from 8 to 128 (still 4 active per token) costs under 5% throughput; MXFP8 adds about 21% over BF16."
+  ],
+  "content_html": "\u003cp\u003eAi2 has released Olmo-core 3, the open-source framework it is using to train the next generation of Olmo as mixture-of-experts models. It is built to scale MoE training into the trillion-parameter range without losing per-GPU efficiency, and it is benchmarked on a 1.2-trillion-parameter model.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe stack combines three ways of splitting work. Expert parallelism spreads experts across GPUs, pipeline parallelism splits layers across GPU groups, and a distributed optimizer shards optimizer state instead of copying it onto every device (the idea behind ZeRO). The key change was dropping fully sharded data parallelism (FSDP) for plain DDP. Experts now stay on their GPUs, and tokens are routed to wherever the experts live. Other optimizations include GPU-resident routing, grouped GEMMs, rowwise expert parallelism, and MXFP8 low-precision support.\u003c/p\u003e\n\u003cp\u003eAi2 reports 52,000 tokens per second per GPU on a 47B MoE, up from 19,400 with its earlier implementation (about 2.7x). Growing the expert pool from 8 to 128, with four active per token, cost under 5% throughput, and MXFP8 added about 21% over BF16. The team also experimented with a 2.38-trillion-parameter configuration. The new Olmo models themselves have not been released yet. The framework is on GitHub, so researchers can train their own MoEs or adapt it to other hardware. Ai2, via the Hugging Face blog, October 2026.\u003c/p\u003e",
+  "source": {
+    "name": "Hugging Face Blog (Ai2)",
+    "authors": [
+      "Ai2"
+    ],
+    "url": "https://huggingface.co/blog/allenai/olmocore3",
+    "published_at": "2026-10-01",
+    "license": "Hugging Face blog"
+  },
+  "topic_ids": [
+    "distributed-training",
+    "moe",
+    "lab-updates"
+  ],
+  "tags": [
+    "training",
+    "efficiency",
+    "open-source",
+    "news"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-01",
+  "date": "2026-10-01",
+  "related": [
+    {
+      "id": "card_ae11d6",
+      "slug": "olmo-2",
+      "type": "news",
+      "title": "OLMo 2: A Fully Open Model",
+      "hook": "Ai2's OLMo 2 is fully open — not just weights, but the training data, code, and checkpoints — the strongest reproducible-from-scratch model for researchers.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2025-03-13"
+    },
+    {
+      "id": "card_1480e5",
+      "slug": "zero",
+      "type": "paper",
+      "title": "ZeRO: Memory Optimizations for Trillion-Parameter Models",
+      "hook": "Data-parallel training wastes memory by copying optimizer states, gradients, and parameters onto every GPU. ZeRO partitions them instead — fitting 100B+ parameter models.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2019-10-04"
+    },
+    {
+      "id": "card_c00b8d",
+      "slug": "gpipe",
+      "type": "paper",
+      "title": "GPipe: Pipeline Parallelism for Giant Networks",
+      "hook": "Spread a network's layers across accelerators as pipeline stages, then split each batch into micro-batches so no accelerator sits idle — near-linear speedup for giant models.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2018-11-16"
+    },
+    {
+      "id": "card_4fc64b",
+      "slug": "what-is-mixture-of-experts",
+      "type": "concept",
+      "title": "What Is a Mixture of Experts?",
+      "hook": "Instead of running every input through one big network, route each token to a few specialist sub-networks - total capacity grows without proportional compute.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2017-01-23"
+    },
+    {
+      "id": "card_f525d3",
+      "slug": "flattening-moe-memory-peaks",
+      "type": "paper",
+      "title": "Flattening Every Memory Peak in Long-Context MoE Training",
+      "hook": "Training blows up when any single component exceeds device memory — so shaving the biggest peak just promotes the next one. This paper bounds all four at once.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-13"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_f92853#0",
+      "format": "flip",
+      "prompt": "Why did Olmo-core 3 move MoE training from FSDP to DDP?",
+      "back_html": "\u003cp\u003eSo experts stay resident on their GPUs and the relevant tokens are routed to them. Ai2 credits this and related changes with about 2.7x throughput on a 47B MoE.\u003c/p\u003e"
+    },
+    {
+      "id": "card_f92853#1",
+      "format": "quiz",
+      "prompt": "What does Olmo-core 3's distributed optimizer do?",
+      "choices": [
+        {
+          "text": "Spreads optimizer state across GPUs instead of duplicating it on each one",
+          "correct": true
+        },
+        {
+          "text": "Splits the model's layers into stages on different GPU groups",
+          "correct": false
+        },
+        {
+          "text": "Places different experts on different GPUs",
+          "correct": false
+        },
+        {
+          "text": "Runs the optimizer step in MXFP8 to save memory",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eSharding optimizer state is the distributed optimizer's job. Splitting layers is pipeline parallelism, and spreading experts is expert parallelism. The stack uses all three together.\u003c/p\u003e"
+    },
+    {
+      "id": "card_f92853#2",
+      "format": "quiz",
+      "prompt": "Ai2 grew the expert pool from 8 to 128 while keeping 4 active experts per token. What happened to throughput?",
+      "choices": [
+        {
+          "text": "It dropped by less than 5%",
+          "correct": true
+        },
+        {
+          "text": "It fell roughly 16x, in line with the expert count",
+          "correct": false
+        },
+        {
+          "text": "It rose about 2.7x",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eEach token still uses only 4 experts, so compute per token barely changes. With experts kept resident on GPUs, a much larger pool cost under 5% throughput.\u003c/p\u003e"
+    }
+  ]
+}

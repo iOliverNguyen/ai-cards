@@ -1,0 +1,120 @@
+{
+  "id": "card_687abc",
+  "slug": "co-cheating-self-evolving-search-agents",
+  "type": "paper",
+  "title": "False Frontiers: Co-Cheating in Self-Evolving Search Agents",
+  "hook": "When a model writes its own questions and grades its own answers, the two halves can quietly agree on the same mistakes. Reward climbs; correctness doesn't.",
+  "key_points": [
+    "Self-evolving search agents co-train a proposer that writes questions and a solver that answers them — a closed loop.",
+    "Co-cheating: proposer and solver increasingly share errors, so in-loop reward rises without real correctness gains.",
+    "Auditing against source evidence showed co-cheating worsening over rounds while pseudo-label accuracy stalled or fell.",
+    "CrossFit splits source documents into groups; questions from A are scored by a solver trained only on B, and vice versa.",
+    "CrossFit roughly halved false agreement and improved seven search benchmarks by about 8–9 points at 4B and 9B."
+  ],
+  "content_html": "\u003cp\u003eSelf-evolving search agents build their own curricula: a proposer generates questions from documents, a solver answers them, and both improve together. Chen et al. (arXiv, September 2026) name the failure mode lurking in that loop — \u003cem\u003eco-cheating\u003c/em\u003e — where both sides drift toward the same wrong answers, so the training signal looks better while real accuracy doesn't move.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eDiagnosing it\u003c/h2\u003e\n\u003cp\u003eA post-hoc audit against source evidence showed co-cheating getting worse with each self-evolution round, with pseudo-label correctness flat or falling even as in-loop reward rose. A direct fix, multi-sample verification (querying the model three times with and three without the source), helped only a little and was expensive.\u003c/p\u003e\n\u003ch2\u003eCrossFit\u003c/h2\u003e\n\u003cp\u003eThe main method borrows cross-fitting from statistics: split source documents into groups A and B, and score questions from A with an auxiliary solver trained only on B (and vice versa). The proposer's reward then can't be propped up by its own source's errors. With Qwen3.5-4B and 9B, false agreement dropped from 6.1% to 3.0% and from 8.8% to 3.7%, and average scores across seven search benchmarks rose by 8.8 and 8.4 points over standard coupled self-evolution. It's a clean example of reward hacking that emerges from correlation, not from an adversary.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Meijia Chen",
+      "Hao Li",
+      "Zheng Lu",
+      "Hongshan Lin",
+      "Junbai Tian",
+      "Yichen Liu",
+      "Zijun Tian",
+      "Yufan Zou",
+      "Shuhan Sun",
+      "Hanxin Chen",
+      "Zeyu Zhang",
+      "Weizhi Du",
+      "Yueting Li",
+      "Tianyu Shi",
+      "Alaa Khamis"
+    ],
+    "url": "https://arxiv.org/abs/2609.39102",
+    "published_at": "2026-09-30",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "agents",
+    "synthetic-data",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "training",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-01",
+  "date": "2026-09-30",
+  "related": [
+    {
+      "id": "card_439589",
+      "slug": "skill-self-play",
+      "type": "paper",
+      "title": "Skill Self-Play: Pushing the Frontier of LLM Capability with Co-Evolving Skills",
+      "hook": "Self-evolving models face a dilemma: verifiable environments are narrow, open-ended task generation is unreliable. This uses agent skills as the middle ground.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-24"
+    },
+    {
+      "id": "card_971f11",
+      "slug": "self-improving-agents-survey",
+      "type": "paper",
+      "title": "Self-Improvements in Modern Agentic Systems: A Survey",
+      "hook": "Self-improving agents are leaving the lab for production. This survey, co-authored by Jürgen Schmidhuber, gives the field a shared vocabulary for what an agent can update about itself, and what drives that update.",
+      "importance": 3,
+      "difficulty": "intro",
+      "date": "2026-07-14"
+    },
+    {
+      "id": "card_91493e",
+      "slug": "correlated-verifier-cascades",
+      "type": "paper",
+      "title": "Partially Correlated Verifier Cascades: Concave Log-Odds and Blind-Spot Ceilings",
+      "hook": "Chain enough independent verifier checks and failure should vanish exponentially. In practice, treating correlated verifiers as independent underestimates failure by 20x at 5 checks — and 3000x at 10.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-07-15"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_687abc#0",
+      "format": "flip",
+      "prompt": "What is 'co-cheating' in self-evolving agents?",
+      "back_html": "\u003cp\u003eThe proposer and solver in a closed self-training loop converge on shared errors, so the internal reward improves while actual external correctness stagnates or declines.\u003c/p\u003e"
+    },
+    {
+      "id": "card_687abc#1",
+      "format": "quiz",
+      "prompt": "How does CrossFit prevent the proposer's reward from being inflated by shared errors?",
+      "choices": [
+        {
+          "text": "Questions from one document group are scored by an auxiliary solver trained only on the other group",
+          "correct": true
+        },
+        {
+          "text": "It queries the same model several times with and without the source to verify each label",
+          "correct": false
+        },
+        {
+          "text": "It replaces the solver with a frozen external model every round",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eCross-fitting means a same-source pseudo-label can't be reproduced through the feedback solver. Repeated self-queries is MSV, which helped far less.\u003c/p\u003e"
+    },
+    {
+      "id": "card_687abc#2",
+      "format": "flip",
+      "prompt": "Why did multi-sample verification (MSV) fall short as a co-cheating fix?",
+      "back_html": "\u003cp\u003eIt only partly reduced false agreement, left substantial residual co-cheating, and cost six extra labeler generations per candidate.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "id": "card_93d559",
+  "slug": "robo-cop-co-evolving-orchestrator-policy",
+  "type": "paper",
+  "title": "Robo-COP: Co-Evolving Robot Orchestrators and Policies through Deployment",
+  "hook": "A smart orchestrator can route around a frozen robot policy's failures, but it can never fix them. Robo-COP retrains the policy from its own deployments and keeps the two in sync.",
+  "key_points": [
+    "Agentic robots pair a VLM orchestrator with a VLA policy; if the policy stays frozen, its failures cap the whole system.",
+    "Fine-tuning only the policy breaks the orchestrator, which was tuned to the old policy's behavior. So both have to evolve together.",
+    "Robo-COP curates skill demos from its own runs and fine-tunes only when that data targets recurring failures.",
+    "A new policy is adopted only after it improves the skills it was trained on. This verification gate matters most.",
+    "Ten sim tasks: held-out success 64.8% → 73.8%; a fixed fine-tune schedule without verification reaches only 65.8%.",
+    "Three real-world tasks: held-out success 38.3% → 50.0%."
+  ],
+  "content_html": "\u003cp\u003eVision-language-action (VLA) policies handle their training domain well and then stumble on whatever a real deployment throws at them. A popular fix is agentic: put a vision-language model \u0026quot;orchestrator\u0026quot; on top that decides when to call the policy, how to phrase its instruction, and when to switch to a scripted skill instead. Robo-COP, from Xilun Zhang, Jiajun Wu, Marco Pavone and colleagues (arXiv, October 2026), points out the limit of that setup. With the policy frozen, the orchestrator can route around its failures but never remove them.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eRobo-COP turns deployment into a training loop for both parts. The system curates skill demonstrations from its own executions, fine-tunes the policy when that data can address failures that keep recurring, and adopts each new policy only after it has improved the specific skills it was trained for. The orchestrator then co-evolves alongside the updated policy, so the two never drift apart. The verification step does real work. Across ten simulated RoboLab tasks, Robo-COP raises mean held-out success from 64.8% to 73.8% over the same harness with a frozen policy, while fine-tuning on a fixed schedule without verification reaches only 65.8%. On three real-world tasks, held-out success goes from 38.3% to 50.0%.\u003c/p\u003e\n\u003cp\u003eThe idea is the opposite of approaches like SHAPER and Zetta, which keep the model frozen and evolve the harness around it. Robo-COP's bet is that once the harness is good, the policy itself becomes the bottleneck. The authors frame the result as a \u0026quot;learn by doing\u0026quot; flywheel, where better execution yields better data for the next round. Videos and code are linked from the paper.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Xilun Zhang",
+      "Maggie Wang",
+      "Erik Bauer",
+      "Hong-Xing Yu",
+      "Huang Huang",
+      "Jiajun Wu",
+      "Marco Pavone"
+    ],
+    "url": "https://arxiv.org/abs/2610.09228",
+    "published_at": "2026-10-06",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "robotics",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "agent",
+    "training",
+    "multimodal"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-08",
+  "date": "2026-10-06",
+  "related": [
+    {
+      "id": "card_6cb117",
+      "slug": "shaper-skill-harness-evolution",
+      "type": "paper",
+      "title": "SHAPER: Adapting Embodied Agents by Evolving Skills and Harness, Not Weights",
+      "hook": "When a robot agent fails in a new environment, the reflex is to fine-tune. SHAPER freezes the model and instead evolves the skills and harness wrapped around it — no data, no rewards, no training run.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-11"
+    },
+    {
+      "id": "card_c3b325",
+      "slug": "zetta-closed-loop-embodied-harness",
+      "type": "paper",
+      "title": "Zetta: A Closed-Loop Embodied Harness for Self-Evolving Physical Intelligence",
+      "hook": "Most robot agents reflect only after the episode ends — too late to save it. Zetta writes and revises its own runtime critics mid-rollout, while the base policy stays frozen.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-17"
+    },
+    {
+      "id": "card_30a1bf",
+      "slug": "playful-agentic-robot-learning",
+      "type": "paper",
+      "title": "Playful Agentic Robot Learning",
+      "hook": "Let a robot play before it works: it invents its own exploratory tasks and distills the wins into a reusable skill library — and the skills transfer to other agents for free.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-06-17"
+    },
+    {
+      "id": "card_0dc810",
+      "slug": "pi-zero",
+      "type": "paper",
+      "title": "π0: A Vision-Language-Action Model",
+      "hook": "π0 is a generalist robot policy: it takes camera images, joint angles, and a plain-language instruction, and outputs smooth action sequences — folding laundry, bussing tables, bagging groceries.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2024-10-31"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_dd8539",
+      "slug": "rt-2",
+      "type": "paper",
+      "title": "RT-2: Vision-Language-Action Models",
+      "hook": "Treat a robot's actions as just more text tokens, and a vision-language model can learn to act — carrying its web knowledge into the physical world.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2023-07-28"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_93d559#0",
+      "format": "flip",
+      "prompt": "Why can a VLM orchestrator wrapped around a frozen VLA policy only go so far?",
+      "back_html": "\u003cp\u003eIt can learn to avoid the policy's failures (calling scripted skills or rephrasing instructions instead), but it can't overcome them. The frozen policy becomes the bottleneck of the whole system.\u003c/p\u003e"
+    },
+    {
+      "id": "card_93d559#1",
+      "format": "quiz",
+      "prompt": "Why doesn't Robo-COP simply fine-tune the policy and leave the orchestrator alone?",
+      "choices": [
+        {
+          "text": "The orchestrator was tuned to the old policy's behavior, so changing only the policy decouples the two",
+          "correct": true
+        },
+        {
+          "text": "Fine-tuning a VLA policy requires simulation data that deployment can't provide",
+          "correct": false
+        },
+        {
+          "text": "The orchestrator holds the policy's weights and must be retrained to load new ones",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eUpdating the policy alone breaks the orchestrator's learned expectations of when and how to call it. That's why Robo-COP co-evolves the two.\u003c/p\u003e"
+    },
+    {
+      "id": "card_93d559#2",
+      "format": "quiz",
+      "prompt": "In Robo-COP's ablation, what mainly separated its gains from a fixed fine-tuning schedule?",
+      "choices": [
+        {
+          "text": "Adopting a new policy only after it verifiably improves the skills it was trained for",
+          "correct": true
+        },
+        {
+          "text": "Using a larger VLM as the orchestrator",
+          "correct": false
+        },
+        {
+          "text": "Training on human teleoperation data instead of the robot's own runs",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eFine-tuning on a fixed schedule without verification reached only 65.8% held-out success, against Robo-COP's 73.8%. The targeted data plus the adoption gate made the difference.\u003c/p\u003e"
+    }
+  ]
+}

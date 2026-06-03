@@ -1,0 +1,137 @@
+{
+  "id": "card_2fc097",
+  "slug": "divergence-controls-entropy-distillation",
+  "type": "paper",
+  "title": "Divergence Controls Entropy in Distillation",
+  "hook": "Picking forward vs. reverse KL for distillation isn't a detail. It quietly sets how uncertain the student ends up: forward KL provably inflates entropy, reverse KL deflates it.",
+  "key_points": [
+    "Proof: distilling with forward KL always leaves the student with higher entropy than its teacher.",
+    "Plain cross-entropy training is a special case, giving an entropy identity the authors verify in pretraining and SFT.",
+    "Reverse KL deflates student entropy, until the student-teacher gap grows too large.",
+    "Interpolating the two divergences shifts entropy smoothly early in training but abruptly at convergence.",
+    "On-policy distillation's lower entropy comes from token-level reverse KL, not from sampling on-policy.",
+    "The divergence therefore acts as an implicit entropy regularizer, a knob worth tuning on purpose."
+  ],
+  "content_html": "\u003cp\u003eDistillation is now a core part of LLM training, but the choice of divergence, forward KL vs. reverse KL or a mix, is usually treated as a tuning detail. Nicolas Zucchet and Scott Linderman look at it through entropy and argue it is much more: the divergence largely decides how confident the student becomes.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eTheir central result is a proof that forward KL always inflates the student's entropy above the teacher's. Ordinary cross-entropy training is a special case, which gives an identity they check numerically in both pretraining and supervised finetuning. Other divergences offer no such guarantee: reverse KL deflates entropy until the student drifts too far from the teacher, and interpolating between the two changes entropy smoothly early in training but abruptly near convergence.\u003c/p\u003e\n\u003cp\u003eOne practical takeaway is a correction to a common story about on-policy distillation. Its lower-entropy students come from the token-level reverse KL it usually uses, not from training on the student's own samples. The clearest case is self-distillation with privileged information: that conditioning shrinks entropy, and the divergence settings that work best are the ones that offset it. arXiv, October 2026.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Nicolas Zucchet",
+      "Scott W. Linderman"
+    ],
+    "url": "https://arxiv.org/abs/2610.03529",
+    "published_at": "2026-10-02",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "distillation",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "deep",
+  "created_at": "2026-10-05",
+  "date": "2026-10-02",
+  "related": [
+    {
+      "id": "card_c31cb7",
+      "slug": "knowledge-distillation",
+      "type": "paper",
+      "title": "Distilling the Knowledge in a Neural Network",
+      "hook": "A big model's softened probabilities say more than hard labels - they reveal how classes relate, so training a small model to mimic them transfers knowledge a one-hot target never could.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2015-03-09"
+    },
+    {
+      "id": "card_3211c3",
+      "slug": "on-policy-vs-off-policy-distillation-dynamics",
+      "type": "paper",
+      "title": "On-Policy or Off-Policy Learning? A Systematic Study of Distillation Dynamics",
+      "hook": "Is on-policy data the secret to better distillation? A controlled study says the KL direction and learning rate matter more than whose rollouts you train on.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-28"
+    },
+    {
+      "id": "card_c3ffdb",
+      "slug": "opsd-collapse-three-levers",
+      "type": "paper",
+      "title": "One Symptom, Three Levers: A Critical Review of On-Policy Self-Distillation",
+      "hook": "Self-distillation drops the costly teacher by letting a model teach itself with privileged information. The asymmetry that creates the signal also biases it — into collapse.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-26"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_c31cb7",
+      "slug": "knowledge-distillation",
+      "type": "paper",
+      "title": "Distilling the Knowledge in a Neural Network",
+      "hook": "A big model's softened probabilities say more than hard labels - they reveal how classes relate, so training a small model to mimic them transfers knowledge a one-hot target never could.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2015-03-09"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_2fc097#0",
+      "format": "quiz",
+      "prompt": "Distilling a student with forward KL, what happens to the student's entropy relative to the teacher's?",
+      "choices": [
+        {
+          "text": "It ends up higher than the teacher's",
+          "correct": true
+        },
+        {
+          "text": "It ends up lower than the teacher's",
+          "correct": false
+        },
+        {
+          "text": "It matches the teacher's exactly at convergence",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe authors prove forward KL inflates student entropy above the teacher's. Cross-entropy training is a special case of this.\u003c/p\u003e"
+    },
+    {
+      "id": "card_2fc097#1",
+      "format": "flip",
+      "prompt": "Why does on-policy distillation tend to produce lower-entropy students?",
+      "back_html": "\u003cp\u003eBecause it typically uses token-level reverse KL, which deflates entropy. The paper finds on-policy sampling itself is not the cause.\u003c/p\u003e"
+    },
+    {
+      "id": "card_2fc097#2",
+      "format": "flip",
+      "prompt": "How should you think about the choice of divergence in distillation, per this paper?",
+      "back_html": "\u003cp\u003eAs an implicit entropy regularizer: forward KL pushes entropy up, reverse KL pushes it down, so the choice should compensate for other entropy pressures.\u003c/p\u003e"
+    },
+    {
+      "id": "card_2fc097#3",
+      "format": "quiz",
+      "prompt": "In self-distillation with privileged information, which divergence settings worked best?",
+      "choices": [
+        {
+          "text": "Those that compensate for the entropy drop caused by the privileged conditioning",
+          "correct": true
+        },
+        {
+          "text": "Pure reverse KL, to sharpen the student as much as possible",
+          "correct": false
+        },
+        {
+          "text": "Any setting; the divergence has no effect once on-policy sampling is used",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eConditioning the teacher on privileged information deflates entropy, so the best divergence hyperparameters are those that push entropy back up.\u003c/p\u003e"
+    }
+  ]
+}

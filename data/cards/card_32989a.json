@@ -1,0 +1,139 @@
+{
+  "id": "card_32989a",
+  "slug": "feyospace-v1",
+  "type": "paper",
+  "title": "Feyospace-v1: Seven People, Executable Environments, Frontier Cyber Agents",
+  "hook": "The bottleneck in training agentic security models isn't parameters — it's environments you can actually run. A seven-person team built the data engine instead, and made the CyberGym leaderboard.",
+  "key_points": [
+    "Reframes open-weight post-training for cyber agents as a data problem: executable environments, multi-turn supervision, and teacher access, not scale.",
+    "Five systems do the work: Choulea (hidden reasoning signatures), SkyReal (cheaper teacher sampling), Hongzwang (teacher execution access), PSBreakup (repairs merge damage), Kreator (expert interventions to trainable reasoning).",
+    "The data engine builds resettable environments spanning coding, vulnerability analysis, CTF, kernel history, full exploits, firmware, and real devices.",
+    "Trajectories are kept only after execution verification and evidence auditing, yielding 164,269 kept trajectories for long-context SFT.",
+    "Checkpoints improve on their starting models by an average of 23.76% on the full CyberGym suite and 10.49% on pooled CTF suites.",
+    "As of 2026-09-01 Feyospace-s1 reports 63.24% verified success, 10th on the official CyberGym leaderboard and 1st at its parameter scale."
+  ],
+  "content_html": "\u003cp\u003eAsk why open-weight models lag on agentic security work and the default answer is scale. This paper's answer is different: what's actually scarce is infrastructure — environments a model can execute against, supervision that survives many turns, and access to a strong enough teacher to learn from. So a seven-person independent team built the data engine rather than a bigger model.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe five systems\u003c/h2\u003e\n\u003cp\u003eThe framework is deliberately decomposed. Choulea analyzes hidden reasoning signatures; SkyReal drives down the cost of sampling from the teacher; Hongzwang works around API restrictions that block teacher execution; PSBreakup restores capabilities weakened by model merging; and Kreator turns human expert interventions into trainable reasoning traces. Around them sits a data engine that constructs resettable environments across coding, vulnerability analysis, CTF, kernel history, full exploits, firmware, and device-backed setups.\u003c/p\u003e\n\u003ch2\u003eVerification as the filter\u003c/h2\u003e\n\u003cp\u003eCandidate trajectories are not kept because they look plausible. Each must pass execution verification and then evidence auditing, and only the 164,269 survivors feed long-context supervised fine-tuning. The reported payoff: an average 23.76% improvement over the starting models on the full CyberGym suite and 10.49% across pooled CTF suites, with Feyospace-s1 at 63.24% verified success and 10th on the official CyberGym leaderboard as of September 1, 2026 — first among models at comparable parameter scales.\u003c/p\u003e\n\u003cp\u003eThe authors frame this as the first end-to-end demonstration that a seven-person team can train open-weight models with leading agentic cyber capability. That is a claim about accessibility, and it cuts both ways: the same recipe that lets a small defensive team compete lowers the bar for everyone else too.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Zongjie Li",
+      "Alan Z. W",
+      "John Nicolas J",
+      "et al."
+    ],
+    "url": "https://arxiv.org/abs/2609.08418",
+    "published_at": "2026-09-08",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "ai-for-code",
+    "evals-safety",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "safety",
+    "open-source",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-09-14",
+  "date": "2026-09-08",
+  "related": [
+    {
+      "id": "card_098164",
+      "slug": "cyberfactory-aegis",
+      "type": "paper",
+      "title": "CyberFactory: Turning Real CVEs Into Training Data",
+      "hook": "Open security models lag closed ones partly for lack of data. CyberFactory converts public vulnerability artifacts into executable, verifiable tasks — and trains an open model on the trajectories.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-24"
+    },
+    {
+      "id": "card_a4302e",
+      "slug": "swe-prime-trajectory-selection",
+      "type": "paper",
+      "title": "SWE-Prime: 10% of the Trajectories, Better Results",
+      "hook": "A successful agent trajectory can still be full of wasted and risky steps. Filter down to the best 10% and fine-tuning beats training on everything that worked.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-27"
+    },
+    {
+      "id": "card_a2a595",
+      "slug": "verification-horizon-coding-rewards",
+      "type": "paper",
+      "title": "The Verification Horizon: No Silver Bullet for Coding Agent Rewards",
+      "hook": "Checking a solution used to be easier than writing one. For coding agents that's flipped — and this paper argues no fixed reward works forever: verification must co-evolve with the model.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-06-24"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_32989a#0",
+      "format": "quiz",
+      "prompt": "What does the paper identify as the real constraint on open-weight cyber agent post-training?",
+      "choices": [
+        {
+          "text": "Cost of executable environments, reliable multi-turn supervision, and teacher access",
+          "correct": true
+        },
+        {
+          "text": "Parameter count of the base model",
+          "correct": false
+        },
+        {
+          "text": "Availability of GPU memory for long-context attention",
+          "correct": false
+        },
+        {
+          "text": "Lack of public CTF writeups to read",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe authors argue cyber-agent training is usually treated as a scale problem, but is bounded more directly by the cost of runnable environments, trustworthy multi-turn supervision, and access to strong teachers.\u003c/p\u003e"
+    },
+    {
+      "id": "card_32989a#1",
+      "format": "flip",
+      "prompt": "What filter decides which candidate trajectories become training data?",
+      "back_html": "\u003cp\u003eTwo gates: the trajectory must pass execution verification in a resettable environment, and then evidence auditing. Only survivors — 164,269 of them — go into long-context supervised fine-tuning.\u003c/p\u003e"
+    },
+    {
+      "id": "card_32989a#2",
+      "format": "flip",
+      "prompt": "Why do the environments need to be resettable?",
+      "back_html": "\u003cp\u003eAgentic trajectories change the system they act on. Resetting lets the same task be rerun and verified repeatedly, which is what makes execution-checked supervision possible at scale.\u003c/p\u003e"
+    },
+    {
+      "id": "card_32989a#3",
+      "format": "quiz",
+      "prompt": "How do the Feyospace checkpoints place on CyberGym, per the paper?",
+      "choices": [
+        {
+          "text": "Feyospace-s1 ranks 10th overall and all three rank 1st among comparable-scale models",
+          "correct": true
+        },
+        {
+          "text": "All three rank in the overall top three",
+          "correct": false
+        },
+        {
+          "text": "They trail their base models on CyberGym but win on CTF suites",
+          "correct": false
+        },
+        {
+          "text": "They are untested on CyberGym and evaluated only on CTFs",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eAs of 2026-09-01 the paper reports Feyospace-s1 at 63.24% verified success and 10th on the official leaderboard, with all three checkpoints first among models at comparable parameter scales.\u003c/p\u003e"
+    }
+  ]
+}

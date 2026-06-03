@@ -1,0 +1,104 @@
+{
+  "id": "card_f61e37",
+  "slug": "lev-looped-decision-models",
+  "type": "paper",
+  "title": "LEV: Classifier-Style Models That Think Deeper by Looping Their Layers",
+  "hook": "Decision models answer in one pass but spend the same compute on every question. LEV reruns its layers to go deeper on hard ones — no generated tokens needed.",
+  "key_points": [
+    "Decision models output one probability per option in a single forward pass — fast, but fixed depth.",
+    "LEV builds on a looped-pretrained LM, reads the options after every loop step, and trains all depths jointly.",
+    "One checkpoint can answer at any depth; a 2.6B LEV goes from 63.2% at depth one to 76.2% at depth four on JevBench.",
+    "A small stopper picks depth per question, saving 15–24% compute for under one accuracy point.",
+    "Gains from extra depth land mostly on hard questions."
+  ],
+  "content_html": "\u003cp\u003eDecision models answer typed questions with one probability per option, computed in a single pass without generating text. Like the fast \u0026quot;System 1\u0026quot; of dual-process theory they answer immediately, but their depth is fixed at training time, so easy and hard questions get the same compute. Reasoning in text can think longer, but pays for every step in decoded tokens. Dingjie Song, Lichao Sun and colleagues (arXiv, October 2026) take a third route.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eLooping instead of talking\u003c/h2\u003e\n\u003cp\u003eLEV builds on a language model pretrained as a loop, reads the options after every loop step, and trains all steps jointly, so a single checkpoint can answer at any depth. On three looped backbones accuracy rises with depth on the same weights, mostly on hard questions; a 2.6B LEV climbs from 63.2% at depth one to 76.2% at depth four on JevBench.\u003c/p\u003e\n\u003ch2\u003eAdaptive depth\u003c/h2\u003e\n\u003cp\u003eA small stopper sets depth per question with a threshold fitted on unlabelled requests, saving 15–24% of compute at under one accuracy point. On a locked test set, 1.4B and 3B LEV models are 5.4 to 8.8 points more accurate than dense (non-looped) models and cascades at the same sub-50 ms latency.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Dingjie Song",
+      "Zhiling Yan",
+      "Yuxuan Zhang",
+      "Lichao Sun"
+    ],
+    "url": "https://arxiv.org/abs/2610.20951",
+    "published_at": "2026-10-14",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "transformers",
+    "inference",
+    "papers-this-week"
+  ],
+  "tags": [
+    "architecture",
+    "reasoning",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-22",
+  "date": "2026-10-14",
+  "related": [
+    {
+      "id": "card_0bbf02",
+      "slug": "what-makes-recurrence-effective-looped-lms",
+      "type": "paper",
+      "title": "What Makes Recurrence Effective in Looped Language Models?",
+      "hook": "Looping a model's layers more at inference can sharpen reasoning past what it was trained for, while quietly eroding what it knows. A controlled study maps when extra loops help and when they hurt.",
+      "importance": 2,
+      "difficulty": "deep",
+      "date": "2026-09-29"
+    },
+    {
+      "id": "card_4ef1fa",
+      "slug": "looped-transformers-hidden-reasoning",
+      "type": "blog",
+      "title": "Looped Transformers and the Hidden-Reasoning Worry",
+      "hook": "Reusing the same transformer blocks buys depth without buying parameters. Raschka walks through the designs — and argues shorter reasoning traces are competence, not concealment.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-09"
+    },
+    {
+      "id": "card_03fd4a",
+      "slug": "continuous-depth-batching-looped-lms",
+      "type": "paper",
+      "title": "Continuous Depth Batching for Looped Language Models",
+      "hook": "Looped LMs promise less compute for easy tokens and more for hard ones, but standard batching can't serve tokens that loop different numbers of times. CDB rebatches between loop steps to fix that.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-25"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_f61e37#0",
+      "format": "flip",
+      "prompt": "How does LEV spend more compute on a hard question without generating text?",
+      "back_html": "\u003cp\u003eIt reruns its layers in a loop, reading the answer options after each loop step, so depth — not decoded tokens — scales with difficulty.\u003c/p\u003e"
+    },
+    {
+      "id": "card_f61e37#1",
+      "format": "quiz",
+      "prompt": "How does LEV decide how many loops to run for a given question?",
+      "choices": [
+        {
+          "text": "A small stopper with a threshold fitted on unlabelled requests",
+          "correct": true
+        },
+        {
+          "text": "It always runs the maximum depth",
+          "correct": false
+        },
+        {
+          "text": "The user specifies depth per query",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eOn-demand depth saves 15–24% of computation at under one point of accuracy, matching or beating a fixed mix of depths.\u003c/p\u003e"
+    }
+  ]
+}

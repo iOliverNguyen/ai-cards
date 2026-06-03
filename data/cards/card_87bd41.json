@@ -1,0 +1,133 @@
+{
+  "id": "card_87bd41",
+  "slug": "vla-mechanistic-study-coordinate-binding",
+  "type": "paper",
+  "title": "Not All Features Are Created Equal: What VLA Robot Policies Actually Compute",
+  "hook": "Move the basket five centimeters and a fine-tuned robot policy drops the soup. Looking inside explains why: the motor program is bound to fixed coordinates, not the scene.",
+  "key_points": [
+    "Injecting task A's activations into pi0.5's action expert while it sees task B's scene makes it execute task A in 99.6% of episodes.",
+    "The injected motor program is tied to absolute workspace coordinates and ignores what the camera currently shows.",
+    "The effect holds on a real UR10e arm: with the object moved, it grasps at the recorded spot — the wrong block, or empty air.",
+    "Across six VLAs, every model encodes the instruction, but most weight it below vision whenever the scene alone identifies the goal.",
+    "Goal selection and motor generation split into separate VLM and action-expert pathways wherever the architecture allows.",
+    "Authors release Action Atlas: 520+ trained sparse autoencoders and 79 identified concepts across the studied policies."
+  ],
+  "content_html": "\u003cp\u003eVision-Language-Action (VLA) models are supposed to look at a scene, read an instruction, and act. Grant, Zhao, and Wang (Case Western Reserve University, October 2026) open them up with activation patching and sparse autoencoders and find something less flexible: much of the behavior is a replayed motor program pinned to fixed positions in the workspace.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe swap experiment\u003c/h2\u003e\n\u003cp\u003eThe cleanest result: take the internal activations from task A and inject them into pi0.5's action expert while the robot is looking at task B's scene. In 99.6% of nearly 2,000 episodes, the robot carries out task A's trajectory. The program it runs is bound to absolute coordinates — it doesn't consult the visible scene — which gives a mechanistic explanation for the brittleness that perturbation benchmarks keep reporting.\u003c/p\u003e\n\u003ch2\u003eIt happens on real hardware\u003c/h2\u003e\n\u003cp\u003eOn a physical UR10e, directed replay redirects the commanded task in most rollouts, while no-injection and random-direction controls stay at the floor. Move the object 10–15 cm and the arm grasps at the remembered location every time, picking up whatever block happens to be there, or nothing.\u003c/p\u003e\n\u003ch2\u003ePatterns across architectures\u003c/h2\u003e\n\u003cp\u003eRunning the same interventions over six VLAs and 420,000+ rollouts on LIBERO, MetaWorld, SimplerEnv, and ALOHA, the authors report that instructions are always encoded but usually outweighed by vision when the scene is unambiguous, that the right SAE pooling choice is architecture-specific, and that \u0026quot;what to do\u0026quot; and \u0026quot;how to move\u0026quot; live in separate VLM and action-expert pathways. Everything is browsable in their Action Atlas release.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Bryce Grant",
+      "Xijia Zhao",
+      "Peng Wang"
+    ],
+    "url": "https://arxiv.org/abs/2603.19233",
+    "published_at": "2026-10-20",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "interpretability",
+    "robotics",
+    "papers-this-week"
+  ],
+  "tags": [
+    "interpretability",
+    "multimodal",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "deep",
+  "created_at": "2026-10-22",
+  "date": "2026-10-20",
+  "related": [
+    {
+      "id": "card_e2857d",
+      "slug": "sae-interventions-unreliable",
+      "type": "paper",
+      "title": "SAE Interventions Are Unreliable",
+      "hook": "Clamping a 'harmful' sparse-autoencoder feature looks like it stops bad behavior — but this paper recovers it 95.8% of the time, exposing the gap between feature-level and real control.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-06-16"
+    },
+    {
+      "id": "card_426fcd",
+      "slug": "scaling-monosemanticity",
+      "type": "paper",
+      "title": "Scaling Monosemanticity: Features from Claude 3 Sonnet",
+      "hook": "Does dictionary learning survive at production scale? Anthropic found millions of features in Claude 3 Sonnet — and could steer the model by turning one up.",
+      "importance": 5,
+      "difficulty": "deep",
+      "date": "2024-05-21"
+    },
+    {
+      "id": "card_0dc810",
+      "slug": "pi-zero",
+      "type": "paper",
+      "title": "π0: A Vision-Language-Action Model",
+      "hook": "π0 is a generalist robot policy: it takes camera images, joint angles, and a plain-language instruction, and outputs smooth action sequences — folding laundry, bussing tables, bagging groceries.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2024-10-31"
+    },
+    {
+      "id": "card_504b03",
+      "slug": "vlact-representation-centric-vla-pretraining",
+      "type": "paper",
+      "title": "When Robot Data Can't Scale, Scale the Representation Instead",
+      "hook": "Web images scale; robot trajectories don't. VLAct argues the fix isn't more teleoperation but better use of it — and beats full-data baselines on an unseen humanoid using 20% of the trajectories.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-27"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_87bd41#0",
+      "format": "flip",
+      "prompt": "Why does a fine-tuned VLA fail when the target is shifted a few centimeters?",
+      "back_html": "\u003cp\u003eIts motor program is bound to absolute workspace coordinates rather than to the object it sees, so it reaches for where the object \u003cem\u003ewas\u003c/em\u003e during training.\u003c/p\u003e"
+    },
+    {
+      "id": "card_87bd41#1",
+      "format": "quiz",
+      "prompt": "What happened on the real UR10e arm once the source object was moved 10–15 cm?",
+      "choices": [
+        {
+          "text": "It grasped at the recorded coordinates — picking the wrong block or closing on empty air",
+          "correct": true
+        },
+        {
+          "text": "It re-located the object visually and grasped it correctly",
+          "correct": false
+        },
+        {
+          "text": "It halted because the scene no longer matched the instruction",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eIn 50/50 trials the arm grasped and released at the recorded spot, regardless of what was actually there — direct physical evidence for coordinate binding.\u003c/p\u003e"
+    },
+    {
+      "id": "card_87bd41#2",
+      "format": "quiz",
+      "prompt": "Across the six VLAs studied, how do models treat the language instruction?",
+      "choices": [
+        {
+          "text": "They all encode it, but most weight it below vision when the scene alone identifies the goal",
+          "correct": true
+        },
+        {
+          "text": "Most fail to encode the instruction at all",
+          "correct": false
+        },
+        {
+          "text": "They rely on the instruction over vision in every setting",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe instruction is always represented, yet four of five architectures let vision dominate whenever the scene is enough to pick the goal.\u003c/p\u003e"
+    }
+  ]
+}

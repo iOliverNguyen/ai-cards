@@ -1,0 +1,88 @@
+{
+  "id": "card_71eebb",
+  "slug": "metric-depth-digital-zoom-test",
+  "type": "paper",
+  "title": "Metric Depth Models Mistake Digital Zoom for Moving Closer",
+  "hook": "Crop a photo and enlarge it: nothing in the scene moved, yet popular depth models report everything got closer. A free, label-free test exposes how they really judge distance.",
+  "key_points": [
+    "Digital zoom moves nothing, so a correct metric depth model should report the same distance for every point still in view.",
+    "Depth Anything V2 scores α=0.95 (ideal 0): it treats a zoomed photo almost as if the camera moved closer.",
+    "Models that also predict the camera only partly fix this (α≈0.31–0.36) because their focal-length estimate grows too little.",
+    "Given the true camera, Depth Pro and DA3-Nested keep depth stable, so the error lives in camera estimation.",
+    "A zoomed photo looks like a normal photo of a depth-squashed scene, so apparent size alone can't tell them apart.",
+    "A training-free correction makes Depth Pro pass (α=0.04) at almost no cost on normal photos."
+  ],
+  "content_html": "\u003cp\u003eMany vision models now estimate distance in metres from a single photo, which requires them to implicitly work out what camera took it. Noor and Arifin (arXiv, November 2026) check whether they really do, using digital zoom: crop the photo and scale the crop back to full size.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe test\u003c/h2\u003e\n\u003cp\u003eZooming moves nothing, so a correct model should give the same depth for every point still in the frame. Two exponents summarize a model's response to zoom factor \u003cem\u003es\u003c/em\u003e: depth scales like s^-α (ideal α=0) and the focal-length estimate like s^β (ideal β=1). On 800 images from KITTI, NYUv2 and DIODE, the widely used Depth Anything V2 has α=0.95. It judges distance mainly from how large things look, so zoom reads as \u0026quot;the camera moved closer.\u0026quot;\u003c/p\u003e\n\u003ch2\u003eWhere the error lives\u003c/h2\u003e\n\u003cp\u003eModels that also predict the camera cut the error only partly (α≈0.31–0.36). Given the true camera, Depth Pro and DA3-Nested hold depth steady, which pins the problem on focal-length estimation. Controls with a real optical zoom lens rule out blur and resizing artefacts.\u003c/p\u003e\n\u003ch2\u003eFixes\u003c/h2\u003e\n\u003cp\u003eA training-free correction makes Depth Pro pass (α=0.04) at little cost on normal photos. Label-free self-consistency fine-tuning also lowers α, once a \u0026quot;blurry means zoomed\u0026quot; shortcut is removed. The broader lesson: cheap invariance tests can reveal what cue a model is really using.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Rabeya Noor",
+      "Khandoker Nosiba Arifin"
+    ],
+    "url": "https://arxiv.org/abs/2611.17903",
+    "published_at": "2026-11-13",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "multimodal-vision",
+    "evaluation",
+    "papers-this-week"
+  ],
+  "tags": [
+    "vision",
+    "benchmark",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-16",
+  "date": "2026-11-13",
+  "related": [
+    {
+      "id": "card_62ba4a",
+      "slug": "video-generation-models-general-purpose-vision-learners",
+      "type": "paper",
+      "title": "Video Generation Models Are General-Purpose Vision Learners",
+      "hook": "Next-token prediction turned NLP into a generalist. This paper argues text-to-video generation can do the same for vision — one backbone, many tasks, beating specialists.",
+      "importance": 5,
+      "difficulty": "deep",
+      "date": "2026-07-10"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_71eebb#0",
+      "format": "flip",
+      "prompt": "Why is digital zoom a good test for metric depth models?",
+      "back_html": "\u003cp\u003eCropping and enlarging moves nothing in the scene, so the correct depth for each remaining point is unchanged. The test is free, exact, and needs no labels.\u003c/p\u003e"
+    },
+    {
+      "id": "card_71eebb#1",
+      "format": "quiz",
+      "prompt": "When Depth Pro is given the true camera intrinsics, its zoomed-photo depth stays stable. What does that imply?",
+      "choices": [
+        {
+          "text": "Its error comes from estimating the camera's focal length",
+          "correct": true
+        },
+        {
+          "text": "Its error comes from image blur introduced by resizing",
+          "correct": false
+        },
+        {
+          "text": "Its depth network ignores apparent object size",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eWith the true camera the depth is right (α≈0), so the failure lies in the focal-length estimate, which grows too little under zoom. Controls ruled out blur and resizing artefacts.\u003c/p\u003e"
+    },
+    {
+      "id": "card_71eebb#2",
+      "format": "flip",
+      "prompt": "Why can't apparent object size alone distinguish a zoomed photo from moving closer?",
+      "back_html": "\u003cp\u003ePixel for pixel, a zoomed photo looks like a normal photo of a scene squashed in depth. A focal estimator trained by regression also stays close to cameras it saw in training.\u003c/p\u003e"
+    }
+  ]
+}

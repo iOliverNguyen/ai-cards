@@ -1,0 +1,116 @@
+{
+  "id": "card_ff37ab",
+  "slug": "recursive-self-rewrite-trajectories",
+  "type": "paper",
+  "title": "Recursive Self-Rewrite: Turning Harness-Assisted Wins into Plain Training Data",
+  "hook": "Specialized harnesses help agents solve hard tasks, but those aids are gone at deployment. RSR rewrites the winning runs as if a plain harness had produced them, then trains on the rewrites.",
+  "key_points": [
+    "Problem: successful trajectories from specialized harnesses lean on interventions a deployed model won't have, so naive SFT on them transfers poorly.",
+    "One base model (Qwen-3.8-27B) solves tasks under diverse harnesses, then reconstructs the wins as trajectories under a general harness.",
+    "A planner distills runbooks, a critic screens for verifier and solution leakage, and an executor replays runbooks in fresh sandboxes.",
+    "Three harnesses together solved 759 of ~3K self-curated terminal tasks, 34.3% more than the best single harness.",
+    "2,001 source wins expanded to 11,094 rewritten trajectories; training on them beat both the base model and direct trajectory SFT.",
+    "Terminal-Bench 2 pass@3 rose from 57.0% to 74.2%, with gains on harder variants too."
+  ],
+  "content_html": "\u003cp\u003eAgents solve more hard tasks when wrapped in specialized harnesses, but a model trained on those runs learns to depend on help it won't get in production. Recursive Self-Rewrite (RSR) keeps the discoveries and drops the crutches: it reconstructs each success as a trajectory the model could have produced under a plain, general harness.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eZongxia Li and colleagues use a single base model, Qwen-3.8-27B, in every role. It first attempts roughly 3K self-curated terminal tasks under three different harnesses, which jointly solve 759 tasks — 34.3% more than the strongest harness alone. A planner then extracts each success into a runbook, a critic screens for leaked verifier or solution details and drives recursive revisions, and an executor follows approved runbooks in fresh sandboxes under the general harness. That pipeline turned 2,001 source successes into 11,094 rewritten trajectories for supervised fine-tuning.\u003c/p\u003e\n\u003cp\u003eThe authors report that training on the rewrites beats both the base model and direct SFT on the original trajectories. Pass@3 climbs from 57.0% to 74.2% on Terminal-Bench 2 and from 39.0% to 63.0% on their self-curated Terminal-Bench Hard, with smaller absolute gains on the hardest variants. It pairs naturally with the same group's recursive task synthesis work: one grows the tasks, the other grows usable solutions. arXiv, October 2026.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Zongxia Li",
+      "Yucheng Shi",
+      "Zhongzhi Li",
+      "Junyao Yang",
+      "Ruhan Wang",
+      "Chengsong Huang",
+      "Fuxiao Liu",
+      "Haitao Mi",
+      "Jordan Boyd-Graber",
+      "LeoweiLiang"
+    ],
+    "url": "https://arxiv.org/abs/2610.02826",
+    "published_at": "2026-10-02",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "synthetic-data",
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "agent",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-05",
+  "date": "2026-10-02",
+  "related": [
+    {
+      "id": "card_f5a54f",
+      "slug": "recursive-synthetic-terminal-tasks",
+      "type": "paper",
+      "title": "Growing Agent Training Tasks by Recursion, at Five Cents Each",
+      "hook": "Hand-authored long-horizon agent tasks cost hundreds of dollars apiece. RST grows them recursively from verified seeds — 37,484 tasks at roughly $0.05 each, with no ceiling in sight.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-05"
+    },
+    {
+      "id": "card_488a94",
+      "slug": "long-horizon-terminal-bench",
+      "type": "paper",
+      "title": "Long-Horizon-Terminal-Bench: Testing the Limits of Agents on Long-Horizon Terminal Tasks",
+      "hook": "46 terminal tasks that take hours, not minutes — and today's best agent still only nails 15% of them, with the average model managing barely 4%.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-09"
+    },
+    {
+      "id": "card_48a3f2",
+      "slug": "tua-bench-terminal-agents",
+      "type": "paper",
+      "title": "TUA-Bench: Benchmarking General-Purpose Terminal Agents",
+      "hook": "120 real terminal tasks — from email triage to PhD-level scientific workflows — show even Claude Opus 4.8 tops out around 66%, far from reliable general computer use.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-06-26"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_ff37ab#0",
+      "format": "flip",
+      "prompt": "Why not just fine-tune on successful trajectories produced under specialized harnesses?",
+      "back_html": "\u003cp\u003eThose runs rely on harness interventions that won't exist at deployment. RSR instead rewrites each win as a trajectory under a general harness the model will actually run in.\u003c/p\u003e"
+    },
+    {
+      "id": "card_ff37ab#1",
+      "format": "quiz",
+      "prompt": "What does RSR's critic check before a runbook is allowed to be replayed?",
+      "choices": [
+        {
+          "text": "That it doesn't leak the verifier or the solution",
+          "correct": true
+        },
+        {
+          "text": "That it is shorter than the original trajectory",
+          "correct": false
+        },
+        {
+          "text": "That a larger teacher model agrees with each step",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe critic screens runbooks for verifier and solution leakage and guides recursive revision, so the executor's fresh-sandbox replay is a genuine solve.\u003c/p\u003e"
+    },
+    {
+      "id": "card_ff37ab#2",
+      "format": "flip",
+      "prompt": "Where does RSR's training data come from — a stronger teacher, or the model itself?",
+      "back_html": "\u003cp\u003eThe model itself: one base model (Qwen-3.8-27B) discovers solutions under diverse harnesses and then plays planner, critic, and executor to rewrite them.\u003c/p\u003e"
+    }
+  ]
+}

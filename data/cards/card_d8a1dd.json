@@ -1,0 +1,120 @@
+{
+  "id": "card_d8a1dd",
+  "slug": "hybrid-attention-seesaw-effect",
+  "type": "paper",
+  "title": "Mechanics of Long-Context Hybrid Models: The Seesaw Between Window and Linear Attention",
+  "hook": "Hybrid LLMs pair full attention with a cheaper module, and the cheap module you pick decides how the model handles long context. Each choice wins in a different setting.",
+  "key_points": [
+    "Studies hybrids of full attention with sliding-window attention (SWA) or gated linear attention (GLA, GDN).",
+    "Seesaw Effect: linear-attention hybrids gain more from long-context continual pretraining; SWA hybrids extrapolate to unseen lengths better.",
+    "The authors attribute the split to the different positional inductive biases each attention type introduces.",
+    "SWA hybrids fall into short-context traps and need wider windows to benefit from long-context pretraining.",
+    "Proposed Sliding-Window Linear Attention gives 16x training-free length extrapolation, with 100% on a NIAH test at 64k context."
+  ],
+  "content_html": "\u003cp\u003eLLM architecture is moving from full attention everywhere toward hybrids, where a few full-attention layers are mixed with a cheaper module such as sliding-window attention (SWA) or a gated linear attention (GLA, Gated DeltaNet). Liu, He, and Qiu start a series asking why hybrids work and how to design them. Part 1.1 finds that the choice of cheap module largely determines how the model deals with long context.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe seesaw\u003c/h2\u003e\n\u003cp\u003eLinear-attention hybrids gain more from long-context continual pretraining, while SWA hybrids do better at length extrapolation, running past their training length with no extra training. The authors trace this to positional inductive bias: each attention type encodes position differently. They name several SWA failure modes, a \u0026quot;Short-Context Learning Trap\u0026quot;, \u0026quot;Short-Window Weariness\u0026quot;, and \u0026quot;Long-Window Laziness\u0026quot;, and conclude that SWA hybrids need extended windows to benefit from long-context pretraining.\u003c/p\u003e\n\u003ch2\u003eGetting both\u003c/h2\u003e\n\u003cp\u003eFor linear-attention hybrids, the authors describe what they call a Matthew Effect in position extrapolation and propose Sliding-Window Linear Attention, which combines the two mechanisms. They report 16x training-free length extrapolation while keeping 100% accuracy on a NIAH single-key test at 64k context. If you're choosing between SWA and linear attention for a hybrid, decide first whether the model will get long-context pretraining or has to extrapolate. Details are in the paper.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Xiaoran Liu",
+      "Ziwei He",
+      "Xipeng Qiu"
+    ],
+    "url": "https://arxiv.org/abs/2610.10114",
+    "published_at": "2026-10-07",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "attention-mechanisms",
+    "context-memory",
+    "papers-this-week"
+  ],
+  "tags": [
+    "attention",
+    "architecture",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-08",
+  "date": "2026-10-07",
+  "related": [
+    {
+      "id": "card_7ab593",
+      "slug": "sliding-window-beats-linear-attention",
+      "type": "paper",
+      "title": "Sliding Window Beats Linear Attention",
+      "hook": "The cheap baseline nobody bothered to run wins: sliding-window attention with sinks matches or beats retrofitted linear-attention models, and needs no post-training at all.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-28"
+    },
+    {
+      "id": "card_8c7d52",
+      "slug": "gated-delta-networks",
+      "type": "paper",
+      "title": "Feature Learning in Gated Delta Networks at Scale",
+      "hook": "muP lets you tune hyperparameters on a small model and transfer them to a huge one. This paper derives the equivalent rules for gated delta networks, so sub-quadratic models scale without re-tuning.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-06-02"
+    },
+    {
+      "id": "card_2c4ace",
+      "slug": "attention-amnesia-hybrid-llms",
+      "type": "paper",
+      "title": "Attention Amnesia: When Chain-of-Thought Tuning Breaks Long-Range Recall",
+      "hook": "Fine-tuning a hybrid LLM on chain-of-thought makes it reason better but quietly forget how to find a needle in a long haystack — and the fix is to just copy back two weight matrices.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-06-09"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_832133",
+      "slug": "rotary-position-embedding",
+      "type": "paper",
+      "title": "RoPE: Rotary Position Embedding",
+      "hook": "Encode position by rotating query/key vectors - relative distances then fall out of the dot product for free, no extra tokens or additive embeddings needed.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2021-04-20"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_d8a1dd#0",
+      "format": "quiz",
+      "prompt": "In the Seesaw Effect, which hybrid does better at length extrapolation without extra training?",
+      "choices": [
+        {
+          "text": "Full attention plus sliding-window attention",
+          "correct": true
+        },
+        {
+          "text": "Full attention plus gated linear attention",
+          "correct": false
+        },
+        {
+          "text": "Both perform the same; only continual pretraining separates them",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eSWA hybrids extrapolate better, while linear-attention hybrids benefit more from long-context continual pretraining. Neither wins in both settings.\u003c/p\u003e"
+    },
+    {
+      "id": "card_d8a1dd#1",
+      "format": "flip",
+      "prompt": "Why do the two kinds of hybrid behave differently on long context?",
+      "back_html": "\u003cp\u003eThe authors attribute it to positional inductive bias: sliding-window and linear attention each build in a different sense of position, which shapes how the hybrid extends to longer inputs.\u003c/p\u003e"
+    },
+    {
+      "id": "card_d8a1dd#2",
+      "format": "flip",
+      "prompt": "What do SWA hybrids need in order to benefit from long-context continual pretraining?",
+      "back_html": "\u003cp\u003eWider windows. With short windows they fall into what the authors call a short-context learning trap and gain little from the extra long-context training.\u003c/p\u003e"
+    }
+  ]
+}

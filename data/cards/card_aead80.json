@@ -1,0 +1,98 @@
+{
+  "id": "card_aead80",
+  "slug": "likelihood-is-not-authorship",
+  "type": "paper",
+  "title": "Likelihood Is Not Authorship: Measuring Human Contribution in AI-Assisted Writing",
+  "hook": "Scoring human contribution by how well the prompt predicts the text is easy to game: tell the model to copy a few random IDs and a title-only request looks more human.",
+  "key_points": [
+    "The question is shifting from 'did AI write this?' to 'how much of this did a human contribute?'",
+    "A popular approach scores contribution by how predictive the person's prompt is of the final text.",
+    "Specificity padding: asking the model to copy random IDs from the prompt makes a title-only request outscore one with real ideas.",
+    "The same articles can average 85% or 15% 'human' depending only on which prompt is on record.",
+    "Why: the score is a surprisal-weighted average, so rare copyable strings collect the credit regardless of meaning."
+  ],
+  "content_html": "\u003cp\u003eAs AI writing help becomes normal, the useful question is less \u0026quot;was AI used?\u0026quot; and more \u0026quot;how much of this is the person's?\u0026quot; One prominent line of work answers it with likelihood: the more the human's prompt predicts the final text, the more credit the human gets. Hasan Amin, Zhuoran Lu and Ming Yin (arXiv, Oct 2026) show this measure is easy to manipulate.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eGaming the score\u003c/h2\u003e\n\u003cp\u003eTheir trick, \u003cstrong\u003especificity padding\u003c/strong\u003e, just asks the model to copy a few random IDs from the prompt. That alone makes a title-only request look more human than one that supplies the article's key ideas. In a context-swap audit that holds each document fixed and only shows or hides the IDs, scores swing by a third to half of their range. The effect held on news and scientific abstracts, with LLMs from 3.8B to 753B parameters. The same articles averaged 85% or 15% \u0026quot;human\u0026quot; depending on which prompt was on record.\u003c/p\u003e\n\u003ch2\u003eWhy it breaks\u003c/h2\u003e\n\u003cp\u003eAn exact identity the authors call the \u003cstrong\u003ecredit ledger\u003c/strong\u003e explains it. The score is a surprisal-weighted average over the text, so rare strings the context makes copyable collect the credit, whatever they mean. A separate bound goes further: if the prompt itself might be machine-written, any transcript-only method can be off by half the contribution in the worst case. The authors conclude that likelihood alone can't establish authorship. You need evidence of what the person added and how the text was produced.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Hasan Amin",
+      "Zhuoran Lu",
+      "Ming Yin"
+    ],
+    "url": "https://arxiv.org/abs/2610.19767",
+    "published_at": "2026-10-14",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evals-safety",
+    "risks-policy",
+    "papers-this-week"
+  ],
+  "tags": [
+    "safety",
+    "nlp",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-15",
+  "date": "2026-10-14",
+  "related": [
+    {
+      "id": "card_f0a08e",
+      "slug": "neurips-ai-detector-desk-rejections",
+      "type": "news",
+      "title": "NeurIPS Desk-Rejected 178 Papers on an AI Detector's Say-So",
+      "hook": "A detector flagged 18.4% of a NeurIPS track's submissions as AI-generated and they were rejected with no human review — then researchers ran the track chairs' own papers through it.",
+      "importance": 4,
+      "difficulty": "intro",
+      "date": "2026-09-08"
+    },
+    {
+      "id": "card_fcdddc",
+      "slug": "tmlr-asked-authors-to-explain-their-papers",
+      "type": "news",
+      "title": "TMLR Asked Authors to Explain Their Own Papers",
+      "hook": "Facing ten submissions slated for desk rejection, TMLR tried something no detector can do: it invited the authors onto a call and asked them about their own work. Most could not answer.",
+      "importance": 3,
+      "difficulty": "intro",
+      "date": "2026-09-16"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_aead80#0",
+      "format": "quiz",
+      "prompt": "Why does 'specificity padding' inflate the human-contribution score?",
+      "choices": [
+        {
+          "text": "The score is surprisal-weighted, so rare strings the prompt makes copyable collect most of the credit, whatever they mean",
+          "correct": true
+        },
+        {
+          "text": "Random IDs confuse the tokenizer and break the likelihood computation",
+          "correct": false
+        },
+        {
+          "text": "The detector treats any prompt longer than the output as human-written",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe paper's \u0026quot;credit ledger\u0026quot; identity shows the score averages over the text weighted by surprisal. Unlikely-but-copyable strings dominate it, even when they carry no meaning.\u003c/p\u003e"
+    },
+    {
+      "id": "card_aead80#1",
+      "format": "flip",
+      "prompt": "What does the context-swap audit show about likelihood-based contribution scores?",
+      "back_html": "\u003cp\u003eHolding each document fixed and only showing or hiding the copied IDs swings its score by a third to half of the scale. The score depends on which prompt is on record, not on the text itself.\u003c/p\u003e"
+    },
+    {
+      "id": "card_aead80#2",
+      "format": "flip",
+      "prompt": "What does the paper say is needed beyond the transcript to establish human contribution?",
+      "back_html": "\u003cp\u003eEvidence of what the person actually added and how the text was produced. If the prompt itself could have been machine-written, transcript-only methods can miss by half the contribution in the worst case.\u003c/p\u003e"
+    }
+  ]
+}

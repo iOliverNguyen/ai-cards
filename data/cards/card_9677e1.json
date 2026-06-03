@@ -1,0 +1,123 @@
+{
+  "id": "card_9677e1",
+  "slug": "triadic-linear-attention",
+  "type": "paper",
+  "title": "Triadic Linear Attention: A 3D Memory for Recurrent Models",
+  "hook": "Linear attention writes key-times-value into a matrix. Triadic linear attention adds a second key and writes into a 3D tensor, so the state grows a lot while the parameter count barely moves.",
+  "key_points": [
+    "Linear attention's edge over plain RNNs is a bigger state: a matrix written by the outer product of key and value.",
+    "Triadic linear attention writes the outer product of a key, a second key, and a value into a third-order tensor.",
+    "Reads contract both key axes with two queries; an E-dim second key gives an E-fold larger state for just two extra projections.",
+    "It stays compatible with data-dependent forgetting, the delta rule, and chunkwise-parallel training.",
+    "Dropped into Gated DeltaNet and scalar-gated linear attention, it improves long-context modeling and recall over other ways to enlarge the state."
+  ],
+  "content_html": "\u003cp\u003eRecurrent models get constant-time inference by squeezing history into a fixed-size state, and\nhow big that state is largely decides how much they can remember. Linear attention got its edge\nover plain RNNs by upgrading the state from a vector to a matrix, written cheaply with an outer\nproduct of key and value. Sieberling, Kim and colleagues (MIT and IBM) push the same trick one\ndimension further.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003e\u003cstrong\u003eTriadic linear attention\u003c/strong\u003e adds a second key. Each step writes the outer product of key, second\nkey, and value into a third-order (3D) tensor. Reading contracts both key axes with two queries.\nThe state gets much bigger for almost no extra parameters: an E-dimensional second key multiplies\nthe state size by E and costs only two extra projections.\u003c/p\u003e\n\u003cp\u003eIts practical strength is fit. The construction works with data-dependent forgetting, the delta\nrule, and chunkwise-parallel training, so it can go straight into existing architectures. Applied\nto Gated DeltaNet and scalar-gated linear attention, the authors report substantially better\nlong-context language modeling and recall than other ways of enlarging the state. It arrives\nalongside RunningTensor, which independently\nproposes higher-order tensor states. Paper on \u003ca href=\"https://arxiv.org/abs/2609.36529\"\u003earXiv\u003c/a\u003e.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Oliver Sieberling",
+      "Bharat Runwal",
+      "David Jin",
+      "Ryan Chin",
+      "Rameswar Panda",
+      "Yoon Kim"
+    ],
+    "url": "https://arxiv.org/abs/2609.36529",
+    "published_at": "2026-09-29",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "attention-mechanisms",
+    "ssm-mamba",
+    "papers-this-week"
+  ],
+  "tags": [
+    "attention",
+    "architecture",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-05",
+  "date": "2026-09-29",
+  "related": [
+    {
+      "id": "card_6bbe1e",
+      "slug": "runningtensor-higher-order-recurrent-state",
+      "type": "paper",
+      "title": "Linear Attention's Memory Is a Matrix. Why Stop There?",
+      "hook": "Linear attention and SSMs compress history into a matrix — a second-order tensor. RunningTensor raises that to order o, buying memory capacity without leaving linear time.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-11"
+    },
+    {
+      "id": "card_8c7d52",
+      "slug": "gated-delta-networks",
+      "type": "paper",
+      "title": "Feature Learning in Gated Delta Networks at Scale",
+      "hook": "muP lets you tune hyperparameters on a small model and transfer them to a huge one. This paper derives the equivalent rules for gated delta networks, so sub-quadratic models scale without re-tuning.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-06-02"
+    },
+    {
+      "id": "card_331fce",
+      "slug": "switching-linear-attention",
+      "type": "paper",
+      "title": "Switching Linear Attention (SwiLA)",
+      "hook": "Linear attention keeps a fixed-size state but loses expressivity. SwiLA lets each output pick among several linear-attention memories on the fly — and sometimes beats softmax.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-30"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_7ed03d",
+      "slug": "what-is-attention",
+      "type": "concept",
+      "title": "What Is Attention?",
+      "hook": "Attention lets a model decide what to focus on: it scores how relevant each piece of input is to the current question, then blends them by those scores.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2018-06-24"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_9677e1#0",
+      "format": "flip",
+      "prompt": "Why does state size matter so much for recurrent models like linear attention?",
+      "back_html": "\u003cp\u003eThey compress all history into a fixed-size memory for constant-time inference, so how much that state can hold largely sets how well they recall long context.\u003c/p\u003e"
+    },
+    {
+      "id": "card_9677e1#1",
+      "format": "quiz",
+      "prompt": "How does triadic linear attention enlarge the recurrent state?",
+      "choices": [
+        {
+          "text": "It writes the outer product of two keys and a value into a 3D tensor",
+          "correct": true
+        },
+        {
+          "text": "It widens the key and value projections so the matrix state gets bigger",
+          "correct": false
+        },
+        {
+          "text": "It keeps a growing cache of past keys and values, like softmax attention",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eA second key adds a third axis to the state. An E-dimensional second key multiplies the state size by E while adding only two projections.\u003c/p\u003e"
+    },
+    {
+      "id": "card_9677e1#2",
+      "format": "flip",
+      "prompt": "Why does it matter that triadic linear attention supports the delta rule and chunkwise-parallel training?",
+      "back_html": "\u003cp\u003eIt can drop into existing linear-attention models like Gated DeltaNet without giving up their update rules or efficient training. That's where the authors report gains.\u003c/p\u003e"
+    }
+  ]
+}

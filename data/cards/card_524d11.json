@@ -1,0 +1,114 @@
+{
+  "id": "card_524d11",
+  "slug": "stepaudio-3-realtime",
+  "type": "paper",
+  "title": "StepAudio 3 Realtime: Think While You Speak",
+  "hook": "A reasoning model that pauses to think sounds broken on a phone call. StepAudio 3 Realtime runs private deliberation in parallel with speech, claiming reasoning quality at conversational latency.",
+  "key_points": [
+    "Organized around a continuous listen-converse-think-act loop rather than discrete request/response turns.",
+    "\"Seamless Duplex\" models both audio streams at once, so pauses, backchannels, and interruptions are handled natively.",
+    "\"Think-While-Speaking\" runs private reasoning in parallel with spoken delivery — the core trick for hiding deliberation latency.",
+    "\"Deep Perception\" reads acoustic cues (not just words) to infer intent.",
+    "An integrated Voice Agent runs tools asynchronously so a tool call doesn't freeze the conversation.",
+    "Reported: 73.0 macro on StepAudioChat in reasoning mode, 90.6 MMSU, 98.9 on Artificial Analysis Full-Duplex Bench, 56.0% macro success on tau-Voice."
+  ],
+  "content_html": "\u003cp\u003eVoice assistants have converged on a shape: transcribe, think, speak. StepAudio 3 Realtime argues that shape is the problem. Instead of a pipeline of turns, it's built around a continuous listen-converse-think-act loop, with the model's own audio and the user's modeled together so that interruption and overlap are the normal case rather than an error to recover from.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThree named components carry the design. Deep Perception reads acoustic cues beyond the words to infer what the user actually means. Seamless Duplex models synchronized audio streams, which is what makes pauses, backchannels, and mid-sentence interruptions behave naturally. Think-While-Speaking is the one that matters most for quality: private reasoning runs concurrently with spoken output, so the model can deliberate without the silence that normally gives away a reasoning pass. The authors report that with Think-While-Speaking enabled, dialogue and reasoning quality is comparable to dedicated reasoning models while the system still speaks in real time — 73.0 macro average on StepAudioChat in reasoning mode, 90.6 on MMSU, 98.9 Overall on the Artificial Analysis Full-Duplex Bench, and 56.0% macro task success on tau-Voice. A separate Voice Agent handles tool execution asynchronously so a lookup doesn't freeze the exchange. StepFun, arXiv 2026; the numbers are the authors' own reported results.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Bin Lin",
+      "Bo Zhao",
+      "Boyang Zhang",
+      "et al."
+    ],
+    "url": "https://arxiv.org/abs/2609.14005",
+    "published_at": "2026-09-12",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "video-audio",
+    "papers-this-week"
+  ],
+  "tags": [
+    "speech",
+    "multimodal",
+    "reasoning",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-09-17",
+  "date": "2026-09-12",
+  "related": [
+    {
+      "id": "card_2455b8",
+      "slug": "stepaudio-3-gen",
+      "type": "paper",
+      "title": "StepAudio 3 Gen: One Autoregressive Model for Speech, Music and Sound",
+      "hook": "General audio generation has converged on diffusion over continuous features. StepAudio 3 Gen goes the other way: discrete tokens, predicted autoregressively, for speech, music and effects alike.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-11"
+    },
+    {
+      "id": "card_6aae48",
+      "slug": "gemini-3-8-live",
+      "type": "news",
+      "title": "Gemini 3.8 Live and 3.8 Live Extended Thinking",
+      "hook": "Google split its voice model in two: one tuned for cheap, fluid conversation, one that reasons mid-sentence — and narrates the wait out loud so the silence doesn't feel broken.",
+      "importance": 4,
+      "difficulty": "intro",
+      "date": "2026-09-15"
+    },
+    {
+      "id": "card_3fb149",
+      "slug": "gpt-live-openai",
+      "type": "news",
+      "title": "GPT-Live: Full-Duplex Voice Models for ChatGPT",
+      "hook": "Voice assistants that wait their turn to speak have always felt a little robotic. GPT-Live listens and talks at the same time — interjecting a quiet 'mhmm' or letting you think, mid-sentence.",
+      "importance": 4,
+      "difficulty": "intro",
+      "date": "2026-07-08"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_524d11#0",
+      "format": "flip",
+      "prompt": "What tension does \"Think-While-Speaking\" resolve?",
+      "back_html": "\u003cp\u003eDeep deliberation costs time, but real-time speech has no room for a pause. Running private reasoning in parallel with spoken delivery lets the model deliberate without leaving silence on the line.\u003c/p\u003e"
+    },
+    {
+      "id": "card_524d11#1",
+      "format": "quiz",
+      "prompt": "What does \"Seamless Duplex\" model that a turn-based speech pipeline does not?",
+      "choices": [
+        {
+          "text": "Both audio streams simultaneously, so pauses, backchannels, and interruptions are native",
+          "correct": true
+        },
+        {
+          "text": "Two speakers' voices separated into distinct tracks for transcription",
+          "correct": false
+        },
+        {
+          "text": "Text and audio decoded from a shared token vocabulary",
+          "correct": false
+        },
+        {
+          "text": "Two models — one listening, one speaking — that alternate strictly",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eTurn-based systems assume one party talks at a time. Seamless Duplex models synchronized user and model audio streams, which is what makes mid-sentence interruption and \u0026quot;mhm\u0026quot; backchannels work.\u003c/p\u003e"
+    },
+    {
+      "id": "card_524d11#2",
+      "format": "flip",
+      "prompt": "Why does the integrated Voice Agent execute tools asynchronously?",
+      "back_html": "\u003cp\u003eA synchronous tool call would stall the dialogue while waiting on the result. Running it asynchronously keeps the conversation flowing while the call resolves in the background.\u003c/p\u003e"
+    }
+  ]
+}

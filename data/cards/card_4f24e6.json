@@ -1,0 +1,101 @@
+{
+  "id": "card_4f24e6",
+  "slug": "error-reproduction-agent-memory",
+  "type": "paper",
+  "title": "More Memory, Worse Agents: How Stored Lessons Recycle Their Own Mistakes",
+  "hook": "Agents that save rules and skills from past runs can lock in bad lessons: a flawed rule shapes new runs, which then produce the same flawed rule again.",
+  "key_points": [
+    "Self-improving agents store experience externally — raw trajectories, or abstractions like rules, summaries and skills.",
+    "Error reproduction: a faulty abstraction steers execution, and those trajectories regenerate the same error when re-abstracted.",
+    "So errors persist beyond direct reuse of the original bad memory.",
+    "Anti-Persistence keeps trajectories and outcomes but rebuilds task-specific guidance on demand, then discards it.",
+    "It achieved the best held-out success and lowest average LLM-call cost among evaluated memory designs."
+  ],
+  "content_html": "\u003cp\u003eLLM agents can get better across tasks without weight updates by saving experience in external memory. A key design question is what to keep: just the raw trajectories and outcomes, or also the rules, summaries and skills inferred from them. Ruhan Wang, Kishan Panaganti and Dongruo Zhou (arXiv, October 2026) show the second option has a hidden failure mode.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe feedback loop\u003c/h2\u003e\n\u003cp\u003eA wrong abstraction doesn't just get retrieved and reused. It also shapes new executions, and those trajectories become the raw material for new abstractions — which reproduce the original error. The authors call this error reproduction: mistakes regenerate through a cycle of abstraction, execution and re-abstraction, outliving the faulty memory that started them.\u003c/p\u003e\n\u003ch2\u003eThe fix\u003c/h2\u003e\n\u003cp\u003eTheir Anti-Persistence design accumulates trajectories and outcomes but reconstructs task-specific guidance on demand. An adaptive selector uses prior outcomes to decide whether and how to synthesize guidance, which is thrown away after the task. Indirect feedback through retained trajectories is still possible, but across benchmarks and backbones it achieved the highest held-out success and the lowest average LLM-call cost of the memory designs tested.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Ruhan Wang",
+      "Kishan Panaganti",
+      "Dongruo Zhou"
+    ],
+    "url": "https://arxiv.org/abs/2610.27406",
+    "published_at": "2026-10-19",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "context-memory",
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-22",
+  "date": "2026-10-19",
+  "related": [
+    {
+      "id": "card_5ba78b",
+      "slug": "agent-memory-dosing",
+      "type": "blog",
+      "title": "Agent Memory Is a Dose, Not a Switch",
+      "hook": "IBM Research tested how much extracted guideline memory to give an agent. The right amount depends on the model: strong ones absorb everything, weaker ones do better with curated retrieval.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-18"
+    },
+    {
+      "id": "card_c5b9fb",
+      "slug": "just-in-time-memory-agents",
+      "type": "paper",
+      "title": "Just-in-Time Memory: Curate Agent Memory When You Read It, Not When You Write It",
+      "hook": "Most agent memory decides what to keep before it knows the next task. JitMem stores raw trajectories and summarizes them only once the new task is in hand.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-09-23"
+    },
+    {
+      "id": "card_971f11",
+      "slug": "self-improving-agents-survey",
+      "type": "paper",
+      "title": "Self-Improvements in Modern Agentic Systems: A Survey",
+      "hook": "Self-improving agents are leaving the lab for production. This survey, co-authored by Jürgen Schmidhuber, gives the field a shared vocabulary for what an agent can update about itself, and what drives that update.",
+      "importance": 3,
+      "difficulty": "intro",
+      "date": "2026-07-14"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_4f24e6#0",
+      "format": "flip",
+      "prompt": "What is 'error reproduction' in agent memory?",
+      "back_html": "\u003cp\u003eA cycle where a faulty stored abstraction guides execution, and the resulting trajectories get re-abstracted into the same error — so it persists even after the original memory stops being reused directly.\u003c/p\u003e"
+    },
+    {
+      "id": "card_4f24e6#1",
+      "format": "quiz",
+      "prompt": "What does Anti-Persistence store long-term?",
+      "choices": [
+        {
+          "text": "Trajectories and outcomes only; guidance is synthesized per task and then discarded",
+          "correct": true
+        },
+        {
+          "text": "Only distilled rules and skills, discarding raw trajectories",
+          "correct": false
+        },
+        {
+          "text": "Nothing — it relies purely on the model's weights",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eIt separates accumulating experience from persisting abstractions, so a bad abstraction can't be reused as a stored object.\u003c/p\u003e"
+    }
+  ]
+}

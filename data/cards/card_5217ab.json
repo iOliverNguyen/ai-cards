@@ -1,0 +1,132 @@
+{
+  "id": "card_5217ab",
+  "slug": "deepseek-v4-1-flash-kv-compression",
+  "type": "paper",
+  "title": "DeepSeek V4.1-Flash: 890 Bytes of KV Cache per Token",
+  "hook": "Agents send far more tokens in than they get out. DeepSeek's answer: an architecture that spends half as many parameters reading as writing, and a KV cache squeezed to 890 bytes a token.",
+  "key_points": [
+    "552B-parameter multimodal MoE with up to one million tokens of context, pretrained on a 45T-token corpus.",
+    "A Causal Encoder-Decoder design activates 16B parameters per token when decoding but only 8B when prefilling.",
+    "Cross-layer KV reuse (Compressed Sparse Attention 2) plus FP4 KV caching cut the in-HBM cache to 890 bytes per token.",
+    "That's roughly a quarter of DeepSeek-V4-Flash's footprint; a replay trick shrinks the SSD-resident cache to about an eighth.",
+    "The authors report better performance than the baseline despite the smaller cache, and released checkpoints on Hugging Face."
+  ],
+  "content_html": "\u003cp\u003eDeepSeek released V4.1-Flash, a 552-billion-parameter multimodal mixture-of-experts model with a one-million-token context window, alongside a technical report that is mostly about one thing: making the KV cache small. The team's framing is that long-horizon agents have made workloads input-heavy, so prefill compute and the sheer size of the cache — in HBM, on SSD, and on the wire between them — now set the price of serving.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eTwo ideas do most of the work. The architecture is a Causal Encoder-Decoder that activates 16B parameters per token while decoding but only 8B while prefilling, so the cheap phase is the one that runs over the long input. On top of that, Compressed Sparse Attention 2 reuses KV entries across layers and the cache itself is stored in FP4, bringing the always-resident footprint to a reported 890 bytes per token — about a quarter of what DeepSeek-V4-Flash needed. A separate deployment trick the authors call SWA Bounded Replay cuts the persistent, SSD-or-host-memory portion to roughly an eighth.\u003c/p\u003e\n\u003cp\u003eThe model was pretrained on a 45T-token multimodal corpus and post-trained for agentic use, and DeepSeek reports it outperforms the baseline despite the smaller cache. Checkpoints are on Hugging Face; as always, the interesting confirmation will come from independent long-context evaluation rather than the report's own numbers.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "DeepSeek-AI"
+    ],
+    "url": "https://arxiv.org/abs/2609.19969",
+    "published_at": "2026-09-17",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "context-memory",
+    "inference",
+    "papers-this-week"
+  ],
+  "tags": [
+    "efficiency",
+    "inference",
+    "architecture",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-09-21",
+  "date": "2026-09-17",
+  "related": [
+    {
+      "id": "card_a42f25",
+      "slug": "deepseek-v4-1-flash",
+      "type": "news",
+      "title": "DeepSeek V4-1 Flash: A 552B Multimodal MoE With a Million-Token Window",
+      "hook": "DeepSeek's fast tier goes multimodal — a 552B-parameter mixture-of-experts backbone that takes context windows up to a million tokens.",
+      "importance": 3,
+      "difficulty": "intro",
+      "date": "2026-09-10"
+    },
+    {
+      "id": "card_e8e6f5",
+      "slug": "probabilistic-kv-cache-eviction",
+      "type": "paper",
+      "title": "KV Cache Eviction, Formalized",
+      "hook": "Everyone drops KV cache entries with clever heuristics. Formalize the problem properly and it turns into expectation estimation — which finally lets you correct for what you threw away.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-08-28"
+    },
+    {
+      "id": "card_688904",
+      "slug": "kv-cache-and-batching",
+      "type": "concept",
+      "title": "The KV Cache \u0026 Continuous Batching",
+      "hook": "Generating one token reuses every prior key and value - that growing cache is why LLM inference is memory-bound, and continuous batching is how servers fight back.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-11-09"
+    },
+    {
+      "id": "card_e32d38",
+      "slug": "llamacpp-deepseek-v4-flash-1m-context",
+      "type": "news",
+      "title": "A Hobbyist CUDA Kernel Brings DeepSeek-V4 Flash's Full 1M Context to One GPU",
+      "hook": "Missing CUDA support for DeepSeek-V4 Flash's sparse-attention indexer meant llama.cpp needed ~256GB of VRAM for 1M-token context. One contributor's kernel patch shrinks that to a single RTX 5090.",
+      "importance": 2,
+      "difficulty": "core",
+      "date": "2026-07-02"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_688904",
+      "slug": "kv-cache-and-batching",
+      "type": "concept",
+      "title": "The KV Cache \u0026 Continuous Batching",
+      "hook": "Generating one token reuses every prior key and value - that growing cache is why LLM inference is memory-bound, and continuous batching is how servers fight back.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-11-09"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_5217ab#0",
+      "format": "flip",
+      "prompt": "Why does DeepSeek V4.1-Flash activate fewer parameters during prefill than during decode?",
+      "back_html": "\u003cp\u003eAgentic workloads are input-heavy — far more tokens are read than generated. Its Causal Encoder-Decoder spends only 8B active parameters per prefill token versus 16B per decode token, putting the compute where the output is.\u003c/p\u003e"
+    },
+    {
+      "id": "card_5217ab#1",
+      "format": "quiz",
+      "prompt": "Which pair of techniques does the paper credit for the 890-bytes-per-token KV cache?",
+      "choices": [
+        {
+          "text": "Cross-layer KV reuse in Compressed Sparse Attention 2, combined with FP4 KV caching",
+          "correct": true
+        },
+        {
+          "text": "Evicting the oldest tokens once the window fills up",
+          "correct": false
+        },
+        {
+          "text": "Recomputing attention keys and values instead of storing them",
+          "correct": false
+        },
+        {
+          "text": "Distilling the model into a smaller student before serving",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eTwo independent levers multiply: sharing cache entries across layers cuts how many are stored, and FP4 cuts how many bits each one costs.\u003c/p\u003e"
+    },
+    {
+      "id": "card_5217ab#2",
+      "format": "flip",
+      "prompt": "Why is KV cache size, not parameter count, the bottleneck this paper attacks?",
+      "back_html": "\u003cp\u003eAt million-token contexts the cache — not the weights — dominates HBM and SSD capacity and the bandwidth needed to move it. Prefill compute and cache transfer, the paper argues, are what keep deployment costs high.\u003c/p\u003e"
+    }
+  ]
+}

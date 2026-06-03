@@ -1,0 +1,133 @@
+{
+  "id": "card_af90de",
+  "slug": "fusereg-layer-fusion-rae",
+  "type": "paper",
+  "title": "FuseReg: Regularizing Layer Fusion Mitigates the Reconstruction-Generation Gap in Representation Autoencoders",
+  "hook": "Shallow encoder layers reconstruct better; deep layers generate better. FuseReg trains the decoder on random layer subsets, and one decoder ends up good at both.",
+  "key_points": [
+    "Representation autoencoders (RAEs) reuse a pretrained visual encoder's features as the latent space for both a pixel decoder and a diffusion generator.",
+    "Which encoder layers to fuse is a trade-off: shallow layers keep fine detail, deep layers give better generation metrics.",
+    "FuseReg trains on random subsets of encoder layers, which the authors show penalizes sensitivity to cross-layer disagreement.",
+    "On ImageNet-256 with DINOv3-L, one FuseReg decoder handles full, sparse, and single-layer fusions without retraining, beating fixed-fusion decoders on PSNR.",
+    "Swapping in the FuseReg decoder alone cuts unguided gFID by 27% with the generator unchanged; regularizing diffusion training too gives a 29% cut on DiT-Base."
+  ],
+  "content_html": "\u003cp\u003eRepresentation autoencoders plug a strong pretrained vision encoder (such as DINOv3) into image generation by using its features as the latent space. That forces a design choice: which encoder layers make up the shared latent? Shallow layers help the pixel decoder reconstruct detail, and deeper layers help the generator. A fixed fusion recipe ties together two stages that want different things.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eFuseReg, from Hongyang Du, Yue Wang and colleagues (arXiv, September 2026), stops hand-picking layers and trains on random subsets of them. The authors argue this works as a regularizer against sensitivity to disagreement between layers. On ImageNet-256, one decoder reconstructs from many different fusions and beats specialized decoders on PSNR. It also improves generation: changing only the decoder lowered unguided gFID by 27%, and applying the same regularization to diffusion training lowered it by 29% on DiT-Base. The broader lesson is that you can narrow the reconstruction-generation gap by making the downstream models robust, without modifying the encoder.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Hongyang Du",
+      "Yunfei Xie",
+      "Junjie Ye",
+      "Jiawei Yang",
+      "Xiaoyan Cong",
+      "Haodong Zhang",
+      "Yongchao Huang",
+      "Haiyu Wu",
+      "Zongxia Li",
+      "Shihang Gui",
+      "Dawei Liu",
+      "Runhao Li",
+      "Jingcheng Ni",
+      "Chen Wei",
+      "Randall Balestriero",
+      "Yue Wang"
+    ],
+    "url": "https://arxiv.org/abs/2609.31620",
+    "published_at": "2026-09-25",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "text-to-image",
+    "diffusion",
+    "papers-this-week"
+  ],
+  "tags": [
+    "generative",
+    "vision",
+    "training",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-09-28",
+  "date": "2026-09-25",
+  "related": [
+    {
+      "id": "card_7e3221",
+      "slug": "latent-diffusion-models",
+      "type": "paper",
+      "title": "High-Resolution Image Synthesis with Latent Diffusion (Stable Diffusion)",
+      "hook": "Running diffusion on raw pixels is brutally expensive. Do it in a compressed latent space instead, and high-res text-to-image becomes cheap enough to run on a consumer GPU.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2021-12-20"
+    },
+    {
+      "id": "card_9f7fa7",
+      "slug": "dino",
+      "type": "paper",
+      "title": "DINO: Self-Supervised Vision Transformers",
+      "hook": "Train a Vision Transformer with no labels at all, and something surprising happens: its attention maps trace out object boundaries on their own.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2021-04-29"
+    },
+    {
+      "id": "card_098766",
+      "slug": "210m-dit-single-gpu",
+      "type": "blog",
+      "title": "Training a 210M Text-to-Image DiT on One GPU",
+      "hook": "3.5 days, one RTX PRO 6000, 4.2M images at 256². The samples aren't the point — the measurements from inside the model are.",
+      "importance": 2,
+      "difficulty": "deep",
+      "date": "2026-09-11"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_7e3221",
+      "slug": "latent-diffusion-models",
+      "type": "paper",
+      "title": "High-Resolution Image Synthesis with Latent Diffusion (Stable Diffusion)",
+      "hook": "Running diffusion on raw pixels is brutally expensive. Do it in a compressed latent space instead, and high-res text-to-image becomes cheap enough to run on a consumer GPU.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2021-12-20"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_af90de#0",
+      "format": "flip",
+      "prompt": "Why is choosing which encoder layers to fuse a trade-off in a representation autoencoder?",
+      "back_html": "\u003cp\u003eThe same latent feeds both the pixel decoder and the generator. Shallow layers preserve fine pixel detail (good for reconstruction), while deeper layers tend to give better generation metrics.\u003c/p\u003e"
+    },
+    {
+      "id": "card_af90de#1",
+      "format": "quiz",
+      "prompt": "What does FuseReg do in place of a fixed, heuristic layer fusion?",
+      "choices": [
+        {
+          "text": "Trains downstream models over random subsets of encoder layers",
+          "correct": true
+        },
+        {
+          "text": "Fine-tunes the pretrained encoder so all its layers agree",
+          "correct": false
+        },
+        {
+          "text": "Uses only the deepest encoder layer, since it generates best",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eFuseReg samples random layer subsets during training, which penalizes sensitivity to cross-layer disagreement. The pretrained encoder itself is left unchanged.\u003c/p\u003e"
+    },
+    {
+      "id": "card_af90de#2",
+      "format": "flip",
+      "prompt": "How can FuseReg improve generation quality without touching the diffusion generator?",
+      "back_html": "\u003cp\u003eReplacing only the decoder with a FuseReg decoder, which is robust to how layers are fused, cut unguided gFID by 27% while the RAEv2 DiT-XL generator stayed the same.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "id": "card_4d5be4",
+  "slug": "harness-evolution-ceiling",
+  "type": "paper",
+  "title": "Harness Evolution Hits a Ceiling: When Weight Training Should Begin",
+  "hook": "Should you improve your agent's harness or train its weights? Look at how it fails: process failures are a harness problem, bad answers are a weights problem.",
+  "key_points": [
+    "Label each failed trajectory by the first signal that fires: process failures (blocked calls, loops, budget out) vs. content failures.",
+    "A self-evolving harness fixes process failures; on DeepPlanning it lifts Qwen3.5-4B from 0.16 to 0.30 held-out.",
+    "Content failures — a delivered but poor plan — are what weight training is for.",
+    "LoRA adapters trained on evolved-harness trajectories internalize the gain: +0.13 held-out under the original harness.",
+    "A placebo adapter on answer-shuffled trajectories falls below the base model, so the gain isn't just more fine-tuning."
+  ],
+  "content_html": "\u003cp\u003eThere are two ways to improve a long-horizon LLM agent: change the harness around a frozen model, or train the model's weights. Tian et al. argue you can tell which one you need by reading the agent's failures.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eDiagnose by failure type\u003c/h2\u003e\n\u003cp\u003eThe authors label every failed trajectory by the first signal that fires. \u003cstrong\u003eProcess failures\u003c/strong\u003e — blocked calls, loops, exhausted step budgets — mean the agent never delivered. \u003cstrong\u003eContent failures\u003c/strong\u003e mean it delivered a poor plan. A self-evolving harness loop repairs the former: on DeepPlanning it lifts Qwen3.5-4B's held-out score from 0.16 to 0.30 and 9B from 0.32 to 0.44, with 4B's delivery rate rising from 55% to 90% — while content failures stay put.\u003c/p\u003e\n\u003ch2\u003eThen move it into the weights\u003c/h2\u003e\n\u003cp\u003eLoRA adapters trained on evolved-harness trajectories keep the gain even under the original harness (+0.13 held-out for both sizes). On 4B the adapter stacks with the evolved harness to more than double the held-out score; on 9B the adapter alone matches the full evolution line and cuts content failures from a quarter of trajectories to one in twenty. A placebo adapter trained on shuffled answers does worse than the base model. The loop also transfers to WebArena-Lite.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Yuan Tian",
+      "Bing Hu",
+      "Hao Wang",
+      "Binghang Lu",
+      "Fang Wu"
+    ],
+    "url": "https://arxiv.org/abs/2610.11655",
+    "published_at": "2026-10-08",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "agents",
+    "finetuning",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "training",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-12",
+  "date": "2026-10-08",
+  "related": [
+    {
+      "id": "card_c24f1d",
+      "slug": "harness-handbook",
+      "type": "paper",
+      "title": "Harness Handbook: Making Evolving Agent Harnesses Readable, Navigable, and Editable",
+      "hook": "An agent is only as good as its harness — the code that builds prompts, manages state, calls tools. The real bottleneck isn't editing that code, it's finding where a behavior lives in a huge codebase.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-14"
+    },
+    {
+      "id": "card_a57d51",
+      "slug": "milo-harness-discovery",
+      "type": "paper",
+      "title": "MILO: Automated Harness Discovery via Orchestrated Multi-Agent Evolution",
+      "hook": "The harness around a model can matter as much as the model. MILO evolves whole agent harnesses — and the search strategy itself — beating hand-built ones on Terminal-Bench.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-09-29"
+    },
+    {
+      "id": "card_b9fac2",
+      "slug": "learning-on-the-job-frozen-weight-agents",
+      "type": "paper",
+      "title": "Agents That Learn on the Job Without Weight Updates",
+      "hook": "An agent that cracks a hard request today starts from zero tomorrow. Distil each episode into a retrievable rule and a frozen model gets 2.6x better — no fine-tuning.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-24"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_4d5be4#0",
+      "format": "quiz",
+      "prompt": "An agent keeps hitting its step budget and looping on blocked tool calls. Which lever does the paper point to?",
+      "choices": [
+        {
+          "text": "Evolve the harness — these are process failures",
+          "correct": true
+        },
+        {
+          "text": "Train the weights — these are content failures",
+          "correct": false
+        },
+        {
+          "text": "Neither; raise the step budget",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eBlocked calls, loops, and exhausted budgets are process failures, which harness evolution repairs. Weight training targets content failures — poor delivered answers.\u003c/p\u003e"
+    },
+    {
+      "id": "card_4d5be4#1",
+      "format": "flip",
+      "prompt": "How do the authors show weights can absorb what the evolved harness taught?",
+      "back_html": "\u003cp\u003eLoRA adapters trained on evolved-harness trajectories add +0.13 held-out even under the original harness; on 9B the adapter alone matches the full evolution line.\u003c/p\u003e"
+    },
+    {
+      "id": "card_4d5be4#2",
+      "format": "flip",
+      "prompt": "What does the placebo adapter control rule out?",
+      "back_html": "\u003cp\u003eThat the gain comes from fine-tuning per se — an adapter trained on answer-shuffled trajectories actually falls below the base model.\u003c/p\u003e"
+    }
+  ]
+}

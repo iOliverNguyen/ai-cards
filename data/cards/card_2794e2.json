@@ -1,0 +1,122 @@
+{
+  "id": "card_2794e2",
+  "slug": "long-wam-world-action-model-context",
+  "type": "paper",
+  "title": "Long-WAM: Scaling the Context of World-Action Models",
+  "hook": "Giving a robot more video history only helps if its backbone learned to use the past. Long-WAM finds autoregressive pretraining is what makes long context pay off.",
+  "key_points": [
+    "Central finding: access to history isn't the same as using it — longer context helps far more with an autoregressively pretrained video backbone.",
+    "On RoboCasa GR-1, raising context from 0 to 19.2 s lifts success from 63.3% to 78.7%; a bidirectional init shows no net gain.",
+    "It first learns causal prediction from robot and egocentric video without action labels, then adapts to actions.",
+    "Streaming encoding and asynchronous execution keep it real-time: about 107 ms per action chunk on an RTX 5090.",
+    "On a Unitree G1, it hits 95% on dynamic cup stacking, where the compared Pi0.5 and Fast-WAM baselines succeed in 0 of 20."
+  ],
+  "content_html": "\u003cp\u003eReal-time robot control needs enough visual history to infer motion and task progress, but chewing through that history can slow every action. Long-WAM, from Huang, Liu, Fan and colleagues (arXiv, October 2026), is a model-plus-system framework for scaling the context of causal world-action models without breaking real-time constraints.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eAccess isn't use\u003c/h2\u003e\n\u003cp\u003eThe headline finding: simply feeding a model more history doesn't help unless its video backbone learned to use the past. With an autoregressively pretrained foundation, extending context from 0 to 19.2 seconds on RoboCasa GR-1 raises success from 63.3% to 78.7%; a bidirectionally pretrained initialization shows no net gain. The recipe learns causal prediction from robot and egocentric video without action labels, then keeps that history-to-future structure during action adaptation.\u003c/p\u003e\n\u003ch2\u003eMaking it fast\u003c/h2\u003e\n\u003cp\u003eStreaming observation encoding, asynchronous execution, and hardware-specific acceleration let it run on an RTX 5090, DGX Spark, and Jetson AGX Thor while still predicting the future — about 107 ms per action chunk on the 5090. The authors report the best results among compared methods on LIBERO-Long, RoboTwin 2.0, and DOMINO, and 95% success on dynamic cup stacking on a Unitree G1, where Pi0.5 and Fast-WAM succeeded in none of 20 trials.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Wei Huang",
+      "Bohan Zhang",
+      "Chenzhi Liu",
+      "Sifei Liu",
+      "Linxi Fan",
+      "et al."
+    ],
+    "url": "https://arxiv.org/abs/2610.10528",
+    "published_at": "2026-10-07",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "robotics",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "vision",
+    "generative",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-08",
+  "date": "2026-10-07",
+  "related": [
+    {
+      "id": "card_b9d1db",
+      "slug": "world-action-models-survey",
+      "type": "paper",
+      "title": "World Action Models: A Survey",
+      "hook": "Robots are learning to imagine the future before acting. This survey untangles 'world action models' from video generators and VLA policies — and finds them converging on one idea.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-06-18"
+    },
+    {
+      "id": "card_0dc810",
+      "slug": "pi-zero",
+      "type": "paper",
+      "title": "π0: A Vision-Language-Action Model",
+      "hook": "π0 is a generalist robot policy: it takes camera images, joint angles, and a plain-language instruction, and outputs smooth action sequences — folding laundry, bussing tables, bagging groceries.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2024-10-31"
+    },
+    {
+      "id": "card_da23fd",
+      "slug": "robottt-context-scaling-robot-policies",
+      "type": "paper",
+      "title": "RoboTTT: Context Scaling for Robot Policies",
+      "hook": "Robot policies mostly look at the last step or two. NVIDIA's RoboTTT pushes visuomotor context to 8,000 timesteps without slowing inference — and finds performance keeps climbing the whole way.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-16"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_b9d1db",
+      "slug": "world-action-models-survey",
+      "type": "paper",
+      "title": "World Action Models: A Survey",
+      "hook": "Robots are learning to imagine the future before acting. This survey untangles 'world action models' from video generators and VLA policies — and finds them converging on one idea.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-06-18"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_2794e2#0",
+      "format": "quiz",
+      "prompt": "In Long-WAM, when does extending visual history substantially improve robot success?",
+      "choices": [
+        {
+          "text": "When the video foundation was pretrained autoregressively (causally)",
+          "correct": true
+        },
+        {
+          "text": "Whenever context is longer, regardless of how the backbone was pretrained",
+          "correct": false
+        },
+        {
+          "text": "Only when the backbone was pretrained bidirectionally",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eLonger context lifted GR-1 success from 63.3% to 78.7% with AR pretraining, while a bidirectionally pretrained init showed no net gain.\u003c/p\u003e"
+    },
+    {
+      "id": "card_2794e2#1",
+      "format": "flip",
+      "prompt": "Why is long visual history useful for real-time robot control?",
+      "back_html": "\u003cp\u003eIt lets the policy infer motion and task progress — but processing it can delay action, so Long-WAM pairs it with streaming encoding and async execution.\u003c/p\u003e"
+    },
+    {
+      "id": "card_2794e2#2",
+      "format": "flip",
+      "prompt": "What data does Long-WAM learn causal prediction from before action adaptation?",
+      "back_html": "\u003cp\u003eRobot and egocentric videos without action labels; it then preserves that history-to-future structure when adapting to actions.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "id": "card_5fa537",
+  "slug": "reply-masking-video-conversations",
+  "type": "paper",
+  "title": "Video Models Get Worse Across Turns, and Their Own Replies Are Why",
+  "hook": "Give a video model all the clues at once and it answers well; spread them over a chat and accuracy drops sharply. Hiding the model's own earlier replies wins much of it back.",
+  "key_points": [
+    "Across 18 models and 10,023 verified queries, clues spread over turns kept 75.2% of single-turn accuracy; a single-turn list kept 97.0%.",
+    "That is a 21.8-point conversational drop beyond the effect of list formatting.",
+    "Keeping the model's own earlier replies explains a large share of the loss; wrong early commitments bias later answers.",
+    "Retained replies make the model less sensitive to the frames that actually hold the evidence.",
+    "Reply Masking, omitting or position-masking past assistant turns, is a zero-extra-pass inference-time fix."
+  ],
+  "content_html": "\u003cp\u003eVideo-language models often answer correctly when every clue arrives in one message, then fail when the same clues arrive over several turns, even though the video stays visible throughout. Suresh, Sonale, Lalla and Balasubramanian measured this across 18 open-weight and proprietary models, 6,822 videos and 10,023 annotation-verified queries.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eA single-turn clue list kept 97.0% of the accuracy of a single prose prompt. Spreading the clues over turns kept only 75.2%, a 21.8-point drop that formatting alone doesn't explain. Controlled history interventions point at the model's own earlier replies as a major cause, alongside fragmented user turns. Wrong early commitments actively bias later answers, and retained replies make the model less responsive to the frames that hold the evidence. Removing them restored that sensitivity in all seven models tested.\u003c/p\u003e\n\u003cp\u003eThe suggested fix is cheap: omit or position-mask prior assistant replies at inference time. This echoes text-only findings that a model's own history can quietly hurt accuracy; see the related card on conversation history.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Ananth K Suresh",
+      "Yadynesh D Sonale",
+      "Anuj Lalla",
+      "Vineeth N Balasubramanian"
+    ],
+    "url": "https://arxiv.org/abs/2611.36473",
+    "published_at": "2026-11-26",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "vlms",
+    "context-memory",
+    "papers-this-week"
+  ],
+  "tags": [
+    "multimodal",
+    "vision",
+    "inference",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-30",
+  "date": "2026-11-26",
+  "related": [
+    {
+      "id": "card_f24d5a",
+      "slug": "conversation-history-silent-cost",
+      "type": "paper",
+      "title": "The Silent Cost of Conversation History in LLM Reasoning",
+      "hook": "Keeping a model's own earlier replies in context can quietly wreck its accuracy, and the usual quality metrics don't warn you. Keep task state outside the transcript.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-11-15"
+    },
+    {
+      "id": "card_9e90a2",
+      "slug": "context-rot-is-attention-competition",
+      "type": "paper",
+      "title": "Length Is Cheap, Competition Is Not: Attention Predicts Context Rot in Retrieval",
+      "hook": "Long inputs don't break retrieval — rivals do. Neutral filler up to 32K tokens costs nothing; one conflicting statement can multiply the loss by up to 110x.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-11-03"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_5fa537#0",
+      "format": "flip",
+      "prompt": "What simple inference-time fix recovers much of the multi-turn accuracy drop in video models?",
+      "back_html": "\u003cp\u003eReply Masking: omit or position-mask the model's own earlier replies. It needs no extra forward pass.\u003c/p\u003e"
+    },
+    {
+      "id": "card_5fa537#1",
+      "format": "quiz",
+      "prompt": "How does keeping the model's earlier replies hurt video understanding?",
+      "choices": [
+        {
+          "text": "It dulls the model's sensitivity to the frames that hold the evidence",
+          "correct": true
+        },
+        {
+          "text": "It pushes video frames out of the context window",
+          "correct": false
+        },
+        {
+          "text": "It makes the model refuse to answer later questions",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eFrames stay visible the whole time, but retained replies, especially wrong early commitments, make the model lean on its own text instead of the evidence.\u003c/p\u003e"
+    }
+  ]
+}

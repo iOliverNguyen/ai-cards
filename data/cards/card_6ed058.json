@@ -1,0 +1,97 @@
+{
+  "id": "card_6ed058",
+  "slug": "attention-at-absolute-zero",
+  "type": "paper",
+  "title": "Attention at Absolute Zero: Hard Attention That Scales 1,000x",
+  "hook": "Soft attention smears its weight as inputs grow. Read the scores at zero temperature, on pairs of items, and a small layer stays exact on sets 1,000 times larger than in training.",
+  "key_points": [
+    "Attention scores candidate supporting items (\"witnesses\") and reads the scores at some temperature.",
+    "This layer keeps state on pairs (a, b) and judges each third item k through the legs (a, k) and (k, b).",
+    "It reads at zero temperature: keep the best witness and how many tie with it, pass on only comparison bits.",
+    "On maximum retrieval it is right on 99.95%+ of sets 1,000x larger than training; a soft-count version falls to 42%.",
+    "Next to a frozen 7B LM it chains family relations exactly at 1,000 statements after training on 16."
+  ],
+  "content_html": "\u003cp\u003eAttention scores candidate supports of an answer, which Mostafa Mohsenvand (arXiv, November 2026) calls witnesses, and reads those scores at a temperature. The paper argues that soft reading is what breaks at scale: weight disperses, small score gaps go unresolved and a soft state drifts. Its fix is a higher-order layer that keeps state on pairs of items and reads witnesses at zero temperature.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eFor a pair (a, b), each third item k is a witness judged through its legs (a, k) and (k, b). The layer keeps the best witness and the number tied with it, passes on only bits comparing such counts, rebuilds its pair state from the input at every loop, and is trained from answers alone. On maximum retrieval it is right on at least 99.95% of sets 1,000 times larger than in training across ten seeds; the same network trained with a soft count drops to 42% at 4,096 items. The author reports beating the best published model on CLRS-30 without hints, deciding 2-SAT and two-colouring exactly at 500 variables (but not parity, as the theory predicts), and, next to a frozen 7B language model, chaining family relations exactly at 1,000 statements after training on 16. On CLUTRR from text it lifts an open 7B model from 33% to 65%. These are a single author's claims on structured reasoning tasks, but the lesson about soft attention and length generalization is broadly useful.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Mostafa 'Neo' Mohsenvand"
+    ],
+    "url": "https://arxiv.org/abs/2611.11937",
+    "published_at": "2026-11-17",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "attention-mechanisms",
+    "generalization",
+    "papers-this-week"
+  ],
+  "tags": [
+    "attention",
+    "reasoning",
+    "architecture",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-11-19",
+  "date": "2026-11-17",
+  "related": [
+    {
+      "id": "card_80120a",
+      "slug": "transformer-length-generalization-algebra",
+      "type": "paper",
+      "title": "Which Tasks Do Transformers Extrapolate To? Now Decidable",
+      "hook": "Transformers sometimes handle sequences longer than they trained on, sometimes not. For regular languages there's now a complete characterization — and a polynomial-time algorithm to check.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-08-13"
+    },
+    {
+      "id": "card_d96d86",
+      "slug": "recurrent-looped-transformer",
+      "type": "paper",
+      "title": "Recurrent Looped Transformer: Depth That Grows With the Sequence",
+      "hook": "A transformer gives every token the same fixed depth, so it can't keep a running tally. Feed each token's final state into the next and parity suddenly generalizes to 6x the training length.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-10-06"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_6ed058#0",
+      "format": "flip",
+      "prompt": "What goes wrong with soft attention as the number of items grows?",
+      "back_html": "\u003cp\u003eWeight disperses across many items, small gaps between learned scores go unresolved, and a soft state drifts; each design choice here removes one of these.\u003c/p\u003e"
+    },
+    {
+      "id": "card_6ed058#1",
+      "format": "quiz",
+      "prompt": "What does reading attention scores \"at zero temperature\" mean in this layer?",
+      "choices": [
+        {
+          "text": "Keep only the best-scoring witness and the count tied with it",
+          "correct": true
+        },
+        {
+          "text": "Freeze the attention weights after training",
+          "correct": false
+        },
+        {
+          "text": "Average all scores uniformly before the softmax",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eAt zero temperature softmax becomes a hard max; the layer keeps the best witness and its tie count, passing on only comparison bits.\u003c/p\u003e"
+    },
+    {
+      "id": "card_6ed058#2",
+      "format": "flip",
+      "prompt": "Why does the layer keep its state on pairs of items?",
+      "back_html": "\u003cp\u003eSo it can judge a relation between a and b through third items k via the legs (a, k) and (k, b), which supports chaining relations.\u003c/p\u003e"
+    }
+  ]
+}

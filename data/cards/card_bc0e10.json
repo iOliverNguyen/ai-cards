@@ -1,0 +1,107 @@
+{
+  "id": "card_bc0e10",
+  "slug": "linear-knowledge-generalizes-after-finetuning",
+  "type": "paper",
+  "title": "Knowledge That Is Linear Before Fine-Tuning Generalizes After It",
+  "hook": "Whether fine-tuning on a fact generalizes depends less on whether the model can recall it than on how linearly readable that knowledge already is inside the model.",
+  "key_points": [
+    "'Active' facts support generalization beyond their own recall; 'inert' facts can be recalled but don't.",
+    "Test: relabel a relation (Europe -\u003e crab, Asia -\u003e zebra), train Paris -\u003e crab, then check whether Munich -\u003e crab.",
+    "Across 11 models and 70 relations, linear probe readability predicts generalization (r = 0.87 to 0.92).",
+    "The link holds after controlling for recall accuracy, fine-tuning set size and pretraining frequency.",
+    "A wrong label often maps back to the probe's guess: Munich -\u003e zebra means the model 'thought' Asia."
+  ],
+  "content_html": "\u003cp\u003eMehri and Schütze ask why some facts a model knows help it learn new things, while others stay isolated. They separate \u003cem\u003eactive\u003c/em\u003e facts, which support generalization, from \u003cem\u003einert\u003c/em\u003e ones, which the model can recall but doesn't build on.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe setup builds new relations from old ones. Take place -\u0026gt; continent (Paris -\u0026gt; Europe), relabel each continent with an arbitrary animal (Europe -\u0026gt; crab), and fine-tune on Paris -\u0026gt; crab for some subjects without revealing the rule. Does the model then say Munich -\u0026gt; crab? Across eleven models and 70 relations, the best predictor is how linearly readable the original relation is in the pretrained representations: within each model, Pearson r = 0.87 to 0.92. The effect survives controls for recall accuracy, data size and pretraining frequency, and holds across thirteen other label categories.\u003c/p\u003e\n\u003cp\u003eThe errors are telling too. Map a wrong label back through the relabeling and it usually lands on the linear probe's guess rather than the model's own recalled answer. The practical lesson: being able to recall something is a weak signal for transfer, while linear structure in the representations is a strong one.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Faridoun Mehri",
+      "Hinrich Schütze"
+    ],
+    "url": "https://arxiv.org/abs/2610.22300",
+    "published_at": "2026-10-15",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "interpretability",
+    "finetuning",
+    "papers-this-week"
+  ],
+  "tags": [
+    "interpretability",
+    "paper",
+    "training"
+  ],
+  "importance": 4,
+  "difficulty": "deep",
+  "created_at": "2026-10-19",
+  "date": "2026-10-15",
+  "related": [
+    {
+      "id": "card_7fa8c5",
+      "slug": "learning-a-fact-vs-retrieving-it",
+      "type": "paper",
+      "title": "Learning a Fact Is Not Learning How to Retrieve It",
+      "hook": "A model that completes \"The capital of X is\" may still fail on \"The capital of X:\". Knowing a fact and knowing how to retrieve it are learned separately — and retrieval can come first.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-02"
+    },
+    {
+      "id": "card_23931b",
+      "slug": "linear-representation-hypothesis-group-action",
+      "type": "paper",
+      "title": "The Linear Representation Hypothesis Needs a Group Action",
+      "hook": "\"Concepts are directions in activation space\" sounds like one claim. It's really a family — and which one you're testing depends on what you count as the same representation.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-22"
+    },
+    {
+      "id": "card_81e0ae",
+      "slug": "two-hop-generalization",
+      "type": "paper",
+      "title": "It Knows Both Facts and Still Can't Chain Them",
+      "hook": "A model can store 'A is B' and 'B is C' and still fail at 'what is A's C?'. Transformers trained from scratch show why: lower layers build the intermediate, upper layers don't reason over it.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-07"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_bc0e10#0",
+      "format": "quiz",
+      "prompt": "In this study, what best predicts whether fine-tuning on a relabeled relation generalizes to held-out subjects?",
+      "choices": [
+        {
+          "text": "How linearly readable the original relation is in pretrained representations",
+          "correct": true
+        },
+        {
+          "text": "Whether the model can recall the original facts accurately",
+          "correct": false
+        },
+        {
+          "text": "How often the subjects appear in pretraining text",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eLinear readability correlated with generalization at r = 0.87 to 0.92 within each model, and the link held when recall accuracy and pretraining frequency were controlled for.\u003c/p\u003e"
+    },
+    {
+      "id": "card_bc0e10#1",
+      "format": "flip",
+      "prompt": "What's the difference between an 'active' and an 'inert' fact?",
+      "back_html": "\u003cp\u003eBoth can be recalled. An active fact also supports generalization beyond its own recall in a new task; an inert one doesn't.\u003c/p\u003e"
+    },
+    {
+      "id": "card_bc0e10#2",
+      "format": "flip",
+      "prompt": "Why is 'Munich -\u003e zebra' informative when the right answer was 'crab'?",
+      "back_html": "\u003cp\u003eMapping zebra back through the relabeling gives Asia. These recovered answers tend to match the linear probe's top guesses, so the error shows what the model's internal representation encoded.\u003c/p\u003e"
+    }
+  ]
+}

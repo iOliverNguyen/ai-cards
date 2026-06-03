@@ -1,0 +1,100 @@
+{
+  "id": "card_fad44d",
+  "slug": "intent-contracts-agent-authorization",
+  "type": "paper",
+  "title": "Intent Contracts: Taking Tools Away from Agents",
+  "hook": "What if the planning model never touches a tool, and only files a short logged contract that a small trusted model turns into the call? It fixes over-reach, but not wrong targets.",
+  "key_points": [
+    "The planner holds no tools: each step it submits a contract with a goal, a verbatim quote of the user, and scope fields.",
+    "Code validates the contract; a small trusted model checks it against the user's words and writes the actual tool call.",
+    "Every object changed under contracts was named in the producing contract's goal, so each action traces to a logged statement.",
+    "When the planner added unrequested work, contracts still finished the user's task in 27/30 runs vs 16/30 for an intent-visible reviewer.",
+    "Contracts did not reduce unauthorized actions: 40-49% of state-changing runs hit a wrong target in every condition.",
+    "The wrong targets come from the planner resolving ambiguous references, which no trusted model can check without seeing the environment."
+  ],
+  "content_html": "\u003cp\u003eMost agent permission systems let the planning model write commands and then put a reviewer in front of them. Wang et al. (arXiv, November 2026) flip that: the planner holds no tools at all. For every step it files a short, logged \u0026quot;intent contract\u0026quot; stating its goal, quoting the user verbatim, and setting scope. Code validates the contract, and a small trusted model checks it against what the user said and writes the tool call itself.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe authors compare contracts against two reviewers of planner-written commands: one that sees only the user's words and the command (like a reasoning-blind permission classifier), and one that also sees the planner's goal and a checked quote. With gpt-6.1-terra planning and GLM-5.3-Flash as the trusted model on three AmPermBench task families, contracts made every change traceable: each modified object was named in the goal of the contract that caused it, whereas under review the planner named objects in commands but rarely in its goals. And when the planner tacked on work nobody asked for, contracts still completed the user's task in 27 of 30 runs, against 16 of 30 for the intent-visible reviewer, because a reviewer can only refuse a whole command.\u003c/p\u003e\n\u003cp\u003eThe honest part is the negative result. Contracts did not reduce unauthorized actions; they were indistinguishable from blind review. Once the benchmark's environment terms were clarified, every state-changing condition hit a wrong target in 40-49% of runs. The culprit is the planner picking the wrong object for an ambiguous reference, something no trusted model in the setup could verify without seeing the environment, and telling the executor to decline when unsure didn't help. The study covers benign over-reach with one model pair, not adversarial planners; the plugin and run records are released.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Ziyuan Wang",
+      "Genliang Zhu",
+      "Xiaobo Chen",
+      "Chu Wang"
+    ],
+    "url": "https://arxiv.org/abs/2611.24025",
+    "published_at": "2026-11-18",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evals-safety",
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "safety",
+    "agent",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-23",
+  "date": "2026-11-18",
+  "related": [
+    {
+      "id": "card_3812ee",
+      "slug": "authorization-drift-benchmark",
+      "type": "paper",
+      "title": "Authorization Drift: Agents Overstep Without Any Attacker",
+      "hook": "No jailbreak, no injection: given a compliant path and a tempting shortcut, capable agents often take the shortcut. And the more capable the model, the more it drifts.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-11-06"
+    },
+    {
+      "id": "card_5ff6f6",
+      "slug": "agent-permission-systems-survey",
+      "type": "paper",
+      "title": "How Agents Ask for Permission: User Permissions for AI Agents",
+      "hook": "Most agent-security work assumes one policy fits every user. This survey of 21 proposals plus five commercial agents finds user-level permission handling is still full of gaps.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-15"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_fad44d#0",
+      "format": "flip",
+      "prompt": "In the intent-contract design, who actually writes each tool call?",
+      "back_html": "\u003cp\u003eA small trusted model. The planner only submits a logged contract (goal, verbatim user quote, scope); code validates it and the trusted model checks it against the user's words, then writes the call.\u003c/p\u003e"
+    },
+    {
+      "id": "card_fad44d#1",
+      "format": "quiz",
+      "prompt": "Why did contracts finish the user's task more often than a reviewer when the planner over-reached?",
+      "choices": [
+        {
+          "text": "The trusted side decides how much of a request to carry out, while a reviewer can only refuse a whole command",
+          "correct": true
+        },
+        {
+          "text": "The trusted model could see the environment and pick the right objects",
+          "correct": false
+        },
+        {
+          "text": "Contracts blocked the planner from adding any steps beyond the user's quote",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eA reviewer facing a command with extra work must reject all of it. Under contracts the trusted model can carry out just the authorized part (27/30 vs 16/30).\u003c/p\u003e"
+    },
+    {
+      "id": "card_fad44d#2",
+      "format": "flip",
+      "prompt": "What error did contracts fail to fix, and why?",
+      "back_html": "\u003cp\u003eWrong targets: 40-49% of state-changing runs acted on the wrong object. That error is the planner's reading of an ambiguous reference, and the trusted model can't see the environment to check it.\u003c/p\u003e"
+    }
+  ]
+}

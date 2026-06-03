@@ -1,0 +1,103 @@
+{
+  "id": "card_261997",
+  "slug": "bias-steering-captures-confidence",
+  "type": "paper",
+  "title": "LLM 'Bias Directions' Capture Confidence, Not Fairness",
+  "hook": "Steering a model along its 'debiasing direction' does cut measured bias, but mostly by making it less confident about everything, not by fixing its preferences.",
+  "key_points": [
+    "The debiasing direction is built by contrasting activations on anti-biased versus biased prompts.",
+    "Analysis shows it is dominated by model confidence, pointing from high- to low-probability token regions.",
+    "Steering along it lowers bias scores because the model becomes less confident, even on unrelated tasks.",
+    "That explains why debiasing steering vectors generalize poorly and hurt general performance.",
+    "Isolating a linear bias representation separate from confidence is hard; read steering results with care."
+  ],
+  "content_html": "\u003cp\u003eActivation steering, nudging a model's hidden states along a learned direction at inference time, is a popular lightweight way to debias LLMs. Its track record is mixed: steering vectors often generalize poorly and have side effects. Buttigieg, Madigan, Kamalaruban and Burrell (arXiv, October 2026) look at what the usual debiasing direction actually encodes. It is obtained by contrasting activations on anti-biased versus biased prompts.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eWhat they found\u003c/h2\u003e\n\u003cp\u003eThe direction is dominated by model confidence. It points from regions of high-probability tokens to low-probability ones rather than capturing anything specific to bias. Steering along it does reduce measured bias, but as a side effect of making the model less confident, including on tasks that have nothing to do with bias.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eThis explains the inconsistent results of steering-based debiasing. It also warns that disentangling a linear \u0026quot;bias\u0026quot; representation from confidence is genuinely hard. Before trusting a steering vector's label, check what else it moves.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Stephanie Buttigieg",
+      "Maeve Madigan",
+      "Parameswaran Kamalaruban",
+      "Stuart Burrell"
+    ],
+    "url": "https://arxiv.org/abs/2610.08559",
+    "published_at": "2026-10-06",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "interpretability",
+    "evals-safety",
+    "papers-this-week"
+  ],
+  "tags": [
+    "interpretability",
+    "alignment",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-08",
+  "date": "2026-10-06",
+  "related": [
+    {
+      "id": "card_23931b",
+      "slug": "linear-representation-hypothesis-group-action",
+      "type": "paper",
+      "title": "The Linear Representation Hypothesis Needs a Group Action",
+      "hook": "\"Concepts are directions in activation space\" sounds like one claim. It's really a family — and which one you're testing depends on what you count as the same representation.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-22"
+    },
+    {
+      "id": "card_819a37",
+      "slug": "correctness-direction-hidden-states",
+      "type": "paper",
+      "title": "Correctness Is a Direction in a Language Model's Hidden States",
+      "hook": "Fifty labeled examples are enough to find a direction in hidden space that picks right answers far better than the model's own probabilities. Models know more than they say.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-03"
+    },
+    {
+      "id": "card_6db282",
+      "slug": "probe-direction-property-of-prompt",
+      "type": "paper",
+      "title": "A Probe Direction Is a Property of Its Prompt",
+      "hook": "Two published studies disagree about whether bigger models better sense they're being evaluated. Both trends are reproducible from one design — by changing only the prompt.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-08-13"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_261997#0",
+      "format": "flip",
+      "prompt": "What does the standard LLM debiasing steering direction mostly encode, according to this paper?",
+      "back_html": "\u003cp\u003eModel confidence. It points from regions of high-probability tokens toward low-probability ones, not toward a representation of bias.\u003c/p\u003e"
+    },
+    {
+      "id": "card_261997#1",
+      "format": "quiz",
+      "prompt": "Why does steering along this direction lower measured bias?",
+      "choices": [
+        {
+          "text": "It makes the model less confident overall, including on tasks unrelated to bias",
+          "correct": true
+        },
+        {
+          "text": "It removes stereotyped associations from the model's knowledge",
+          "correct": false
+        },
+        {
+          "text": "It teaches the model to refuse questions about demographic groups",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe bias reduction is a side effect of lowered confidence, which also explains the poor generalization and collateral performance loss.\u003c/p\u003e"
+    }
+  ]
+}

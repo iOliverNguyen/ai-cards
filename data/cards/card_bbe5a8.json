@@ -1,0 +1,127 @@
+{
+  "id": "card_bbe5a8",
+  "slug": "semi-opd-offline-student-rollouts",
+  "type": "paper",
+  "title": "When Do We Need On-Policy Distillation? Distilling on Offline Student Rollouts Is Often Better",
+  "hook": "On-policy distillation is the hot recipe, but sampling fresh student rollouts isn't always worth it. Distilling on the initial student's offline rollouts often wins — and trains faster.",
+  "key_points": [
+    "Semi-OPD: sample rollouts once from the initial student, then distill the teacher's signal on those fixed, offline trajectories.",
+    "Across 17 teacher-student pairs (1.5B to 235B), Semi-OPD beat standard OPD in 14, with up to +13.6% accuracy and 11.4x faster training.",
+    "Which to pick depends on teacher-student alignment, measured by an output-token overlap ratio: OPD only pays off when overlap is high.",
+    "Good distillation needs data that is on-policy for both student and teacher; for misaligned pairs, long student rollouts drift off the teacher's distribution.",
+    "Semi-OPD distills on shorter contexts while still covering full trajectories, which the authors find keeps it more stable."
+  ],
+  "content_html": "\u003cp\u003eOn-policy distillation (OPD) — letting a student generate its own rollouts and having a teacher score every token — has become a go-to way to transfer capabilities into smaller models. A team led by NVIDIA researchers (Siyan Zhao, Pavlo Molchanov, and colleagues, with UCLA's Aditya Grover) asks whether that constant fresh sampling is always worth paying for. Their answer: often not. A simpler variant, Semi-OPD, samples rollouts once from the initial student and distills on those offline trajectories, and it beat OPD in 14 of 17 teacher-student pairs.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe authors report gains of up to +13.6% accuracy and an 11.4x training speedup over OPD, across pairs ranging from 1.5B to 235B parameters. The deciding factor is how aligned teacher and student are at the start, which they quantify with an output-token overlap ratio: OPD only helps when the two already produce highly overlapping tokens.\u003c/p\u003e\n\u003cp\u003eTheir explanation is that effective distillation needs data that is on-policy with respect to \u003cem\u003eboth\u003c/em\u003e models. OPD guarantees the student side, but for a misaligned pair the student's rollouts wander further from anything the teacher would write as the context grows, weakening the teacher's signal — the same teacher-side mismatch \u003ca href=\"https://arxiv.org/abs/2609.38360\"\u003eSCOUT\u003c/a\u003e tackles from a different angle. Semi-OPD distills on shorter contexts while still covering full trajectories and exposes the student to more teacher-preferred tokens, which the authors find makes it more stable. They frame the work as a prompt to rethink when OPD is actually needed, and to test stronger OPD variants on meaningful teacher-student pairs.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Siyan Zhao",
+      "Yonggan Fu",
+      "Jindong Jiang",
+      "Shih-Yang Liu",
+      "Song Bian",
+      "Byung-Kwan Lee",
+      "Sharath Turuvekere Sreenivas",
+      "Wenliang Dai",
+      "Hanrong Ye",
+      "Aditya Grover",
+      "Pavlo Molchanov"
+    ],
+    "url": "https://arxiv.org/abs/2610.11291",
+    "published_at": "2026-10-08",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "distillation",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "efficiency",
+    "reasoning",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-12",
+  "date": "2026-10-08",
+  "related": [
+    {
+      "id": "card_f801d2",
+      "slug": "scout-off-policy-teacher-opd",
+      "type": "paper",
+      "title": "On the Off-Policy Teacher in On-Policy Distillation",
+      "hook": "On-policy distillation is on-policy for the student — but off-policy for the teacher, who must grade prefixes it would never write. SCOUT trains the teacher to cope.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-29"
+    },
+    {
+      "id": "card_3211c3",
+      "slug": "on-policy-vs-off-policy-distillation-dynamics",
+      "type": "paper",
+      "title": "On-Policy or Off-Policy Learning? A Systematic Study of Distillation Dynamics",
+      "hook": "Is on-policy data the secret to better distillation? A controlled study says the KL direction and learning rate matter more than whose rollouts you train on.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-28"
+    },
+    {
+      "id": "card_583f5a",
+      "slug": "opd-teaches-skills-not-knowledge",
+      "type": "paper",
+      "title": "On-Policy Distillation Teaches New Skills but Not New Knowledge",
+      "hook": "On-policy distillation makes students reason better — but a controlled study finds it barely moves new facts. It teaches models to compose what they already know.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-10-07"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_c31cb7",
+      "slug": "knowledge-distillation",
+      "type": "paper",
+      "title": "Distilling the Knowledge in a Neural Network",
+      "hook": "A big model's softened probabilities say more than hard labels - they reveal how classes relate, so training a small model to mimic them transfers knowledge a one-hot target never could.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2015-03-09"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_bbe5a8#0",
+      "format": "flip",
+      "prompt": "How does Semi-OPD differ from standard on-policy distillation (OPD)?",
+      "back_html": "\u003cp\u003eOPD keeps sampling fresh rollouts from the current student. Semi-OPD samples rollouts once from the \u003cem\u003einitial\u003c/em\u003e student and distills the teacher's signal on those fixed, offline trajectories.\u003c/p\u003e"
+    },
+    {
+      "id": "card_bbe5a8#1",
+      "format": "quiz",
+      "prompt": "According to the paper, when is standard OPD the better choice over Semi-OPD?",
+      "choices": [
+        {
+          "text": "When teacher and student are highly aligned, with a high output-token overlap ratio",
+          "correct": true
+        },
+        {
+          "text": "Whenever the teacher is much larger than the student",
+          "correct": false
+        },
+        {
+          "text": "Whenever training compute is limited",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe authors find the choice hinges on teacher-student alignment, measured by output-token overlap: OPD helps only when overlap is high. Semi-OPD is also the cheaper option.\u003c/p\u003e"
+    },
+    {
+      "id": "card_bbe5a8#2",
+      "format": "flip",
+      "prompt": "Why can OPD's distillation signal weaken for misaligned teacher-student pairs?",
+      "back_html": "\u003cp\u003eDistillation needs data on-policy for both models. For misaligned pairs, student rollouts drift further off the teacher's distribution as context grows, so the teacher grades prefixes it would never write.\u003c/p\u003e"
+    }
+  ]
+}

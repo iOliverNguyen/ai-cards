@@ -1,0 +1,119 @@
+{
+  "id": "card_3211c3",
+  "slug": "on-policy-vs-off-policy-distillation-dynamics",
+  "type": "paper",
+  "title": "On-Policy or Off-Policy Learning? A Systematic Study of Distillation Dynamics",
+  "hook": "Is on-policy data the secret to better distillation? A controlled study says the KL direction and learning rate matter more than whose rollouts you train on.",
+  "key_points": [
+    "Controlled strong-to-weak distillation that independently varies rollout policy, token-level KL direction, and learning rate.",
+    "KL direction shapes task performance and output coverage more clearly than rollout policy does.",
+    "Learning rate, not rollout policy, governs forgetting and how sparse the parameter updates are.",
+    "Forward KL is robust to rollout policy; reverse KL is sensitive and favors student-generated rollouts.",
+    "On-policy data helped generalize to harder Countdown variants, but the edge didn't reliably survive later RLVR."
+  ],
+  "content_html": "\u003cp\u003eOn-policy learning — training on the student's own generations — has been credited with less catastrophic forgetting, sparser updates and better generalization. But comparisons between SFT and RL usually change many things at once. Julianna Piskorz, Antonin Berthon and Mihaela van der Schaar isolate the rollout policy in a controlled strong-to-weak distillation setup across Llama3 and Qwen2.5 on scientific, medical and arithmetic reasoning tasks.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eWhat they found\u003c/h2\u003e\n\u003cp\u003eRollout policy turns out not to be the main driver. The token-level KL direction more clearly shapes task performance and output coverage, while the learning rate governs forgetting and update sparsity. Analyzing KL gradients explains why: forward KL is remarkably robust to who generated the rollouts, whereas reverse KL is sensitive and prefers student-generated ones. On-policy data did help generalization to harder Countdown variants under both KL directions, but that advantage didn't reliably survive a later RLVR stage. The conclusions held without gradient clipping, with sampled KL estimators, and on longer-reasoning tasks.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003e\u0026quot;Go on-policy\u0026quot; isn't a universal rule. Whether it pays off depends on the objective, the evaluation and the optimizer settings — so check your KL direction and learning rate before crediting the data.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Julianna Piskorz",
+      "Antonin Berthon",
+      "Mihaela van der Schaar"
+    ],
+    "url": "https://arxiv.org/abs/2609.35259",
+    "published_at": "2026-09-28",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "distillation",
+    "rlhf",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "reasoning",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-05",
+  "date": "2026-09-28",
+  "related": [
+    {
+      "id": "card_822dbf",
+      "slug": "geometry-of-on-policy-distillation",
+      "type": "paper",
+      "title": "On the Geometry of On-Policy Distillation",
+      "hook": "On-policy distillation isn't a midpoint between fine-tuning and RL — it carves its own narrow path through parameter space, locking into a low-dimensional subspace early in training.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-06-05"
+    },
+    {
+      "id": "card_c31cb7",
+      "slug": "knowledge-distillation",
+      "type": "paper",
+      "title": "Distilling the Knowledge in a Neural Network",
+      "hook": "A big model's softened probabilities say more than hard labels - they reveal how classes relate, so training a small model to mimic them transfers knowledge a one-hot target never could.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2015-03-09"
+    },
+    {
+      "id": "card_63a204",
+      "slug": "direct-on-policy-distillation",
+      "type": "paper",
+      "title": "Weak-to-Strong Generalization via Direct On-Policy Distillation",
+      "hook": "RL post-training gets pricier as models scale, since it needs the strong model's own rollouts. Direct-OPD reuses a cheap RL run on a small model instead, transferring the direction RL moved it.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-07-06"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_c31cb7",
+      "slug": "knowledge-distillation",
+      "type": "paper",
+      "title": "Distilling the Knowledge in a Neural Network",
+      "hook": "A big model's softened probabilities say more than hard labels - they reveal how classes relate, so training a small model to mimic them transfers knowledge a one-hot target never could.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2015-03-09"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_3211c3#0",
+      "format": "quiz",
+      "prompt": "In this controlled study, which factor most clearly governed forgetting and update sparsity?",
+      "choices": [
+        {
+          "text": "Learning rate",
+          "correct": true
+        },
+        {
+          "text": "Whether rollouts were on-policy or off-policy",
+          "correct": false
+        },
+        {
+          "text": "Token-level KL direction",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eEffects often credited to on-policy learning — less forgetting, sparser updates — tracked the learning rate instead.\u003c/p\u003e"
+    },
+    {
+      "id": "card_3211c3#1",
+      "format": "flip",
+      "prompt": "How do forward and reverse KL differ in sensitivity to rollout policy?",
+      "back_html": "\u003cp\u003eForward KL stays stable and strong whichever policy produced the rollouts; reverse KL is much more sensitive and favors student-generated (on-policy) rollouts.\u003c/p\u003e"
+    },
+    {
+      "id": "card_3211c3#2",
+      "format": "flip",
+      "prompt": "Where did on-policy data still show an advantage, and how durable was it?",
+      "back_html": "\u003cp\u003eIt improved generalization to harder variants of the Countdown arithmetic task under both KL directions — but that advantage didn't reliably persist after subsequent RLVR.\u003c/p\u003e"
+    }
+  ]
+}

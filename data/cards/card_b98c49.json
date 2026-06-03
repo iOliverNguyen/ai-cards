@@ -1,0 +1,128 @@
+{
+  "id": "card_b98c49",
+  "slug": "self-index-self-evolving-search-index",
+  "type": "paper",
+  "title": "SELF-INDEX: A Retrieval Index That Rewrites Its Own Keys",
+  "hook": "Tuning an index to its corpus is still a human job — diagnose the misses, change the strategy, reprocess. SELF-INDEX hands that loop to the system itself.",
+  "key_points": [
+    "Retrieval quality depends on index keys: how well each document's representation exposes the knowledge inside it.",
+    "The best key strategy varies by retrieval environment, so no fixed optimization recipe performs consistently.",
+    "SELF-INDEX's Optimizer diagnoses retrieval shortfalls, selectively revises the responsible keys, and validates each revision before committing it.",
+    "A Query Simulator proactively invents additional information needs, so the index can evolve past the queries already on hand.",
+    "Gains hold across corpora and retrievers, and carry downstream to search agents and agent memory retrieval."
+  ],
+  "content_html": "\u003cp\u003eRetrieval systems represent each document through index keys, and how well those keys expose what a document actually contains sets a ceiling on retrieval quality. The awkward part is that the right representation depends on the environment — corpus, retriever, query distribution — so evolving an index has stayed a human loop: notice the failures, rethink the strategy, reprocess everything.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eLee and colleagues propose SELF-INDEX, which closes that loop without a person in it. An Optimizer component diagnoses retrieval shortfalls on its own, revises only the index keys responsible, and validates each revision before the index is updated. Because reacting to observed failures only ever fixes what the query log happens to contain, a Query Simulator generates additional plausible information needs, letting the index evolve toward demand it hasn't seen yet.\u003c/p\u003e\n\u003cp\u003eThe authors report consistent retrieval improvements across diverse corpora and retrievers, ahead of existing index-optimization methods, and show the benefit carrying downstream: search agents get both more effective and more efficient, and agent memory systems do better at pulling up useful past interactions.\u003c/p\u003e",
+  "source": {
+    "name": "Hugging Face Daily Papers (arXiv)",
+    "authors": [
+      "Sangam Lee",
+      "Wonjae Lee",
+      "Sunghwan Kim",
+      "Deogyong Kim",
+      "Jaehoon Kim",
+      "Daye Nam",
+      "SeongKu Kang",
+      "Dongha Lee"
+    ],
+    "url": "https://arxiv.org/abs/2609.19656",
+    "published_at": "2026-09-17",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "rag",
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "rag",
+    "agent",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-09-21",
+  "date": "2026-09-17",
+  "related": [
+    {
+      "id": "card_a51449",
+      "slug": "autoindex-representation-programs",
+      "type": "paper",
+      "title": "AutoIndex: Learning Representation Programs for Retrieval",
+      "hook": "Stop tuning the retriever — tune the documents. AutoIndex searches for executable programs that rewrite and reorganize docs before indexing, lifting recall on every task with BM25 left untouched.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-21"
+    },
+    {
+      "id": "card_22915d",
+      "slug": "searchos-open-domain-search-agents",
+      "type": "paper",
+      "title": "SearchOS-V1: Towards Robust Open-Domain Information-Seeking Agent Collaboration",
+      "hook": "Search agents forget what they've already tried and loop on failed queries, burning their budget. SearchOS gives them a shared, persistent memory of what's been searched, found, and failed.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-16"
+    },
+    {
+      "id": "card_2b912a",
+      "slug": "retrievalrouter-query-aware-pipeline-selection",
+      "type": "paper",
+      "title": "RetrievalRouter: Pick the Retrieval Pipeline Per Query",
+      "hook": "Retrieval forces a choice between accurate-but-slow and fast-but-blind. A router reading only the query text claims both: 2.5% more accurate, 12.4x faster than the best static pipeline.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-26"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_b43f8e",
+      "slug": "what-is-rag",
+      "type": "concept",
+      "title": "Why RAG? Grounding LLMs in Your Data",
+      "hook": "An LLM only knows what it was trained on — until it's stale, private, or just wrong. RAG bolts on a search step so the model answers from your data and can cite it.",
+      "importance": 4,
+      "difficulty": "intro",
+      "date": "2026-06-02"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_b98c49#0",
+      "format": "flip",
+      "prompt": "Why can't a single fixed index-optimization strategy work everywhere?",
+      "back_html": "\u003cp\u003eWhat makes a good index key depends on the retrieval environment — the corpus, the retriever, and the kinds of queries asked. A recipe tuned for one setting doesn't transfer, which is why index tuning has stayed human-driven.\u003c/p\u003e"
+    },
+    {
+      "id": "card_b98c49#1",
+      "format": "quiz",
+      "prompt": "What does SELF-INDEX's Query Simulator add beyond the Optimizer?",
+      "choices": [
+        {
+          "text": "It invents additional information needs so the index can evolve past the queries already available",
+          "correct": true
+        },
+        {
+          "text": "It rewrites user queries at retrieval time to match existing keys",
+          "correct": false
+        },
+        {
+          "text": "It benchmarks competing retrievers and picks the best one",
+          "correct": false
+        },
+        {
+          "text": "It compresses the index to reduce storage cost",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe Optimizer is reactive — it fixes observed failures. The simulator makes the loop proactive by generating demand the logs haven't seen yet.\u003c/p\u003e"
+    },
+    {
+      "id": "card_b98c49#2",
+      "format": "flip",
+      "prompt": "What safeguard keeps the self-evolving loop from degrading the index?",
+      "back_html": "\u003cp\u003eEach revision is validated before the index is updated, and only the keys responsible for a diagnosed shortfall are revised rather than the whole index being reprocessed.\u003c/p\u003e"
+    }
+  ]
+}

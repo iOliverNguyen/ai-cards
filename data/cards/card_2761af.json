@@ -1,0 +1,131 @@
+{
+  "id": "card_2761af",
+  "slug": "memory-tax-net-value-agent-memory",
+  "type": "paper",
+  "title": "Memory Tax: When Agent Memory Loses to Plain RAG",
+  "hook": "Many dedicated agent-memory systems score below naive retrieval over the raw history. The cost has a name: memory tax, the evidence lost when memory rewrites what happened.",
+  "key_points": [
+    "Large evaluation across benchmarks and backbones: many dedicated memory systems underperform naive RAG over raw history.",
+    "Frames memory's net value against RAG: memory benefit (gains) minus memory tax (losses).",
+    "The tax comes from the same reorganizing and distilling that memory is designed to do, which can drop or obscure evidence.",
+    "Argues evaluations should report memory's net value over direct retrieval, not standalone scores."
+  ],
+  "content_html": "\u003cp\u003eLong-running agents increasingly ship with a dedicated memory layer that summarizes, reorganizes and distills what happened. \u0026quot;Memory Tax\u0026quot; (He, Han, Zhai and colleagues, October 2026) asks a blunt question: is that better than just retrieving from the raw history? Across several benchmarks and model backbones, many dedicated memory systems turned out to underperform naive RAG, a negative net value.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe authors split memory's net value into a \u003cstrong\u003ememory benefit\u003c/strong\u003e (gains over direct retrieval) and a \u003cstrong\u003ememory tax\u003c/strong\u003e (losses). Both come from the same place. Memory changes how information is organized and accessed, which can help, for example by consolidating facts. But every rewrite can also remove or blur evidence that a later question needed. The paper focuses on the overlooked tax: how it arises from system design and from evaluation choices.\u003c/p\u003e\n\u003cp\u003eThe practical takeaway is to treat raw-history retrieval as the baseline any memory system has to beat. An earlier small study with a similar name, MemoryTax, reached a similar conclusion from the other side: agents grepping the raw log beat curated memory.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Xuan He",
+      "Sining Zhoubian",
+      "Ruozhen Yang",
+      "Jiawei Han",
+      "ChengXiang Zhai"
+    ],
+    "url": "https://arxiv.org/abs/2610.34073",
+    "published_at": "2026-10-25",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "context-memory",
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "agent",
+    "rag",
+    "benchmark"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-10-29",
+  "date": "2026-10-25",
+  "related": [
+    {
+      "id": "card_596d6f",
+      "slug": "memorytax-agent-memory",
+      "type": "paper",
+      "title": "MemoryTax: Does Designed Agent Memory Still Help Once the Model Can Search?",
+      "hook": "Mem0 and Zep decide what to remember before any question arrives. With a strong model, a coding agent grepping the raw history won on both accuracy and cost.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-21"
+    },
+    {
+      "id": "card_50201f",
+      "slug": "naive-rag-vs-agentic-memory",
+      "type": "paper",
+      "title": "Is Complex Agentic Memory Always Needed? Naive RAG Is Stronger Than We Thought",
+      "hook": "Plain dense retrieval plus reranking over the raw chat history beat elaborate agentic memory systems on most long-conversation benchmarks. Keeping the raw text is the reason.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-10-22"
+    },
+    {
+      "id": "card_c5b9fb",
+      "slug": "just-in-time-memory-agents",
+      "type": "paper",
+      "title": "Just-in-Time Memory: Curate Agent Memory When You Read It, Not When You Write It",
+      "hook": "Most agent memory decides what to keep before it knows the next task. JitMem stores raw trajectories and summarizes them only once the new task is in hand.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-09-23"
+    },
+    {
+      "id": "card_88ed6b",
+      "slug": "test-time-memory-evolution",
+      "type": "paper",
+      "title": "Test-Time Memory Evolution: Learn During Discovery Without Touching the Weights",
+      "hook": "Updating model weights during a search for new math results works, but it's expensive. Updating an external memory of distilled lessons instead won on all five tasks at a fraction of the compute.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-23"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_b43f8e",
+      "slug": "what-is-rag",
+      "type": "concept",
+      "title": "Why RAG? Grounding LLMs in Your Data",
+      "hook": "An LLM only knows what it was trained on — until it's stale, private, or just wrong. RAG bolts on a search step so the model answers from your data and can cite it.",
+      "importance": 4,
+      "difficulty": "intro",
+      "date": "2026-06-02"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_2761af#0",
+      "format": "flip",
+      "prompt": "What is 'memory tax' in agent memory systems?",
+      "back_html": "\u003cp\u003eThe performance lost compared with retrieving directly from raw history, caused by memory reorganizing or distilling information in ways that drop or obscure evidence.\u003c/p\u003e"
+    },
+    {
+      "id": "card_2761af#1",
+      "format": "quiz",
+      "prompt": "What baseline does the paper use to judge whether agent memory is worth it?",
+      "choices": [
+        {
+          "text": "Naive RAG over the raw interaction history",
+          "correct": true
+        },
+        {
+          "text": "A model with no access to history at all",
+          "correct": false
+        },
+        {
+          "text": "A human annotator reading the full history",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eMemory's net value is measured as gains and losses relative to direct retrieval from raw history, and many memory systems come out negative.\u003c/p\u003e"
+    },
+    {
+      "id": "card_2761af#2",
+      "format": "flip",
+      "prompt": "Why can the features that make memory useful also hurt it?",
+      "back_html": "\u003cp\u003eReorganizing facts or distilling preferences is meant to help, but the same rewriting can remove details a later question needs.\u003c/p\u003e"
+    }
+  ]
+}

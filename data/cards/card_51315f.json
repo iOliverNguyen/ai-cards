@@ -1,0 +1,119 @@
+{
+  "id": "card_51315f",
+  "slug": "encoder-free-mllm-scaling-laws",
+  "type": "paper",
+  "title": "Scaling Laws for Encoder-Free Multimodal Pretraining",
+  "hook": "Do multimodal models need a pretrained vision encoder? Scaling laws suggest its head start fades — encoder-free models are predicted to catch up around 10^22 FLOPs.",
+  "key_points": [
+    "Most MLLMs bolt on a pretrained vision encoder; encoder-free models learn vision straight from raw pixels.",
+    "On text loss, the two designs have nearly overlapping loss-compute frontiers.",
+    "On multimodal loss, encoder-free lags at small scale but is predicted to catch up near 10^22 FLOPs.",
+    "Dropping the encoder shifts the compute-optimal allocation for multimodal loss toward larger models.",
+    "The LLM takes over the encoder's job: visual processing moves to earlier layers and bidirectional visual attention helps more with scale."
+  ],
+  "content_html": "\u003cp\u003eNearly every multimodal LLM starts from a pretrained vision encoder, which gives it a strong visual prior. Encoder-free models skip it and learn from raw pixels in one unified architecture — simpler, but nobody had mapped how they scale. Lin Chen and colleagues fit scaling laws for both designs side by side.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eOn the text objective the two are nearly indistinguishable. On the multimodal objective, encoder-free models underperform at small scale but are predicted to catch up at around 10^22 FLOPs, which the authors note is well within practical pretraining budgets. Dropping the encoder also shifts the compute-optimal multimodal allocation toward bigger models. Inside the network, the language model adapts to fill the gap: visual processing moves earlier, bidirectional interaction among visual tokens pays off more with compute, and expert routing for visual tokens concentrates. The conclusion is that the encoder's head start is a small-scale advantage — a strong argument for revisiting the default architecture.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Lin Chen",
+      "Bolin Ni",
+      "Qi Yang",
+      "Lan Jiang",
+      "Kun Ding",
+      "Xiaoran Fan",
+      "Hower Yang",
+      "Ying Wang",
+      "Shiming Xiang"
+    ],
+    "url": "https://arxiv.org/abs/2609.35457",
+    "published_at": "2026-09-28",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "vlms",
+    "pretraining",
+    "papers-this-week"
+  ],
+  "tags": [
+    "multimodal",
+    "vision",
+    "architecture",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-10-01",
+  "date": "2026-09-28",
+  "related": [
+    {
+      "id": "card_95ee83",
+      "slug": "neomme-single-tower-encoder",
+      "type": "paper",
+      "title": "NeoMME: Stop Paying for a Generative VLM When All You Need Is an Encoder",
+      "hook": "Document retrievers like ColPali repurpose generative VLMs as encoders and inherit all the overhead. NeoMME is pretrained from scratch as one bidirectional encoder.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-31"
+    },
+    {
+      "id": "card_892cbb",
+      "slug": "vlm-condition-encoder-localization-gap",
+      "type": "paper",
+      "title": "Where VLM Localization Signal Actually Hides in Editing Pipelines",
+      "hook": "VLMs are great at pointing to objects on their own — but bolt one onto a diffusion image editor and that skill seems to vanish. It didn't leave, it just hid somewhere editing pipelines don't look.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-07-07"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_51315f#0",
+      "format": "flip",
+      "prompt": "What happens to the vision encoder's advantage as compute grows, per this study?",
+      "back_html": "\u003cp\u003eIt shrinks. Encoder-free models trail at small scale on multimodal loss but are predicted to catch up around 10^22 FLOPs.\u003c/p\u003e"
+    },
+    {
+      "id": "card_51315f#1",
+      "format": "quiz",
+      "prompt": "How does removing the vision encoder change compute-optimal scaling?",
+      "choices": [
+        {
+          "text": "It shifts the multimodal optimum toward larger models, leaving text nearly unchanged",
+          "correct": true
+        },
+        {
+          "text": "It shifts both text and multimodal optima toward more data and smaller models",
+          "correct": false
+        },
+        {
+          "text": "It has no effect on the compute-optimal allocation",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eWithout a visual prior, the model needs more parameters to learn vision itself; the text objective's optimum barely moves.\u003c/p\u003e"
+    },
+    {
+      "id": "card_51315f#2",
+      "format": "quiz",
+      "prompt": "What internal change signals the LLM absorbing the encoder's role?",
+      "choices": [
+        {
+          "text": "Visual processing moves to earlier layers",
+          "correct": true
+        },
+        {
+          "text": "Visual tokens are dropped after the first layer",
+          "correct": false
+        },
+        {
+          "text": "Text tokens stop attending to image tokens",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe authors also see bidirectional attention among visual tokens become more useful and expert routing for visual tokens become more concentrated.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "id": "card_90502f",
+  "slug": "mem-sql-history-aware-text-to-sql",
+  "type": "paper",
+  "title": "MEM-SQL: Reusing Verified Past Queries Makes Text-to-SQL Cheaper and Better",
+  "hook": "Real analysts rarely ask questions in isolation; yesterday's verified SQL often holds today's joins. Remembering it lifts accuracy and cuts tokens by three-quarters.",
+  "key_points": [
+    "Most text-to-SQL benchmarks score questions independently, ignoring earlier queries that could supply joins or calculations.",
+    "HARE: 1,600 requests built from 823 verified queries, annotated for whole-query adaptation versus partial reuse.",
+    "MEM-SQL stores whole-query templates, reusable SQL blocks, and mappings from domain concepts to schema elements.",
+    "It consults the schema only when no memory layer matches well enough (on-demand schema linking).",
+    "Across six LLMs, execution accuracy rose from 37.1% to 50.0% with 76.6% fewer input tokens and 68.8% lower latency.",
+    "Combining several past queries into a new structure remains hard: accuracy falls from 56.7% to 29.7%."
+  ],
+  "content_html": "\u003cp\u003eWang et al. (arXiv, Nov 2026; featured on Hugging Face Daily Papers) argue that text-to-SQL is usually evaluated as if every question were the first one asked about a database. In practice, verified earlier queries often already contain the hard parts of a new one.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThey build HARE, a history-aware benchmark whose requests are derived from a pool of verified queries and annotated by what each preserves and what it must change. Their system, MEM-SQL, keeps three layers of memory: full-query templates, reusable SQL blocks, and concept-to-schema mappings. It uses a layer only when every requirement assigned to it matches above a threshold, and looks at the schema only when memory falls short. Averaged over six language models, this raised execution accuracy from 37.1% to 50.0% while cutting input tokens and latency sharply. The weak spot is composition: stitching several past queries into a new structure roughly halves accuracy. The broader takeaway is that verified history is valuable, but how much depends on what you store and when you consult it.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv (via Hugging Face Daily Papers)",
+    "authors": [
+      "Xiaoqi Wang",
+      "Wenqi Pei",
+      "Shizheng Hou",
+      "Yilai Liu",
+      "Han Chen",
+      "Boyan Li",
+      "Yuyu Luo",
+      "Hongyang Du"
+    ],
+    "url": "https://arxiv.org/abs/2611.18338",
+    "published_at": "2026-11-13",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "ai-for-code",
+    "context-memory",
+    "papers-this-week"
+  ],
+  "tags": [
+    "rag",
+    "benchmark",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-16",
+  "date": "2026-11-13",
+  "related": [
+    {
+      "id": "card_5b5e57",
+      "slug": "spider-2-aifunc-sql-benchmark",
+      "type": "paper",
+      "title": "Spider 2.0-AIFunc: Extending Real-World Text-to-SQL to AI-Native SQL Workflows",
+      "hook": "Cloud platforms let analysts call AI functions right inside SQL. Spider 2.0-AIFunc is the first benchmark testing whether models can write that kind of query — top models still cap out near 70%.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-07"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_90502f#0",
+      "format": "flip",
+      "prompt": "What blind spot in text-to-SQL benchmarks does HARE target?",
+      "back_html": "\u003cp\u003eThey evaluate each question independently, ignoring that earlier verified queries over the same database can supply joins or calculations for a new question.\u003c/p\u003e"
+    },
+    {
+      "id": "card_90502f#1",
+      "format": "quiz",
+      "prompt": "When does MEM-SQL fall back to consulting the database schema?",
+      "choices": [
+        {
+          "text": "Only when no memory layer matches well enough, or the generator judges the retrieved evidence insufficient",
+          "correct": true
+        },
+        {
+          "text": "On every request, before checking memory",
+          "correct": false
+        },
+        {
+          "text": "Never; it relies solely on stored past queries",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eOn-demand schema linking checks the schema only when memory falls short, which is a big part of the token and latency savings.\u003c/p\u003e"
+    },
+    {
+      "id": "card_90502f#2",
+      "format": "flip",
+      "prompt": "Which kind of request remains a bottleneck for MEM-SQL?",
+      "back_html": "\u003cp\u003eRequests that reuse several verified queries, especially when the reused pieces must be placed in a new query structure or combined via a shared join.\u003c/p\u003e"
+    }
+  ]
+}

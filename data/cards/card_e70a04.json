@@ -1,0 +1,113 @@
+{
+  "id": "card_e70a04",
+  "slug": "read-blindness-massive-activations",
+  "type": "paper",
+  "title": "Read-Blindness Explains Massive Activations in Transformers",
+  "hook": "Why do giant outlier activations survive every layer? Because layers write into those coordinates but never read them — so nothing ever corrects them.",
+  "key_points": [
+    "Massive activations are extreme-value residual-stream features that persist across layers.",
+    "Both attention and FFN blocks ignore those coordinates when reading, but still write to them.",
+    "This read-write asymmetry blocks corrective feedback while letting the values keep accumulating.",
+    "In training checkpoints, read-blindness appears before FFN amplification, so it acts upstream.",
+    "Gradient analysis suggests the model actively maintains the blindness; removing it in one place shifts it elsewhere."
+  ],
+  "content_html": "\u003cp\u003eTransformers famously grow a few \u0026quot;massive activations\u0026quot; — residual-stream features with extreme values that persist across layers, even though the model could suppress them. Swagatam Mukhopadhyay and colleagues ask why they survive, using an operator-level analysis of attention and feed-forward blocks.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eTheir answer is a read-write asymmetry they call read-blindness: both attention and FFN blocks systematically ignore the massive-activation coordinates when reading the residual stream, but not when writing to it. That blocks any corrective feedback while letting the values keep piling up. Prior work had pointed to FFN amplification as the main cause; tracking training checkpoints, the authors found read-blindness emerges first, suggesting it sits upstream. Gradient analysis indicates the model actively maintains the blindness — removing read-blocking in one place triggers compensation elsewhere, and the massive activations persist.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Swagatam Mukhopadhyay",
+      "Vishal Vivek Saley",
+      "Vraj Parikh",
+      "Mausam"
+    ],
+    "url": "https://arxiv.org/abs/2609.35630",
+    "published_at": "2026-09-28",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "interpretability",
+    "transformers",
+    "papers-this-week"
+  ],
+  "tags": [
+    "interpretability",
+    "architecture",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-01",
+  "date": "2026-09-28",
+  "related": [
+    {
+      "id": "card_737a23",
+      "slug": "massive-activations-hybrid-attention",
+      "type": "paper",
+      "title": "Massive Activations Line Up With the Attention Layers",
+      "hook": "Hybrid linear-attention models have huge outlier activations too — and they aren't random. They spike right before every full-attention layer and plateau across the linear ones in between.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-08-12"
+    },
+    {
+      "id": "card_c356e9",
+      "slug": "attention-sinks-self-concentration",
+      "type": "paper",
+      "title": "It's Not RoPE That Creates Attention Sinks",
+      "hook": "The first token of a sequence hoards attention and grows enormous activations, whatever token it happens to be. The culprit isn't positional encoding — it's the causal mask itself.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-09-08"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_e70a04#0",
+      "format": "flip",
+      "prompt": "What is 'read-blindness' in the context of massive activations?",
+      "back_html": "\u003cp\u003eAttention and FFN blocks ignore the massive-activation coordinates when reading the residual stream, yet still write into them.\u003c/p\u003e"
+    },
+    {
+      "id": "card_e70a04#1",
+      "format": "quiz",
+      "prompt": "Why does read-blindness let massive activations persist?",
+      "choices": [
+        {
+          "text": "Layers can't see the values to correct them, but can keep adding to them",
+          "correct": true
+        },
+        {
+          "text": "LayerNorm removes them before every layer",
+          "correct": false
+        },
+        {
+          "text": "They are stored outside the residual stream",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe read-write asymmetry blocks corrective feedback while allowing continued accumulation.\u003c/p\u003e"
+    },
+    {
+      "id": "card_e70a04#2",
+      "format": "quiz",
+      "prompt": "What did training checkpoints reveal about the prior 'FFN amplification' explanation?",
+      "choices": [
+        {
+          "text": "Read-blindness emerges before FFN amplification, so it acts upstream",
+          "correct": true
+        },
+        {
+          "text": "FFN amplification fully explains massive activations",
+          "correct": false
+        },
+        {
+          "text": "Massive activations only appear after fine-tuning",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe ordering contradicted the authors' own expectation and places read-blindness earlier in the mechanism.\u003c/p\u003e"
+    }
+  ]
+}

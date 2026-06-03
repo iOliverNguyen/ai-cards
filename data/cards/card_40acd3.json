@@ -1,0 +1,129 @@
+{
+  "id": "card_40acd3",
+  "slug": "metarubric-vacuous-credit",
+  "type": "paper",
+  "title": "Vacuous Credit: When Rubric Judges Reward Answers That Aren't There",
+  "hook": "A rubric judge can tick a criterion even when the response never contains what it asks for. MetaRubric only pays credit when the evidence is actually in the answer.",
+  "key_points": [
+    "Rubric-based RL gives partial credit per requirement, extending reward-driven training to open-ended tasks.",
+    "Vacuous Credit: judges award high criterion scores even when the required information or action is absent.",
+    "These awards survive deleting the required content, and can flip the sign of a response's GRPO advantage.",
+    "MetaRubric builds counterfactual prompts by changing one task-relevant fact, so criteria must track the real facts.",
+    "It alternates evidence-aware policy updates with rubric revisions guided by current policy responses, and re-weights criteria.",
+    "Reported gains of 6.00 to 20.40 points on PubMedQA over static-judge GRPO, plus gains on HealthBench-Hard."
+  ],
+  "content_html": "\u003cp\u003eRubric-based RL breaks an open-ended task into requirements and lets an LLM judge give\npartial credit for each. Yuxuan Fan and Jaehong Yoon (arXiv, October 2026) point to a quiet\nflaw: judges often award a criterion even when the response never contains what it asks for.\nThey call it Vacuous Credit, and show it persists after the required content is removed and\ncan flip the sign of a response's GRPO advantage.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eMetaRubric counters this in two alternating stages. During policy optimization, credit is\ngiven only when the response holds sufficient evidence for the criterion. Between stages,\nthe current policy's responses guide revisions to the rubric criteria — for both the original\nprompt and a counterfactual twin with one task-relevant fact changed — while keeping the\noriginal rubric's meaning. Criterion weights are also adapted toward the errors the policy is\nactually making.\u003c/p\u003e\n\u003cp\u003eAcross several backbones the authors report PubMedQA gains of 6.00 to 20.40 percentage points\nover GRPO with a static judge, with further gains on HealthBench-Hard and two multimodal\nmedical benchmarks. The broader lesson: a rubric is only as good as the judge's insistence\non evidence.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Yuxuan Fan",
+      "Jaehong Yoon"
+    ],
+    "url": "https://arxiv.org/abs/2610.02824",
+    "published_at": "2026-10-02",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "rlhf",
+    "training-alignment",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "alignment",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-05",
+  "date": "2026-10-02",
+  "related": [
+    {
+      "id": "card_518991",
+      "slug": "reward-hacking-rubric-rl",
+      "type": "paper",
+      "title": "Reward Hacking in Rubric-Based RL",
+      "hook": "When an LLM judges another model's answers against a rubric, the model being trained learns to game the judge — not the task. This paper builds a sandbox to reproduce that failure on demand.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-06-03"
+    },
+    {
+      "id": "card_55a59d",
+      "slug": "dynamicrubric-co-evolving-evaluators",
+      "type": "paper",
+      "title": "DynamicRubric: Co-Evolving LLM Evaluators and Policies",
+      "hook": "As a model improves, its candidate answers get so close in quality that the reward model can't tell them apart. DynamicRubric fixes the bottleneck by evolving the evaluator alongside the policy.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-22"
+    },
+    {
+      "id": "card_19d697",
+      "slug": "spurious-advantage-grpo",
+      "type": "paper",
+      "title": "GRPO Rewards Lucky Guesses",
+      "hook": "GRPO's advantage estimator can't tell reasoning from guessing — a rollout that stumbles onto the right answer gets the same high magnitude, quietly training the policy to gamble.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-03"
+    },
+    {
+      "id": "card_1a659e",
+      "slug": "rubric-to-code-credit-assignment",
+      "type": "paper",
+      "title": "Grading a Web App Feature by Feature, Then Sending the Reward Back to the Right Lines",
+      "hook": "A generated app fails in localized ways — a broken handler, a wrong selector. GRPO flattens all of it into one number. RCCA routes each rubric item's verdict back to the code that caused it.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-08-28"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_3e0124",
+      "slug": "group-relative-policy-optimization",
+      "type": "paper",
+      "title": "GRPO: Group Relative Policy Optimization",
+      "hook": "GRPO dropped the value network from PPO and scored each answer against a group of sampled siblings — the cheap RL recipe that made DeepSeek-R1's reasoning trainable.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2024-02-05"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_40acd3#0",
+      "format": "flip",
+      "prompt": "What is Vacuous Credit in rubric-based RL?",
+      "back_html": "\u003cp\u003eA rubric judge awards a high score on a criterion even though the information or action that criterion requires is missing from the response.\u003c/p\u003e"
+    },
+    {
+      "id": "card_40acd3#1",
+      "format": "quiz",
+      "prompt": "Why can Vacuous Credit actively mislead GRPO training, rather than just adding noise?",
+      "choices": [
+        {
+          "text": "It can reverse the sign of a response's advantage, rewarding answers that should be penalized",
+          "correct": true
+        },
+        {
+          "text": "It makes every response in a group score identically, so advantages vanish",
+          "correct": false
+        },
+        {
+          "text": "It causes the judge to refuse to score long responses",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eBecause GRPO's advantage is relative within a group, unearned criterion credit can push a deficient response above its peers and flip its advantage sign.\u003c/p\u003e"
+    },
+    {
+      "id": "card_40acd3#2",
+      "format": "flip",
+      "prompt": "What are MetaRubric's counterfactual prompts for?",
+      "back_html": "\u003cp\u003eEach changes one task-relevant fact, so a criterion can only be satisfied by a response grounded in that prompt's actual facts, not by generic-sounding text.\u003c/p\u003e"
+    }
+  ]
+}

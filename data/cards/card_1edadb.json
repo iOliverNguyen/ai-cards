@@ -1,0 +1,112 @@
+{
+  "id": "card_1edadb",
+  "slug": "steerable-by-design-conditional-pretraining",
+  "type": "paper",
+  "title": "Steerable by Design: Building a Control Channel Into Pretraining",
+  "hook": "LLMs read instructions and data through one channel, so injected text can hijack them. This paper adds a separate control channel in pretraining, making steering built in, not bolted on.",
+  "key_points": [
+    "Standard models leave alignment and control to the last ~1% of training, or to inference-time tricks.",
+    "Sharing one input channel for instructions and data lets data act as instructions: jailbreaks and in-context drift.",
+    "Mancelle-3B adds an encoder of high-level features of upcoming text, read through one-way cross-attention.",
+    "The token stream cannot write back into that control channel, so it becomes a dedicated steering handle.",
+    "It steered more strongly than prompt- and activation-steering baselines and resisted adversarial counter-steering."
+  ],
+  "content_html": "\u003cp\u003eLanguage models learn almost everything from next-token prediction, and only at the end do they learn to follow instructions and stay aligned. Castillo, Hadfield-Menell and colleagues (MIT) argue this ordering causes a structural weakness: instructions and data arrive through the same token stream, so text that is supposed to be data can act as a command.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe design\u003c/h2\u003e\n\u003cp\u003eTheir model, Mancelle-3B, adds a separate encoder that reads high-level semantic features of upcoming text and feeds them into the language model through cross-attention. The connection runs one way: the token stream can read from this control channel but cannot write back into it. During pretraining the model learns to lean on these features when predicting the next token, so by the end the channel works as a dedicated steering knob.\u003c/p\u003e\n\u003ch2\u003eWhat they report\u003c/h2\u003e\n\u003cp\u003eThe authors say Mancelle-3B steers more strongly than prompt-based and activation-steering methods on comparable open models while staying fluent, and that it withstands black-box and soft-prompt attacks that try to counter-steer it, which defeat those baselines. They repeat the result against a more controlled baseline at 400M parameters. The takeaway they draw: robust control is achievable if it is designed in early rather than patched on late.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Henry Castillo",
+      "Yanchen Liu",
+      "Claudio Mayrink Verdun",
+      "Dylan Hadfield-Menell"
+    ],
+    "url": "https://arxiv.org/abs/2611.32199",
+    "published_at": "2026-11-24",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "pretraining",
+    "training-alignment",
+    "ai-safety",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "alignment",
+    "safety",
+    "training",
+    "architecture"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-11-26",
+  "date": "2026-11-24",
+  "related": [
+    {
+      "id": "card_5ca3a6",
+      "slug": "steerability-via-constraints",
+      "type": "paper",
+      "title": "Steerability via Constraints: A Substrate for Scalable Oversight of Coding Agents",
+      "hook": "Coding agents are already capable enough that human review is the bottleneck — this paper borrows access control and network policy from engineering-org playbooks to make oversight scale instead.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-02"
+    },
+    {
+      "id": "card_e4fc3d",
+      "slug": "prompt-injection-detectors-dont-transfer",
+      "type": "paper",
+      "title": "Prompt-Injection Detector Scores Don't Transfer to Agents",
+      "hook": "Teams choose prompt-injection detectors by their benchmark scores. Replayed inside real agent tool outputs, the BIPIA leader catches 2% of AgentDojo injections at a 1% false-positive rate.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-10-02"
+    },
+    {
+      "id": "card_683aef",
+      "slug": "constitutional-ai",
+      "type": "paper",
+      "title": "Constitutional AI",
+      "hook": "What if a model could critique and improve its own answers against a written set of principles, instead of relying on humans to label every harmful case?",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-12-15"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_1edadb#0",
+      "format": "flip",
+      "prompt": "What failure mode comes from using one input channel for both instructions and data?",
+      "back_html": "\u003cp\u003eThe model can mistake data for instructions, leading to intentional jailbreaks and unintentional in-context alignment drift.\u003c/p\u003e"
+    },
+    {
+      "id": "card_1edadb#1",
+      "format": "quiz",
+      "prompt": "Why does Mancelle's control channel resist being overridden by the text it processes?",
+      "choices": [
+        {
+          "text": "Its cross-attention is one-way, so the token stream cannot write back into the control channel",
+          "correct": true
+        },
+        {
+          "text": "It filters out any input that looks like an instruction",
+          "correct": false
+        },
+        {
+          "text": "It is trained only during the final RLHF stage",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe encoder feeds the token stream through cross-attention but receives nothing back, so in-context text cannot rewrite the steering signal.\u003c/p\u003e"
+    },
+    {
+      "id": "card_1edadb#2",
+      "format": "flip",
+      "prompt": "Why build steering into pretraining rather than add it afterwards?",
+      "back_html": "\u003cp\u003eBecause the model learns to rely on the control features to predict every token, the channel becomes a strong, robust handle, unlike control added in the last ~1% of training or at inference.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "id": "card_a4d35c",
+  "slug": "thinking-leakage-no-think-rl",
+  "type": "paper",
+  "title": "Thinking Leakage: RL in No-Think Mode Mostly Reawakens the Think Mode",
+  "hook": "Train a hybrid reasoning model with RL in its no-think mode and it gets better at reasoning. This paper finds the gain mostly comes from quietly switching its old thinking mode back on.",
+  "key_points": [
+    "Hybrid models like Qwen3 toggle THINK / NO-THINK via chat-template tokens; RL in NO-THINK mode is a popular recipe.",
+    "During GRPO in NO-THINK mode, answers grow longer, more reflective, and more like the model's own THINK output.",
+    "Scaling the RL update pushes accuracy toward THINK-mode accuracy but never past it.",
+    "In Qwen3-8B, resetting a small THINK-related activation subspace removes most of the RL gain.",
+    "GRPO's advantage-weighted update favors THINK-like responses, which nudges the model toward its THINK state.",
+    "Lesson: before crediting RL with new reasoning, check that the gain isn't latent ability being reactivated."
+  ],
+  "content_html": "\u003cp\u003eHybrid reasoning models such as Qwen3 switch between a THINK and a NO-THINK mode using a few chat-template tokens. A popular recipe runs RL in NO-THINK mode and reports better reasoning. Wenxuan Zhu, Bernard Ghanem and colleagues (arXiv, October 2026) argue that most of this gain is \u003cstrong\u003ethinking leakage\u003c/strong\u003e: RL mostly reactivates the original model's THINK-mode abilities instead of teaching new ones.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe authors trained Qwen3-1.7B, 4B and 8B with GRPO in NO-THINK mode. As accuracy climbed, responses got longer and more reflective. The original model increasingly judged them to resemble its own thinking, and internal activations drifted toward the THINK state. Pushing the RL update further brought accuracy close to THINK mode but never above it. In Qwen3-8B the gain sat in a low-dimensional activation subspace: resetting it removed most of the improvement, and transplanting it into the original model carried much of the gain over. The shift passed through the attention heads that read the empty think block.\u003c/p\u003e\n\u003cp\u003eThey also point to a likely cause inside GRPO itself. The responses its advantage-weighted update favors are more THINK-like, so each gradient step moves the model toward its THINK state. The broader takeaway is a measurement caution. When RL improves a model that already has a stronger mode available, check whether you are seeing new skill or old skill leaking through.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Wenxuan Zhu",
+      "Shuming Liu",
+      "Bang An",
+      "Aznaur Aliev",
+      "Bing Li",
+      "Yibo Yang",
+      "Bernard Ghanem"
+    ],
+    "url": "https://arxiv.org/abs/2610.14270",
+    "published_at": "2026-10-09",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "rlhf",
+    "papers-this-week"
+  ],
+  "tags": [
+    "reasoning",
+    "training",
+    "interpretability",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-15",
+  "date": "2026-10-09",
+  "related": [
+    {
+      "id": "card_3ea99b",
+      "slug": "thinking-inertia-no-think-controls",
+      "type": "paper",
+      "title": "Thinking Inertia: Telling a Model Not to Think Doesn't Stop It",
+      "hook": "Switch off a reasoning model's thinking mode and it often keeps reasoning anyway, just out loud. Answering without inference turns out to be a skill you have to test for.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-08"
+    },
+    {
+      "id": "card_c86b1a",
+      "slug": "sharpening-tax-post-training",
+      "type": "paper",
+      "title": "Sharpening Tax in Post-Training",
+      "hook": "RL post-training makes agents more reliable on one try — but base models given enough attempts often solve more tasks. This paper puts a number on that lost coverage.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-10-01"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_3e0124",
+      "slug": "group-relative-policy-optimization",
+      "type": "paper",
+      "title": "GRPO: Group Relative Policy Optimization",
+      "hook": "GRPO dropped the value network from PPO and scored each answer against a group of sampled siblings — the cheap RL recipe that made DeepSeek-R1's reasoning trainable.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2024-02-05"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_a4d35c#0",
+      "format": "flip",
+      "prompt": "What is \"thinking leakage\" in RL on hybrid reasoning models?",
+      "back_html": "\u003cp\u003eGains from RL in NO-THINK mode that come mainly from partially reactivating the original model's THINK-mode reasoning, not from learning new reasoning behavior.\u003c/p\u003e"
+    },
+    {
+      "id": "card_a4d35c#1",
+      "format": "quiz",
+      "prompt": "When the authors scaled up the RL update further, what happened to NO-THINK accuracy?",
+      "choices": [
+        {
+          "text": "It approached THINK-mode accuracy but did not exceed it",
+          "correct": true
+        },
+        {
+          "text": "It surpassed THINK-mode accuracy by a wide margin",
+          "correct": false
+        },
+        {
+          "text": "It collapsed as responses became too long",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eBigger updates elicited more THINK-like behavior and closed the gap with THINK mode, but the ceiling stayed at what THINK mode already achieved, which points to reactivation rather than new skill.\u003c/p\u003e"
+    },
+    {
+      "id": "card_a4d35c#2",
+      "format": "quiz",
+      "prompt": "Which intervention in Qwen3-8B removed most of the RL gain?",
+      "choices": [
+        {
+          "text": "Resetting a low-dimensional THINK-related activation subspace to the original model's values",
+          "correct": true
+        },
+        {
+          "text": "Removing the empty think block from the chat template",
+          "correct": false
+        },
+        {
+          "text": "Retraining with a shorter maximum response length",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eSwapping that small subspace back to the original model's values erased most of the gain. Swapping in the reverse direction carried a large part of the gain over to the original model.\u003c/p\u003e"
+    }
+  ]
+}

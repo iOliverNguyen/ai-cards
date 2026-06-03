@@ -1,0 +1,124 @@
+{
+  "id": "card_f78ec9",
+  "slug": "trustprobe-skill-chains-of-trust",
+  "type": "paper",
+  "title": "Can Agents Trust Their Skills? Unsafe Chains of Trust in Skill-Based LLM Agents",
+  "hook": "Installing a skill hands it your agent's authority. A taint-analysis fuzzer found 104 ways that untrusted SKILL.md content reaches dangerous operations in popular open-source agents.",
+  "key_points": [
+    "Skills are installable packages (instructions, code, resources) that agents auto-invoke later — a chain of trust from user to agent to skill.",
+    "TrustProbe traces source-to-sink paths in agent code from skill-controlled input to security-sensitive operations.",
+    "It then fuzzes realistic SKILL.md seeds carrying canaries and confirms real harm with an oracle.",
+    "Across 11 open-source agents (eight with 10k+ GitHub stars) it found 104 taint-style vulnerabilities.",
+    "On real hub skills, 25.1% of skill-agent trials exercised a vulnerable path; 15 vulnerabilities were weaponized."
+  ],
+  "content_html": "\u003cp\u003eAgent \u0026quot;skills\u0026quot; — folders of instructions, code, and resources an agent installs once and then invokes automatically — are a convenient way to extend capability. They're also a trust delegation: whatever the skill says now runs with the authority you gave the agent. Wang et al. (arXiv, September 2026) ask whether agent frameworks actually constrain that untrusted content before it hits anything dangerous.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eHow TrustProbe works\u003c/h2\u003e\n\u003cp\u003eFirst, it analyzes agent source code for call paths from skill-controlled inputs to security-sensitive sinks. Second, it generates realistic SKILL.md seeds with injected canaries and evolves them via feedback-guided mutation. Third, an oracle confirms the attacker-controlled flow and verifies observable harm, filtering out false alarms.\u003c/p\u003e\n\u003ch2\u003eWhat it found\u003c/h2\u003e\n\u003cp\u003eAcross 11 open-source agents — eight with over 10,000 GitHub stars — it uncovered 104 taint-style vulnerabilities. Running a large corpus of real skills from public hubs such as ClawHub, 25.1% of skill-agent trials touched an identified vulnerable path, and payload injection weaponized 15 of them. Where OpenSkillRisk benchmarks agent \u003cem\u003ebehavior\u003c/em\u003e with risky skills, this work shows the \u003cem\u003eplumbing\u003c/em\u003e itself lets skill content through.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Yan Wang",
+      "Zhihao Zhang",
+      "Ke Chen",
+      "Kai Chen",
+      "Yaqin Zhang",
+      "Duohe Ma",
+      "Jun Dai",
+      "Xiaoyan Sun"
+    ],
+    "url": "https://arxiv.org/abs/2609.39065",
+    "published_at": "2026-09-30",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evals-safety",
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "safety",
+    "agent",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-10-01",
+  "date": "2026-09-30",
+  "related": [
+    {
+      "id": "card_fc2988",
+      "slug": "openskillrisk-agent-safety",
+      "type": "paper",
+      "title": "OpenSkillRisk: Benchmarking Agent Safety with Risky Third-Party Skills",
+      "hook": "Give an AI agent a third-party 'skill' and even the safest setups still run unsafe actions about 17% of the time — a benchmark of 263 risky skills shows exactly how they slip through.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-22"
+    },
+    {
+      "id": "card_2e50ab",
+      "slug": "claude-agent-skills",
+      "type": "news",
+      "title": "Claude Agent Skills",
+      "hook": "Agent Skills package instructions, scripts, and resources into folders an agent loads on demand — composable, portable expertise, later opened as a standard like MCP.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2025-10-16"
+    },
+    {
+      "id": "card_4fbe16",
+      "slug": "sara-tool-outputs-as-commands",
+      "type": "paper",
+      "title": "When Tool Outputs Become Commands",
+      "hook": "Prompt injection into agents is really one confusion: the thing that suggests an action and the thing that authorizes it are treated as the same thing.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-27"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_2e50ab",
+      "slug": "claude-agent-skills",
+      "type": "news",
+      "title": "Claude Agent Skills",
+      "hook": "Agent Skills package instructions, scripts, and resources into folders an agent loads on demand — composable, portable expertise, later opened as a standard like MCP.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2025-10-16"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_f78ec9#0",
+      "format": "flip",
+      "prompt": "What 'chain of trust' do skill-based agents create?",
+      "back_html": "\u003cp\u003eUsers delegate authority to the agent, and the framework admits skill-provided content into the agent's context with little validation — so a malicious skill can act under the user's delegated authority.\u003c/p\u003e"
+    },
+    {
+      "id": "card_f78ec9#1",
+      "format": "quiz",
+      "prompt": "How does TrustProbe find skill vulnerabilities?",
+      "choices": [
+        {
+          "text": "Static source-to-sink analysis of agent code, then fuzzing SKILL.md seeds with canaries, then an oracle confirming harm",
+          "correct": true
+        },
+        {
+          "text": "Asking an LLM judge to rate each skill's description for risk",
+          "correct": false
+        },
+        {
+          "text": "Sandboxing skills and blocking all network access",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eIt combines code-level taint paths, feedback-guided mutation of realistic skill files, and an oracle that verifies attacker-controlled flows and observable harm.\u003c/p\u003e"
+    },
+    {
+      "id": "card_f78ec9#2",
+      "format": "flip",
+      "prompt": "Why is TrustProbe's finding framed as a systematic trust failure rather than isolated bugs?",
+      "back_html": "\u003cp\u003eVulnerable paths appeared across 11 agents, and a quarter of trials with real hub skills exercised them — untrusted skill content routinely reaches security-sensitive operations.\u003c/p\u003e"
+    }
+  ]
+}

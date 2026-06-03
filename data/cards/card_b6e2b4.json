@@ -1,0 +1,90 @@
+{
+  "id": "card_b6e2b4",
+  "slug": "fixed-token-codes-no-embedding-table",
+  "type": "paper",
+  "title": "Do Language Models Need a Trainable Input Embedding Table?",
+  "hook": "Replace a 1.7B model's learned input embeddings with fixed 16-bit token-ID codes and it still learns real language skills. Token vectors help, but they aren't required.",
+  "key_points": [
+    "Three 1.7B-class decoder-only models were trained identically, differing only in the input interface.",
+    "Inputs were a learned table, fixed canonical 16-bit token-ID codes, or one fixed invertible recoding over GF(2).",
+    "Fixed codes are repeated to model width, with no trainable input projection at all.",
+    "Canonical codes still reached 52.40% HellaSwag, 70.51% PIQA and 42.75% LAMBADA.",
+    "The learned table scored higher on several evals, so this shows viability, not parity."
+  ],
+  "content_html": "\u003cp\u003eA. Bochkov (arXiv, October 2026) tests whether an LLM needs a trainable vector for each vocabulary item. Three decoder-only models were trained from scratch with the same tokenizer, backbone, untied output head and recipe, targeting 100 billion prediction tokens each. The only difference was the input: a learned embedding table, fixed canonical 16-bit token-ID codes, or a fixed invertible recoding of those codes over GF(2).\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eResults\u003c/h2\u003e\n\u003cp\u003eBoth fixed-code models acquired substantial capabilities. With canonical codes the model reached 52.40% normalized accuracy on HellaSwag, 70.51% on PIQA and 42.75% on LAMBADA. The learned-table control still did better on several evaluations, so the claim is that fixed inputs are viable, not that they match learned ones. Dropping the table removes about 100.7M parameters, but the author stresses that the savings aren't the central result.\u003c/p\u003e\n\u003ch2\u003eWhy it's interesting\u003c/h2\u003e\n\u003cp\u003eThe finding implies that the shared transformer, not per-token input vectors, does the representational heavy lifting. A fixed, immutable input also gives researchers a controlled setting for studying how representations form downstream. The experiments are single runs, so treat them as a careful existence proof.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "A. Bochkov"
+    ],
+    "url": "https://arxiv.org/abs/2610.04002",
+    "published_at": "2026-10-02",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "tokenization",
+    "language-models",
+    "papers-this-week"
+  ],
+  "tags": [
+    "architecture",
+    "nlp",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-08",
+  "date": "2026-10-02",
+  "related": [
+    {
+      "id": "card_a9720e",
+      "slug": "word2vec",
+      "type": "paper",
+      "title": "Word2Vec: Word Embeddings",
+      "hook": "Teach a model to predict a word's neighbors, and it quietly learns vectors where king minus man plus woman lands near queen.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2013-01-16"
+    },
+    {
+      "id": "card_a2690e",
+      "slug": "byte-pair-encoding",
+      "type": "paper",
+      "title": "Subword Tokenization with Byte-Pair Encoding",
+      "hook": "Whole words make a giant vocabulary; single characters make long sequences. Subwords split the difference — and let models read words they've never seen.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2015-08-31"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_b6e2b4#0",
+      "format": "flip",
+      "prompt": "What replaced the trainable input embedding table in the fixed-code models?",
+      "back_html": "\u003cp\u003eA fixed binary code of each token's ID (16-bit), repeated to the model width, with no trainable input projection.\u003c/p\u003e"
+    },
+    {
+      "id": "card_b6e2b4#1",
+      "format": "quiz",
+      "prompt": "What is the correct reading of the fixed-code results?",
+      "choices": [
+        {
+          "text": "Learned per-token input vectors aren't necessary for substantial capability, though they still help",
+          "correct": true
+        },
+        {
+          "text": "Fixed codes match or beat learned embeddings across the board",
+          "correct": false
+        },
+        {
+          "text": "Removing the table mainly matters because it saves 100M parameters",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe learned-input control did better on several evals, including HellaSwag and LAMBADA. The author frames the result as viability, not parity, and says the parameter savings aren't the point.\u003c/p\u003e"
+    }
+  ]
+}

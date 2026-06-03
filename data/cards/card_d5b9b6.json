@@ -1,0 +1,151 @@
+{
+  "id": "card_d5b9b6",
+  "slug": "moe-repeated-data-overfitting",
+  "type": "paper",
+  "title": "Mixtures-of-Experts Overfit More to Repeated Data",
+  "hook": "With human text running short, everyone repeats their training data. Sparse MoE models tolerate that far worse than dense ones — and the damage scales with total, not active, parameters.",
+  "key_points": [
+    "Data repetition has been studied for dense transformers but not for the sparse MoE architectures now dominant.",
+    "Across 80M–1B active (8.5B total) parameter models, MoEs degrade more rapidly under repetition than dense models.",
+    "80M dense models repeat data over 8x with minimal degradation; MoEs begin to suffer at 4x.",
+    "The effect grows with sparsity and is dictated by total rather than active parameters; past 32x repetition MoEs underperform dense models.",
+    "Strong masking-based regularization lets MoEs beat dense models even past 64x repetition — but nothing matches all-unique data.",
+    "MoE routing stabilizes early in training, and expert specialization correlates with overfitting to repeated data."
+  ],
+  "content_html": "\u003cp\u003eThe supply of human-written text is finite, so repeating training data has quietly become standard practice. How many times you can get away with it has been measured — for dense transformers. Atindra Jha, Margaret Li, Percy Liang, Luke Zettlemoyer and Jure Leskovec ask the same question for the sparse mixture-of-experts models that now dominate frontier training, and the answer is worse than you'd hope.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eAcross models from 80M to 1B active parameters (8.5B total), MoEs degrade faster under repetition than dense models at every setting tested. An 80M dense model can see its data more than 8 times with little damage; the MoE starts hurting at 4x, deteriorates quickly, and by 32x has given up the advantage it held on all-unique data — it now \u003cem\u003eunderperforms\u003c/em\u003e dense. The severity tracks sparsity, and specifically total rather than active parameters, which is the uncomfortable part: the same knob you turn to get MoE's compute efficiency is the one that buys you the fragility.\u003c/p\u003e\n\u003cp\u003eRegularization helps. Dropout mitigates the overfitting, and with strong masking-based regularization MoEs can again beat dense models even past 64x repetition — though no method fully recovers the performance of training on all-unique data. Mechanistically, the authors find routing stabilizes early in training and that expert specialization correlates with overfitting to repeats, suggesting future fixes should aim at disrupting memorization by reducing over-specialization. Jha and colleagues, arXiv 2026.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Atindra Jha",
+      "Margaret Li",
+      "Jure Leskovec",
+      "Percy Liang",
+      "Luke Zettlemoyer"
+    ],
+    "url": "https://arxiv.org/abs/2609.11917",
+    "published_at": "2026-09-10",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "moe",
+    "pretraining",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "architecture",
+    "paper",
+    "foundational"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-09-14",
+  "date": "2026-09-10",
+  "related": [
+    {
+      "id": "card_297a83",
+      "slug": "domain-data-repetition-scaling",
+      "type": "paper",
+      "title": "How Many Times Should You Repeat Your Best Data?",
+      "hook": "Good domain data doesn't scale like web crawl, so it gets diluted as models grow. How often can you repeat it before overfitting? The answer tracks the domain's loss, not its size.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-14"
+    },
+    {
+      "id": "card_4b901c",
+      "slug": "moe-hyperparameter-scaling-laws",
+      "type": "paper",
+      "title": "Hyperparameter Scaling Laws Across MoE Sparsity",
+      "hook": "200,000 GPU-hours to answer one question: how should learning rate and batch size change as you make a mixture-of-experts sparser? Neither total nor active parameter count predicts it.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-09-08"
+    },
+    {
+      "id": "card_4fc64b",
+      "slug": "what-is-mixture-of-experts",
+      "type": "concept",
+      "title": "What Is a Mixture of Experts?",
+      "hook": "Instead of running every input through one big network, route each token to a few specialist sub-networks - total capacity grows without proportional compute.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2017-01-23"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_4fc64b",
+      "slug": "what-is-mixture-of-experts",
+      "type": "concept",
+      "title": "What Is a Mixture of Experts?",
+      "hook": "Instead of running every input through one big network, route each token to a few specialist sub-networks - total capacity grows without proportional compute.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2017-01-23"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_d5b9b6#0",
+      "format": "quiz",
+      "prompt": "What determines how badly an MoE degrades under data repetition?",
+      "choices": [
+        {
+          "text": "Sparsity — the effect is dictated by total rather than active parameters",
+          "correct": true
+        },
+        {
+          "text": "The number of active parameters alone",
+          "correct": false
+        },
+        {
+          "text": "The size of the vocabulary",
+          "correct": false
+        },
+        {
+          "text": "Whether the router is learned or random",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eMore sparsity means worse degradation, and it tracks total parameter count, not the compute-matched active count.\u003c/p\u003e"
+    },
+    {
+      "id": "card_d5b9b6#1",
+      "format": "flip",
+      "prompt": "At roughly what repetition rate do the paper's 80M dense and MoE models start to diverge?",
+      "back_html": "\u003cp\u003eDense 80M models repeat data over 8x with minimal degradation; MoEs begin to suffer at around 4x, and after 32x they underperform dense models outright.\u003c/p\u003e"
+    },
+    {
+      "id": "card_d5b9b6#2",
+      "format": "quiz",
+      "prompt": "Which remedy did the authors find most effective?",
+      "choices": [
+        {
+          "text": "Strong masking-based regularization — enough for MoEs to beat dense models past 64x repetition",
+          "correct": true
+        },
+        {
+          "text": "Increasing the number of experts",
+          "correct": false
+        },
+        {
+          "text": "Freezing the router after warmup",
+          "correct": false
+        },
+        {
+          "text": "Lowering the learning rate",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eDropout and especially strong masking-based regularization mitigate the overfitting, though no method fully matches training on all-unique data.\u003c/p\u003e"
+    },
+    {
+      "id": "card_d5b9b6#3",
+      "format": "flip",
+      "prompt": "What internal signal correlates with MoE overfitting on repeated data?",
+      "back_html": "\u003cp\u003eExpert specialization. Routing stabilizes early in training, and the more specialized the experts become, the more the model overfits repeated examples.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "id": "card_6c5047",
+  "slug": "sleuthvlm-omni-video-agent",
+  "type": "paper",
+  "title": "SleuthVLM: Omni Video Understanding Without Hearing the Audio",
+  "hook": "A vision-language model that never hears the audio — only a transcript — beats omni models on long-video benchmarks. The bottleneck was agentic ability, not hearing.",
+  "key_points": [
+    "Asks whether omni video models really need to process audio directly alongside sampled frames.",
+    "SleuthVLM: speech is transcribed to text; a VLM agent then investigates the video itself, with no predefined workflow.",
+    "On four omni benchmarks (videos up to 90 minutes) it reports the best average accuracy, 2.6 points above Gemini 3.8 Flash.",
+    "With an open-source 27B VLM inside the harness, it beats all open-source omni models, the authors report.",
+    "Takeaway: omni understanding needs better agents, not just more omni data for modality alignment."
+  ],
+  "content_html": "\u003cp\u003eOmni models answer questions about video by ingesting sampled frames and the audio track together in one pass, and progress has mostly come from scaling model size and omni training data. Wu et al. (arXiv, November 2026) ask whether the model needs to hear the audio at all. Their SleuthVLM transcribes speech to text and hands it to a vision-language model that then investigates the video as an agent, with no predefined workflow.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eWhat they found\u003c/h2\u003e\n\u003cp\u003eOn four omni benchmarks with videos up to 90 minutes long, the authors report that SleuthVLM gets the best average accuracy, 75.0%, which is 2.6 points above Gemini 3.8 Flash. It also tops the Video-MME-v2 leaderboard at 77.8%. Swap in an open-source 27B VLM and it still beats every open-source omni model. Their framing: an agent that sleuths beats a model that glances.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eThis is the same pattern seen elsewhere in agent work: a capable model with tools and the freedom to look again can beat a bigger model that does everything in one shot. Here it suggests that adding native audio encoders and more omni alignment data may matter less than giving the model the ability to search long videos for evidence. For speech-heavy content, a transcript may be enough. Note that this is the authors' claim on their chosen benchmarks. Audio cues that a transcript loses, like tone, music, or sound effects, may still need direct hearing.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Peiran Wu",
+      "Fangfei Gou",
+      "Zhaoxi Mu",
+      "Changhao Zhang",
+      "Jian Liu",
+      "Weiqiang Wang",
+      "Yuntao Wang",
+      "Yuanchun Shi",
+      "Junxiao Shen"
+    ],
+    "url": "https://arxiv.org/abs/2611.06083",
+    "published_at": "2026-11-04",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "vlms",
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "multimodal",
+    "agent",
+    "reasoning"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-05",
+  "date": "2026-11-04",
+  "related": [
+    {
+      "id": "card_b16115",
+      "slug": "omni-llms-know-more-than-they-say",
+      "type": "paper",
+      "title": "Omni-Modal LLMs Know More Than They Say",
+      "hook": "Models that take in images, audio and sensor data often perceive something correctly and then fail to mention it. Having the model first describe what it perceived in text closes much of the gap.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-12"
+    },
+    {
+      "id": "card_5c30aa",
+      "slug": "qwen2-5-omni",
+      "type": "paper",
+      "title": "Qwen2.5-Omni",
+      "hook": "Qwen2.5-Omni is one model that takes text, image, audio, and video in — and streams text and natural speech out, in real time, via a 'Thinker-Talker' design.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2025-03-26"
+    },
+    {
+      "id": "card_6a785b",
+      "slug": "saver-sparse-video-reasoning",
+      "type": "paper",
+      "title": "Less from More: Teaching Video Models to Reason from Fewer Frames",
+      "hook": "More frames isn't the fix for video reasoning — SAVER uses dense views only at training time so a model learns to reason well from a sparse handful.",
+      "importance": 2,
+      "difficulty": "core",
+      "date": "2026-10-07"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_6c5047#0",
+      "format": "quiz",
+      "prompt": "How does SleuthVLM handle a video's audio track?",
+      "choices": [
+        {
+          "text": "Speech is transcribed to text, which the VLM agent reads",
+          "correct": true
+        },
+        {
+          "text": "Audio is encoded into tokens and processed jointly with frames",
+          "correct": false
+        },
+        {
+          "text": "Audio is ignored entirely; only frames are used",
+          "correct": false
+        },
+        {
+          "text": "A separate audio model answers audio questions and votes with the VLM",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe VLM never hears the audio directly: speech becomes a transcript, and the agent then sleuths the video on its own.\u003c/p\u003e"
+    },
+    {
+      "id": "card_6c5047#1",
+      "format": "flip",
+      "prompt": "What do the SleuthVLM authors conclude is the real bottleneck for omni video understanding?",
+      "back_html": "\u003cp\u003eAgentic ability, not hearing. An agent that actively investigates the video beats omni models that take one joint glance at frames plus audio.\u003c/p\u003e"
+    },
+    {
+      "id": "card_6c5047#2",
+      "format": "flip",
+      "prompt": "How does SleuthVLM differ from a typical omni model's way of answering a video question?",
+      "back_html": "\u003cp\u003eOmni models process sampled frames and audio together in a single turn. SleuthVLM is an agent harness that explores the video over multiple steps, without a fixed workflow.\u003c/p\u003e"
+    }
+  ]
+}

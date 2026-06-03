@@ -1,0 +1,126 @@
+{
+  "id": "card_121fc0",
+  "slug": "high-bandwidth-flash-llm-serving",
+  "type": "paper",
+  "title": "Characterizing High Bandwidth Flash for LLM Serving",
+  "hook": "Agentic workloads keep piling up KV cache that HBM can't hold. Adding high-bandwidth flash as a memory tier cut completion time 36–87% in simulation — if you schedule around its write limits.",
+  "key_points": [
+    "LLM serving is bottlenecked by memory capacity and bandwidth for weights and KV caches, worsened by long agentic contexts.",
+    "High-bandwidth flash (HBF) expands accelerator memory capacity but has higher access costs and limited write endurance.",
+    "The authors propose an HBM-HBF-host storage hierarchy plus buffered, cache-aware scheduling, tested via trace-driven simulation.",
+    "The fastest HBF-augmented systems cut completion time 36.1–87.0% vs HBM-only; modeled energy savings reached 55.8%.",
+    "Buffered cache-aware scheduling stretched estimated HBF write lifetime from 4.77 to 14.82 years."
+  ],
+  "content_html": "\u003cp\u003eServing large models means storing weights and KV caches in scarce, expensive HBM. As contexts grow — especially in agentic workloads that revisit the same growing context again and again — keeping KV state around for reuse matters more, and HBM runs out. Yu et al. (arXiv, September 2026) evaluate high-bandwidth flash (HBF) as an extra memory tier.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe design\u003c/h2\u003e\n\u003cp\u003eHBF offers much more capacity, but each access costs more and flash wears out with writes. The authors build an HBM-HBF-host hierarchical storage system and a buffered, cache-aware scheduler, then use trace-driven simulation to measure performance, energy, and HBF write lifetime for high-throughput agentic serving.\u003c/p\u003e\n\u003ch2\u003eResults\u003c/h2\u003e\n\u003cp\u003eThe fastest HBF-augmented configurations cut completion time by 36.1–87.0% relative to HBM-only systems. Modeled energy savings reached 55.8%, though HBF raised energy use on some light workloads. Buffered cache-aware scheduling extended estimated write lifetime from 4.77 to 14.82 years in the evaluated setup — the point being that capacity only pays off when placement and scheduling are designed around the medium's limits.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Zack Yu",
+      "Chloe Wong",
+      "Coleman Hooper",
+      "Minjae Lee",
+      "Wonjun Kang",
+      "Youngjin Cho",
+      "Michael W. Mahoney",
+      "Yakun Sophia Shao",
+      "Kurt Keutzer",
+      "Amir Gholami"
+    ],
+    "url": "https://arxiv.org/abs/2609.39131",
+    "published_at": "2026-09-30",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "hardware",
+    "inference",
+    "papers-this-week"
+  ],
+  "tags": [
+    "inference",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-01",
+  "date": "2026-09-30",
+  "related": [
+    {
+      "id": "card_688904",
+      "slug": "kv-cache-and-batching",
+      "type": "concept",
+      "title": "The KV Cache \u0026 Continuous Batching",
+      "hook": "Generating one token reuses every prior key and value - that growing cache is why LLM inference is memory-bound, and continuous batching is how servers fight back.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-11-09"
+    },
+    {
+      "id": "card_3cf925",
+      "slug": "gpus-for-deep-learning",
+      "type": "resource",
+      "title": "Why GPUs Power Deep Learning",
+      "hook": "Neural networks are parallel by nature, and a GPU runs thousands of threads at once - so the same math that crawls on a CPU maps naturally onto a GPU and trains far faster.",
+      "importance": 3,
+      "difficulty": "intro",
+      "date": "2026-06-03"
+    },
+    {
+      "id": "card_26ff49",
+      "slug": "pask-parser-aware-kv-persistence",
+      "type": "paper",
+      "title": "Your Parser Already Knows Which Tokens Matter",
+      "hook": "Constrained decoding tracks grammar state to keep JSON valid. PASK reuses that same signal to decide what to keep in the KV cache — and a wrong field is a failed tool call, not a stylistic blemish.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-08-28"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_688904",
+      "slug": "kv-cache-and-batching",
+      "type": "concept",
+      "title": "The KV Cache \u0026 Continuous Batching",
+      "hook": "Generating one token reuses every prior key and value - that growing cache is why LLM inference is memory-bound, and continuous batching is how servers fight back.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-11-09"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_121fc0#0",
+      "format": "flip",
+      "prompt": "Why do agentic workloads raise the value of extra accelerator memory capacity?",
+      "back_html": "\u003cp\u003eRepeated interactions over growing contexts make it important to retain KV state for reuse, which quickly exceeds what HBM alone can hold.\u003c/p\u003e"
+    },
+    {
+      "id": "card_121fc0#1",
+      "format": "quiz",
+      "prompt": "What is the main drawback that makes high-bandwidth flash tricky to use for LLM serving?",
+      "choices": [
+        {
+          "text": "Higher access costs and limited write endurance",
+          "correct": true
+        },
+        {
+          "text": "It cannot store model weights, only activations",
+          "correct": false
+        },
+        {
+          "text": "Lower capacity than HBM",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eHBF adds capacity, but its access costs and finite write lifetime mean data placement and scheduling must be coordinated — buffered cache-aware scheduling tripled estimated lifetime.\u003c/p\u003e"
+    },
+    {
+      "id": "card_121fc0#2",
+      "format": "flip",
+      "prompt": "Does adding HBF always save energy?",
+      "back_html": "\u003cp\u003eNo — modeled savings reached 55.8% on some workloads, but HBF increased energy use on some light workloads.\u003c/p\u003e"
+    }
+  ]
+}

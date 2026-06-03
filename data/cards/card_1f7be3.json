@@ -1,0 +1,106 @@
+{
+  "id": "card_1f7be3",
+  "slug": "random-attention-kv-eviction",
+  "type": "paper",
+  "title": "Random Attention: The KV Eviction Score Was Doing Nothing",
+  "hook": "Every KV cache evictor scores tokens to decide what to drop. Protect the prompt and evict the rest at random, and you match the best scorer — while serving 32–43% faster.",
+  "key_points": [
+    "Random Attention keeps the prompt intact and evicts uniformly at random within each attention head, computing no score.",
+    "Across four models and six reasoning tasks it matches the strongest prior evictor.",
+    "In vLLM it serves 32–43% higher throughput than that evictor, because scoring itself costs time.",
+    "Controlled experiments show the prompt is the fragile part — scorers mostly differ in whether they happened to keep it.",
+    "The reasoning trace is redundant twice over: the model restates what it needs, and each head keeps its own copy."
+  ],
+  "content_html": "\u003cp\u003eLong chains of thought turn the KV cache into a memory wall, so a whole literature has grown around \u003cem\u003eeviction\u003c/em\u003e: score each cached token by how much it will matter later, keep the top ones, drop the rest. Wang and colleagues at Salesforce AI Research ran the obvious control experiment and found the scores contribute almost nothing.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eWhat they do\u003c/h2\u003e\n\u003cp\u003e\u003cstrong\u003eRandom Attention\u003c/strong\u003e keeps the prompt and then evicts uniformly at random within each attention head. No estimate, no ranking, no per-step scoring pass. Across four models and six reasoning tasks it matches the strongest prior evictor — and because it skips the scoring work entirely, it serves 32–43% higher throughput than that evictor in a vLLM deployment.\u003c/p\u003e\n\u003cp\u003eThe controlled experiments explain why. First, the \u003cem\u003eprompt\u003c/em\u003e is the fragile part of the cache; much of the apparent difference between scoring methods reduces to whether their signal happened to protect it. Second, the reasoning trace protects itself through redundancy at two levels — in the text, because a thinking model restates what it still needs as it works, and across heads, because each head keeps its own copy of the trace. Once the prompt is safe, a random draw retains enough copies of everything else.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eThis is a strong reminder that a method beating a weak baseline is not evidence its mechanism works. The right control here was cheap and nobody had run it. Practically, the recipe is simple enough to be a default: pin the prompt, evict at random, skip the scoring budget. Code is on GitHub, linked from the paper.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Heng Wang",
+      "Jielin Qiu",
+      "Wenting Zhao",
+      "Cheng Qian",
+      "Liangwei Yang",
+      "Jiawei Han",
+      "Heng Ji",
+      "Silvio Savarese",
+      "Shelby Heinecke",
+      "Huan Wang"
+    ],
+    "url": "https://arxiv.org/abs/2609.03430",
+    "published_at": "2026-09-03",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "context-memory",
+    "inference",
+    "papers-this-week"
+  ],
+  "tags": [
+    "efficiency",
+    "inference",
+    "attention",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-09-07",
+  "date": "2026-09-03",
+  "related": [
+    {
+      "id": "card_e8e6f5",
+      "slug": "probabilistic-kv-cache-eviction",
+      "type": "paper",
+      "title": "KV Cache Eviction, Formalized",
+      "hook": "Everyone drops KV cache entries with clever heuristics. Formalize the problem properly and it turns into expectation estimation — which finally lets you correct for what you threw away.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-08-28"
+    },
+    {
+      "id": "card_7ab593",
+      "slug": "sliding-window-beats-linear-attention",
+      "type": "paper",
+      "title": "Sliding Window Beats Linear Attention",
+      "hook": "The cheap baseline nobody bothered to run wins: sliding-window attention with sinks matches or beats retrofitted linear-attention models, and needs no post-training at all.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-28"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_1f7be3#0",
+      "format": "flip",
+      "prompt": "What does Random Attention do instead of scoring cached tokens?",
+      "back_html": "\u003cp\u003eIt keeps the prompt and evicts uniformly at random within each attention head — no importance estimate is computed at all.\u003c/p\u003e"
+    },
+    {
+      "id": "card_1f7be3#1",
+      "format": "quiz",
+      "prompt": "Why does random eviction not destroy a long chain of thought?",
+      "choices": [
+        {
+          "text": "The trace is redundant — the model restates what it needs, and each head keeps its own copy",
+          "correct": true
+        },
+        {
+          "text": "Reasoning tokens are stored in a separate protected cache",
+          "correct": false
+        },
+        {
+          "text": "Random eviction only removes tokens the model has already attended to",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe paper identifies redundancy at two levels — in the text and across attention heads — so a random draw still retains enough copies of what the model needs.\u003c/p\u003e"
+    },
+    {
+      "id": "card_1f7be3#2",
+      "format": "flip",
+      "prompt": "If the scores are useless, why did scored evictors still beat naive baselines?",
+      "back_html": "\u003cp\u003eBecause the prompt is the fragile part of the cache. Most of the measured gap between selectors came down to whether their signal happened to preserve it.\u003c/p\u003e"
+    }
+  ]
+}

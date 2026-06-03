@@ -1,0 +1,115 @@
+{
+  "id": "card_017489",
+  "slug": "anys1-system-1-agent-decision-points",
+  "type": "paper",
+  "title": "AnyS1: One Small Model for an Agent's Routine Choices",
+  "hook": "Most agent steps just pick from a short list of known options. AnyS1 hands those picks to one small 4B model and calls the big model only when unsure — cutting episode cost by 75-91%.",
+  "key_points": [
+    "Agents that call a large model (System-2) at every step pay heavily in cost and latency, even for routine choices among a few known candidates.",
+    "Earlier dual-system agents offloaded such choices to a small System-1, but needed hand-written hooks for each workflow.",
+    "AnyS1 mines decision points from over 1,000 human-authored procedural skills, whose instructions already say where choices arise and what the options are.",
+    "One calibrated 4B pointer model resolves a routine decision in a single forward pass; below a confidence threshold it defers to System-2.",
+    "On three unseen benchmarks it keeps task reliability while cutting episode cost 75-91% and model-call time 63-92% versus an uncompiled System-2 agent."
+  ],
+  "content_html": "\u003cp\u003eLLM agents are expensive partly because they ask a large model to reason through every step, including the many steps that are really just \u0026quot;pick one of these few options.\u0026quot; Rui Li and colleagues propose AnyS1, which routes those routine decisions to a single small System-1 model and keeps the large System-2 model for everything else.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eEarlier dual-system agents did something similar but needed hand-written hooks for each environment to say where the cheap model could step in. AnyS1's insight is that human-authored procedural skills already encode this: their instructions name the decision points and the options. Offline, the authors mine grounded, enumerable decisions from over 1,000 public skills, collect execution-grounded trajectory states in isolated containers to build a dataset called Any-DP, and train one calibrated 4B \u0026quot;pointer\u0026quot; model with label smoothing.\u003c/p\u003e\n\u003cp\u003eAt run time, compiled workflows resolve routine choices in one forward pass and defer to System-2 whenever confidence drops below a calibrated threshold. Across three unseen benchmarks and different System-2 model families, the authors report unchanged task reliability with 75-91% lower episode cost and 63-92% less model-call time than an uncompiled System-2 agent, and the threshold transfers zero-shot. It is a concrete version of a general pattern: a confidence-gated cascade from a cheap model to an expensive one.\u003c/p\u003e",
+  "source": {
+    "name": "Hugging Face Daily Papers (arXiv)",
+    "authors": [
+      "Rui Li",
+      "Liyang He",
+      "Zheng Zhang",
+      "Zhenya Huang",
+      "Qi Liu"
+    ],
+    "url": "https://arxiv.org/abs/2611.23751",
+    "published_at": "2026-11-18",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "agents",
+    "inference",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "efficiency",
+    "inference",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-19",
+  "date": "2026-11-18",
+  "related": [
+    {
+      "id": "card_bda4f6",
+      "slug": "when2think-difficulty-aware-reasoning",
+      "type": "paper",
+      "title": "When2Think: Teaching a Model to Skip Thinking on Easy Problems",
+      "hook": "Reasoning models overthink easy questions and underthink hard ones. Shaping the reward with per-instance difficulty gets both directions at once — more accuracy, fewer tokens.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-09-17"
+    },
+    {
+      "id": "card_faf5cb",
+      "slug": "trace-router-task-level-routing",
+      "type": "paper",
+      "title": "Route the Task, Not the Call",
+      "hook": "Agent quality only reveals itself at the end of a long workflow — so a router deciding per LLM call can never tell which decision earned the reward. Decide once, at admission.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-24"
+    },
+    {
+      "id": "card_2e50ab",
+      "slug": "claude-agent-skills",
+      "type": "news",
+      "title": "Claude Agent Skills",
+      "hook": "Agent Skills package instructions, scripts, and resources into folders an agent loads on demand — composable, portable expertise, later opened as a standard like MCP.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2025-10-16"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_017489#0",
+      "format": "flip",
+      "prompt": "Why can a small System-1 model safely handle many agent steps?",
+      "back_html": "\u003cp\u003eMany intermediate actions are choices among a small set of known candidates. Picking one is a classification-like decision a calibrated 4B model can make in one forward pass, without full System-2 reasoning.\u003c/p\u003e"
+    },
+    {
+      "id": "card_017489#1",
+      "format": "quiz",
+      "prompt": "Where does AnyS1 get its decision points, instead of per-workflow hooks?",
+      "choices": [
+        {
+          "text": "Human-authored procedural skills, whose instructions specify where choices arise and which options apply",
+          "correct": true
+        },
+        {
+          "text": "Hand-written hooks authored separately for each environment",
+          "correct": false
+        },
+        {
+          "text": "Logged System-2 traces clustered into recurring action types",
+          "correct": false
+        },
+        {
+          "text": "A router that classifies whole tasks as easy or hard at admission",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eSkills already spell out the choice points and options, so mining over 1,000 public skills gives a shared, domain-general source — removing the need for workflow-specific hooks that earlier dual-system agents relied on.\u003c/p\u003e"
+    },
+    {
+      "id": "card_017489#2",
+      "format": "flip",
+      "prompt": "What keeps AnyS1 reliable when System-1 is wrong about a decision?",
+      "back_html": "\u003cp\u003eA calibrated confidence threshold: when System-1's confidence falls below it, the decision falls back to the large System-2 model. Calibration (trained with label smoothing) makes that threshold transfer zero-shot.\u003c/p\u003e"
+    }
+  ]
+}

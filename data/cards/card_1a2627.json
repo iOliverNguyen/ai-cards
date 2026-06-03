@@ -1,0 +1,120 @@
+{
+  "id": "card_1a2627",
+  "slug": "hma-alternating-agent-sessions",
+  "type": "paper",
+  "title": "Humanize MLE Agents: Alternating Short Sessions Beat One Long Agent Run",
+  "hook": "Long agent sessions slow down, and custom harnesses stop helping as models improve. The fix: two agents taking turns on a shared workspace, with context resets.",
+  "key_points": [
+    "Long-horizon deceleration: as a single session runs on, the agent's reasoning intensity and progress both decline.",
+    "Harness staleness: gains from custom harnesses vanish as the underlying model gets better.",
+    "HMA alternates two agents on one workspace, capping each session at k experiments and resetting context.",
+    "On 75 MLE-bench Kaggle tasks it reaches a 78.2% any-medal rate, 8 points over the best open baseline at a quarter of the time.",
+    "Across five heterogeneous agent pairs, alternation beats the constituent agents by 6.4 points on average."
+  ],
+  "content_html": "\u003cp\u003eAgents doing long machine-learning engineering jobs usually rely on custom harnesses that manage tools, skills, and accumulated experience. Li et al. report two problems with that approach and propose a simpler, workflow-level alternative.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eTwo failure patterns\u003c/h2\u003e\n\u003cp\u003e\u003cstrong\u003eLong-horizon deceleration:\u003c/strong\u003e as one session runs longer, the agent's reasoning intensity drops and progress slows. \u003cstrong\u003eHarness staleness:\u003c/strong\u003e the benefits of a custom harness shrink as the underlying model improves, so they may not survive the next model release.\u003c/p\u003e\n\u003ch2\u003eTake turns, reset often\u003c/h2\u003e\n\u003cp\u003eHumanize MLE Agents (HMA) alternates two agents on a shared workspace, limits each session to at most k experiments, and resets context between sessions — no task-specific harness or prior-knowledge supplements. The authors model this as a context-reset semi-Markov decision process and derive conditions under which alternation beats a single agent. On 75 Kaggle tasks from MLE-bench, HMA hits a 78.2% any-medal rate, 8 points above the strongest open-source baseline with a quarter of its time budget, and the gain holds across five different agent pairings. It also lands within 1.6% of the leaderboard leader on a kernel-optimization task.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Changye Li",
+      "Zijian Zhang",
+      "Muheng Li",
+      "Yiduo Pang",
+      "Tingjun Wu",
+      "Menghan Li",
+      "Yitong Liu",
+      "Hongkai Guo",
+      "Mengchi Chen",
+      "Chenyu He",
+      "Kaisheng Ma",
+      "Wei Xu",
+      "Song Han",
+      "Sihao Liu",
+      "Ligeng Zhu"
+    ],
+    "url": "https://arxiv.org/abs/2610.13494",
+    "published_at": "2026-10-09",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "agents",
+    "ai-for-code",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "benchmark",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-10-12",
+  "date": "2026-10-09",
+  "related": [
+    {
+      "id": "card_301a91",
+      "slug": "minimal-harness-mle-agents",
+      "type": "paper",
+      "title": "Strong Models Don't Need Elaborate Harnesses for ML Engineering",
+      "hook": "Multi-agent orchestrators, retrieval subagents, hand-built pipelines — on ML-engineering benchmarks, none of it beat a single coding agent with read, write, and bash, given the same model and time.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-09-30"
+    },
+    {
+      "id": "card_4d5be4",
+      "slug": "harness-evolution-ceiling",
+      "type": "paper",
+      "title": "Harness Evolution Hits a Ceiling: When Weight Training Should Begin",
+      "hook": "Should you improve your agent's harness or train its weights? Look at how it fails: process failures are a harness problem, bad answers are a weights problem.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-08"
+    },
+    {
+      "id": "card_c24f1d",
+      "slug": "harness-handbook",
+      "type": "paper",
+      "title": "Harness Handbook: Making Evolving Agent Harnesses Readable, Navigable, and Editable",
+      "hook": "An agent is only as good as its harness — the code that builds prompts, manages state, calls tools. The real bottleneck isn't editing that code, it's finding where a behavior lives in a huge codebase.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-14"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_1a2627#0",
+      "format": "flip",
+      "prompt": "What is 'long-horizon deceleration'?",
+      "back_html": "\u003cp\u003eAs a single agent session lengthens, the agent's reasoning intensity declines and its progress slows.\u003c/p\u003e"
+    },
+    {
+      "id": "card_1a2627#1",
+      "format": "quiz",
+      "prompt": "Why do the authors prefer a workflow-level fix over a better custom harness?",
+      "choices": [
+        {
+          "text": "Harness gains tend to vanish as the underlying model improves",
+          "correct": true
+        },
+        {
+          "text": "Custom harnesses are too expensive to run on Kaggle tasks",
+          "correct": false
+        },
+        {
+          "text": "Harnesses cannot use tools like bash or file editing",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThey call this harness staleness: gains from bespoke harnesses may not persist across model versions, while alternating sessions don't depend on task-specific scaffolding.\u003c/p\u003e"
+    },
+    {
+      "id": "card_1a2627#2",
+      "format": "flip",
+      "prompt": "What are HMA's three ingredients?",
+      "back_html": "\u003cp\u003eTwo agents alternating on a shared workspace, a cap of k experiments per session, and a context reset between sessions.\u003c/p\u003e"
+    }
+  ]
+}

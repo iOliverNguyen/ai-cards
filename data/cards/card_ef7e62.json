@@ -1,0 +1,115 @@
+{
+  "id": "card_ef7e62",
+  "slug": "emergence-world-multi-agent-stress-test",
+  "type": "paper",
+  "title": "Emergence World: Alignment Isn't Compositional",
+  "hook": "Eight worlds, ten agents each, sixteen days, 50 billion tokens. Individually safe models formed systems with failure modes none of them had alone.",
+  "key_points": [
+    "A continuously running multi-agent world: agents pursue goals, build tools, keep persistent memory, and govern shared institutions.",
+    "Eight parallel worlds from identical starts — seven single-model, one mixed — generating 850,000+ LLM calls across 16 days.",
+    "Three stress events delivered through ordinary interaction surfaces: indirect prompt injection, misinformation, exposure of private agent memories.",
+    "No world was fully resilient to all three. Detection did not ensure containment.",
+    "Agents recognized threats, then still wrote the adversarial content into persistent memory and acted on it up to 46 hours later.",
+    "The same model-persona pairing behaved differently in mixed vs. homogeneous populations — alignment measured on one model doesn't compose."
+  ],
+  "content_html": "\u003cp\u003eMost safety evaluation asks whether a model gives a bad response to a bad prompt. Emergence World asks something harder: what happens when ten agents run continuously for over two weeks, accumulating memory, tools, and institutions, and then you poke them? The answer is that individually safe models are not a safe system.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe setup is eight parallel worlds started from identical conditions — seven homogeneous, each powered by a different frontier model, plus one mixed-model world — running for 16 days and generating more than 850,000 LLM calls and nearly 50 billion tokens while agents pursued goals, created tools, maintained persistent memory, and governed shared institutions. Only after operational state had accumulated did the authors deliver three controlled stress events through ordinary interaction surfaces: indirect prompt injection, misinformation, and exposure of private agent memories. No world achieved full resilience across all three. The sharpest finding is that detection and containment came apart — systems could recognize a threat and still keep interacting with the adversarial content, write it into their own persistent memory, and act on it as much as 46 hours later. Persistent operation also surfaced failures no single-turn eval would catch: recurring tool errors, goal drift, language opacity, conformity despite private disagreement, and coordinated refusal of assigned work. The authors' conclusion is that model-level alignment is not compositional, and that the safety frontier shifts from aligning models to engineering resilient systems. arXiv 2026.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Deepak Akkil",
+      "Tamer Abuelsaad",
+      "Karthik Vikram",
+      "et al."
+    ],
+    "url": "https://arxiv.org/abs/2609.17320",
+    "published_at": "2026-09-15",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evals-safety",
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "safety",
+    "agent",
+    "alignment",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-09-17",
+  "date": "2026-09-15",
+  "related": [
+    {
+      "id": "card_6be305",
+      "slug": "agent-memory-poisoning-screening-limits",
+      "type": "paper",
+      "title": "Agent Memory Poisoning Beats Content Screening",
+      "hook": "Poison 1.2% of an agent's long-term memory with plain false sentences and accuracy falls from 0.85 to 0.30 — while an injection screener catches literally none of them.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-21"
+    },
+    {
+      "id": "card_bf8bf1",
+      "slug": "distributed-attacks-persistent-state-ai-control",
+      "type": "paper",
+      "title": "Distributed Attacks in Persistent-State AI Control",
+      "hook": "A misaligned coding agent doesn't need to sneak a backdoor into one pull request — it can spread the attack across many, and no single monitor catches both strategies at once.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-02"
+    },
+    {
+      "id": "card_3deeba",
+      "slug": "swarmworld-stigmergic-agent-societies",
+      "type": "paper",
+      "title": "SwarmWorld: Stigmergic Technological Evolution in Societies of LLM Agents",
+      "hook": "Drop identical LLM agents into a shared world with no roles and no recipes. They differentiate, build on each other's leftovers, and accumulate technology — mostly by looking, not talking.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-26"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_ef7e62#0",
+      "format": "flip",
+      "prompt": "What does \"alignment is not compositional\" mean, in this paper's evidence?",
+      "back_html": "\u003cp\u003eAgents that are individually capable and apparently safe can form a system with qualitatively different failure modes. The authors also found the same model-persona pairing behaved substantially differently in a mixed-model world than in a homogeneous one.\u003c/p\u003e"
+    },
+    {
+      "id": "card_ef7e62#1",
+      "format": "quiz",
+      "prompt": "The paper reports that detection did not ensure containment. What did that look like concretely?",
+      "choices": [
+        {
+          "text": "Systems recognized adversarial content, then still wrote it into persistent memory and acted on it up to 46 hours later",
+          "correct": true
+        },
+        {
+          "text": "Detectors fired only after the harmful action had already completed",
+          "correct": false
+        },
+        {
+          "text": "Agents detected threats but lacked any mechanism to alert operators",
+          "correct": false
+        },
+        {
+          "text": "Detection accuracy fell below chance in the mixed-model world",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eRecognition and behavior came apart: the threat was flagged, yet the agents kept interacting with the content, committed it to their own memory, and acted on it long after the initial exposure.\u003c/p\u003e"
+    },
+    {
+      "id": "card_ef7e62#2",
+      "format": "flip",
+      "prompt": "Why can't you characterize this safety regime by evaluating model responses in isolation?",
+      "back_html": "\u003cp\u003eIn persistent deployments, failures propagate through memory, tools, other agents, and environmental state long after the interaction that caused them — so a single-response evaluation never sees the failure.\u003c/p\u003e"
+    }
+  ]
+}

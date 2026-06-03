@@ -1,0 +1,113 @@
+{
+  "id": "card_55a23f",
+  "slug": "tilted-temperature-optimal-decoder",
+  "type": "paper",
+  "title": "The Optimal Decoder Is Tilted Temperature",
+  "hook": "Practitioners raise the temperature when they sample more attempts. This paper proves why, and shows ordinary temperature sampling is a special case of a provably optimal decoder.",
+  "key_points": [
+    "Frames decoding as maximizing pass@k under two guards: an entropy floor (no diversity collapse) and a cross-entropy ceiling (no nonsense).",
+    "The optimum is one closed-form rule: sample from (p times e^(eta V)) to the power 1/T, where V is a verifier potential.",
+    "V estimates how likely a partial generation is to eventually pass. Temperature sampling and verifier-greedy are special cases.",
+    "If the diversity budget scales with k, the optimal temperature provably rises with k, turning folk wisdom into a theorem.",
+    "When a model is calibrated, the tilt folds into the exponent and plain temperature sampling is optimal (CTD).",
+    "CTD fits one scalar offline and adds zero inference overhead; the authors report gains on HumanEval and MBPP."
+  ],
+  "content_html": "\u003cp\u003eAnyone who has run best-of-k sampling knows the trick: draw more attempts, turn the temperature up. Nikolaos Papagiannis, Ananth Grama and Wojciech Szpankowski (arXiv, October 2026) explain what that knob is actually optimizing. They pose decoding as maximizing pass@k, the chance at least one of k samples is correct, subject to an entropy floor and a cross-entropy ceiling.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe solution is a single closed-form rule they call \u003cstrong\u003etilted temperature\u003c/strong\u003e: reweight the model's distribution by a verifier potential (how likely a partial answer is to pass), then apply a temperature. Ordinary temperature sampling, verifier-greedy decoding and reward-tilted policies all fall out as special cases. If the diversity budget grows with k, the optimal temperature provably rises with k too.\u003c/p\u003e\n\u003cp\u003eThe verifier potential is unknown in practice, so the authors give two routes. Online, their J-EOS algorithm learns it from pass/fail feedback alone. Offline, if the model is calibrated, the tilt collapses into the temperature, and Calibrated Temperature Decoding fits one scalar with no extra inference cost. They report improvements over standard and adaptive decoding on HumanEval and MBPP.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Nikolaos Papagiannis",
+      "Ananth Grama",
+      "Wojciech Szpankowski"
+    ],
+    "url": "https://arxiv.org/abs/2610.15058",
+    "published_at": "2026-10-10",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "inference",
+    "prompting",
+    "papers-this-week"
+  ],
+  "tags": [
+    "inference",
+    "reasoning",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-15",
+  "date": "2026-10-10",
+  "related": [
+    {
+      "id": "card_812537",
+      "slug": "self-consistency",
+      "type": "paper",
+      "title": "Self-Consistency Improves Chain-of-Thought Reasoning",
+      "hook": "Sample the model many times, let each run reason its own way, then take the majority answer - diverse reasoning paths vote out individual errors.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2022-03-21"
+    },
+    {
+      "id": "card_e47828",
+      "slug": "fleet-entropy-trajectory-memory-sampling",
+      "type": "paper",
+      "title": "FLEET: Giving Repeated Sampling a Memory",
+      "hook": "Draw enough samples from an LLM and you mostly get the same answer again. FLEET remembers where past generations went and steers new ones elsewhere — matching accuracy about 3x faster.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-09-23"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_55a23f#0",
+      "format": "flip",
+      "prompt": "What two failure modes do the constraints in the tilted-temperature framework guard against?",
+      "back_html": "\u003cp\u003eDiversity collapse, prevented by an entropy floor, and implausible outputs, prevented by a cross-entropy ceiling. Decoding then maximizes pass@k within those bounds.\u003c/p\u003e"
+    },
+    {
+      "id": "card_55a23f#1",
+      "format": "quiz",
+      "prompt": "In the tilted-temperature rule, what does the verifier potential V represent?",
+      "choices": [
+        {
+          "text": "How likely a partial generation is to eventually pass",
+          "correct": true
+        },
+        {
+          "text": "The model's token-level entropy at each step",
+          "correct": false
+        },
+        {
+          "text": "The number of samples k being drawn",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eV tilts the model's distribution toward continuations likely to succeed. Setting the tilt to zero recovers ordinary temperature sampling.\u003c/p\u003e"
+    },
+    {
+      "id": "card_55a23f#2",
+      "format": "quiz",
+      "prompt": "Under what condition does the optimal decoder reduce to plain temperature sampling?",
+      "choices": [
+        {
+          "text": "When the model is calibrated, so its log-probability tracks correctness",
+          "correct": true
+        },
+        {
+          "text": "When only a single sample is drawn",
+          "correct": false
+        },
+        {
+          "text": "When the verifier is perfectly accurate",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eFor a calibrated model, log-probability tracks correctness up to an affine map, so the tilt folds into the exponent. Calibrated Temperature Decoding then just fits one scalar offline.\u003c/p\u003e"
+    }
+  ]
+}

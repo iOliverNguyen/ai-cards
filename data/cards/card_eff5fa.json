@@ -1,0 +1,104 @@
+{
+  "id": "card_eff5fa",
+  "slug": "speculative-forcing-video",
+  "type": "paper",
+  "title": "Speculative Forcing: Let Easy Video Tokens Stop Denoising Early",
+  "hook": "Many video tokens are finished after the first denoising step. Speculative Forcing freezes the settled ones early and runs over 1.5x faster at matched quality.",
+  "key_points": [
+    "Few-step autoregressive video generators spend the same compute on every token, regardless of need.",
+    "Many tokens already match their final output in early steps; others need refinement to the end.",
+    "Intermediate clean estimates act as drafts; a verifier decides which tokens can be accepted and frozen.",
+    "Frozen tokens stop denoising, but their cached keys and values still serve as context.",
+    "On LongLive: matches the 4-step generator at ~1.7 steps per token, over 1.5x faster."
+  ],
+  "content_html": "\u003cp\u003eFew-step autoregressive video generators make streaming possible, but they run every token through every denoising step. Choi et al. observe that this is wasteful: many tokens already closely match their final output after the first steps, while only some need refining to the end.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eSpeculative Forcing borrows the draft-and-verify idea from speculative decoding. Each step's intermediate clean estimate is treated as a draft, and a verifier predicts which tokens can safely be accepted. Accepted tokens are frozen and get no further denoising, but their cached keys and values stay available as context. The authors test two verifiers: a training-free one based on similarity and stability across steps, and a learned one that reads the generator's intermediate features.\u003c/p\u003e\n\u003cp\u003eOn LongLive, it matches the four-step generator with about 1.7 denoising steps per token and runs over 1.5x faster, at 41.7 and 37.8 fps. On Lingbot-World 2.0, where camera motion keeps changing the visible content, it holds quality at about 2.5 steps per token and runs 1.35x faster. It works across short-video, long-video and world generation.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Hyunwook Choi",
+      "Seungryong Kim",
+      "Dongyoon Han",
+      "Sangdoo Yun"
+    ],
+    "url": "https://arxiv.org/abs/2610.22347",
+    "published_at": "2026-10-15",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "video-audio",
+    "inference",
+    "papers-this-week"
+  ],
+  "tags": [
+    "generative",
+    "efficiency",
+    "inference",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-19",
+  "date": "2026-10-15",
+  "related": [
+    {
+      "id": "card_951958",
+      "slug": "speculative-decoding",
+      "type": "paper",
+      "title": "Speculative Decoding",
+      "hook": "Let a small, fast model guess the next few words, then have the big model check them all in one shot. Same output, fewer slow steps.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2022-11-30"
+    },
+    {
+      "id": "card_9ce5e7",
+      "slug": "lingbot-world-2",
+      "type": "paper",
+      "title": "LingBot-World 2.0: An Agent-Piloted Infinite World Model",
+      "hook": "Interactive world models usually run out of road — quality degrades, or the action set stays thin. LingBot-World 2.0 stays coherent forever and puts an agent inside to invent what's next.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-08"
+    },
+    {
+      "id": "card_9a39ed",
+      "slug": "memory-in-autoregressive-video-generation",
+      "type": "paper",
+      "title": "Memory for Autoregressive Video Generation: A Survey",
+      "hook": "Generate video frame by frame long enough and the context window forgets what the scene contained. This survey maps how the field is trying to make video models remember.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-09-23"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_eff5fa#0",
+      "format": "flip",
+      "prompt": "What waste does Speculative Forcing remove from few-step video generation?",
+      "back_html": "\u003cp\u003eUniform compute. Every token normally runs through the final denoising step, even though many already match their final output early on.\u003c/p\u003e"
+    },
+    {
+      "id": "card_eff5fa#1",
+      "format": "quiz",
+      "prompt": "What happens to a token once Speculative Forcing accepts it early?",
+      "choices": [
+        {
+          "text": "It is frozen as final output, but its cached keys/values remain context for other tokens",
+          "correct": true
+        },
+        {
+          "text": "It is discarded and regenerated in the next frame",
+          "correct": false
+        },
+        {
+          "text": "It continues denoising at a lower resolution",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eAccepted tokens skip further denoising, but their KV cache entries stay available so the remaining tokens can still attend to them.\u003c/p\u003e"
+    }
+  ]
+}

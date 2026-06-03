@@ -1,0 +1,128 @@
+{
+  "id": "card_4d68fa",
+  "slug": "videomembench-in-context-video-memory",
+  "type": "paper",
+  "title": "VideoMemBench: Can Multimodal LLMs Remember Earlier Turns of a Video Conversation?",
+  "hook": "Video QA benchmarks ask independent questions, so they never test whether a model remembers what it already saw or said. VideoMemBench does, and the best model scores only 45.7%.",
+  "key_points": [
+    "In existing video QA benchmarks, each question stands alone and can be answered from the video, so memory across turns is never tested.",
+    "Episodic Dependency: a later question refers back to a visual episode described earlier, which tests memory of what the model saw.",
+    "Answer Dependency: a later question builds on the model's own earlier answer, which tests memory of what it said.",
+    "Every dependency is checked for necessity (it can't be answered without earlier turns) and non-leakage (it doesn't restate them).",
+    "326 videos, 2,476 turns, 1,387 of them dependent, including multi-parent and long-range call-backs.",
+    "Across 20+ open and closed MLLMs, the best (Claude Opus 5) reached only 45.7% overall."
+  ],
+  "content_html": "\u003cp\u003eMultimodal LLMs can now take in hour-long videos, so people naturally hold long multi-turn conversations about a single video. Zhengdong Hu, Yi Yang and colleagues (arXiv, November 2026) point out that doing this well takes \u003cem\u003ein-context video memory\u003c/em\u003e: the model must reuse what it saw and what it said in earlier turns. Existing benchmarks never test this, because their questions are independent of each other.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eHow the benchmark is built\u003c/h2\u003e\n\u003cp\u003eEach VideoMemBench sample pairs one video with a long dialogue whose turns are linked by typed dependencies. An \u003cem\u003eEpisodic Dependency\u003c/em\u003e refers back to a visual episode described earlier. An \u003cem\u003eAnswer Dependency\u003c/em\u003e builds on the model's own previous answer. Every link must be necessary (it can't be answered without the earlier turns) and must not leak (it can't restate them). To enforce both, the authors build dialogues with three LLM roles (planner, generator and judger), and human experts review each one. The result is 326 videos and 2,476 turns. Of those turns, 1,387 depend on earlier ones, including questions with several parent turns and long-range call-backs.\u003c/p\u003e\n\u003ch2\u003eWhat it found\u003c/h2\u003e\n\u003cp\u003eThe authors evaluated more than 20 open- and closed-source MLLMs. The top scorer, Claude Opus 5, reached only 45.7% overall. The result suggests that watching a long video and \u003cem\u003eholding a conversation\u003c/em\u003e about it are different skills, and the second still needs a lot of work. The dataset and evaluation code are released.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Zhengdong Hu",
+      "Chao Wang",
+      "Kaituo Feng",
+      "Huanjin Yao",
+      "Mingfei Lu",
+      "Hehe Fan",
+      "Yi Yang"
+    ],
+    "url": "https://arxiv.org/abs/2610.40131",
+    "published_at": "2026-11-03",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "vlms",
+    "context-memory",
+    "video-audio",
+    "papers-this-week"
+  ],
+  "tags": [
+    "benchmark",
+    "multimodal",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-05",
+  "date": "2026-11-03",
+  "related": [
+    {
+      "id": "card_c10ab5",
+      "slug": "video-ifbench",
+      "type": "paper",
+      "title": "Video-IFBench: Can a Video Model Follow the Instruction, Not Just Watch?",
+      "hook": "Video benchmarks mostly ask whether the model got the answer right. This one asks whether it did what you told it to — and more than 20 recent multimodal LLMs still struggle.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-26"
+    },
+    {
+      "id": "card_cbb026",
+      "slug": "semcomp-bench-video-task-completion",
+      "type": "paper",
+      "title": "SemComp-Bench: Judge the Video by the Outcome, Not the Frames",
+      "hook": "Most video-generation benchmarks grade appearance consistency. SemComp-Bench asks a blunter question: did the task in the prompt actually get done?",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-18"
+    },
+    {
+      "id": "card_f1077b",
+      "slug": "ring-forcing-long-term-video-memory",
+      "type": "paper",
+      "title": "Ring Forcing: Teaching Video Models Object Permanence",
+      "hook": "Long video generation breaks in two ways at once: models forget what an object looked like, and can't reach far enough back to check. Ring Forcing attacks both.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-08-27"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_4d68fa#0",
+      "format": "flip",
+      "prompt": "Why can't standard video QA benchmarks measure in-context video memory?",
+      "back_html": "\u003cp\u003eTheir questions are independent and each can be answered from the video alone. No question needs information from an earlier turn, so a model is never tested on remembering across turns.\u003c/p\u003e"
+    },
+    {
+      "id": "card_4d68fa#1",
+      "format": "quiz",
+      "prompt": "In VideoMemBench, what does an Answer Dependency test?",
+      "choices": [
+        {
+          "text": "Whether the model remembers and builds on its own earlier answer",
+          "correct": true
+        },
+        {
+          "text": "Whether the model recalls a visual episode described in an earlier turn",
+          "correct": false
+        },
+        {
+          "text": "Whether the model answers correctly from the video alone",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eAnswer Dependencies test memory of what the model \u003cem\u003esaid\u003c/em\u003e. Episodic Dependencies test memory of what it \u003cem\u003esaw\u003c/em\u003e.\u003c/p\u003e"
+    },
+    {
+      "id": "card_4d68fa#2",
+      "format": "quiz",
+      "prompt": "Why is each dependency checked for non-leakage?",
+      "choices": [
+        {
+          "text": "So the later question can't be answered by reading a restatement of the earlier turn instead of remembering it",
+          "correct": true
+        },
+        {
+          "text": "So the earlier turn can't be answered from the video alone",
+          "correct": false
+        },
+        {
+          "text": "So that test videos don't appear in training data",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eIf the question repeated the earlier information, the model wouldn't need to remember anything. Non-leakage forces real recall, and necessity ensures the earlier turns are actually needed.\u003c/p\u003e"
+    }
+  ]
+}

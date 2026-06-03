@@ -1,0 +1,151 @@
+{
+  "id": "card_22071a",
+  "slug": "p2-mopd-parameter-priors",
+  "type": "paper",
+  "title": "P²-MOPD: Use the Experts' Weights as a Head Start for Distillation",
+  "hook": "Model merging and multi-teacher distillation are usually rivals. P²-MOPD merges the experts into the student and keeps distilling, which recovers their skills faster and more evenly.",
+  "key_points": [
+    "Multi-teacher on-policy distillation (MOPD) trains a student on its own rollouts, graded by domain experts.",
+    "Task arithmetic skips training: it linearly mixes student and expert weights, but can't leave the span of those frozen weights.",
+    "P²-MOPD treats the weight mix as one differentiable model and learns the mixing coefficients and the student weights together.",
+    "Because the student stays trainable, the experts act as parameter priors, not a cage.",
+    "Across four domains at 1.7B and 4B, it beat MOPD's final average recovery in half the training steps.",
+    "At 1.7B it reached 94.7% average recovery of expert skill, versus 80.9% for MOPD."
+  ],
+  "content_html": "\u003cp\u003eThere are two common ways to fold several domain experts into one model. Multi-teacher on-policy distillation (MOPD) trains a student on its own generations, with the experts grading them. Task arithmetic skips training and just mixes the student's and experts' weights linearly. P²-MOPD, from Sinuo Wang and colleagues (arXiv, November 2026), combines the two: start from a learnable weight mix, then keep distilling.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eHow it works\u003c/h2\u003e\n\u003cp\u003eThe authors view the linear combination of student and expert parameters as a single differentiable model. Under the usual on-policy distillation objective, they jointly optimize the mixing coefficients and the student's weights. Pure task arithmetic is stuck in the span of the frozen weights it mixes. Here the student stays trainable, so the experts serve as \u003cem\u003eparameter priors\u003c/em\u003e: a strong starting point the student can move away from.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eAcross four domains at 1.7B and 4B scale, the authors report P²-MOPD recovers expert performance faster and more evenly across domains than MOPD from the same initialization, beating MOPD's final average recovery in half the training steps. By the end, their 1.7B model reached 94.7% average recovery against MOPD's 80.9%. The transferable lesson is that merging and distillation work well together: the experts' weights hold usable skill, and a cheap merge can save a lot of distillation compute. Treat the results as the authors' claims at small scale for now.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Sinuo Wang",
+      "Jiacheng Lu",
+      "Zeyu Zhang",
+      "Maojia Song",
+      "Rui Sun",
+      "Beidi Luan",
+      "Yutong Xie",
+      "Jing Li",
+      "Daxin Jiang",
+      "Qi Wu",
+      "Zuo Bai"
+    ],
+    "url": "https://arxiv.org/abs/2611.03953",
+    "published_at": "2026-11-02",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "distillation",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-11-09",
+  "date": "2026-11-02",
+  "related": [
+    {
+      "id": "card_78c27d",
+      "slug": "mopd-router-token-level-teacher-routing",
+      "type": "paper",
+      "title": "MOPD-Router: Pick the Teacher Per Token, Not Per Prompt",
+      "hook": "Multi-teacher distillation usually sends each prompt to one domain expert. MOPD-Router lets every teacher weigh in on every token — no domain labels needed.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-25"
+    },
+    {
+      "id": "card_3e3b8d",
+      "slug": "domain-normalized-multi-teacher-opd",
+      "type": "paper",
+      "title": "Domain-Normalized Multi-Teacher On-Policy Distillation",
+      "hook": "Merging math, code, and instruction-following specialists into one student fails quietly: the loudest teacher wins. Normalizing each teacher's feedback fixes it.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-09-28"
+    },
+    {
+      "id": "card_dc0a43",
+      "slug": "rlvr-domain-fusion-merge-mix-mopd",
+      "type": "paper",
+      "title": "Three Ways to Fuse Domain Experts, Compared",
+      "hook": "Merge task vectors, pool the RL data, or distil from multiple teachers? Average scores differ by 1.4 points — but on a single benchmark the gap hits 8.6.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-08-27"
+    },
+    {
+      "id": "card_ca12f4",
+      "slug": "predicting-model-merge-collapse",
+      "type": "paper",
+      "title": "Predicting and Repairing Merge Collapse in Large Language Models",
+      "hook": "Averaging fine-tuned specialists usually works — until a merge collapses below the base model. One statistic of the task vectors warns you before you evaluate, and sets the repair.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-02"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_c31cb7",
+      "slug": "knowledge-distillation",
+      "type": "paper",
+      "title": "Distilling the Knowledge in a Neural Network",
+      "hook": "A big model's softened probabilities say more than hard labels - they reveal how classes relate, so training a small model to mimic them transfers knowledge a one-hot target never could.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2015-03-09"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_22071a#0",
+      "format": "flip",
+      "prompt": "Why can task arithmetic alone fall short of combining experts well?",
+      "back_html": "\u003cp\u003eWhatever mixing coefficients you pick, the merged model stays inside the span of the frozen student and expert weights. It can't learn anything outside that space.\u003c/p\u003e"
+    },
+    {
+      "id": "card_22071a#1",
+      "format": "quiz",
+      "prompt": "What does P²-MOPD optimize during on-policy distillation?",
+      "choices": [
+        {
+          "text": "The mixing coefficients and the student's own weights, together",
+          "correct": true
+        },
+        {
+          "text": "Only the mixing coefficients, with every model frozen",
+          "correct": false
+        },
+        {
+          "text": "A router that sends each prompt to one expert teacher",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eIt treats the student-plus-experts weight mix as one differentiable model and trains both parts under the same distillation objective. That lets the student move beyond the merge.\u003c/p\u003e"
+    },
+    {
+      "id": "card_22071a#2",
+      "format": "quiz",
+      "prompt": "In P²-MOPD, what role do the expert models' weights play?",
+      "choices": [
+        {
+          "text": "Parameter priors that give the student a head start but don't confine it",
+          "correct": true
+        },
+        {
+          "text": "A fixed final model that replaces the student",
+          "correct": false
+        },
+        {
+          "text": "Just a source of token-level grades, as in plain MOPD",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe experts' weights are mixed into the starting point while the student stays trainable. The authors credit this for reaching MOPD's final recovery in half the steps.\u003c/p\u003e"
+    }
+  ]
+}

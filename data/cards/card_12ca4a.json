@@ -1,0 +1,105 @@
+{
+  "id": "card_12ca4a",
+  "slug": "hy-nomas-interactive-world-generation",
+  "type": "paper",
+  "title": "Hy-Nomas: An Open Interactive World Model You Steer With Text and Camera",
+  "hook": "An open 8B video world model that follows free-form text commands and camera moves turn after turn, remembering what already happened instead of starting each clip from scratch.",
+  "key_points": [
+    "8B diffusion video model generating variable-length segments, conditioned on new inputs plus cached history.",
+    "Action-aware causal attention keeps scene descriptions visible across segments but limits each command to its time window.",
+    "A vision-language Prompt Enhancer turns user requests and interaction history into structured conditions.",
+    "Multi-stage curriculum ends with training on its own generated histories, then diffusion distillation.",
+    "Weights, code and benchmarks released; authors report it beats existing world models in human evaluation."
+  ],
+  "content_html": "\u003cp\u003eInteractive world models have to follow one command after another while remembering what has already happened. Hy-Nomas (Chen, Zou and a large team, October 2026) is an open 8B diffusion video model built for that loop. It supports free-form text instructions and continuous camera control over many turns, generating variable-length segments conditioned on the current input and a cache of the history so far.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe key design pairs structured video captions with action-aware causal attention. Descriptive context, meaning what the world contains, stays accessible across segments, but each action instruction is restricted to the time window it was meant for. A vision-language Prompt Enhancer turns messy user requests and the interaction history into structured conditions for the next segment. Training follows a curriculum: causal generation, then text interaction, then camera control, then training on the model's own generated histories, then diffusion distillation for speed.\u003c/p\u003e\n\u003cp\u003eThe authors report better human-evaluation results than existing world models, and they release weights, code, benchmarks and a lightweight adaptation workflow. That makes it a useful open counterpart to closed systems like Genie 4.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Qiaoling Chen",
+      "Jiaxiang Cheng",
+      "Xueqing Deng",
+      "Tiankai Hang",
+      "Kai Zou"
+    ],
+    "url": "https://arxiv.org/abs/2610.36729",
+    "published_at": "2026-10-27",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "video-audio",
+    "diffusion",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "generative",
+    "open-source",
+    "vision"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-29",
+  "date": "2026-10-27",
+  "related": [
+    {
+      "id": "card_e960e8",
+      "slug": "genie-4-world-simulation",
+      "type": "news",
+      "title": "Genie 4: Real-Time World Simulation, Now With Sound",
+      "hook": "DeepMind's Genie 4 generates explorable worlds in real time and, for the first time in a real-time world model, generates their audio natively: music, ambient sound and dialogue.",
+      "importance": 4,
+      "difficulty": "intro",
+      "date": "2026-10-27"
+    },
+    {
+      "id": "card_a71af8",
+      "slug": "multiplayer-interactive-world-models",
+      "type": "paper",
+      "title": "MIRA: A Multiplayer World Model for Rocket League",
+      "hook": "Single-player world models treat other agents as scenery. This one, trained on 10,000 hours of Rocket League, tracks four players' independent actions at once — and stays coherent for hours.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-06"
+    },
+    {
+      "id": "card_7e087b",
+      "slug": "world-models-persistent-state",
+      "type": "paper",
+      "title": "World Models Lack a Persistent State",
+      "hook": "Today's video world models render great frames but treat the world like a tracking shot: look away and back, and off-screen events freeze instead of running on — the moon keeps orbiting unwatched.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-06-18"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_12ca4a#0",
+      "format": "flip",
+      "prompt": "What problem does Hy-Nomas's action-aware causal attention solve?",
+      "back_html": "\u003cp\u003eScene descriptions stay visible across all segments, while each action command only affects its own time window, so old commands don't leak into later turns.\u003c/p\u003e"
+    },
+    {
+      "id": "card_12ca4a#1",
+      "format": "quiz",
+      "prompt": "Why does Hy-Nomas's curriculum include training on model-generated histories?",
+      "choices": [
+        {
+          "text": "At use time it conditions on its own past output, so it must learn to handle it",
+          "correct": true
+        },
+        {
+          "text": "To avoid the cost of collecting any real video",
+          "correct": false
+        },
+        {
+          "text": "To make the model smaller before release",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eIn multi-turn interaction, each new segment is conditioned on cached history the model itself generated. Training on such histories prepares it for that.\u003c/p\u003e"
+    }
+  ]
+}

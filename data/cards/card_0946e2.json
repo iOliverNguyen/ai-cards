@@ -1,0 +1,113 @@
+{
+  "id": "card_0946e2",
+  "slug": "sparseread-token-efficient-agent-reading",
+  "type": "paper",
+  "title": "Read Less, Solve More: SparseRead Cuts Agent Over-Reading",
+  "hook": "Agents read whole webpages and files when they need a few lines. A reading control layer that admits only the evidence they need cut tokens by up to 92.9% without hurting results.",
+  "key_points": [
+    "Problem: agent reading tools return entire objects (pages, docs, repos), though the task usually needs sparse evidence.",
+    "Over-reading costs tokens and latency, and can dilute the relevant evidence in context.",
+    "SparseRead sits between agent and content; the agent model itself is unchanged.",
+    "Three parts: a Read Intent Protocol, swappable reader backends, and a per-episode budget gate with full-view fallback.",
+    "Up to 92.9% fewer tokens and 89.0% less wall time; quality preserved or improved in 97% of settings."
+  ],
+  "content_html": "\u003cp\u003eZedong Liu and colleagues (arXiv, November 2026) point at a quiet waste in agent design: reading tools hand the model an entire webpage, document, repository or tool response when the task usually needs a few scattered pieces. Their fix, SparseRead, is a reusable reading layer that decides what content gets admitted into context, without touching the agent model.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eHow it works\u003c/h2\u003e\n\u003cp\u003eA \u003cstrong\u003eRead Intent Protocol\u003c/strong\u003e tracks what the agent currently needs and which parts of a source it has already covered. \u003cstrong\u003eAdaptive Reader Backends\u003c/strong\u003e choose how evidence is located and exposed. A \u003cstrong\u003eBudgeted Read Gate\u003c/strong\u003e caps cumulative raw exposure per episode, with a full-view fallback so nothing is ever unreachable. A single Reader interface lets the same machinery work across different kinds of resources.\u003c/p\u003e\n\u003ch2\u003eResults\u003c/h2\u003e\n\u003cp\u003eAcross six models (including Claude Opus 5) and five scenarios, the authors report up to 92.9% fewer tokens and 89.0% less wall time, with task quality preserved or improved in 97% of settings. On web deep-search tasks the savings were 31–43% of tokens and 23–37% of completion time. Ablations support all three components, and it plugged into three agent frameworks. The general lesson: the cheapest context is the context you never load.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Zedong Liu",
+      "Jiaan Wu",
+      "Xinyang Ma",
+      "Le Xu",
+      "Kai Wang",
+      "Yuanchao Hu",
+      "Dingwen Tao",
+      "Guangming Tan"
+    ],
+    "url": "https://arxiv.org/abs/2608.22237",
+    "published_at": "2026-11-07",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "agents",
+    "context-memory",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-12",
+  "date": "2026-11-07",
+  "related": [
+    {
+      "id": "card_42f624",
+      "slug": "agent-token-budget-overruns",
+      "type": "paper",
+      "title": "Token Budgets: When Agents Burn Money",
+      "hook": "A single retry loop can spend thousands of dollars before anyone notices. This paper catalogs 63 real budget-overrun incidents — and asks the type system to make over-spending a compile error.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-06-02"
+    },
+    {
+      "id": "card_9e90a2",
+      "slug": "context-rot-is-attention-competition",
+      "type": "paper",
+      "title": "Length Is Cheap, Competition Is Not: Attention Predicts Context Rot in Retrieval",
+      "hook": "Long inputs don't break retrieval — rivals do. Neutral filler up to 32K tokens costs nothing; one conflicting statement can multiply the loss by up to 110x.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-11-03"
+    },
+    {
+      "id": "card_8b0173",
+      "slug": "parser-parallel-reading",
+      "type": "paper",
+      "title": "PARSER: Decoupling Reading From Reasoning in Long-Context Agents",
+      "hook": "Sequential memory agents read a long document chunk by chunk, so latency grows with length and answers depend on where the evidence happens to sit. PARSER splits the two jobs apart.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-09-06"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_0946e2#0",
+      "format": "flip",
+      "prompt": "Why is 'over-reading' a problem for web-facing agents, beyond cost?",
+      "back_html": "\u003cp\u003ePulling in whole pages or files when only sparse evidence matters raises tokens and latency, and it can also dilute the relevant evidence in the agent's context.\u003c/p\u003e"
+    },
+    {
+      "id": "card_0946e2#1",
+      "format": "quiz",
+      "prompt": "How does SparseRead reduce what an agent reads?",
+      "choices": [
+        {
+          "text": "A control layer governs what content is admitted, leaving the agent model unchanged",
+          "correct": true
+        },
+        {
+          "text": "It fine-tunes the agent model to skim documents faster",
+          "correct": false
+        },
+        {
+          "text": "It truncates every tool response to a fixed length",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eSparseRead tracks read intent, picks how evidence is located, and caps raw exposure per episode, falling back to the full view when needed. No model changes.\u003c/p\u003e"
+    },
+    {
+      "id": "card_0946e2#2",
+      "format": "flip",
+      "prompt": "What does SparseRead's Budgeted Read Gate do?",
+      "back_html": "\u003cp\u003eIt bounds the total raw content an agent sees per episode, with a faithful full-view fallback so the agent can still read everything when it truly needs to.\u003c/p\u003e"
+    }
+  ]
+}

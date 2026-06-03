@@ -1,0 +1,149 @@
+{
+  "id": "card_6e6533",
+  "slug": "unbundling-vision-encoders",
+  "type": "paper",
+  "title": "Unbundling Multimodal Vision Encoding: Which Part of the Encoder Actually Matters?",
+  "hook": "A vision encoder is three design choices in one package. Meta FAIR and NYU pulled them apart: separate pretraining turns out optional, but vision-only parameters do not.",
+  "key_points": [
+    "A pretrained vision encoder bundles a visual prior, dedicated vision-only parameters, and processing that runs before fusing with text.",
+    "Every recipe is trained from scratch on the same data and compared at matched lifetime compute, encoder pretraining included.",
+    "An encoder trained from scratch alongside the LM matches one pretrained on the same data: the visual prior is optional.",
+    "Encoder-free models trail on visual QA even when the backbone gets the encoder's parameters, needing about 3x the compute to catch up.",
+    "Vision-only FFNs in the backbone's early layers ('in-fusion') match or beat a separate encoder and cut time to first token.",
+    "Caveat: encoders saw only the authors' images at 224px, so benefits from far larger datasets like SigLIP 2's are not ruled out."
+  ],
+  "content_html": "\u003cp\u003eLabs currently disagree about vision encoders: some recent multimodal LLMs drop the encoder, some train one from scratch, some bring a pretrained one back. Published models can't settle the argument because they differ in data and compute. Ellis Brown, Chris Hoang and colleagues at Meta FAIR and NYU ran the controlled version, training every recipe from scratch on identical data and backbone and comparing at matched \u003cem\u003elifetime\u003c/em\u003e compute, encoder pretraining included.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eTheir framing is that an encoder bundles three separate decisions: a visual prior from separate pretraining, parameters only vision tokens use, and placement before vision and text interact. Pulling them apart across a scaling ladder of 1.7B to 6.4B backbones gives a clean answer. The prior is optional: an encoder trained from scratch with the language model performs on par with one pretrained on the same images, and longer CLIP-style pretraining raised ImageNet accuracy without improving VQA. Dedicated capacity is not optional: encoder-free models fall several points behind on visual QA, and simply giving the backbone the encoder's parameter count as extra width or depth barely helps. Placement is flexible: vision-only FFNs in the first few backbone layers match a pre-fusion encoder, help most on OCR and charts, and lower time to first token.\u003c/p\u003e\n\u003cp\u003eThe authors flag the main caveat themselves: their encoders saw only their own images at 224px, so results don't rule out benefits from the far larger datasets behind released encoders like SigLIP 2. The paper (arXiv 2611.17334) and an FAQ are linked from the Reddit post, posted 2026-11-15. It reframes the encoder-free scaling debate: the question is not \u0026quot;encoder or no encoder\u0026quot; but whether vision gets its own parameters.\u003c/p\u003e",
+  "source": {
+    "name": "Reddit (r/MachineLearning)",
+    "authors": [
+      "Ellis Brown",
+      "Chris Hoang",
+      "Shengyi Qian",
+      "Shang-Wen Li",
+      "Mike Lewis",
+      "Marjan Ghazvininejad",
+      "Luke Zettlemoyer",
+      "Lucas Beyer",
+      "Mengye Ren",
+      "Jakob Verbeek",
+      "Saining Xie",
+      "Hu Xu"
+    ],
+    "url": "https://reddit.com/r/MachineLearning/comments/1xx1k2o/meta_fair_nyu_unbundling_multimodal_vision",
+    "published_at": "2026-11-15",
+    "license": "Reddit post (link-out)"
+  },
+  "topic_ids": [
+    "vlms",
+    "papers-this-week"
+  ],
+  "tags": [
+    "multimodal",
+    "vision",
+    "architecture",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-11-16",
+  "date": "2026-11-15",
+  "related": [
+    {
+      "id": "card_51315f",
+      "slug": "encoder-free-mllm-scaling-laws",
+      "type": "paper",
+      "title": "Scaling Laws for Encoder-Free Multimodal Pretraining",
+      "hook": "Do multimodal models need a pretrained vision encoder? Scaling laws suggest its head start fades — encoder-free models are predicted to catch up around 10^22 FLOPs.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-28"
+    },
+    {
+      "id": "card_837a7b",
+      "slug": "llava",
+      "type": "paper",
+      "title": "LLaVA: Visual Instruction Tuning",
+      "hook": "Connect a CLIP vision encoder to an LLM with just a linear projection, fine-tune on GPT-4-generated image dialogues, and get a capable open chat-with-images model for under a day of training.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2023-04-17"
+    },
+    {
+      "id": "card_95ee83",
+      "slug": "neomme-single-tower-encoder",
+      "type": "paper",
+      "title": "NeoMME: Stop Paying for a Generative VLM When All You Need Is an Encoder",
+      "hook": "Document retrievers like ColPali repurpose generative VLMs as encoders and inherit all the overhead. NeoMME is pretrained from scratch as one bidirectional encoder.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-31"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_837a7b",
+      "slug": "llava",
+      "type": "paper",
+      "title": "LLaVA: Visual Instruction Tuning",
+      "hook": "Connect a CLIP vision encoder to an LLM with just a linear projection, fine-tune on GPT-4-generated image dialogues, and get a capable open chat-with-images model for under a day of training.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2023-04-17"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_6e6533#0",
+      "format": "flip",
+      "prompt": "What three choices does a standard pretrained vision encoder bundle together?",
+      "back_html": "\u003cp\u003eA \u003cstrong\u003evisual prior\u003c/strong\u003e from separate pretraining, \u003cstrong\u003ededicated capacity\u003c/strong\u003e (parameters only vision tokens use), and \u003cstrong\u003epre-fusion placement\u003c/strong\u003e (vision is processed before it meets text).\u003c/p\u003e"
+    },
+    {
+      "id": "card_6e6533#1",
+      "format": "quiz",
+      "prompt": "Which of the three bundled choices did the study find you can drop without losing VQA performance?",
+      "choices": [
+        {
+          "text": "Separate pretraining of the encoder",
+          "correct": true
+        },
+        {
+          "text": "Vision-only parameters",
+          "correct": false
+        },
+        {
+          "text": "Any dedicated capacity for vision at all, as in encoder-free models",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eAn encoder trained from scratch with the LM matched one pretrained on the same data. Removing vision-only parameters (encoder-free) hurt, even with the parameters given back to the backbone.\u003c/p\u003e"
+    },
+    {
+      "id": "card_6e6533#2",
+      "format": "quiz",
+      "prompt": "Why does the study compare recipes at matched lifetime compute?",
+      "choices": [
+        {
+          "text": "Encoder pretraining costs compute too, so ignoring it flatters the pretrained-encoder recipe",
+          "correct": true
+        },
+        {
+          "text": "Lifetime compute is the only budget that predicts serving latency",
+          "correct": false
+        },
+        {
+          "text": "Published models already report lifetime compute, so it allows direct comparison with them",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003ePublished models differ in data and compute and rarely account for encoder pretraining; counting it puts all recipes on equal footing.\u003c/p\u003e"
+    },
+    {
+      "id": "card_6e6533#3",
+      "format": "flip",
+      "prompt": "What is the 'in-fusion' alternative to a separate vision encoder?",
+      "back_html": "\u003cp\u003eVision-only modules (e.g. FFNs) placed in the backbone's earliest layers. It performed comparably to or better than a pre-fusion encoder and was faster to serve.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "id": "card_93d4f8",
+  "slug": "distillation-defenses-break-after-rl",
+  "type": "paper",
+  "title": "Distillation Defenses Easily Break After Reinforcement Learning",
+  "hook": "Anti-distillation defenses are graded right after the copycat model is trained. Add a round of RL afterward and many of them stop working.",
+  "key_points": [
+    "Distillation attacks train a model on a frontier model's reasoning traces to copy its capability cheaply.",
+    "Defenses are usually evaluated right after distillation, assuming the attacker stops there.",
+    "A realistic attacker follows up with RL, which can break defenses that looked effective.",
+    "Simple attacks using data easily obtainable from current APIs matched attacks that extract full hidden traces.",
+    "Any defense leaking enough to reconstruct approximate traces is likely ineffective; batch-level defenses may fare better."
+  ],
+  "content_html": "\u003cp\u003eLabs worry about distillation attacks: someone harvests a frontier model's reasoning traces at scale and trains a cheaper model to imitate them. Defenses — hiding, summarizing, or perturbing the traces — are typically judged by how well the copycat does immediately after distillation. Shidan Javaheri, Alexander Panfilov, and colleagues argue that's the wrong finish line.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eA realistic attacker keeps going with reinforcement learning, and the authors show that some defenses that look effective after distillation break once RL is applied. RL lowers the bar: simple attacks using data easily obtainable from current APIs produced reasoning gains equivalent to attacks that extract the full hidden traces. Their conclusion is blunt — any defense that leaks enough to reconstruct approximate traces is likely ineffective — and they point to batch-level defenses as a more promising direction. It pairs naturally with earlier work showing hidden traces themselves can be pulled out of provider APIs.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Shidan Javaheri",
+      "Alexander Panfilov",
+      "Oliver Britton",
+      "Yarin Gal",
+      "Yonatan Gideoni"
+    ],
+    "url": "https://arxiv.org/abs/2609.35699",
+    "published_at": "2026-09-28",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evals-safety",
+    "distillation",
+    "papers-this-week"
+  ],
+  "tags": [
+    "safety",
+    "reasoning",
+    "training",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-10-01",
+  "date": "2026-09-28",
+  "related": [
+    {
+      "id": "card_2cadb8",
+      "slug": "stealing-reasoning-traces",
+      "type": "paper",
+      "title": "Stealing Reasoning Traces from Proprietary LLM APIs",
+      "hook": "Labs hide chain-of-thought by handing you an encrypted blob to pass back. Researchers found you can feed that blob to a weaker model from the same provider and have it read the secret aloud.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2026-08-10"
+    },
+    {
+      "id": "card_c31cb7",
+      "slug": "knowledge-distillation",
+      "type": "paper",
+      "title": "Distilling the Knowledge in a Neural Network",
+      "hook": "A big model's softened probabilities say more than hard labels - they reveal how classes relate, so training a small model to mimic them transfers knowledge a one-hot target never could.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2015-03-09"
+    },
+    {
+      "id": "card_89196d",
+      "slug": "active-taskless-distillation-behavioral-shadows",
+      "type": "paper",
+      "title": "Post-Training Leaves Behavioral Shadows on Unrelated Decisions",
+      "hook": "A post-trained model can pass its coding skill to a student through one ordinary word per prompt — no code, no logits, no weights.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-09-24"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_c31cb7",
+      "slug": "knowledge-distillation",
+      "type": "paper",
+      "title": "Distilling the Knowledge in a Neural Network",
+      "hook": "A big model's softened probabilities say more than hard labels - they reveal how classes relate, so training a small model to mimic them transfers knowledge a one-hot target never could.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2015-03-09"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_93d4f8#0",
+      "format": "flip",
+      "prompt": "What's wrong with the usual threat model for distillation defenses?",
+      "back_html": "\u003cp\u003eIt assumes the attacker stops after distillation. Real attackers can keep training with RL, which can break defenses that looked effective.\u003c/p\u003e"
+    },
+    {
+      "id": "card_93d4f8#1",
+      "format": "quiz",
+      "prompt": "Which defenses do the authors conclude are likely ineffective?",
+      "choices": [
+        {
+          "text": "Any that leak enough to reconstruct approximate reasoning traces",
+          "correct": true
+        },
+        {
+          "text": "Only defenses that hide the final answer",
+          "correct": false
+        },
+        {
+          "text": "Only batch-level defenses",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eBecause RL lowers the bar, approximate traces are enough; batch-level defenses are the direction they suggest could work better.\u003c/p\u003e"
+    },
+    {
+      "id": "card_93d4f8#2",
+      "format": "quiz",
+      "prompt": "How did simple API-based attacks compare with extracting full hidden traces?",
+      "choices": [
+        {
+          "text": "They yielded equivalent reasoning improvements",
+          "correct": true
+        },
+        {
+          "text": "They were far weaker without the hidden traces",
+          "correct": false
+        },
+        {
+          "text": "They only worked on open-weight models",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eWith RL afterward, data easily obtainable from current APIs was as good as more sophisticated trace extraction.\u003c/p\u003e"
+    }
+  ]
+}

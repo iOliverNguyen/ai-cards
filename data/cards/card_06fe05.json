@@ -1,0 +1,98 @@
+{
+  "id": "card_06fe05",
+  "slug": "pflm-learning-to-learn-a-language",
+  "type": "paper",
+  "title": "Learning to Learn a Language: The Prior-Fitted Language Model",
+  "hook": "A transformer that never saw a word of real language still learns to predict English, code and speech in context. It was trained only to infer synthetic 'languages' on the fly.",
+  "key_points": [
+    "PFLM is a 300M-parameter byte-level transformer pretrained only on samples from a synthetic, non-linguistic prior.",
+    "Each training sequence comes from a freshly drawn recurrent structural causal model, so no 'language' ever repeats.",
+    "The only way to lower its loss is to infer the generating process from the prefix: pure in-context learning.",
+    "On Wikipedia in six languages, frozen PFLM drops from 8 to 0.9-2.4 bits per byte given a million bytes of context.",
+    "It also compresses six non-text domains, from source code to speech, better than gzip and PPMd."
+  ],
+  "content_html": "\u003cp\u003eCarstens-Behrens and Fröhlich (arXiv, October 2026) pretrain a 300M-parameter byte-level transformer without any real text. Each training sequence is sampled from a recurrent structural causal model, itself drawn fresh from a distribution over such models. The samples still look statistically like language: Zipfian word frequencies, slowly converging entropy rates and long-range dependence. Because no generator ever repeats, the model can't memorize. It has to work out the rules of each sequence from its prefix.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eWhat it can do\u003c/h2\u003e\n\u003cp\u003eWith frozen weights and a prefix of real text, PFLM learns the language as it reads. On Wikipedia in six languages its loss drops from the uniform 8 bits per byte to between 0.9 and 2.4 at one million bytes of context. Given numerals, it learns to count, compare magnitudes and add approximately. It predicts deterministic sequences like Rudin-Shapiro and the prime indicator, and it compresses six non-text domains, from code to speech, better than gzip and PPMd.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eThis applies the prior-fitted network idea from tabular ML to language. In the authors' words, the model \u0026quot;has not learned a language. It has learned to learn one.\u0026quot; It is a clean way to separate in-context learning ability from memorized linguistic knowledge.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Lennart Carstens-Behrens",
+      "Holger Fröhlich"
+    ],
+    "url": "https://arxiv.org/abs/2610.05879",
+    "published_at": "2026-10-05",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "pretraining",
+    "synthetic-data",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "nlp",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "deep",
+  "created_at": "2026-10-08",
+  "date": "2026-10-05",
+  "related": [
+    {
+      "id": "card_13953d",
+      "slug": "in-context-learning",
+      "type": "concept",
+      "title": "In-Context Learning",
+      "hook": "Paste a few examples into a prompt and a large language model performs the task - no gradient updates, no fine-tuning, the prompt is the program.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-12-31"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_13953d",
+      "slug": "in-context-learning",
+      "type": "concept",
+      "title": "In-Context Learning",
+      "hook": "Paste a few examples into a prompt and a large language model performs the task - no gradient updates, no fine-tuning, the prompt is the program.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-12-31"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_06fe05#0",
+      "format": "flip",
+      "prompt": "Why does PFLM have to learn in context rather than memorize a language?",
+      "back_html": "\u003cp\u003eEvery training sequence comes from a freshly sampled generative model, so it never sees the same 'language' twice. The only way to predict well is to infer the process from the prefix.\u003c/p\u003e"
+    },
+    {
+      "id": "card_06fe05#1",
+      "format": "quiz",
+      "prompt": "What was PFLM pretrained on?",
+      "choices": [
+        {
+          "text": "Only samples from a synthetic non-linguistic prior",
+          "correct": true
+        },
+        {
+          "text": "A small multilingual Wikipedia corpus",
+          "correct": false
+        },
+        {
+          "text": "Source code and speech transcripts",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eIt never saw real text in training. Its predictions on Wikipedia, code and speech come entirely from frozen-weight in-context learning.\u003c/p\u003e"
+    },
+    {
+      "id": "card_06fe05#2",
+      "format": "flip",
+      "prompt": "Which statistical signatures of natural text do samples from PFLM's synthetic prior share?",
+      "back_html": "\u003cp\u003eZipfian frequencies, slow entropy-rate convergence, and long-range dependence.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "id": "card_1891bc",
+  "slug": "long-horizon-rl-needs-muon",
+  "type": "paper",
+  "title": "Long-Horizon RL Needs Muon",
+  "hook": "A training recipe for agents that fix whole repositories: one rollout per task, learning while rollouts are still running, and Muon in place of the usual optimizer.",
+  "key_points": [
+    "Targets long-horizon agents that learn from sparse outcome rewards over long, tool-heavy interactions.",
+    "Single-rollout sampling: no waiting for several trajectories of the same task, so learning can run asynchronously.",
+    "Recipe: Muon optimizer, token-averaged loss, truncated importance sampling, plus length and tool-error penalties.",
+    "Studied on repository-level issue resolution across two model families.",
+    "The authors report higher training success with the full recipe than with the baselines."
+  ],
+  "content_html": "\u003cp\u003eTraining an agent to resolve a real repository issue means long trajectories, many tool calls, and a single pass/fail reward at the end. Ruan et al. (arXiv, October 2026) put together a recipe for this setting and argue that the optimizer is a key piece: the title's claim is that \u003cstrong\u003eMuon\u003c/strong\u003e belongs in long-horizon RL.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe recipe\u003c/h2\u003e\n\u003cp\u003eInstead of sampling a group of rollouts per task and comparing them (the GRPO pattern), the method uses one rollout per task. That lets the policy update asynchronously, while other rollouts are still in flight. To make that stable, it combines Muon, a loss averaged over tokens (so long and short trajectories get sensible weight), truncated importance sampling to correct for slightly stale rollouts, and auxiliary penalties on length and on tool errors.\u003c/p\u003e\n\u003ch2\u003eWhat they found\u003c/h2\u003e\n\u003cp\u003eThe authors compare optimizer choices and ablate the recipe's components on repository-level issue resolution with two model families. They report higher training success for the full recipe than for the baselines. The abstract doesn't give effect sizes, so check the paper before you count on a specific gain.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Kai Ruan",
+      "Jinghao Lin",
+      "Tao Chen",
+      "Ziqi Zhou",
+      "Qianshan Wei",
+      "Zihe Huang"
+    ],
+    "url": "https://arxiv.org/abs/2610.20256",
+    "published_at": "2026-10-14",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "rlhf",
+    "optimization",
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "agent",
+    "paper"
+  ],
+  "importance": 2,
+  "difficulty": "deep",
+  "created_at": "2026-10-15",
+  "date": "2026-10-14",
+  "related": [
+    {
+      "id": "card_f399a5",
+      "slug": "muon-optimizer",
+      "type": "blog",
+      "title": "Muon: An Optimizer for Hidden Layers",
+      "hook": "Muon orthogonalizes each gradient update before applying it — and trained networks faster than AdamW, the first serious challenger to Adam's reign in years.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2024-12-08"
+    },
+    {
+      "id": "card_2fdab0",
+      "slug": "entropy-scaled-trust-regions-async-rl",
+      "type": "paper",
+      "title": "Importance Ratios Mean Different Things at Different Entropies",
+      "hook": "Async RL clips stale tokens by how big their importance ratio is. But the ratio's natural scale tracks token entropy — so one threshold admits noise and censors real exploration at once.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-07-24"
+    },
+    {
+      "id": "card_3e0124",
+      "slug": "group-relative-policy-optimization",
+      "type": "paper",
+      "title": "GRPO: Group Relative Policy Optimization",
+      "hook": "GRPO dropped the value network from PPO and scored each answer against a group of sampled siblings — the cheap RL recipe that made DeepSeek-R1's reasoning trainable.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2024-02-05"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_f399a5",
+      "slug": "muon-optimizer",
+      "type": "blog",
+      "title": "Muon: An Optimizer for Hidden Layers",
+      "hook": "Muon orthogonalizes each gradient update before applying it — and trained networks faster than AdamW, the first serious challenger to Adam's reign in years.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2024-12-08"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_1891bc#0",
+      "format": "flip",
+      "prompt": "Why does single-rollout sampling enable asynchronous RL for agents?",
+      "back_html": "\u003cp\u003eThe learner doesn't have to wait for several trajectories of the same task before updating, so it can keep training while other rollouts are still being collected.\u003c/p\u003e"
+    },
+    {
+      "id": "card_1891bc#1",
+      "format": "quiz",
+      "prompt": "Which component is part of this paper's long-horizon RL recipe?",
+      "choices": [
+        {
+          "text": "Truncated importance sampling",
+          "correct": true
+        },
+        {
+          "text": "A learned dense per-step reward model",
+          "correct": false
+        },
+        {
+          "text": "Several rollouts per task for group baselines",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe recipe combines Muon, token-averaged loss, truncated importance sampling, and length and tool-error penalties. It learns from sparse outcome rewards with one rollout per task.\u003c/p\u003e"
+    },
+    {
+      "id": "card_1891bc#2",
+      "format": "flip",
+      "prompt": "What makes long-horizon agent RL hard, according to this paper?",
+      "back_html": "\u003cp\u003eRewards are sparse and come only at the end, trajectories vary a lot in length and have to be weighted, and the policy changes while rollouts are still being collected.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "id": "card_c16ffa",
+  "slug": "lowram-kv-cache-compression",
+  "type": "paper",
+  "title": "LowRAM: Values Are Predictable From Keys",
+  "hook": "Inside each attention head, the value vectors are largely predictable from their keys. Exploit that, and KV cache compression gets a new axis that stacks with quantization and eviction.",
+  "key_points": [
+    "Finds a new redundancy: within each head, values are largely predictable from their corresponding keys.",
+    "Value amortisation fits a small per-head predictor at test time, storing residuals only for the worst-reconstructed tokens.",
+    "That alone gives about 4x near-lossless value compression; keys get cross-layer low-rank compression instead.",
+    "Reconstructing only a selected subset of KV pairs per step keeps decode overhead low — up to 5x higher peak throughput.",
+    "Composes with quantisation and eviction: 26.9x compression at 94.5% of baseline on long contexts, per the authors."
+  ],
+  "content_html": "\u003cp\u003eThe KV cache grows linearly with context length, and that memory is what caps batch size and throughput in LLM serving. Existing tricks squeeze redundancy across tokens (eviction), layers, feature dimensions, or numeric precision (quantisation). Delgado and colleagues report a complementary axis: within a single attention head, the value vectors are largely predictable from their keys.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eWhat they do\u003c/h2\u003e\n\u003cp\u003e\u003cstrong\u003eValue amortisation\u003c/strong\u003e fits a lightweight per-head predictor at test time that reconstructs values from keys, and stores residuals only for the tokens it reconstructs worst. The authors report about 4x near-lossless value compression. The predictor can be meta-learned so prefill overhead stays small, or fitted from scratch where a one-off cost is acceptable, such as many queries over the same context.\u003c/p\u003e\n\u003cp\u003eKeys get a different treatment: cross-layer low-rank compression. Together this asymmetric pipeline is \u003cstrong\u003eLowRAM\u003c/strong\u003e, which the authors find stays close to lossless across three model families. Because only a selected subset of KV pairs is reconstructed at each decoding step, the extra compute stays low, and they report up to 5x higher peak decode throughput at 4x compression.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eThe transferable idea is that keys and values aren't interchangeable blobs of cache — they have different structure, and treating them asymmetrically opens room other methods leave unused. Since it attacks a different redundancy, it stacks: combined with quantisation and eviction, the paper reports 26.9x compression at 94.5% of baseline performance on long contexts.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Teresa Delgado",
+      "Hugo Hazard",
+      "Martin Benfeghoul",
+      "Jun Wang",
+      "Zafeirios Fountas"
+    ],
+    "url": "https://arxiv.org/abs/2611.07025",
+    "published_at": "2026-11-04",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "context-memory",
+    "inference",
+    "papers-this-week"
+  ],
+  "tags": [
+    "efficiency",
+    "inference",
+    "attention",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-11-09",
+  "date": "2026-11-04",
+  "related": [
+    {
+      "id": "card_e8e6f5",
+      "slug": "probabilistic-kv-cache-eviction",
+      "type": "paper",
+      "title": "KV Cache Eviction, Formalized",
+      "hook": "Everyone drops KV cache entries with clever heuristics. Formalize the problem properly and it turns into expectation estimation — which finally lets you correct for what you threw away.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-08-28"
+    },
+    {
+      "id": "card_5217ab",
+      "slug": "deepseek-v4-1-flash-kv-compression",
+      "type": "paper",
+      "title": "DeepSeek V4.1-Flash: 890 Bytes of KV Cache per Token",
+      "hook": "Agents send far more tokens in than they get out. DeepSeek's answer: an architecture that spends half as many parameters reading as writing, and a KV cache squeezed to 890 bytes a token.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-17"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_c16ffa#0",
+      "format": "flip",
+      "prompt": "What redundancy does LowRAM exploit that earlier KV compression methods didn't?",
+      "back_html": "\u003cp\u003eWithin each attention head, values are largely predictable from their keys — a structural link between K and V, rather than redundancy across tokens, layers, feature dimensions, or precision.\u003c/p\u003e"
+    },
+    {
+      "id": "card_c16ffa#1",
+      "format": "quiz",
+      "prompt": "How does value amortisation avoid storing most value vectors?",
+      "choices": [
+        {
+          "text": "A per-head predictor rebuilds values from keys; residuals are kept only for the worst-reconstructed tokens",
+          "correct": true
+        },
+        {
+          "text": "It evicts values for tokens that receive low attention scores",
+          "correct": false
+        },
+        {
+          "text": "It shares one value cache across all layers of the model",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eA lightweight predictor, fitted at test time, maps keys to values. Only tokens it reconstructs poorly get a stored residual, giving about 4x near-lossless value compression.\u003c/p\u003e"
+    },
+    {
+      "id": "card_c16ffa#2",
+      "format": "flip",
+      "prompt": "Why does LowRAM treat keys and values differently?",
+      "back_html": "\u003cp\u003eThey are structurally distinct: keys get cross-layer low-rank compression, while values are amortised via a predictor from keys. The asymmetric pipeline stays close to lossless.\u003c/p\u003e"
+    },
+    {
+      "id": "card_c16ffa#3",
+      "format": "quiz",
+      "prompt": "What makes LowRAM 'composable'?",
+      "choices": [
+        {
+          "text": "It stacks with quantisation and eviction for much higher total compression",
+          "correct": true
+        },
+        {
+          "text": "It can be merged into the model weights after fine-tuning",
+          "correct": false
+        },
+        {
+          "text": "It works only when combined with speculative decoding",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eBecause it targets a different redundancy, it combines with quantisation and eviction — reaching 26.9x compression at 94.5% of baseline on long contexts.\u003c/p\u003e"
+    }
+  ]
+}

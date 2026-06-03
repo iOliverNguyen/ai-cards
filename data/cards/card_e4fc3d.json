@@ -1,0 +1,108 @@
+{
+  "id": "card_e4fc3d",
+  "slug": "prompt-injection-detectors-dont-transfer",
+  "type": "paper",
+  "title": "Prompt-Injection Detector Scores Don't Transfer to Agents",
+  "hook": "Teams choose prompt-injection detectors by their benchmark scores. Replayed inside real agent tool outputs, the BIPIA leader catches 2% of AgentDojo injections at a 1% false-positive rate.",
+  "key_points": [
+    "Fifteen detectors (including Meta's Prompt Guard 2) and two LLM judges were tested on replayed AgentDojo and tau-bench tool outputs.",
+    "Rankings transfer poorly: a detector catching 72% of AgentDojo injections catches 15% on tau-bench.",
+    "False-positive rates on benign tool outputs range from none to over 90%, and do carry over between agent benchmarks.",
+    "Training-data form explains results: seeing attack strings as short prompts doesn't help find them inside tool outputs.",
+    "The best agent-benchmark detector shared no data with any benchmark and was trained on agent-style inputs.",
+    "Advice: evaluate on your agent's own tool outputs, report detection at low FPR, and audit training data."
+  ],
+  "content_html": "\u003cp\u003eLLM agents increasingly run tool outputs through a small prompt-injection detector before acting on them, and teams pick among detectors using public benchmark scores. Zhuowen Liu asks whether those scores say anything about behavior inside an agent. To check, the study replays the ground-truth tool calls of AgentDojo and tau-bench without an LLM, which yields tool outputs that are benign by construction, then labels injected outputs by differential replay.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eFifteen detectors, including Meta's Prompt Guard 2, plus two task-aware LLM judges, are scored on these outputs and on the BIPIA benchmark. Rankings barely carry over. The best detector on BIPIA catches 2% of AgentDojo injections at a 1% false-positive rate, and one that catches 72% on AgentDojo catches only 15% on tau-bench. False-positive rates on benign tool outputs, from zero to over 90%, are the one thing that transfers between the agent benchmarks.\u003c/p\u003e\n\u003cp\u003eWhere training data is public, it explains the gap. The BIPIA leader was trained on full BIPIA inputs, and having seen attack strings as short prompts did not help it spot them inside tool outputs. The strongest detector on both agent benchmarks shared no data with any of them but was trained on agent-style inputs. The practical advice: test on your agent's real tool outputs, report detection at a low false-positive rate, and check what the detector was trained on. arXiv, October 2026.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Zhuowen Liu"
+    ],
+    "url": "https://arxiv.org/abs/2610.03448",
+    "published_at": "2026-10-02",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evals-safety",
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "safety",
+    "agent",
+    "benchmark",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-10-05",
+  "date": "2026-10-02",
+  "related": [
+    {
+      "id": "card_04a0f9",
+      "slug": "longpibench-long-context-prompt-injection",
+      "type": "paper",
+      "title": "Prompt Injection Defenses Fall Apart in Long Context",
+      "hook": "Injection benchmarks are all short-context, which has been flattering the defenses. Stretch the input to tens of thousands of tokens and even naive attacks walk through state-of-the-art protections.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-28"
+    },
+    {
+      "id": "card_5eb077",
+      "slug": "secopd-token-level-injection-defense",
+      "type": "paper",
+      "title": "SecOPD: Token-Level Feedback Against Prompt Injection",
+      "hook": "Defensive fine-tuning keeps failing because DPO and GRPO grade a whole answer at once. Score each token instead and adaptive-injection success drops from 94% to 9%.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2026-08-21"
+    },
+    {
+      "id": "card_4fbe16",
+      "slug": "sara-tool-outputs-as-commands",
+      "type": "paper",
+      "title": "When Tool Outputs Become Commands",
+      "hook": "Prompt injection into agents is really one confusion: the thing that suggests an action and the thing that authorizes it are treated as the same thing.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-27"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_e4fc3d#0",
+      "format": "quiz",
+      "prompt": "What best explains why a detector that tops BIPIA does poorly on agent benchmarks?",
+      "choices": [
+        {
+          "text": "The form of its training inputs doesn't match injections embedded in tool outputs",
+          "correct": true
+        },
+        {
+          "text": "Agent benchmarks use entirely new attack strings it has never seen",
+          "correct": false
+        },
+        {
+          "text": "It is too small a model to handle structured tool outputs",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eHaving seen attack strings as short prompts didn't help find them inside tool outputs. The best agent-benchmark detector was trained on agent-style inputs.\u003c/p\u003e"
+    },
+    {
+      "id": "card_e4fc3d#1",
+      "format": "flip",
+      "prompt": "Which detector property did transfer between the two agent benchmarks?",
+      "back_html": "\u003cp\u003eFalse-positive rate on benign tool outputs, which ranged from none to over 90%. Detection rates did not transfer.\u003c/p\u003e"
+    },
+    {
+      "id": "card_e4fc3d#2",
+      "format": "flip",
+      "prompt": "How should teams evaluate a prompt-injection detector before deploying it in an agent?",
+      "back_html": "\u003cp\u003eOn the agent's own tool outputs, reporting detection at a low false-positive rate, and auditing what data the detector was trained on.\u003c/p\u003e"
+    }
+  ]
+}

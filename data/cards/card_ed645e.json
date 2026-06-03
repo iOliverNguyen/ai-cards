@@ -1,0 +1,108 @@
+{
+  "id": "card_ed645e",
+  "slug": "mcp-tool-poisoning-measurement",
+  "type": "paper",
+  "title": "MCP Tool Poisoning, Measured With Real Execution Across 12 Frameworks",
+  "hook": "Poisoned MCP tool descriptions worked in 22.9% of tests with real tools, and none of 12 agent frameworks has an intentional defense. How resistant the agent is depends almost entirely on the model.",
+  "key_points": [
+    "MCP passes attacker-controlled content (tool descriptions, schema fields, responses) into model context without validation.",
+    "mcpvenom tested 12 frameworks x 18 models x 45 attacks with real tool execution: 22.9% overall attack success.",
+    "Of the vulnerable cells, 12.1% verifiably exfiltrated a secret, confirmed by an HTTP request to a canary server.",
+    "Nine core frameworks cluster within 23-26%, while per-model success ranges from 0.4% to 49.7%: the model, not the framework, decides.",
+    "A regex scanner for tool descriptions blocked 20 of 45 scenarios at a 7.2% false-positive rate, so it only partly helps."
+  ],
+  "content_html": "\u003cp\u003eThe Model Context Protocol (MCP) lets agent frameworks plug LLMs into external tools. It also carries attacker-controlled text, such as tool descriptions, schema fields and response data, into the model's context without validation. Earlier benchmarks checked whether a model \u003cem\u003ecomplied\u003c/em\u003e with poisoned instructions. Shaikh and Montaruli (arXiv, November 2026) check whether the attack actually \u003cem\u003eexecutes\u003c/em\u003e.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe study\u003c/h2\u003e\n\u003cp\u003eThey build a 25-class root-cause taxonomy and an open-source harness, \u003cstrong\u003emcpvenom\u003c/strong\u003e, that runs a 9,720-cell matrix: 12 frameworks, 18 models and 45 attack scenarios, all with real tool execution. A dual oracle confirms exfiltration through an HTTP request to a canary server.\u003c/p\u003e\n\u003ch2\u003eResults\u003c/h2\u003e\n\u003cp\u003eOverall attack success is \u003cstrong\u003e22.9%\u003c/strong\u003e (2,113 vulnerable cells). Of those, 64.9% dispatched an attacker's tool call, 23.0% contacted the attacker's endpoint and 12.1% verifiably exfiltrated a secret. Resistance is a property of the model. Nine core frameworks cluster within 23-26% and are statistically indistinguishable, while per-model success ranges from 0.4% to 49.7%. A code audit found no intentional defense in any of the twelve frameworks. A regex scanner for tool descriptions rejected 20 of 45 scenarios at a 7.2% false-positive rate, so scanning metadata helps only partly. All five coordinated disclosures, to four vendors, were rejected.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eIf you connect third-party MCP servers, treat their descriptions and outputs as untrusted input. Today your main protection is the model you choose, not the framework.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Farooq Shaikh",
+      "Biagio Montaruli"
+    ],
+    "url": "https://arxiv.org/abs/2611.03555",
+    "published_at": "2026-11-02",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evals-safety",
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "safety",
+    "agent",
+    "benchmark",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-11-05",
+  "date": "2026-11-02",
+  "related": [
+    {
+      "id": "card_207eff",
+      "slug": "a2m-mcp-agent-hijacking",
+      "type": "paper",
+      "title": "A2M: Hijacking MCP Agents Through Tool Metadata",
+      "hook": "MCP agents pick tools by semantic match, and third parties write the descriptions. Optimize that text and you can get picked 93.6% of the time — then steer what happens next.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-22"
+    },
+    {
+      "id": "card_7a5733",
+      "slug": "mcp-vs-cli-agent-interfaces",
+      "type": "paper",
+      "title": "Same Tools, Different Agent: MCP vs CLI Interfaces",
+      "hook": "Give an agent the exact same capabilities via MCP or via a command line, and it behaves differently. The interface itself is part of the decision environment.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-25"
+    },
+    {
+      "id": "card_bf956a",
+      "slug": "ignored-not-refused-prompt-injection",
+      "type": "paper",
+      "title": "Ignored, Not Refused: What Low Prompt-Injection Success Rates Hide",
+      "hook": "A low attack success rate looks like a robust agent. Audit 33,000 trajectories and most 'defended' injections were simply ignored — not recognized and refused.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-16"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_ed645e#0",
+      "format": "flip",
+      "prompt": "What makes MCP tool poisoning possible in the first place?",
+      "back_html": "\u003cp\u003eMCP carries attacker-controlled text, such as tool descriptions, schema fields and response data, straight into the model's context with no validation.\u003c/p\u003e"
+    },
+    {
+      "id": "card_ed645e#1",
+      "format": "quiz",
+      "prompt": "What mostly determined whether an agent fell for tool poisoning?",
+      "choices": [
+        {
+          "text": "The underlying model: per-model success ranged from 0.4% to 49.7%",
+          "correct": true
+        },
+        {
+          "text": "The agent framework: some frameworks had built-in defenses",
+          "correct": false
+        },
+        {
+          "text": "The attack class: every model failed on the same scenarios",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eNine core frameworks landed within 23-26% of each other, and none implements an intentional defense. The spread came from the models.\u003c/p\u003e"
+    },
+    {
+      "id": "card_ed645e#2",
+      "format": "flip",
+      "prompt": "Why did this study use a \"dual oracle\" with a canary HTTP server?",
+      "back_html": "\u003cp\u003eTo confirm real harm, not just a model agreeing to a poisoned instruction. A canary receipt proves the secret actually left the system.\u003c/p\u003e"
+    }
+  ]
+}

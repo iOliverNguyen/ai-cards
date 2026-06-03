@@ -1,0 +1,105 @@
+{
+  "id": "card_f24d5a",
+  "slug": "conversation-history-silent-cost",
+  "type": "paper",
+  "title": "The Silent Cost of Conversation History in LLM Reasoning",
+  "hook": "Keeping a model's own earlier replies in context can quietly wreck its accuracy, and the usual quality metrics don't warn you. Keep task state outside the transcript.",
+  "key_points": [
+    "On sharded math tasks, keeping the model's own replies cut final success by 0.21 (GPT-4o-mini) and 0.29 (Mistral-7B).",
+    "In 100-turn state-tracking dialogues, accuracy with full history fell from about 0.6 to 0.1 within twenty turns.",
+    "Replacing history with a solver-verified state summary kept accuracy 0.52–0.59 higher.",
+    "Consistency and coherence barely dropped while accuracy collapsed, so they're poor warning signals.",
+    "No tested monitor gave reliable early warning; the advice is to keep state external and monitor across sessions."
+  ],
+  "content_html": "\u003cp\u003eMulti-turn LLM systems pile up their own earlier replies along with a growing task state. Ali Şenol asked whether that history hurts accuracy and whether process-level quality metrics can warn before it does. All analyses were pre-specified before outcomes were computed.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eIn the first study, on 48 sharded math tasks, keeping the model's own replies lowered final success by 0.21 for GPT-4o-mini and 0.29 for Mistral-7B. Llama-4 Scout moved the same way, but not significantly. The second study introduced CDR-Stream: 100-turn state-tracking dialogues with an exact answer at every turn. With full history, accuracy fell from about 0.6 to 0.1 within twenty turns at matched difficulty. A solver-verified state summary kept accuracy 0.52 to 0.59 higher.\u003c/p\u003e\n\u003cp\u003eThe worrying part is how quiet the failure is. Consistency and logical coherence fell far less than accuracy, and no metric or drift detector tested gave robust, model-general early warning. Within a single 100-turn stream, monitors only caught very large drops. The practical advice is to store state outside the transcript and watch quality across many sessions.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Ali Şenol"
+    ],
+    "url": "https://arxiv.org/abs/2611.20071",
+    "published_at": "2026-11-15",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "context-memory",
+    "papers-this-week"
+  ],
+  "tags": [
+    "reasoning",
+    "agent",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-11-19",
+  "date": "2026-11-15",
+  "related": [
+    {
+      "id": "card_9e90a2",
+      "slug": "context-rot-is-attention-competition",
+      "type": "paper",
+      "title": "Length Is Cheap, Competition Is Not: Attention Predicts Context Rot in Retrieval",
+      "hook": "Long inputs don't break retrieval — rivals do. Neutral filler up to 32K tokens costs nothing; one conflicting statement can multiply the loss by up to 110x.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-11-03"
+    },
+    {
+      "id": "card_9c1f76",
+      "slug": "plans-dont-persist-context",
+      "type": "paper",
+      "title": "Plans Don't Persist: Context Management Is Load-Bearing for Agents",
+      "hook": "An agent writes a plan, then context compression evicts it. This paper shows the plan never became internal state — once it leaves the window, the agent forgets it and task success craters.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-06-22"
+    },
+    {
+      "id": "card_ccd57f",
+      "slug": "reasoning-history-compaction",
+      "type": "paper",
+      "title": "Why Pay for Long Reasoning When Rewrite Do Trick? Reasoning History Compaction",
+      "hook": "A model's past thoughts shape how verbose its next ones are. Rewrite earlier reasoning into compact notes, and open-weight models tend to think shorter afterwards, with no retraining.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-11-02"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_f24d5a#0",
+      "format": "flip",
+      "prompt": "What kept accuracy high in the 100-turn dialogues, instead of the full conversation history?",
+      "back_html": "\u003cp\u003eA solver-verified summary of the task state. It kept accuracy 0.52–0.59 higher than carrying the full transcript.\u003c/p\u003e"
+    },
+    {
+      "id": "card_f24d5a#1",
+      "format": "quiz",
+      "prompt": "Why are consistency and coherence metrics weak warnings for history-induced failure?",
+      "choices": [
+        {
+          "text": "They fell far less than accuracy, so they stayed fine while answers went wrong",
+          "correct": true
+        },
+        {
+          "text": "They dropped earlier than accuracy and raised false alarms",
+          "correct": false
+        },
+        {
+          "text": "They can only be computed after a session ends",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe study found consistency and logical coherence declined much less than accuracy, and stability even rose, so the model looked steady while getting answers wrong.\u003c/p\u003e"
+    },
+    {
+      "id": "card_f24d5a#2",
+      "format": "flip",
+      "prompt": "What design rule does the paper recommend for multi-turn LLM systems?",
+      "back_html": "\u003cp\u003eKeep task state outside the transcript (for example, a verified state summary) and monitor quality across sessions, not within one stream.\u003c/p\u003e"
+    }
+  ]
+}

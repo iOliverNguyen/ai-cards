@@ -1,0 +1,98 @@
+{
+  "id": "card_56378c",
+  "slug": "order-only-on-policy-distillation",
+  "type": "paper",
+  "title": "Order-Only On-Policy Distillation: Copy the Ranking, Not the Probabilities",
+  "hook": "A small student can't match a big teacher's confidence. So stop asking it to: train the student only on the order of the teacher's top tokens, and it gets stronger.",
+  "key_points": [
+    "On-policy distillation matches teacher token probabilities, which mix the teacher's preferences with its confidence.",
+    "O³PD trains the student to reproduce only the order of the teacher's top-K tokens, not their probability values.",
+    "Ranking doesn't change with teacher temperature, so there's no temperature to tune.",
+    "It beat standard OPD on the HMMT25/AIME24/AIME25 average in all six teacher-student pairs, by up to 2.9 points.",
+    "Other ranking losses gave similar gains, so the benefit comes from ordinal supervision itself."
+  ],
+  "content_html": "\u003cp\u003eOn-policy distillation (OPD) trains a student on its own generations by matching the teacher's token probabilities at each step. Han, Wu and Huang (arXiv, November 2026) point out that those probabilities carry two things: \u003cem\u003ewhich\u003c/em\u003e tokens the teacher prefers, and \u003cem\u003ehow confident\u003c/em\u003e it is. Confidence reflects the teacher's own capacity and calibration, which a smaller student may not be able to reproduce.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe method\u003c/h2\u003e\n\u003cp\u003e\u003cstrong\u003eOrder-Only On-Policy Distillation (O³PD)\u003c/strong\u003e keeps just the ranking. At each prefix the student generates, it trains the student to reproduce the order of the teacher's top-K candidate tokens without fitting their probability values. Temperature changes probability values but never their order, so the objective is temperature-invariant. That removes one of OPD's touchiest hyperparameters.\u003c/p\u003e\n\u003ch2\u003eResults\u003c/h2\u003e\n\u003cp\u003eAcross six teacher-student pairs, O³PD beat OPD on the average of HMMT25, AIME24 and AIME25 in every pair, by up to 2.9 points, with gains of up to 5.6 points on AIME25. Other ranking losses gave similar gains. The analysis has a twist: O³PD students drift \u003cem\u003efurther\u003c/em\u003e from the teacher's probabilities than OPD students do, yet reproduce its ranking more faithfully and end up stronger.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eThe takeaway is general: what distillation needs to transfer is the teacher's ranking, not its exact probabilities. Asking a small model to copy a big model's confidence may just add noise.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Guangzeng Han",
+      "Yu Wu",
+      "Xiaolei Huang"
+    ],
+    "url": "https://arxiv.org/abs/2611.02112",
+    "published_at": "2026-11-01",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "distillation",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "reasoning",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-05",
+  "date": "2026-11-01",
+  "related": [
+    {
+      "id": "card_63a204",
+      "slug": "direct-on-policy-distillation",
+      "type": "paper",
+      "title": "Weak-to-Strong Generalization via Direct On-Policy Distillation",
+      "hook": "RL post-training gets pricier as models scale, since it needs the strong model's own rollouts. Direct-OPD reuses a cheap RL run on a small model instead, transferring the direction RL moved it.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-07-06"
+    },
+    {
+      "id": "card_26ca99",
+      "slug": "opd-then-rl-sequential",
+      "type": "paper",
+      "title": "Distill First, Then RL",
+      "hook": "Fusing on-policy distillation into the RL objective makes both signals worse. Run them as two stages and the same ingredients beat every joint recipe tested.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-03"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_56378c#0",
+      "format": "flip",
+      "prompt": "What two kinds of information are entangled in a teacher's token probabilities?",
+      "back_html": "\u003cp\u003eWhich tokens the teacher prefers (the ranking), and how confident it is. Confidence reflects the teacher's own capacity and calibration, which a smaller student may not be able to reproduce.\u003c/p\u003e"
+    },
+    {
+      "id": "card_56378c#1",
+      "format": "quiz",
+      "prompt": "Why does O³PD need no teacher-temperature tuning?",
+      "choices": [
+        {
+          "text": "Temperature changes probability values but not their ordering, and O³PD only uses the ordering",
+          "correct": true
+        },
+        {
+          "text": "It always samples the teacher at temperature zero",
+          "correct": false
+        },
+        {
+          "text": "It learns the temperature jointly with the student",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eScaling the temperature reshapes the distribution without reordering tokens, so a ranking-only objective is invariant to it.\u003c/p\u003e"
+    },
+    {
+      "id": "card_56378c#2",
+      "format": "flip",
+      "prompt": "What surprising pattern did the analysis show about O³PD students?",
+      "back_html": "\u003cp\u003eThey drift further from the teacher's probabilities than standard OPD students, yet reproduce the teacher's ranking more faithfully and end up stronger.\u003c/p\u003e"
+    }
+  ]
+}

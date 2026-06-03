@@ -1,0 +1,115 @@
+{
+  "id": "card_b3ca16",
+  "slug": "llm-temporal-self-knowledge-backtesting",
+  "type": "paper",
+  "title": "LLMs Don't Know What They Know: Temporal Self-Knowledge for Financial Backtesting",
+  "hook": "Asking an LLM what it knows — or telling it to pretend it's 2019 — doesn't stop it from leaking the future into a backtest. Its self-reports understate what it actually knows.",
+  "key_points": [
+    "LLM backtests are only valid if the model didn't already know the outcomes; cutoffs, self-reports, and 'as of' prompts are the usual safeguards.",
+    "FinDendro: 2,226 dated US facts (1999–2026) — macro series, month-end stock prices, Fed decisions — with chance accuracy held near 0.27.",
+    "GPT-5 answers 76% of controlled facts correctly but claims to know only 38%, and gets 61% of the ones it says it doesn't know.",
+    "Knowledge claims can persist up to seven quarters past the measured knowledge boundary.",
+    "Declaring a past date removes most claims of prior knowledge but leaves accuracy unchanged — the leak stays, only the admission disappears."
+  ],
+  "content_html": "\u003cp\u003eA backtest that asks an LLM to \u0026quot;predict\u0026quot; past market events only means something if the model didn't already learn the answers in training. Practitioners usually trust one of three safeguards: the vendor's stated knowledge cutoff, the model's own claim about what it knows, or a prompt telling it to answer as of a past date. This paper tests whether any of them hold.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eLingfei Qian, Yan Wang, and colleagues build FinDendro, a benchmark of 2,226 dated US facts from 1999 to 2026 — monthly macroeconomic series, month-end stock prices, and Federal Reserve decisions — with controls that keep chance accuracy near 0.27. Each fact is asked several ways: directly, paired with a \u0026quot;do you know or are you guessing\u0026quot; claim, and with a declared historical date.\u003c/p\u003e\n\u003cp\u003eNone of the safeguards survive. For most frontier models, self-reports understate knowledge — GPT-5 answers 76% of controlled facts correctly but claims to know only 38%. Knowledge claims can linger up to seven quarters past where measured knowledge ends, and declaring a past date mostly suppresses the \u003cem\u003eclaims\u003c/em\u003e of knowing without lowering accuracy. The authors conclude that backtests inside a model's training window can't be certified leak-free by self-report, instruction, or stated cutoff, and propose choosing backtest periods from behaviorally measured knowledge instead. Qian et al., arXiv, November 2026.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Lingfei Qian",
+      "Yan Wang",
+      "Xueqing Peng",
+      "Alejandro Lopez-Lira",
+      "Sophia Ananiadou",
+      "Jian-Yun Nie",
+      "et al."
+    ],
+    "url": "https://arxiv.org/abs/2611.06808",
+    "published_at": "2026-11-04",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evaluation",
+    "papers-this-week"
+  ],
+  "tags": [
+    "benchmark",
+    "nlp",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-11-05",
+  "date": "2026-11-04",
+  "related": [
+    {
+      "id": "card_1052aa",
+      "slug": "hindcast-prediction-market-backtesting",
+      "type": "paper",
+      "title": "Hindcast: Replaying Prediction Markets to Evaluate LLM Forecasters",
+      "hook": "Backtesting an LLM forecaster on past events mostly measures its memory, not its foresight — because it can retrieve after-the-fact reports or was simply trained on data closer to the event.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-15"
+    },
+    {
+      "id": "card_010852",
+      "slug": "pretraining-familiarity-survives-holdout",
+      "type": "paper",
+      "title": "A Later Test Set Is Not a New Domain",
+      "hook": "The standard fix for benchmark contamination is testing on data that postdates the model. It removes memorization of a specific window — and leaves familiarity with the domain completely intact.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-09"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_b3ca16#0",
+      "format": "flip",
+      "prompt": "Why can't you certify an LLM backtest as leak-free by asking the model what it knows?",
+      "back_html": "\u003cp\u003eSelf-reports understate knowledge: GPT-5 claimed to know 38% of facts yet answered 76% correctly, including 61% of the ones it said it didn't know.\u003c/p\u003e"
+    },
+    {
+      "id": "card_b3ca16#1",
+      "format": "quiz",
+      "prompt": "What happens when you tell the model to answer as of a past date?",
+      "choices": [
+        {
+          "text": "It stops claiming prior knowledge, but its accuracy stays the same",
+          "correct": true
+        },
+        {
+          "text": "Its accuracy drops to chance, so the leak is closed",
+          "correct": false
+        },
+        {
+          "text": "It refuses to answer questions after that date",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe declared date removes most knowledge claims while leaving accuracy unchanged — the model still uses what it knows, it just stops admitting it.\u003c/p\u003e"
+    },
+    {
+      "id": "card_b3ca16#2",
+      "format": "quiz",
+      "prompt": "What does the paper recommend instead of trusting a stated knowledge cutoff?",
+      "choices": [
+        {
+          "text": "Behaviorally measuring which facts the model demonstrably knows, and picking backtest periods beyond that",
+          "correct": true
+        },
+        {
+          "text": "Using the vendor's cutoff minus one year as a safety margin",
+          "correct": false
+        },
+        {
+          "text": "Prompting the model to forget everything after the cutoff",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eKnowledge claims can extend seven quarters past the boundary, so the authors argue for measured temporal knowledge boundaries, which FinDendro supports.\u003c/p\u003e"
+    }
+  ]
+}

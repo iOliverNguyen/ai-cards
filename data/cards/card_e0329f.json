@@ -1,0 +1,110 @@
+{
+  "id": "card_e0329f",
+  "slug": "search-native-pretraining",
+  "type": "paper",
+  "title": "Search From the Start: Search-Native Pretraining for Language Models",
+  "hook": "Models get search tools only after pretraining. Teaching search during pretraining instead let a 1.4B model match or beat a FLOP-matched 3.3B baseline on knowledge-heavy tasks.",
+  "key_points": [
+    "Pretraining text is augmented at scale with web-search queries plus results retrieved from a local index.",
+    "The model learns to emit search calls and use retrieved evidence as part of ordinary next-token prediction.",
+    "Search-pretrained \"QueryLM\" models do better on knowledge-intensive tasks and follow retrieved evidence more closely.",
+    "The advantage survives supervised fine-tuning, so the tested post-training did not fully recover it.",
+    "A 1.4B QueryLM consistently beats or matches a FLOP-matched 3.3B conventional model on knowledge-intensive tasks."
+  ],
+  "content_html": "\u003cp\u003eLanguage models are increasingly deployed with a search tool, yet they learn to use it only in post-training, after pretraining has spent its whole budget on predicting static text. Ponkshe, Raffel, Jaggi and colleagues ask what happens if search is part of pretraining from the start.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe recipe\u003c/h2\u003e\n\u003cp\u003eThey take ordinary corpora (Wikipedia and DCLM-Edu), insert web-search queries into the text at scale, and splice in the responses retrieved from a local index. Trained on this augmented stream, the model learns to issue search calls and to fold the returned evidence into its predictions, using the same next-token objective as always. It echoes Toolformer's idea of learning tool use from text, applied at pretraining scale to search.\u003c/p\u003e\n\u003ch2\u003eWhat they report\u003c/h2\u003e\n\u003cp\u003eAcross 360M to 3.3B parameters, the search-pretrained \u0026quot;QueryLM\u0026quot; models do better on knowledge-intensive tasks and are more steerable toward retrieved evidence. The authors report that a 1.4B QueryLM consistently beats or matches a FLOP-matched 3.3B baseline on every knowledge-intensive task they test. The advantage also holds after both kinds of model go through supervised fine-tuning, which suggests that post-training does not simply catch the conventional model up. The scales are small by frontier standards, so whether the effect holds for much larger models is still an open question. Checkpoints and data are released.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Kaustubh Ponkshe",
+      "Gyung Hyun Je",
+      "Stefan Taga",
+      "Colin Raffel",
+      "Martin Jaggi"
+    ],
+    "url": "https://arxiv.org/abs/2611.26809",
+    "published_at": "2026-11-19",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "pretraining",
+    "rag",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "rag",
+    "training"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-23",
+  "date": "2026-11-19",
+  "related": [
+    {
+      "id": "card_200002",
+      "slug": "toolformer",
+      "type": "paper",
+      "title": "Toolformer: Language Models That Use Tools",
+      "hook": "Instead of hand-scripting when to call a calculator or search, Toolformer lets the model teach itself — try API calls during training, keep the ones that actually help.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2023-02-09"
+    },
+    {
+      "id": "card_02ad74",
+      "slug": "retrieval-augmented-generation",
+      "type": "paper",
+      "title": "Retrieval-Augmented Generation (RAG)",
+      "hook": "Why force a model to memorize everything? RAG lets it look things up — fetch relevant documents, then answer from that evidence instead of frozen weights alone.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2020-05-22"
+    },
+    {
+      "id": "card_e7fd0f",
+      "slug": "good-pretraining-bad-sft",
+      "type": "paper",
+      "title": "Good Pretraining, Bad SFT: The Best Checkpoint Isn't the Best Starting Point",
+      "hook": "Everyone picks the checkpoint with the lowest pretraining loss and starts post-training from there. In a 30B MoE pipeline, that choice can be wrong — and solution density predicts which one survives.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-09-08"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_e0329f#0",
+      "format": "flip",
+      "prompt": "How does search-native pretraining teach search without hand-labeled tool-use data?",
+      "back_html": "\u003cp\u003eIt augments an ordinary pretraining corpus with web-search queries and results retrieved from a local index, so generating queries and using evidence becomes part of plain language modeling.\u003c/p\u003e"
+    },
+    {
+      "id": "card_e0329f#1",
+      "format": "quiz",
+      "prompt": "What does it mean that QueryLM's advantage persists after supervised fine-tuning?",
+      "choices": [
+        {
+          "text": "The tested post-training could not fully give a conventionally pretrained model the same search ability",
+          "correct": true
+        },
+        {
+          "text": "Fine-tuning erased the gap, so pretraining choices don't matter",
+          "correct": false
+        },
+        {
+          "text": "QueryLM needs no fine-tuning at all to be useful",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eBoth model types were fine-tuned, and the search-pretrained one still led — evidence that some capabilities are better built in pretraining than bolted on afterwards.\u003c/p\u003e"
+    },
+    {
+      "id": "card_e0329f#2",
+      "format": "flip",
+      "prompt": "Why is the 1.4B vs 3.3B comparison notable?",
+      "back_html": "\u003cp\u003eIt is FLOP-matched: for the same training compute, the smaller search-pretrained model matched or beat a model over twice its size on knowledge-intensive tasks.\u003c/p\u003e"
+    }
+  ]
+}

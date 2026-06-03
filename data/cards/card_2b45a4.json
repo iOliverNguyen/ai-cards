@@ -1,0 +1,100 @@
+{
+  "id": "card_2b45a4",
+  "slug": "hallucination-semantic-illusion-vs-confabulation",
+  "type": "paper",
+  "title": "Not All Hallucinations Are Alike: Semantic Illusions vs Confabulations",
+  "hook": "A rephrased prompt sometimes gets the right answer and sometimes never does. Telling those two cases apart changes how you detect and fix hallucinations.",
+  "key_points": [
+    "Proposed definition: a hallucination is confident incorrectness, kept separate from expressed uncertainty (UNK).",
+    "Re-elicitation test: if any equivalent prompt recovers the right answer, it's a semantic illusion (SI).",
+    "If no rephrasing works, the knowledge is likely absent or inaccessible: a confabulation (CF).",
+    "Re-testing 14 methods: detectors flag uncertain answers more often than actual hallucinations.",
+    "Mitigations work far better on SI than CF; latent signals beat output signals for spotting CF."
+  ],
+  "content_html": "\u003cp\u003e\u0026quot;Hallucination\u0026quot; gets used for nearly any wrong LLM output. Hazel H. Kim and a large group of coauthors argue for a stricter definition. First, a hallucination is confident incorrectness, which should be kept apart from answers where the model expresses uncertainty. Second, hallucinations split into two kinds based on a simple re-elicitation test.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eIf some semantically equivalent prompt gets the correct answer, the model has the knowledge but applies it inconsistently. The authors call that a semantic illusion, and prompt or decoding tweaks can mitigate it. If no rephrasing works, the knowledge is likely missing or inaccessible. That's a confabulation, which probably needs external knowledge or retraining.\u003c/p\u003e\n\u003cp\u003eRe-evaluating 14 recent hallucination methods with this lens, they find detectors flag uncertain answers more often than true hallucinations, mitigations help semantic illusions much more than confabulations, and internal (latent) signals are more useful than output signals for catching confabulations. An audit of recent papers finds most of them conflate these categories.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Hazel H. Kim",
+      "Jakub Binkowski",
+      "Ekaterina Fadeeva",
+      "et al."
+    ],
+    "url": "https://arxiv.org/abs/2610.38520",
+    "published_at": "2026-10-28",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evals-safety",
+    "language-models",
+    "papers-this-week"
+  ],
+  "tags": [
+    "safety",
+    "benchmark",
+    "paper",
+    "nlp"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-02",
+  "date": "2026-10-28",
+  "related": [
+    {
+      "id": "card_a1df2f",
+      "slug": "enoki-multi-level-hallucination-detection",
+      "type": "paper",
+      "title": "Enoki: One Representation for Claim- and Span-Level Hallucination Detection",
+      "hook": "Hallucination detectors either name the false claim or highlight the bad text, and stitching the two together is expensive. Enoki extracts anchored facts so one pass does both.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-09-01"
+    },
+    {
+      "id": "card_0aa2e3",
+      "slug": "linguistic-vs-internal-confidence",
+      "type": "paper",
+      "title": "When a Model Says 90%, Does It Mean It?",
+      "hook": "Across 30 models, the confidence an LLM reports in words is only loosely coupled to the confidence in its logits — a lossy channel, not a readout.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-28"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_2b45a4#0",
+      "format": "quiz",
+      "prompt": "A model answers wrong, but a reworded version of the same question gets the right answer. Under this taxonomy, what kind of error is that?",
+      "choices": [
+        {
+          "text": "A semantic illusion: the knowledge is there but applied inconsistently",
+          "correct": true
+        },
+        {
+          "text": "A confabulation: the knowledge is missing",
+          "correct": false
+        },
+        {
+          "text": "Expressed uncertainty (UNK)",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eIf any semantically equivalent prompt recovers the right answer, the knowledge is accessible, so the error is a semantic illusion. Prompt or decoding changes can help.\u003c/p\u003e"
+    },
+    {
+      "id": "card_2b45a4#1",
+      "format": "flip",
+      "prompt": "Why separate hallucinations from expressed uncertainty?",
+      "back_html": "\u003cp\u003eAn uncertain answer signals it may be wrong. A hallucination is confidently wrong and gives no warning, so it's more dangerous and behaves differently.\u003c/p\u003e"
+    },
+    {
+      "id": "card_2b45a4#2",
+      "format": "flip",
+      "prompt": "What kind of fix does a confabulation likely need?",
+      "back_html": "\u003cp\u003eExternal knowledge (like retrieval) or retraining, because no prompt rephrasing recovers the right answer.\u003c/p\u003e"
+    }
+  ]
+}

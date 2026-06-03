@@ -1,0 +1,118 @@
+{
+  "id": "card_542bda",
+  "slug": "horizon-loss-planning-to-learn",
+  "type": "paper",
+  "title": "Planning to Learn: Why Cross-Entropy Beats the Exact Policy Gradient",
+  "hook": "A classifier is a policy whose reward is the probability it puts on the right label, so the policy gradient is exact. It still loses to cross-entropy. The reason: it ignores how much learning is left.",
+  "key_points": [
+    "Classification has no exploration, credit-assignment, or sampling noise, yet exact policy gradient still trails cross-entropy.",
+    "The exact gradient is myopic: it values an update only by the accuracy it buys right now.",
+    "But each update also sets where the next one starts, so its value depends on how much training remains.",
+    "Cross-entropy is \"patient accuracy\"; exact policy gradient is its zero-horizon limit.",
+    "The horizon loss truncates at the remaining learning, sliding from cross-entropy toward policy gradient.",
+    "It beats cross-entropy top-1 on MNIST and ImageNet (ResNets, ViT-S), with larger gains under label noise."
+  ],
+  "content_html": "\u003cp\u003ePolicy-gradient methods drive much of modern RL, including LLM post-training, and when they struggle we usually blame exploration, credit assignment, or sampling noise. Ian Osband removes all three by looking at classification. A classifier is a policy whose expected reward is the probability it assigns to the correct label, and since that label is known, the policy gradient is exact. Yet it still loses to plain cross-entropy, even when you only score expected accuracy.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eHis explanation is that the exact gradient is myopic. It values an update only by what it buys now, but every update also sets the starting point for the next one, so its real value depends on how much learning is still ahead. In that view, cross-entropy is \u0026quot;patient accuracy\u0026quot;, the total error an example would pay if its log-odds rose at unit speed forever, and exact policy gradient is the zero-horizon limit.\u003c/p\u003e\n\u003cp\u003eTruncating that total at the learning that remains gives the horizon loss, a one-line change that moves from cross-entropy toward policy gradient as training ends. In a simple allocation model it provably avoids a trap that catches both endpoints. On MNIST, and on ImageNet with ResNet-50, ResNet-101, and ViT-S/16, it improves top-1 accuracy over cross-entropy at a flat learning rate, and the gain grows with label noise. The lesson for RL is that an objective should account for the learning still to come, not just the reward it earns now. arXiv, October 2026.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Ian Osband"
+    ],
+    "url": "https://arxiv.org/abs/2610.03667",
+    "published_at": "2026-10-02",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "training-intuition",
+    "rlhf",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "foundational",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "deep",
+  "created_at": "2026-10-05",
+  "date": "2026-10-02",
+  "related": [
+    {
+      "id": "card_2c585b",
+      "slug": "loss-functions",
+      "type": "concept",
+      "title": "Loss Functions",
+      "hook": "A loss function turns 'how wrong was I?' into a single number the model chases downhill — and the loss you pick decides what it learns to care about.",
+      "importance": 5,
+      "difficulty": "intro",
+      "date": "2026-06-03"
+    },
+    {
+      "id": "card_7921e0",
+      "slug": "gradient-descent",
+      "type": "concept",
+      "title": "Gradient Descent",
+      "hook": "Lost in fog on a hillside, you'd feel for the steepest downhill step and take it, again and again. That's how models learn.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2026-06-02"
+    },
+    {
+      "id": "card_40de42",
+      "slug": "ppo",
+      "type": "paper",
+      "title": "PPO: Proximal Policy Optimization",
+      "hook": "Reinforcement learning is notoriously unstable. PPO's fix is simple: never let a single update move the policy too far. That restraint made it the field's workhorse.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2017-07-20"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_2c585b",
+      "slug": "loss-functions",
+      "type": "concept",
+      "title": "Loss Functions",
+      "hook": "A loss function turns 'how wrong was I?' into a single number the model chases downhill — and the loss you pick decides what it learns to care about.",
+      "importance": 5,
+      "difficulty": "intro",
+      "date": "2026-06-03"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_542bda#0",
+      "format": "quiz",
+      "prompt": "Why does exact policy gradient underperform cross-entropy on classification, per Planning to Learn?",
+      "choices": [
+        {
+          "text": "It is myopic, valuing an update only by its immediate accuracy gain",
+          "correct": true
+        },
+        {
+          "text": "Its gradient estimates are noisy because actions are sampled",
+          "correct": false
+        },
+        {
+          "text": "It suffers from poor exploration of the label space",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eIn classification the gradient is exact and smooth, so noise and exploration aren't the issue. It ignores that each update sets where future learning starts.\u003c/p\u003e"
+    },
+    {
+      "id": "card_542bda#1",
+      "format": "flip",
+      "prompt": "How does the paper reinterpret cross-entropy?",
+      "back_html": "\u003cp\u003eAs \u0026quot;patient accuracy\u0026quot;: the total error an example would pay if its log-odds kept rising forever. Exact policy gradient is the zero-horizon limit of the same quantity.\u003c/p\u003e"
+    },
+    {
+      "id": "card_542bda#2",
+      "format": "flip",
+      "prompt": "What does the horizon loss do as training runs out?",
+      "back_html": "\u003cp\u003eIt truncates the total at the learning that remains, moving smoothly from cross-entropy toward the exact policy gradient. It's a one-line change.\u003c/p\u003e"
+    }
+  ]
+}

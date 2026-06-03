@@ -1,0 +1,121 @@
+{
+  "id": "card_b8e208",
+  "slug": "simple-law-llm-inference-energy",
+  "type": "paper",
+  "title": "The SIMPLE Law: Why Some Tokens Cost More Energy Than Others",
+  "hook": "Tokens are billed equally but don't cost equally: each one grows the KV-cache and taxes everything after it. A four-parameter law predicts LLM inference energy from architecture alone.",
+  "key_points": [
+    "Every token enters the KV-cache and raises the cost of later tokens, so energy grows non-linearly along a sequence.",
+    "SIMPLE splits energy into prefill, KV-cache reads during decode, and next-token compute — four parameters, no per-model fitting.",
+    "Across 13 dense LLMs on H100s it reaches R² 0.969, with error 3.1–3.5x lower than the prior best fitted model.",
+    "Prefill energy grows quadratically with hidden size; more aggressive GQA grouping cuts per-token energy up to 3x vs MHA.",
+    "Bigger reasoning budgets raise accuracy, but energy rises faster — intelligence per joule peaks at an intermediate budget.",
+    "Agentic requests cost 13x more; prefix caching removes most prefill cost but not the KV-cache term."
+  ],
+  "content_html": "\u003cp\u003eGenerative AI is priced per token, but tokens aren't equally expensive: each one joins the KV-cache and makes every later token dearer. Cavagna et al. (Nov 2026) derive closed-form compute and memory-access costs of inference from architectural hyperparameters and distill them into SIMPLE, a four-parameter law separating prefill from decode, and decode into KV-cache cost and next-token compute.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eUnlike the previous best model, which is a per-LLM curve fit, SIMPLE needs no per-model calibration. On traces from 13 dense LLMs across six families on H100s it reports R² = 0.969 and roughly 12% MAPE.\u003c/p\u003e\n\u003cp\u003eBecause it is analytic, it also explains. Prefill energy scales quadratically with hidden dimension, so large models suffer most from long inputs; aggressive GQA grouping cuts per-token energy by up to 3x versus standard multi-head attention. Pushing the reasoning budget past the energy-optimal output length makes energy grow super-linearly, so accuracy per joule peaks in the middle. Agentic serving is the starkest case: about 13x more energy per request, and even with prefix caching removing ~93% of prefill, a cached agentic request still costs 4.8x more because the KV-cache term remains.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Hiari Pizzini Cavagna",
+      "Andrea Proia",
+      "Daniele Cesarini",
+      "Zeynep Kiziltan",
+      "Andrea Bartolini"
+    ],
+    "url": "https://arxiv.org/abs/2611.03330",
+    "published_at": "2026-11-02",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "inference",
+    "papers-this-week"
+  ],
+  "tags": [
+    "efficiency",
+    "inference",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-09",
+  "date": "2026-11-02",
+  "related": [
+    {
+      "id": "card_c02158",
+      "slug": "token-energy-law-llm-decode",
+      "type": "paper",
+      "title": "The Token-Energy Law: What Each Generated Token Costs in Joules",
+      "hook": "Energy per output token comes down to two things: how many bytes decoding must read, and how long each token takes. A simple affine model predicts it within 3.73%.",
+      "importance": 2,
+      "difficulty": "core",
+      "date": "2026-10-20"
+    },
+    {
+      "id": "card_688904",
+      "slug": "kv-cache-and-batching",
+      "type": "concept",
+      "title": "The KV Cache \u0026 Continuous Batching",
+      "hook": "Generating one token reuses every prior key and value - that growing cache is why LLM inference is memory-bound, and continuous batching is how servers fight back.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-11-09"
+    },
+    {
+      "id": "card_fea13e",
+      "slug": "reasoning-effort-economics",
+      "type": "paper",
+      "title": "Which Reasoning Effort Should You Pick? Start Low, Escalate on Failure",
+      "hook": "Cranking reasoning effort to max raises average accuracy, yet it often fails tasks that low effort solved, and on easy tasks it can cost up to 42x more. A low-first escalation policy does better.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-10-25"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_688904",
+      "slug": "kv-cache-and-batching",
+      "type": "concept",
+      "title": "The KV Cache \u0026 Continuous Batching",
+      "hook": "Generating one token reuses every prior key and value - that growing cache is why LLM inference is memory-bound, and continuous batching is how servers fight back.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-11-09"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_b8e208#0",
+      "format": "flip",
+      "prompt": "Why does a token late in a long sequence cost more energy than an early one?",
+      "back_html": "\u003cp\u003eEach token is added to the KV-cache, so every later decode step must read a bigger cache. Cost compounds along the sequence even though the tokens look identical.\u003c/p\u003e"
+    },
+    {
+      "id": "card_b8e208#1",
+      "format": "quiz",
+      "prompt": "Why does a prefix-cached agentic request still cost about 4.8x more energy than a non-agentic one?",
+      "choices": [
+        {
+          "text": "Caching removes prefill cost, but the KV-cache read term still grows with input length",
+          "correct": true
+        },
+        {
+          "text": "Prefix caching only works for the first turn of an agent loop",
+          "correct": false
+        },
+        {
+          "text": "Agentic requests force the model to use multi-head instead of grouped-query attention",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003ePrefix caching cuts prefill energy by about 93%, but decode still has to read the long cached context for every token — that term is untouched.\u003c/p\u003e"
+    },
+    {
+      "id": "card_b8e208#2",
+      "format": "flip",
+      "prompt": "What does SIMPLE say about raising the reasoning-token budget?",
+      "back_html": "\u003cp\u003eAccuracy grows with the budget, but energy grows faster (super-linearly), so intelligence per joule peaks at an intermediate budget and then falls.\u003c/p\u003e"
+    }
+  ]
+}

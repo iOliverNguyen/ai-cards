@@ -1,0 +1,122 @@
+{
+  "id": "card_19212d",
+  "slug": "gui-jev-grounded-action-selection",
+  "type": "paper",
+  "title": "GUI-JEV: Fast GUI Agents That Act Without Writing Out Their Reasoning",
+  "hook": "Desktop actions come from a fixed menu of operations and parameters. GUI-JEV predicts them in one pass, with no reasoning trace, and runs several times faster than a reasoning agent.",
+  "key_points": [
+    "Strong GUI agents usually write out reasoning before every action, which adds decoding latency at each step.",
+    "GUI-JEV predicts executable action blocks in a single pass: specialized heads choose the operation and its finite parameters.",
+    "A shared visual pointer with within-patch offset refinement grounds click targets directly in the screenshot.",
+    "Training data comes from a replay-verified flywheel: demos must pass the task check and replay exactly on a fresh desktop.",
+    "Authors report a 4.30x per-step speedup over Qwen-CUA on their new OSWorld-JEV benchmark, with a higher score."
+  ],
+  "content_html": "\u003cp\u003eMost capable GUI agents think out loud before every click, which makes them slow. Shuai Dong, Jiaqi Wang, and colleagues point out that everyday \u0026quot;type-free\u0026quot; desktop work, like organizing files or changing settings, draws on a small, fixed set of operations with structured parameters. GUI-JEV exploits that: instead of writing a reasoning trace, it predicts the whole executable action in one pass.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eA shared visual pointer finds the target in the screenshot and then refines the position within the patch. Separate heads pick the operation type and its finite parameters. The training data comes from a \u0026quot;replay-verified\u0026quot; flywheel that keeps a demonstration only if it passes the task's native evaluator and replays exactly on a fresh desktop. The authors also release OSWorld-JEV, a 129-task benchmark covering six categories of everyday type-free workflows.\u003c/p\u003e\n\u003cp\u003eWith a mixture-of-experts backbone (35B total, 3B active), the authors report leading results among the models they evaluated on the ScreenSpot-v2 and ScreenSpot-Pro grounding benchmarks. On OSWorld-JEV they report 1.65 s per step and a 4.30x speedup over Qwen-CUA, with a higher score. For tasks that need free text, they pair the policy with an on-demand writer model. The broader point matches other recent System-1-style agent work: many agent steps are choices from a small menu, and they don't need a full chain of thought.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Shuai Dong",
+      "Ziyue Wang",
+      "Ji Zhao",
+      "Yongfu Zhu",
+      "Wenzheng Chang",
+      "Caoyuan Ma",
+      "Haiyuan Wan",
+      "Taiqiang Wu",
+      "Xuehui Wang",
+      "Kanghui Tian",
+      "Xiangnan Wu",
+      "Congcong Wang",
+      "Kaiwen Tuo",
+      "Hongrui Wu",
+      "Siyuan Wang",
+      "Wenqi Shao",
+      "Zhongyu Wei",
+      "Jiaqi Wang"
+    ],
+    "url": "https://arxiv.org/abs/2611.35786",
+    "published_at": "2026-11-26",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-30",
+  "date": "2026-11-26",
+  "related": [
+    {
+      "id": "card_017489",
+      "slug": "anys1-system-1-agent-decision-points",
+      "type": "paper",
+      "title": "AnyS1: One Small Model for an Agent's Routine Choices",
+      "hook": "Most agent steps just pick from a short list of known options. AnyS1 hands those picks to one small 4B model and calls the big model only when unsure — cutting episode cost by 75-91%.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-11-18"
+    },
+    {
+      "id": "card_4c0a9c",
+      "slug": "hybrid-computer-use-unified-interface",
+      "type": "paper",
+      "title": "Hybrid Computer Use: Code, Accessibility, and GUI in One Agent Interface",
+      "hook": "Why make an agent squint at screenshots when it could call a script or read the accessibility tree? HCU lets computer-use agents pick and combine all three channels per step.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-30"
+    },
+    {
+      "id": "card_63374b",
+      "slug": "osworld-2-computer-use-agents",
+      "type": "paper",
+      "title": "OSWorld 2.0: Long-Horizon Computer Use, Stress-Tested",
+      "hook": "108 realistic computer-use workflows averaging 1.6 human-hours each expose how far agents are from professional-grade computer use — the best model completes only 20.6%.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-06-28"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_19212d#0",
+      "format": "flip",
+      "prompt": "Why can GUI-JEV skip explicit reasoning traces for everyday desktop tasks?",
+      "back_html": "\u003cp\u003eType-free GUI work uses a \u003cstrong\u003efixed set of operation types with structured parameters\u003c/strong\u003e, so choosing an action can be done in one pass by specialized prediction heads instead of being written out token by token.\u003c/p\u003e"
+    },
+    {
+      "id": "card_19212d#1",
+      "format": "quiz",
+      "prompt": "What makes a demonstration eligible for GUI-JEV's replay-verified data flywheel?",
+      "choices": [
+        {
+          "text": "It passes native task evaluation and replays exactly on a fresh desktop",
+          "correct": true
+        },
+        {
+          "text": "A larger reasoning model rates it as plausible",
+          "correct": false
+        },
+        {
+          "text": "It scores highly on ScreenSpot grounding benchmarks",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eDemos are kept only if the task's own evaluator passes them and they replay exactly on a clean desktop, so the training actions are known to work.\u003c/p\u003e"
+    },
+    {
+      "id": "card_19212d#2",
+      "format": "flip",
+      "prompt": "What's the latency trade-off GUI-JEV targets?",
+      "back_html": "\u003cp\u003eReasoning before each action adds decoding time at every step. Predicting grounded actions directly cuts that cost: the authors report a 4.30x per-step speedup over Qwen-CUA, with a higher score.\u003c/p\u003e"
+    }
+  ]
+}

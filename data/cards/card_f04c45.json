@@ -1,0 +1,105 @@
+{
+  "id": "card_f04c45",
+  "slug": "openwam",
+  "type": "paper",
+  "title": "OpenWAM: Taking World-Action Models Apart to See What Matters",
+  "hook": "World-action models are shipped as monoliths, so nobody can say which design choice earned the performance. OpenWAM factorizes the stack into swappable modules and runs the ablations.",
+  "key_points": [
+    "World-Action Models inherit world knowledge from video-generative priors and turn it into robot control signals.",
+    "Existing WAMs couple backbone, representation, architecture, information flow, and data, hiding which choices matter.",
+    "OpenWAM-Infra splits the design space into composable modules with unified training, inference, and evaluation.",
+    "Principle 1: transfer needs a capable generative backbone plus a compact, information-rich latent space.",
+    "Principle 2: world-action synergy needs dedicated action capacity, explicit world-to-action flow, and synchronized joint denoising.",
+    "Principle 3: embodied pretraining mainly buys out-of-domain generalization; OpenWAM-alpha trains on ~6,400 hours of egocentric human and robot data."
+  ],
+  "content_html": "\u003cp\u003eA World-Action Model borrows what a video generative model has learned about how the world behaves and converts it into commands a robot can execute. The recipe works, but the field's published systems are single blocks: change the backbone and you have also changed the latent space, the training data, and the inference procedure. Wang and colleagues argue you cannot learn from a literature built that way.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe stack\u003c/h2\u003e\n\u003cp\u003eOpenWAM-Infra factorizes the WAM design space into composable modules sharing one training, inference, deployment, and evaluation path — so a single choice can be varied while everything else is held fixed. OpenWAM-Study then runs controlled experiments on three questions: what to inherit from the generative prior, how world learning and action learning interact, and how their synergy scales.\u003c/p\u003e\n\u003ch2\u003eThree principles\u003c/h2\u003e\n\u003cp\u003eUpstream knowledge transfers when there is both a sufficiently capable generative backbone and a compact, information-rich latent space — capacity alone is not enough. World-action synergy needs dedicated action capacity, an explicit path carrying world information into action, and joint denoising kept in sync. And embodied pretraining pays off principally in out-of-domain generalization, with one-stage co-training over egocentric human and robot data combining world coverage with action grounding.\u003c/p\u003e\n\u003ch2\u003eThe model\u003c/h2\u003e\n\u003cp\u003eComposing those principles gives OpenWAM-α, pretrained on roughly 6,400 hours of egocentric human and robot data. The authors report consistently strong results across eight simulation benchmarks and real-robot experiments spanning single-arm, bimanual, and dexterous-hand embodiments, and release infrastructure, evaluation protocols, checkpoints, and data recipes.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Yuran Wang",
+      "Siqiao Huang",
+      "Mingleyang Li",
+      "Chenhao Zhang",
+      "Jiaqi Liang",
+      "Weiyang Jin",
+      "Shanghang Zhang",
+      "Hao Dong",
+      "Lin Shao",
+      "Hang Zhao"
+    ],
+    "url": "https://arxiv.org/abs/2609.07398",
+    "published_at": "2026-09-07",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "robotics",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "agent",
+    "open-source"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-09-10",
+  "date": "2026-09-07",
+  "related": [
+    {
+      "id": "card_b9d1db",
+      "slug": "world-action-models-survey",
+      "type": "paper",
+      "title": "World Action Models: A Survey",
+      "hook": "Robots are learning to imagine the future before acting. This survey untangles 'world action models' from video generators and VLA policies — and finds them converging on one idea.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-06-18"
+    },
+    {
+      "id": "card_504b03",
+      "slug": "vlact-representation-centric-vla-pretraining",
+      "type": "paper",
+      "title": "When Robot Data Can't Scale, Scale the Representation Instead",
+      "hook": "Web images scale; robot trajectories don't. VLAct argues the fix isn't more teleoperation but better use of it — and beats full-data baselines on an unseen humanoid using 20% of the trajectories.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-27"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_f04c45#0",
+      "format": "flip",
+      "prompt": "What problem with existing world-action models does OpenWAM set out to fix?",
+      "back_html": "\u003cp\u003eThey are monolithic — backbone, representation, architecture, information flow, and data are tightly coupled, so a reported result cannot be attributed to any particular design choice.\u003c/p\u003e"
+    },
+    {
+      "id": "card_f04c45#1",
+      "format": "quiz",
+      "prompt": "According to OpenWAM's ablations, what does embodied pretraining mainly improve?",
+      "choices": [
+        {
+          "text": "Out-of-domain generalization",
+          "correct": true
+        },
+        {
+          "text": "Peak in-distribution accuracy on the training embodiment",
+          "correct": false
+        },
+        {
+          "text": "Inference latency on real robots",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe gain shows up where the model has not seen the setting before, which is the case that actually matters for deployment.\u003c/p\u003e"
+    },
+    {
+      "id": "card_f04c45#2",
+      "format": "flip",
+      "prompt": "What three ingredients does OpenWAM say world-action synergy requires?",
+      "back_html": "\u003cp\u003eDedicated action capacity, an explicit world-to-action information path, and synchronized joint denoising of world and action.\u003c/p\u003e"
+    }
+  ]
+}

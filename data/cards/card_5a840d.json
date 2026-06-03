@@ -1,0 +1,127 @@
+{
+  "id": "card_5a840d",
+  "slug": "opsft-on-policy-update-direction",
+  "type": "paper",
+  "title": "On-Policy Generalization Lives in the Update Direction (OPSFT)",
+  "hook": "On-policy training generalizes better than SFT. This paper traces part of that gap to the direction parameters move, and shows SFT can inherit it by being constrained to that direction.",
+  "key_points": [
+    "SFT keeps pushing each parameter along a consistent direction; on-policy training keeps readjusting the direction as it goes.",
+    "The authors single out each parameter's cumulative update direction as the on-policy behavior worth transferring.",
+    "OPSFT runs ordinary SFT but constrains its updates to the direction found by on-policy training.",
+    "A few on-policy steps can be enough to find a useful direction, after which cheaper SFT does the rest.",
+    "OPSFT can keep improving an already post-trained model with high-quality trajectories without undoing what RL taught it."
+  ],
+  "content_html": "\u003cp\u003eWhy does on-policy post-training (RL on the model's own samples) tend to generalize better than supervised fine-tuning? Prior work has catalogued how the two change a model's parameters differently, but treated those differences as side effects. Shufan Shen and colleagues ask whether one of them can be turned into an optimization principle that makes SFT generalize better.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eTheir analysis finds that SFT moves parameters along consistent directions, while on-policy training keeps correcting course. That leads them to focus on each parameter's cumulative update direction. They propose On-Policy direction-constrained SFT (OPSFT): train with ordinary supervised targets, but only allow updates along the direction an on-policy run identified. The authors report that OPSFT performs strongly, which they read as evidence that much of on-policy training's generalization advantage can be carried by the update direction alone.\u003c/p\u003e\n\u003cp\u003eThe paper argues this combines the strengths of both regimes. For efficiency, a few on-policy steps can locate a good direction before cheaper SFT takes over. For data, OPSFT lets a model that has already been post-trained keep learning from high-quality curated trajectories along its existing direction without disrupting what on-policy training taught it. Source: arXiv, arxiv.org/abs/2609.36659.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Shufan Shen",
+      "Zhongni Hou",
+      "Junshu Sun",
+      "Yufei Zhang",
+      "Wei Lin",
+      "Guojun Yin",
+      "Qingming Huang",
+      "Shuhui Wang"
+    ],
+    "url": "https://arxiv.org/abs/2609.36659",
+    "published_at": "2026-09-29",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "finetuning",
+    "rlhf",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "alignment",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-05",
+  "date": "2026-09-29",
+  "related": [
+    {
+      "id": "card_9bc413",
+      "slug": "sft-conflicts-rl-coexists",
+      "type": "paper",
+      "title": "Why Multi-Task SFT Fights Itself and Multi-Task RL Doesn't",
+      "hook": "Train a model on several tasks with SFT and they interfere; with RL they coexist. The difference is a bound: SFT interference scales with gradient magnitude, RL's only with variance.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-06"
+    },
+    {
+      "id": "card_3beadd",
+      "slug": "ride-rl-direction-extrapolation",
+      "type": "paper",
+      "title": "The Teacher Is a Direction, Not a Destination (RIDE)",
+      "hook": "To let a distilled student beat its RL-trained teacher, RIDE pushes the student past the teacher along the direction RL moved its hidden states, working in representation space instead of logits.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-29"
+    },
+    {
+      "id": "card_0bccc3",
+      "slug": "mixed-sft-vs-next-chunk-rl",
+      "type": "paper",
+      "title": "Is Next-Chunk Reasoning RL Really Better Than SFT?",
+      "hook": "A controlled rerun finds the simplest baseline wins: plain mixed supervised fine-tuning beats next-chunk reasoning RL on no-CoT data, at over 60x less training compute.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-24"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_5a840d#0",
+      "format": "flip",
+      "prompt": "How do SFT and on-policy training differ in how they move parameters, per the OPSFT analysis?",
+      "back_html": "\u003cp\u003eSFT updates each parameter along a consistent direction throughout training, while on-policy training keeps adjusting the direction as training proceeds.\u003c/p\u003e"
+    },
+    {
+      "id": "card_5a840d#1",
+      "format": "quiz",
+      "prompt": "What does OPSFT actually change about supervised fine-tuning?",
+      "choices": [
+        {
+          "text": "It constrains SFT updates to the cumulative update direction found by on-policy training",
+          "correct": true
+        },
+        {
+          "text": "It replaces SFT's targets with trajectories sampled from the model itself",
+          "correct": false
+        },
+        {
+          "text": "It adds a KL penalty that keeps SFT close to the base model",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eOPSFT keeps the SFT objective and data but restricts each parameter's update to the direction on-policy training identified. That transfers the generalization advantage through the direction alone.\u003c/p\u003e"
+    },
+    {
+      "id": "card_5a840d#2",
+      "format": "quiz",
+      "prompt": "Why might you run only a few on-policy steps before switching to OPSFT?",
+      "choices": [
+        {
+          "text": "A few steps can identify a direction that supports generalization, and SFT is cheaper to run from there",
+          "correct": true
+        },
+        {
+          "text": "Longer on-policy training makes the update direction collapse to zero",
+          "correct": false
+        },
+        {
+          "text": "OPSFT requires the model to stay within a few steps of its base checkpoint",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe authors report that a short on-policy run is enough to find a useful direction, so the efficient SFT stage can then do most of the training.\u003c/p\u003e"
+    }
+  ]
+}

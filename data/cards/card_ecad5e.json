@@ -1,0 +1,110 @@
+{
+  "id": "card_ecad5e",
+  "slug": "derivation-gap-tool-call-judges",
+  "type": "paper",
+  "title": "Judges Follow the Reference: The Derivation Gap in Tool-Call Judges",
+  "hook": "LLM judges grading an agent's tool calls trust whatever text is in front of them. A correct value with no visible source gets rejected; a wrong value that's written down gets accepted.",
+  "key_points": [
+    "Derivation gap: tool-call judges accept a correct argument value less often when nothing in their input states what it should be.",
+    "Triggers: unmentioned schema defaults, values that must be inferred, or source text truncated from the judge's input.",
+    "Not just truncation: correct default values show the largest gap on a benchmark with no truncation at all.",
+    "In a controlled test, judges favored a visible incorrect value over a correct value whose source was hidden.",
+    "Fix (DeRef): a separate model reads the full history, without seeing the candidate, and writes a reference for the judge."
+  ],
+  "content_html": "\u003cp\u003eAgent pipelines increasingly use an LLM \u0026quot;judge\u0026quot; to check whether the arguments an agent passes to a tool are right. Linhai Ma and colleagues (arXiv, Oct 2026) find a systematic blind spot: judges are good at matching values to text they can see, and bad at accepting values they would have to work out.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe gap\u003c/h2\u003e\n\u003cp\u003eWhen a correct argument value has no reference in the judge's input, acceptance drops. This happens with schema defaults the user never mentioned, values that have to be inferred, or source text truncated away. The authors call this the \u003cstrong\u003ederivation gap\u003c/strong\u003e and see it across all seven judges they test. It isn't just a truncation artifact: correct default values show the largest gap on a benchmark with no truncation at all. A source-relocation test makes the mechanism clear. Judges prefer a visible \u003cem\u003eincorrect\u003c/em\u003e value over a correct value whose source is hidden.\u003c/p\u003e\n\u003ch2\u003eDeRef\u003c/h2\u003e\n\u003cp\u003eThe fix splits the work in two. A separate model reads the full history without seeing the candidate and writes a \u003cstrong\u003eDerived Reference\u003c/strong\u003e, and the judge then compares against that. DeRef improved argument AUROC for every judge tested across three benchmarks, and on the controlled test it moved judges from chance or worse to near-perfect. The broader lesson matches other judge studies: give judges a reference to check against, or they will anchor on whatever text happens to be in front of them.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Linhai Ma",
+      "Yan Wang",
+      "Lingfei Qian",
+      "Yupeng Cao",
+      "Victor Gutierrez Basulto"
+    ],
+    "url": "https://arxiv.org/abs/2610.18497",
+    "published_at": "2026-10-13",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evaluation",
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "benchmark",
+    "agent",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-15",
+  "date": "2026-10-13",
+  "related": [
+    {
+      "id": "card_69173c",
+      "slug": "llm-judges-too-generous-without-reference",
+      "type": "paper",
+      "title": "LLM Judges Can Be Too Generous When There's No Reference Answer",
+      "hook": "Grade without an answer key and an LLM judge tends to wave wrong answers through — hand it the reference, and up to 85% of those verdicts flip to incorrect.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-14"
+    },
+    {
+      "id": "card_f4c73d",
+      "slug": "llm-as-a-verifier",
+      "type": "paper",
+      "title": "LLM-as-a-Verifier: Verification as a New Scaling Axis",
+      "hook": "Everyone scales pretraining, post-training, and test-time compute. This paper argues verification — checking if a solution is correct — is its own scaling axis, and hits SOTA on four agentic benchmarks.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-06"
+    },
+    {
+      "id": "card_a8d096",
+      "slug": "anchoring-bias-llm-judges",
+      "type": "paper",
+      "title": "Anchoring Bias in LLM-as-a-Judge Systems",
+      "hook": "Show an LLM judge a previous score as mere context metadata and its rating drifts toward that number. Judgments you assumed were independent are quietly anchored to each other.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-26"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_ecad5e#0",
+      "format": "flip",
+      "prompt": "What is the 'derivation gap' in tool-call judges?",
+      "back_html": "\u003cp\u003eJudges accept a \u003cem\u003ecorrect\u003c/em\u003e argument value less often when their input holds no reference for it, for example an unmentioned schema default, an inferred value, or source text cut from the input.\u003c/p\u003e"
+    },
+    {
+      "id": "card_ecad5e#1",
+      "format": "quiz",
+      "prompt": "In the source-relocation test, what did judges do?",
+      "choices": [
+        {
+          "text": "Favored a visible incorrect value over a correct value whose source was hidden",
+          "correct": true
+        },
+        {
+          "text": "Rejected every value they couldn't verify, correct or not, at equal rates",
+          "correct": false
+        },
+        {
+          "text": "Ignored the input text and relied on their own world knowledge",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eJudges follow the reference in their input. If the text supports a wrong value, they back it over a right value they would have to derive.\u003c/p\u003e"
+    },
+    {
+      "id": "card_ecad5e#2",
+      "format": "flip",
+      "prompt": "How does DeRef help a tool-call judge?",
+      "back_html": "\u003cp\u003eA separate model reads the full history \u003cem\u003ewithout seeing the candidate\u003c/em\u003e and writes a derived reference, so the judge has explicit text to check correct-but-implicit values against.\u003c/p\u003e"
+    }
+  ]
+}

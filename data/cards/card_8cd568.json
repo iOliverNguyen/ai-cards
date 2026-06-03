@@ -1,0 +1,113 @@
+{
+  "id": "card_8cd568",
+  "slug": "dit-long-skip-connections-features",
+  "type": "paper",
+  "title": "Why DiT Features Are Weak Without Long Skip Connections",
+  "hook": "Diffusion Transformers generate better images than U-Nets but give worse features. The missing piece: long skip connections that keep noise out of the backbone.",
+  "key_points": [
+    "Diffusion features — a backbone's internal activations — can unify generation with vision understanding.",
+    "DiTs generate better yet yield weaker features; controlled from-scratch training ties this to long skip connections.",
+    "The input mixes the latent image with diffusion noise, and the noise carries information about the diffusion trajectory.",
+    "Without shortcuts, that noise signal travels through the main backbone and pollutes the image representation.",
+    "Long skip connections route the noise straight to the output, leaving cleaner features in the middle."
+  ],
+  "content_html": "\u003cp\u003eIntermediate activations of diffusion models — \u0026quot;diffusion features\u0026quot; — are a promising way to use one backbone for both generating and understanding images. But Diffusion Transformers (DiTs), despite generating better, have been found to give weaker features. Meng et al. trace this to an architectural detail.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eControlled experiments\u003c/h2\u003e\n\u003cp\u003eTraining from scratch under controlled settings, the authors show that adding long skip connections (LSCs) — the encoder-to-decoder shortcuts familiar from U-Nets — makes a DiT produce better features.\u003c/p\u003e\n\u003ch2\u003eThe mechanism\u003c/h2\u003e\n\u003cp\u003eA diffusion backbone's input contains both the latent image and the diffusion noise. That noise isn't just randomness: it encodes information about the diffusion trajectory, and the model needs both signals to predict the noisy target (v or epsilon). Carrying both through the main backbone \u0026quot;pollutes\u0026quot; the image signal. LSCs shortcut the noise to where it's needed, leaving the middle of the network with much weaker noise and cleaner image features. The authors argue LSCs aren't a mere trick but are closely tied to the diffusion objective. Code is on GitHub.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Benyuan Meng",
+      "Yiliang Zhang",
+      "Jin-Wen Wu",
+      "Qianqian Xu",
+      "Qingming Huang",
+      "Longtao Huang"
+    ],
+    "url": "https://arxiv.org/abs/2610.13344",
+    "published_at": "2026-10-09",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "diffusion",
+    "text-to-image",
+    "papers-this-week"
+  ],
+  "tags": [
+    "generative",
+    "architecture",
+    "vision",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-12",
+  "date": "2026-10-09",
+  "related": [
+    {
+      "id": "card_7e3221",
+      "slug": "latent-diffusion-models",
+      "type": "paper",
+      "title": "High-Resolution Image Synthesis with Latent Diffusion (Stable Diffusion)",
+      "hook": "Running diffusion on raw pixels is brutally expensive. Do it in a compressed latent space instead, and high-res text-to-image becomes cheap enough to run on a consumer GPU.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2021-12-20"
+    },
+    {
+      "id": "card_2b95b6",
+      "slug": "denoising-diffusion-probabilistic-models",
+      "type": "paper",
+      "title": "Denoising Diffusion Probabilistic Models (DDPM)",
+      "hook": "Wreck an image into pure static one tiny step at a time, then train a network to undo it. Run the undo from random noise and you get a brand-new image.",
+      "importance": 5,
+      "difficulty": "deep",
+      "date": "2020-06-19"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_2b95b6",
+      "slug": "denoising-diffusion-probabilistic-models",
+      "type": "paper",
+      "title": "Denoising Diffusion Probabilistic Models (DDPM)",
+      "hook": "Wreck an image into pure static one tiny step at a time, then train a network to undo it. Run the undo from random noise and you get a brand-new image.",
+      "importance": 5,
+      "difficulty": "deep",
+      "date": "2020-06-19"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_8cd568#0",
+      "format": "quiz",
+      "prompt": "According to the paper, why do DiT features underperform without long skip connections?",
+      "choices": [
+        {
+          "text": "Diffusion noise has to be carried through the main backbone, polluting the image signal",
+          "correct": true
+        },
+        {
+          "text": "Transformers can't represent spatial structure without convolutions",
+          "correct": false
+        },
+        {
+          "text": "DiTs are trained on less data than U-Nets",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe backbone needs both image and noise signals to predict v or epsilon. Without shortcuts, the noise rides through the backbone and degrades features.\u003c/p\u003e"
+    },
+    {
+      "id": "card_8cd568#1",
+      "format": "flip",
+      "prompt": "What do long skip connections do in a diffusion backbone, per this paper?",
+      "back_html": "\u003cp\u003eThey shortcut the diffusion-noise signal directly to where it's needed near the output, leaving much weaker noise in the main backbone.\u003c/p\u003e"
+    },
+    {
+      "id": "card_8cd568#2",
+      "format": "flip",
+      "prompt": "Why isn't the diffusion noise in the input just meaningless randomness?",
+      "back_html": "\u003cp\u003eIt reflects information about the diffusion trajectory, which the model needs to make its final prediction.\u003c/p\u003e"
+    }
+  ]
+}

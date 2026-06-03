@@ -1,0 +1,132 @@
+{
+  "id": "card_2fccd3",
+  "slug": "abstention-noise-filtering-attention",
+  "type": "paper",
+  "title": "Two Things Softmax Attention Can't Do",
+  "hook": "Gating attention's value pathway helps pretraining, and nobody agreed why. The answer: it quietly supplies two separate missing abilities — saying nothing, and ignoring noise.",
+  "key_points": [
+    "Abstention lets a head output nothing, escaping softmax's constraint that attention weights must sum to one.",
+    "Noise filtering lets a head's value pathway suppress interference from superposed features sharing the residual stream.",
+    "Implemented minimally: a learned per-head sink logit in the softmax for abstention, a per-value gate for filtering.",
+    "In matched models from 10M to 350M parameters, abstention's benefit shrinks with scale while filtering's benefit grows.",
+    "At 10M params abstention explains nearly all the gain from gating; at 350M, filtering explains most of it.",
+    "The best model at every scale has both; together they add negligible parameters and stay KV-cache compatible."
+  ],
+  "content_html": "\u003cp\u003eThere's a known trick in transformer pretraining: put a gate on attention's value pathway and loss goes down. What the field hasn't agreed on is \u003cem\u003ewhy\u003c/em\u003e, and competing explanations have floated around. Richard Zhe Wang's paper argues the disagreement exists because gating is doing two unrelated jobs at once.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe two primitives\u003c/h2\u003e\n\u003cp\u003eThe first is \u003cstrong\u003eabstention\u003c/strong\u003e. Softmax normalizes attention weights to sum to one, which means a head must always attend to something and always contribute something. Sometimes the right move is to contribute nothing, and plain softmax has no way to express that. The second is \u003cstrong\u003enoise filtering\u003c/strong\u003e. Features in the residual stream are superposed — packed into shared dimensions — so what a head reads from the value pathway includes interference from features it doesn't care about. Filtering suppresses that.\u003c/p\u003e\n\u003cp\u003eTo test them separately, Wang supplies each with a minimal mechanism: a learned per-head sink logit inside the softmax gives abstention, and a gate on each value gives filtering.\u003c/p\u003e\n\u003ch2\u003eWhat the scaling tells you\u003c/h2\u003e\n\u003cp\u003eIn matched models from 10M to 350M parameters, the two effects move in opposite directions. Abstention's contribution to the validation-loss improvement shrinks as models grow; filtering's grows. At 10M parameters abstention accounts for nearly all the benefit of gating, and at 350M filtering accounts for most of it. That crossover is a decent explanation for why prior studies reached different conclusions — they were measuring at different scales. Injecting controlled interference into the values a head reads confirms the gate does remove it, and reveals that each of the two gate forms studied has a characteristic blind spot. Practically, both primitives cost almost no parameters and remain compatible with the KV cache; the best model at every scale has both.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Richard Zhe Wang"
+    ],
+    "url": "https://arxiv.org/abs/2609.22005",
+    "published_at": "2026-09-18",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "attention-mechanisms",
+    "papers-this-week"
+  ],
+  "tags": [
+    "attention",
+    "architecture",
+    "paper",
+    "training"
+  ],
+  "importance": 4,
+  "difficulty": "deep",
+  "created_at": "2026-09-21",
+  "date": "2026-09-18",
+  "related": [
+    {
+      "id": "card_c356e9",
+      "slug": "attention-sinks-self-concentration",
+      "type": "paper",
+      "title": "It's Not RoPE That Creates Attention Sinks",
+      "hook": "The first token of a sequence hoards attention and grows enormous activations, whatever token it happens to be. The culprit isn't positional encoding — it's the causal mask itself.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-09-08"
+    },
+    {
+      "id": "card_7ed03d",
+      "slug": "what-is-attention",
+      "type": "concept",
+      "title": "What Is Attention?",
+      "hook": "Attention lets a model decide what to focus on: it scores how relevant each piece of input is to the current question, then blends them by those scores.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2018-06-24"
+    },
+    {
+      "id": "card_eb40d3",
+      "slug": "multi-head-attention",
+      "type": "resource",
+      "title": "The Annotated Transformer",
+      "hook": "Want to truly get multi-head attention? Read the Transformer paper line by line — next to runnable PyTorch that implements every equation.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2018-04-03"
+    },
+    {
+      "id": "card_321aee",
+      "slug": "toy-models-superposition",
+      "type": "paper",
+      "title": "Toy Models of Superposition",
+      "hook": "Why is a single neuron so hard to interpret? It may be doing several jobs at once. Networks pack more features than they have neurons by overlapping them.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2022-09-14"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_7ed03d",
+      "slug": "what-is-attention",
+      "type": "concept",
+      "title": "What Is Attention?",
+      "hook": "Attention lets a model decide what to focus on: it scores how relevant each piece of input is to the current question, then blends them by those scores.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2018-06-24"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_2fccd3#0",
+      "format": "flip",
+      "prompt": "Why can't a standard softmax attention head 'output nothing'?",
+      "back_html": "\u003cp\u003eSoftmax forces the attention weights to sum to one, so a head must always distribute its full attention somewhere — it cannot decline to contribute.\u003c/p\u003e"
+    },
+    {
+      "id": "card_2fccd3#1",
+      "format": "quiz",
+      "prompt": "How does the benefit of each primitive change as models scale from 10M to 350M parameters?",
+      "choices": [
+        {
+          "text": "Abstention's benefit declines while noise filtering's benefit increases",
+          "correct": true
+        },
+        {
+          "text": "Both benefits grow roughly in proportion to parameter count",
+          "correct": false
+        },
+        {
+          "text": "Abstention's benefit grows while noise filtering's fades",
+          "correct": false
+        },
+        {
+          "text": "Both benefits vanish once the model exceeds 100M parameters",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eAt 10M parameters abstention accounts for nearly all the gain from gating; by 350M, filtering accounts for most of it — which is why the best model at every scale includes both.\u003c/p\u003e"
+    },
+    {
+      "id": "card_2fccd3#2",
+      "format": "flip",
+      "prompt": "What is 'noise filtering' filtering out, exactly?",
+      "back_html": "\u003cp\u003eInterference from superposed features in the residual stream — other features packed into the same dimensions that a head's value pathway would otherwise read as signal.\u003c/p\u003e"
+    }
+  ]
+}

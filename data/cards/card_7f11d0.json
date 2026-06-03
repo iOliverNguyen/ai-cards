@@ -1,0 +1,107 @@
+{
+  "id": "card_7f11d0",
+  "slug": "diffs-vs-whole-files-task-locality",
+  "type": "paper",
+  "title": "Diffs vs. Whole Files: When Edit-Based Code Generation Actually Wins",
+  "hook": "Emitting search/replace diffs feels like how developers work and costs far fewer tokens — but in a controlled comparison, rewriting the whole file won on every metric.",
+  "key_points": [
+    "Two output regimes compared: direct generation of the full modified file vs. a sequence of localized search/replace edits.",
+    "Trained both regimes on a shared Flutter/Dart dataset with a 100M from-scratch model and a fine-tuned Qwen2.5-Coder-0.5B.",
+    "Direct generation won on every metric: compile/static-analysis pass rate, bits-per-byte, similarity to reference, and blinded LLM-judge ratings.",
+    "The gap survived controlling for task difficulty and restricting to code that compiles under both regimes.",
+    "Diff-based generation is competitive on short, spatially localized edits — the author calls this task locality.",
+    "Its wins concentrate in refactoring and error-handling fixes, the two categories with the fewest edit steps."
+  ],
+  "content_html": "\u003cp\u003eAndrej Andrejev ran a controlled comparison of the two ways a code model can emit an edit: direct generation, where it writes out the whole modified file, and iterative diff-based generation, where it emits a sequence of localized search/replace steps until it signals completion. Diffs are the intuitively better regime — they match how developers work and cost far fewer tokens per turn.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eSetup and result\u003c/h2\u003e\n\u003cp\u003eTwo models were trained in both regimes on a shared Flutter/Dart dataset: a 100M-parameter model trained from scratch (Rainbow-Pony-100M) and a fine-tuned Qwen2.5-Coder-0.5B, evaluated on roughly 1,790 held-out tasks each. Direct generation came out ahead on every metric measured — compilation and static-analysis pass rate, bits-per-byte, character-level similarity to the reference, and blinded LLM-judge ratings of goal fulfillment, correctness, and code quality. The gap held after matching tasks by difficulty and after restricting to code that compiled under both regimes.\u003c/p\u003e\n\u003ch2\u003eThe mechanism\u003c/h2\u003e\n\u003cp\u003eRather than stopping there, the author isolates when diffs do win: short, spatially localized edits. He calls this \u003cem\u003etask locality\u003c/em\u003e, and notes the category-level wins land in refactoring and error-handling/edge-case fixes — the two categories with the lowest mean edit-step count in the dataset. The practical reading is that edit-based training is a fit for narrow, well-scoped changes, not a general-purpose replacement for whole-file output. Note the scale: these are sub-billion-parameter models on one language, so treat it as a signal about the regimes, not a verdict on frontier coding models.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Andrej Andrejev"
+    ],
+    "url": "https://arxiv.org/abs/2609.05779",
+    "published_at": "2026-09-05",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "ai-for-code",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "agent",
+    "efficiency",
+    "benchmark"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-09-10",
+  "date": "2026-09-05",
+  "related": [
+    {
+      "id": "card_2a92eb",
+      "slug": "qwen3-coder",
+      "type": "news",
+      "title": "Qwen3-Coder",
+      "hook": "Qwen3-Coder is an open-weight agentic coding model — a 480B Mixture-of-Experts built for long-horizon, tool-using software tasks, rivaling closed models on agentic coding.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2025-07-22"
+    },
+    {
+      "id": "card_289661",
+      "slug": "generative-compilation-compiler-feedback",
+      "type": "paper",
+      "title": "Generative Compilation: On-the-Fly Compiler Feedback as AI Generates Code",
+      "hook": "Rust rewards AI for writing strict, safe code — and punishes it for the same reason. This lets the compiler check the model's code while it's still being written, not after.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-15"
+    },
+    {
+      "id": "card_cca610",
+      "slug": "diff-diffusion-edit-paths",
+      "type": "paper",
+      "title": "Diff Diffusion: Denoising Edits, Not Whole Files",
+      "hook": "IDE edit prediction usually changes a few tokens, yet models regenerate the whole snippet. Diff Diffusion makes each denoising step an edit operation, so compute goes only where code changes.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-13"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_7f11d0#0",
+      "format": "flip",
+      "prompt": "What is 'task locality' in this paper?",
+      "back_html": "\u003cp\u003eThe property that makes diff-based editing competitive: the edit is short and spatially concentrated, so few search/replace steps are needed.\u003c/p\u003e"
+    },
+    {
+      "id": "card_7f11d0#1",
+      "format": "quiz",
+      "prompt": "Which task categories did diff-based generation win on?",
+      "choices": [
+        {
+          "text": "Refactoring and error-handling/edge-case fixes — the categories with the lowest mean edit-step count",
+          "correct": true
+        },
+        {
+          "text": "Whole-feature implementation, where diffs avoid re-emitting the file",
+          "correct": false
+        },
+        {
+          "text": "None — direct generation won every category outright",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eCategory-level wins for diffs concentrated exactly where edits were short and localized, which is the paper's task-locality argument.\u003c/p\u003e"
+    },
+    {
+      "id": "card_7f11d0#2",
+      "format": "flip",
+      "prompt": "Why is diff-based generation appealing despite losing here?",
+      "back_html": "\u003cp\u003eIt mirrors how developers actually edit and emits far fewer tokens per turn than rewriting an entire file.\u003c/p\u003e"
+    }
+  ]
+}

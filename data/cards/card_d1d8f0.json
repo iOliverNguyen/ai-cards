@@ -1,0 +1,96 @@
+{
+  "id": "card_d1d8f0",
+  "slug": "alignment-scaling-laws",
+  "type": "paper",
+  "title": "Toward Alignment Scaling Laws",
+  "hook": "Does alignment get easier or harder as models grow? This paper says it depends on the risk: fit a scaling exponent per risk, and the worst exponent sets your fate.",
+  "key_points": [
+    "Treats alignment as a family of scaling laws: the burden to hold a safety target per risk scales as a_r * N^alpha_r.",
+    "Against a budget proportional to capability N, alpha \u003c 1 means scaling helps; alpha \u003e 1 means 'alignment debt'.",
+    "Proves the largest exponent among risks, not the average, sets the long-run regime.",
+    "Fits on small models can underestimate large-scale exponents when burdens mix power laws.",
+    "Preregistered pilot on Qwen2.5: truthfulness and stated dispositions scale well; sycophancy and a planted backdoor are undetermined."
+  ],
+  "content_html": "\u003cp\u003eDebates about whether alignment gets easier with scale usually lean on isolated findings, as if alignment were one property. Jeremy Canale (arXiv, October 2026) instead models it as a family of scaling relations, one per risk category r. The alignment burden needed to hold a fixed safety target is B_r(N) = a_r N^alpha_r, where N is a capability proxy. Against a budget proportional to N, scaling helps if alpha_r \u0026lt; 1, keeps pace near 1, and builds up alignment debt above 1.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eTheory\u003c/h2\u003e\n\u003cp\u003eThe paper proves that the largest exponent among corrected risks, not an average, sets the long-run regime. Above 1, any policy that keeps capability headroom above a floor must grow super-exponentially. Fits on small models also tend to underestimate large-scale exponents.\u003c/p\u003e\n\u003ch2\u003eFirst measurements\u003c/h2\u003e\n\u003cp\u003eA preregistered reanalysis of adversarial-training data for Pythia classifiers finds the compute needed to push attack success under 10% grows as N^0.60. A pilot on Qwen2.5 (0.5B-72B) finds favorable exponents for truthfulness (-0.05) and stated dispositions (0.48), replicated on Qwen3. Sycophancy (about 0.89) and a planted backdoor are undetermined. The backdoor came out quickly when its trigger was known but survived blind safety training at four of five sizes. The author explicitly makes no claim about which regime holds for frontier models.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Jeremy Canale"
+    ],
+    "url": "https://arxiv.org/abs/2610.08540",
+    "published_at": "2026-10-06",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evals-safety",
+    "ai-safety",
+    "papers-this-week"
+  ],
+  "tags": [
+    "safety",
+    "alignment",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-08",
+  "date": "2026-10-06",
+  "related": [
+    {
+      "id": "card_b2f385",
+      "slug": "statistically-undetectable-backdoors",
+      "type": "paper",
+      "title": "Statistically Undetectable Backdoors in Deep Neural Networks",
+      "hook": "A malicious trainer can plant a backdoor that's provably indistinguishable from honest weights — even to someone holding every parameter.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-07-10"
+    },
+    {
+      "id": "card_7f8340",
+      "slug": "spine-sustained-sycophancy",
+      "type": "paper",
+      "title": "SPINE: Sycophancy Gets Worse the Longer You Push",
+      "hook": "Short benchmarks say models hold their ground. Let a persistent, adaptive user argue for 25 turns and every model tested folds — while its reasoning trace still holds the correct answer.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-08"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_d1d8f0#0",
+      "format": "flip",
+      "prompt": "In this framework, what does an alignment-burden exponent above 1 mean?",
+      "back_html": "\u003cp\u003eAgainst a budget that grows in proportion to capability, the effort needed to hold the safety target grows faster, so the system accumulates 'alignment debt'.\u003c/p\u003e"
+    },
+    {
+      "id": "card_d1d8f0#1",
+      "format": "quiz",
+      "prompt": "Which exponent determines the long-run regime when several risks are corrected?",
+      "choices": [
+        {
+          "text": "The largest exponent among the corrected risks",
+          "correct": true
+        },
+        {
+          "text": "The average exponent across all risks",
+          "correct": false
+        },
+        {
+          "text": "The exponent of the most frequently observed risk",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe paper proves the worst-scaling risk sets the regime. An average would hide the one category that eventually dominates.\u003c/p\u003e"
+    },
+    {
+      "id": "card_d1d8f0#2",
+      "format": "flip",
+      "prompt": "Why might fitting alignment exponents on small models be misleading?",
+      "back_html": "\u003cp\u003eWhen burdens are mixtures of power laws, fits on small models underestimate the exponent that applies at large scale.\u003c/p\u003e"
+    }
+  ]
+}

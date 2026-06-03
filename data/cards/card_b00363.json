@@ -1,0 +1,127 @@
+{
+  "id": "card_b00363",
+  "slug": "nemotronlabs-voicechat",
+  "type": "paper",
+  "title": "NemotronLabs VoiceChat: Full-Duplex Speech That Can Call Tools",
+  "hook": "Most voice models take turns. This open one listens and speaks at the same time — handling interruptions, backchannels, and function calls inside a single streaming stack.",
+  "key_points": [
+    "Full-duplex means listening and speaking concurrently, so the model can be interrupted and can hear 'mhm' without stopping.",
+    "Architecture: streaming speech encoder plus a decoder-only LM, with parallel output streams for agent text and structured function calls.",
+    "An auxiliary RNN-T branch does incremental transcription of the user; a streaming TTS decoder produces speech.",
+    "On Full-Duplex-Bench 1.0 it has the lowest pause-handling takeover rate among open-weight systems and 100% takeover after real interruptions.",
+    "It resumes after user backchannels in 93% of cases (FDB 1.5) and scores 4.33/5 on post-interruption response quality.",
+    "Tool use works but is uneven: 82.5% tool-selection F1 on FDB 3.0, with argument accuracy and end-to-end execution still weak."
+  ],
+  "content_html": "\u003cp\u003eTalking to most voice assistants is a walkie-talkie experience: you speak, you stop, it speaks. Real conversation isn't like that. People interrupt, they say \u0026quot;right, right\u0026quot; while you're mid-sentence, they pause without meaning to hand over the floor. NemotronLabs VoiceChat is an open speech-to-speech model built for that messier pattern, with tool calling folded in.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe architecture\u003c/h2\u003e\n\u003cp\u003eA streaming speech encoder feeds a decoder-only language model, which emits parallel specialized output streams: one for agent text, one for structured function calls. An auxiliary RNN-T branch transcribes the user incrementally, and a streaming TTS decoder turns the text stream into audio. The design goal is to keep listening, transcribing, reasoning, tool-invoking, and speaking inside one streaming system — so the temporal behavior natural conversation depends on isn't lost between components.\u003c/p\u003e\n\u003ch2\u003eHow it holds up\u003c/h2\u003e\n\u003cp\u003eOn Full-Duplex-Bench 1.0 it posts the lowest pause-handling takeover rate among the open-weight systems evaluated — it doesn't grab the floor when you just paused for breath — while still taking over 100% of the time after a genuine interruption, with a 4.33/5 post-interruption response-quality score. On FDB 1.5 it resumes its response after a user backchannel in 93% of cases. General voice capability lands at 55.1 normalized average on VoiceBench. Tool use is the honest weak spot: 82.5% tool-selection F1 on FDB 3.0, with the authors flagging argument accuracy and end-to-end execution as still needing work. The claim they're making is integration — that all of this can live in one open model without sacrificing real-time behavior — rather than best-in-class on any single axis.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Jagadeesh Balam",
+      "Zhehuai Chen",
+      "Boris Ginsburg",
+      "Yifan Peng",
+      "Piotr Zelasko",
+      "Yoshi Suhara"
+    ],
+    "url": "https://arxiv.org/abs/2609.21967",
+    "published_at": "2026-09-18",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "video-audio",
+    "releases",
+    "papers-this-week"
+  ],
+  "tags": [
+    "speech",
+    "agent",
+    "open-source",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-09-21",
+  "date": "2026-09-18",
+  "related": [
+    {
+      "id": "card_524d11",
+      "slug": "stepaudio-3-realtime",
+      "type": "paper",
+      "title": "StepAudio 3 Realtime: Think While You Speak",
+      "hook": "A reasoning model that pauses to think sounds broken on a phone call. StepAudio 3 Realtime runs private deliberation in parallel with speech, claiming reasoning quality at conversational latency.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-12"
+    },
+    {
+      "id": "card_1e4ede",
+      "slug": "audex-unified-audio-text-llm",
+      "type": "paper",
+      "title": "Audex: A Unified Audio-Text LLM That Doesn't Forget How to Think",
+      "hook": "Bolting audio onto a strong text model usually costs some of its reasoning. NVIDIA's Audex treats speech and text as one token stream, reporting top audio skills with little to no loss on text.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-06"
+    },
+    {
+      "id": "card_8a4426",
+      "slug": "whisper",
+      "type": "paper",
+      "title": "Whisper: Robust Speech Recognition at Scale",
+      "hook": "Train a plain encoder-decoder transformer on 680,000 hours of weakly-labeled multilingual audio and you get near-human transcription robustness without task-specific fine-tuning.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-12-06"
+    },
+    {
+      "id": "card_acfd05",
+      "slug": "vibevoice-asr-streaming",
+      "type": "paper",
+      "title": "VibeVoice-ASR-Streaming: Who Said What, While They're Still Saying It",
+      "hook": "Unified speech-recognition-plus-diarization models beat running the two separately — but only offline. This one emits speaker-attributed transcripts as the audio arrives.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-09-02"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_b00363#0",
+      "format": "flip",
+      "prompt": "What does 'full-duplex' buy a speech model that turn-taking does not?",
+      "back_html": "\u003cp\u003eIt listens and speaks at the same time, so it can be interrupted mid-utterance, react to backchannels like \u0026quot;mhm\u0026quot; without stopping, and handle pauses without wrongly seizing the turn.\u003c/p\u003e"
+    },
+    {
+      "id": "card_b00363#1",
+      "format": "quiz",
+      "prompt": "Which capability is still the weak spot in NemotronLabs VoiceChat?",
+      "choices": [
+        {
+          "text": "Tool calling — it picks the right tool 82.5% of the time but argument accuracy and end-to-end execution lag",
+          "correct": true
+        },
+        {
+          "text": "Handling user interruptions, where it fails to yield the turn",
+          "correct": false
+        },
+        {
+          "text": "Transcribing the user's speech incrementally",
+          "correct": false
+        },
+        {
+          "text": "Generating speech fast enough for real-time conversation",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe paper reports strong interruption and backchannel behavior, but flags argument accuracy and end-to-end tool execution as areas for improvement despite decent tool-selection F1.\u003c/p\u003e"
+    },
+    {
+      "id": "card_b00363#2",
+      "format": "flip",
+      "prompt": "How does the model emit text, speech, and tool calls at once?",
+      "back_html": "\u003cp\u003eParallel specialized output streams off a decoder-only LM — one for agent text, one for structured function calls — with a streaming TTS decoder for speech and an auxiliary RNN-T branch transcribing the user.\u003c/p\u003e"
+    }
+  ]
+}

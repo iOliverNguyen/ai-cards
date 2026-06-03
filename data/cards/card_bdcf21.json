@@ -1,0 +1,113 @@
+{
+  "id": "card_bdcf21",
+  "slug": "encoded-early-used-late",
+  "type": "paper",
+  "title": "Encoded Early, Used Late: When a Model Starts Acting on What It Knows",
+  "hook": "A transformer can infer how expert you are in its first few layers, then not let that inference touch its output until past the midpoint. Reading a feature and steering it are different addresses.",
+  "key_points": [
+    "A probe can decode an attribute from the residual stream at a depth where that attribute does not yet affect the output.",
+    "This gap was known for attributes stated in the input; the paper tests an attribute the model must infer over a conversation.",
+    "Using ExpertCollab, multi-turn research-planning dialogues at four persona expertise levels, partner expertise is most decodable in early layers.",
+    "Decodability falls to near chance before the network's midpoint, yet the attribute is still influencing behavior.",
+    "Counterfactual patching at the peak-decodability layer barely moves a late-layer readout; the same edit past the midpoint propagates almost completely.",
+    "The separation exceeds an order of magnitude, bounding where readout or steering interventions can work."
+  ],
+  "content_html": "\u003cp\u003eIf you can train a linear probe to read some attribute out of a transformer's residual stream at layer 8, it is tempting to conclude the model \u0026quot;knows\u0026quot; it at layer 8 and to intervene there. Prior work already showed that is wrong for attributes stated directly in the input: readability and use come apart. Okamoto and Sarti ask whether the same holds for something subtler — an attribute the model has to \u003cem\u003einfer\u003c/em\u003e, gradually, from a conversation.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe setup\u003c/h2\u003e\n\u003cp\u003eTheir attribute is partner expertise: how much the person on the other side of the dialogue knows. They use ExpertCollab, a corpus of multi-turn research-planning dialogues between model-played personas at four expertise levels. Nothing in the text announces the level; the model has to accumulate the inference across turns.\u003c/p\u003e\n\u003ch2\u003eThe gap\u003c/h2\u003e\n\u003cp\u003ePartner expertise is most decodable in the \u003cem\u003eearly\u003c/em\u003e layers, and decodability falls to near chance before the midpoint of the network — even though the model is still behaving in expertise-conditioned ways.\u003c/p\u003e\n\u003cp\u003eCounterfactual patching settles what that means causally. Inject the expertise difference at the layer of peak decodability and a fixed late-layer readout barely moves. Inject the same difference past the midpoint and it propagates almost completely. The separation is more than an order of magnitude. A content-matched random control and a probe-free diagnostic put the transition at the same early layer, and a statically specified control attribute stays decodable throughout — so the drop is specific to the inferred attribute, not a general property of the depth.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eAn inferred relational attribute is represented well before it becomes causally active. Anyone trying to read out or steer partner-conditioned behavior therefore has to pick their layer by causal effect, not probe accuracy — the two point at different places. The authors are explicit that this is an initial demonstration: one model, one synthetic corpus.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Mika Okamoto",
+      "Gabriele Sarti"
+    ],
+    "url": "https://arxiv.org/abs/2609.07139",
+    "published_at": "2026-09-07",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "interpretability",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "interpretability",
+    "nlp"
+  ],
+  "importance": 4,
+  "difficulty": "deep",
+  "created_at": "2026-09-10",
+  "date": "2026-09-07",
+  "related": [
+    {
+      "id": "card_6db282",
+      "slug": "probe-direction-property-of-prompt",
+      "type": "paper",
+      "title": "A Probe Direction Is a Property of Its Prompt",
+      "hook": "Two published studies disagree about whether bigger models better sense they're being evaluated. Both trends are reproducible from one design — by changing only the prompt.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-08-13"
+    },
+    {
+      "id": "card_ea7c0a",
+      "slug": "legibility-is-not-interpretability",
+      "type": "paper",
+      "title": "A Readable Reasoning Step Isn't a Legible One",
+      "hook": "Process reward models assume the text of a reasoning step tells you whether it mattered. Measure which steps actually change the answer, and judges only partly recover it.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-03"
+    },
+    {
+      "id": "card_a19b09",
+      "slug": "circuit-condensation",
+      "type": "paper",
+      "title": "Circuit Condensation: Train the Circuit Smaller",
+      "hook": "Circuit discovery on a frozen model returns hundreds of edges nobody can check. Post-train the model to route the behavior through fewer, and circuits shrink 8x on average — up to 316x.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-08-27"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_bdcf21#0",
+      "format": "flip",
+      "prompt": "What does 'encoded early, used late' mean for a transformer feature?",
+      "back_html": "\u003cp\u003eThe layer where an attribute becomes linearly decodable from the residual stream can be far earlier than the layer where it starts causally affecting the output.\u003c/p\u003e"
+    },
+    {
+      "id": "card_bdcf21#1",
+      "format": "quiz",
+      "prompt": "What does the counterfactual patching experiment show?",
+      "choices": [
+        {
+          "text": "Injecting the expertise difference at peak decodability barely changes a late readout, while injecting it past the midpoint propagates almost fully",
+          "correct": true
+        },
+        {
+          "text": "Injecting at any layer changes the output by roughly the same amount",
+          "correct": false
+        },
+        {
+          "text": "The expertise attribute cannot be injected at all without breaking the model",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003ePatching tests causation, not correlation. The order-of-magnitude gap between the two injection sites is what separates \u0026quot;readable here\u0026quot; from \u0026quot;used here\u0026quot;.\u003c/p\u003e"
+    },
+    {
+      "id": "card_bdcf21#2",
+      "format": "flip",
+      "prompt": "Why does this matter for anyone building a steering intervention?",
+      "back_html": "\u003cp\u003eIt bounds where the intervention can work. Editing at the layer where a probe reads the feature most cleanly may do nothing — the model has not started acting on it yet.\u003c/p\u003e"
+    },
+    {
+      "id": "card_bdcf21#3",
+      "format": "flip",
+      "prompt": "What is the study's main scope caveat?",
+      "back_html": "\u003cp\u003eIt is an initial demonstration: one model, on a synthetic corpus of model-played personas.\u003c/p\u003e"
+    }
+  ]
+}

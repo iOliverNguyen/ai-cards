@@ -1,0 +1,115 @@
+{
+  "id": "card_e83622",
+  "slug": "seqmoe-predictive-expert-offloading",
+  "type": "paper",
+  "title": "Offloading MoE Experts Without Paying for It",
+  "hook": "Only a few experts fire per token, so most weights could live off-GPU — if you could predict which ones you'll need. SeqMoE treats that as a sequence modeling problem.",
+  "key_points": [
+    "MoE is structurally friendly to offloading: only a small fraction of experts must be resident, if they arrive in time.",
+    "SeqMoE recasts expert activation prediction as sequence-to-sequence modeling, giving multi-step, multi-layer forecasts.",
+    "Prefetch scheduling is formulated as Job Sequencing with Deadlines, maximizing expected expert hits and bandwidth efficiency.",
+    "A probabilistic Belady policy uses those forecasts for future-aware cache eviction.",
+    "A graph-compatible runtime adds compute-transparent expert placement and synchronization-free orchestration for end-to-end graph capture.",
+    "At 45% expert residency it reports a 96.97% hit rate and 80.22% of full-load performance."
+  ],
+  "content_html": "\u003cp\u003eA Mixture-of-Experts model has a lot of parameters and uses few of them per token. That is\nsupposed to make offloading easy: keep the hot experts on the GPU, park the rest in host memory,\nstream them in on demand. In practice the streaming is never fast enough, and offloaded MoE serving\nlands well short of the full-load case where every weight is resident.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003e\u003cstrong\u003eSeqMoE\u003c/strong\u003e attacks the gap on the prediction side. Rather than guessing the next layer's experts\nfrom the current one, it recasts expert activation prediction as sequence modeling — the first\nwork the authors know of to do so — producing multi-step, multi-layer forecasts and therefore a\nlong enough horizon to actually plan against. Two schedulers consume that horizon: prefetching\nbecomes a Job Sequencing with Deadlines problem maximizing expected expert hits, and eviction\nbecomes a probabilistic Belady policy that discards whatever the forecast says you'll need last.\u003c/p\u003e\n\u003cp\u003eThe remaining bottleneck is execution rather than prediction, so the paper also contributes a\ngraph-compatible offloading runtime, with compute-transparent expert placement and\nsynchronization-free orchestration so the whole thing survives end-to-end CUDA graph capture. With\n45% of experts resident, they report a 96.97% hit rate and 80.22% of full-load performance —\nuseful if you want to run a large MoE on hardware that can't hold it. Paper on\n\u003ca href=\"https://arxiv.org/abs/2609.12978\"\u003earXiv\u003c/a\u003e.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Zihan Wang",
+      "Yuqi Wang",
+      "Lei Gong",
+      "Cheng Tang",
+      "Wenqi Lou",
+      "Teng Wang",
+      "Chao Wang",
+      "Xuehai Zhou"
+    ],
+    "url": "https://arxiv.org/abs/2609.12978",
+    "published_at": "2026-09-11",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "moe",
+    "inference",
+    "papers-this-week"
+  ],
+  "tags": [
+    "architecture",
+    "inference",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-09-14",
+  "date": "2026-09-11",
+  "related": [
+    {
+      "id": "card_4fc64b",
+      "slug": "what-is-mixture-of-experts",
+      "type": "concept",
+      "title": "What Is a Mixture of Experts?",
+      "hook": "Instead of running every input through one big network, route each token to a few specialist sub-networks - total capacity grows without proportional compute.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2017-01-23"
+    },
+    {
+      "id": "card_01016a",
+      "slug": "freetoken-edge-native-moe-serving",
+      "type": "paper",
+      "title": "FreeToken: Serving Frontier MoE Models on the Machine You Own",
+      "hook": "Instead of treating a laptop as a tiny datacenter GPU, FreeToken treats the whole machine as one elastic inference platform — and runs a 753B model on a single workstation card.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-17"
+    },
+    {
+      "id": "card_688904",
+      "slug": "kv-cache-and-batching",
+      "type": "concept",
+      "title": "The KV Cache \u0026 Continuous Batching",
+      "hook": "Generating one token reuses every prior key and value - that growing cache is why LLM inference is memory-bound, and continuous batching is how servers fight back.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-11-09"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_e83622#0",
+      "format": "flip",
+      "prompt": "Why is Mixture-of-Experts structurally well suited to weight offloading?",
+      "back_html": "\u003cp\u003eOnly a small fraction of experts activate per token, so most weights need not sit in device memory — provided they can be loaded in time for the computation that needs them.\u003c/p\u003e"
+    },
+    {
+      "id": "card_e83622#1",
+      "format": "quiz",
+      "prompt": "What is SeqMoE's central modeling idea?",
+      "choices": [
+        {
+          "text": "Treat expert activation prediction as sequence modeling, for multi-step multi-layer forecasts",
+          "correct": true
+        },
+        {
+          "text": "Replace the learned router with a static round-robin assignment",
+          "correct": false
+        },
+        {
+          "text": "Quantize offloaded experts to 4 bits so transfers are cheaper",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eRecasting activation prediction as sequence-to-sequence gives a long, reliable forecast window that prefetching and eviction can both plan against.\u003c/p\u003e"
+    },
+    {
+      "id": "card_e83622#2",
+      "format": "flip",
+      "prompt": "What is a 'probabilistic Belady' eviction policy?",
+      "back_html": "\u003cp\u003eBelady's optimal policy evicts whatever is needed furthest in the future. Here forecasts stand in for that future knowledge, so eviction is future-aware rather than recency-based.\u003c/p\u003e"
+    }
+  ]
+}

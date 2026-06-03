@@ -1,0 +1,126 @@
+{
+  "id": "card_1b0ae7",
+  "slug": "iris-cyber-probe-activation-monitoring",
+  "type": "paper",
+  "title": "Monitoring Activations for Real-Time Detection of Cyber Misuse",
+  "hook": "Checking every agent step with a second LLM is slow and expensive. A small probe reading the model's own activations catches more cyber misuse, at almost no throughput cost.",
+  "key_points": [
+    "LLM monitors for cyber misuse usually mean a second model reviewing each step: costly in latency and inference.",
+    "Iris Cyber Probe (ICP) is a small recurrent classifier that reads the deployed model's activations at every token.",
+    "Trained on over a million labeled chunks of agentic traces flagging harmful requests and harmful assistance.",
+    "At a 5% benign false-flag budget, ICP catches 93.1% of harmful chunks vs 72.7% for a Kimi K3 text monitor.",
+    "Integrated into vLLM and SGLang; on SGLang it costs 0.6% output throughput at 64 users using one extra GPU."
+  ],
+  "content_html": "\u003cp\u003eThe same LLM that helps a defender harden a system can help an attacker break into it. Monitors are meant to catch when a user starts down that path or the model starts giving harmful help, but having a second LLM review every step of an agentic session adds a lot of cost and latency. Carlo Alfano and colleagues propose reading the model's mind instead.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eTheir Iris Cyber Probe (ICP) is a small recurrent classifier that runs over the deployed model's activations token by token. It is trained on top of Beam-501B-A23B with over a million labeled chunks of agentic traces from automated red teaming and vendors, labeled for harmful user requests and harmful model assistance.\u003c/p\u003e\n\u003cp\u003eCalibrated to flag at most 5% of benign traces, ICP catches 93.1% of harmful test chunks, against 72.7% for a Kimi K3 text monitor. The authors integrate it into vLLM and SGLang; with SGLang the throughput hit is 0.6% at 64 concurrent users when the probe gets its own GPU. Earlier work has warned that probes can latch onto topic rather than intent, so how well it holds up on unseen attacks is the open question. Alfano et al., arXiv, November 2026.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Carlo Alfano",
+      "Adam Stein",
+      "Neil Gollapudi",
+      "David Renardy",
+      "Nick Fram"
+    ],
+    "url": "https://arxiv.org/abs/2611.37857",
+    "published_at": "2026-11-27",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evals-safety",
+    "interpretability",
+    "papers-this-week"
+  ],
+  "tags": [
+    "safety",
+    "interpretability",
+    "agent",
+    "inference",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-11-30",
+  "date": "2026-11-27",
+  "related": [
+    {
+      "id": "card_6e175b",
+      "slug": "internal-state-probes-misalignment-monitoring",
+      "type": "paper",
+      "title": "Internal-State Probes Read the Situation, Not the Action",
+      "hook": "Probes that seem to detect an LLM's harmful intent before it acts mostly just detect the prompt's topic — three careful tests find they don't predict future misbehavior.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-06-29"
+    },
+    {
+      "id": "card_8ba67b",
+      "slug": "activation-probes-few-positives",
+      "type": "paper",
+      "title": "Activation Probes Work With Only a Handful of Bad Examples",
+      "hook": "Rare misbehavior means few examples to learn from. Probes trained on 1-10 positives plus thousands of negatives still work, and get better on bigger models.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-29"
+    },
+    {
+      "id": "card_14e90e",
+      "slug": "gpt-6-cyber",
+      "type": "news",
+      "title": "GPT-6 Cyber: A Security Model Trained to Stay in Scope",
+      "hook": "OpenAI's GPT-6 Cyber finds exploitable vulnerabilities and writes fixes — and is trained to stay within authorized scope, moving the safeguard from who holds the model into how it behaves.",
+      "importance": 3,
+      "difficulty": "intro",
+      "date": "2026-11-05"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_1b0ae7#0",
+      "format": "flip",
+      "prompt": "What does the Iris Cyber Probe read to detect misuse, instead of the conversation text?",
+      "back_html": "\u003cp\u003eThe deployed model's own internal activations, at every token, via a small recurrent classifier.\u003c/p\u003e"
+    },
+    {
+      "id": "card_1b0ae7#1",
+      "format": "quiz",
+      "prompt": "Why is an activation probe more practical than a second LLM checking each agent step?",
+      "choices": [
+        {
+          "text": "It adds far less inference cost and latency",
+          "correct": true
+        },
+        {
+          "text": "It needs no labeled training data",
+          "correct": false
+        },
+        {
+          "text": "It can block attacks before the user types them",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eLLM-on-LLM monitoring multiplies inference cost; ICP cost only 0.6% throughput on SGLang with one extra GPU.\u003c/p\u003e"
+    },
+    {
+      "id": "card_1b0ae7#2",
+      "format": "quiz",
+      "prompt": "At a matched 5% benign false-flag rate, how did ICP compare with a text-based LLM monitor?",
+      "choices": [
+        {
+          "text": "It detected more harmful chunks: 93.1% vs 72.7%",
+          "correct": true
+        },
+        {
+          "text": "It detected fewer, but ran faster",
+          "correct": false
+        },
+        {
+          "text": "They performed identically",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eCalibrated to the same false-flag budget, the probe outperformed the Kimi K3 text monitor by about 20 points.\u003c/p\u003e"
+    }
+  ]
+}

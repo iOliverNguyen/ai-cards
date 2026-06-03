@@ -1,0 +1,114 @@
+{
+  "id": "card_6918da",
+  "slug": "multi-turn-agentic-rl-budget-dependence",
+  "type": "paper",
+  "title": "What Does Multi-Turn Reinforcement Learning Really Improve in LLM Agents?",
+  "hook": "Agentic RL does not make each step smarter. It mostly teaches agents to recover from mistakes, and that advantage fades when the turn budget gets tight.",
+  "key_points": [
+    "Evaluates agents with Pass@(K,T): sampling breadth K crossed with interaction depth T.",
+    "Gains from trajectory-level RL depend on generous turn budgets and shrink significantly when budgets tighten.",
+    "RL does not uniformly improve single-step decisions; its strength is error recovery and long-horizon resilience.",
+    "This budget dependence is a deployment risk if production limits differ from training.",
+    "BudgetMix RL varies the interaction budget during training and holds up across execution settings."
+  ],
+  "content_html": "\u003cp\u003eMulti-turn reinforcement learning has become the standard way to train LLM agents for long-horizon tasks. Zhu, Jin, Liu, Zhao and colleagues (arXiv, November 2026) ask what it actually improves. They score agents with Pass@(K,T), crossing the number of sampled attempts K with the number of interaction turns T.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe answer is narrower than the headline gains suggest. RL's advantage over the base agent depends on having enough turns and shrinks significantly when the turn budget tightens. RL also does not make each single-step decision uniformly better. Most of its gain comes from error recovery: noticing a misstep and getting back on track over a long trajectory. That only pays off when there are turns left to recover in.\u003c/p\u003e\n\u003cp\u003eThis matters in deployment, where turn limits often differ from those used in training. The authors briefly discuss the benefits and limits of process-supervision signals and propose BudgetMix RL, which varies the interaction budget during training. In their experiments it performs robustly across execution settings.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Kejian Zhu",
+      "Zhuoran Jin",
+      "Shangqing Tu",
+      "Tianyi Men",
+      "Yupu Hao",
+      "Jiachun Li",
+      "Kang Liu",
+      "Jun Zhao"
+    ],
+    "url": "https://arxiv.org/abs/2611.06483",
+    "published_at": "2026-11-04",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "agents",
+    "rlhf",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "training",
+    "reasoning",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-05",
+  "date": "2026-11-04",
+  "related": [
+    {
+      "id": "card_843cdb",
+      "slug": "harness-scaling-agentic-rl",
+      "type": "paper",
+      "title": "Harness Scaling: Train Agents Across Many Harnesses, Not One",
+      "hook": "Agents trained with RL through a single harness specialize to it. Training across a structured spread of harness configurations transfers better — even to harnesses never seen.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-21"
+    },
+    {
+      "id": "card_15c64a",
+      "slug": "molt-agentic-rl-framework",
+      "type": "paper",
+      "title": "Molt: A PyTorch-Native Training Framework for Agentic RL",
+      "hook": "NVIDIA's bet: an agentic RL codebase small enough for a researcher — or a coding assistant — to hold in their head entirely, without giving up performance.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-22"
+    },
+    {
+      "id": "card_b457fa",
+      "slug": "interaction-scaling-third-axis-test-time-compute",
+      "type": "paper",
+      "title": "Interaction Scaling: Grounding the Third Axis of Test-Time Compute",
+      "hook": "Reasoning longer and sampling more both mine the same frozen weights — they can't tell a model anything new. Let it poke a real tool instead, and a coding loop hits 100% pass rate with zero variance.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-13"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_6918da#0",
+      "format": "quiz",
+      "prompt": "Where does multi-turn agentic RL's improvement mainly come from, per this paper?",
+      "choices": [
+        {
+          "text": "Error recovery and resilience over long horizons",
+          "correct": true
+        },
+        {
+          "text": "Uniformly better decisions at every single step",
+          "correct": false
+        },
+        {
+          "text": "Sampling more diverse first actions",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe authors find RL does not uniformly raise single-step decision quality. Its advantage concentrates in recovering from errors across many turns.\u003c/p\u003e"
+    },
+    {
+      "id": "card_6918da#1",
+      "format": "flip",
+      "prompt": "Why is agentic RL's dependence on turn budget a deployment risk?",
+      "back_html": "\u003cp\u003eIts gains shrink sharply when interaction budgets tighten, so an agent trained with generous turns may underperform under stricter production limits.\u003c/p\u003e"
+    },
+    {
+      "id": "card_6918da#2",
+      "format": "flip",
+      "prompt": "What does BudgetMix RL change during training?",
+      "back_html": "\u003cp\u003eIt varies the interaction (turn) budget across training, making the agent robust across different execution settings.\u003c/p\u003e"
+    }
+  ]
+}

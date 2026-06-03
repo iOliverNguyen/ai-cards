@@ -1,0 +1,111 @@
+{
+  "id": "card_7a5cbe",
+  "slug": "gpu-utilization-llm-inference-hopper",
+  "type": "paper",
+  "title": "Your GPU Says 90% Utilized. It Is Mostly Multiplying Zeros.",
+  "hook": "SM utilization collapses several mechanisms into one number. On Hopper, small-batch decode fills a sliver of each 64-row matrix fragment — and the counter still reads busy.",
+  "key_points": [
+    "A single SM utilization percentage can make an LLM workload look compute-saturated while hiding how much useful work happens.",
+    "Decode is the worst case: each request adds one token, so dense projection GEMMs become small-row matrix multiplications.",
+    "Hopper's bfloat16 GMMA path works in fixed 64-row fragments, so small-batch decode fills only a fraction of each fragment with real token rows.",
+    "The authors profile vLLM with FlashAttention-3 and cuBLASLt on an H100 NVL across cold prefill, warm prefill, and decode.",
+    "They replace the single number with eight counter-validated views, each pinned to an Nsight Compute counter or explicit formula.",
+    "The views map utilization gaps to concrete causes: fragment fill, occupancy limits, stall signatures, wave quantization, kernel selection."
+  ],
+  "content_html": "\u003cp\u003eIf you serve LLMs, you have probably looked at an \u003ccode\u003envidia-smi\u003c/code\u003e utilization figure and concluded the\nGPU was working hard. Siavashi and colleagues argue that this number is not wrong so much as\noverloaded: it compresses several independent mechanisms into one percentage, and during decode\nthat compression hides most of what matters.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe specific trap is shape. In decode each request contributes exactly one new token, so the dense\nprojection GEMMs degenerate into matrices with very few rows. On Hopper, the bfloat16 GMMA path\nexecutes in fixed 64-row matrix fragments — so at small batch sizes only a small fraction of each\nfragment holds real token rows, and the rest is padding the hardware dutifully multiplies while the\ncounter reports activity.\u003c/p\u003e\n\u003cp\u003eThe paper profiles vLLM with FlashAttention-3 and cuBLASLt on an H100 NVL across cold prefill, warm\nprefill, and decode, sweeping sequence length and batch size, and replaces the single number with\neight views derived from raw Nsight Compute reports — each one pinned to a specific counter or an\nexplicit formula rather than a vibe. Together they attribute utilization gaps to concrete\nmechanisms: fragment fill, occupancy limits, stall signatures, wave quantization, and kernel\nselection, across four production models and six per-layer kernel roles. Useful if you are trying to\nwork out why more GPU didn't buy more tokens. Full methodology on\n\u003ca href=\"https://arxiv.org/abs/2609.12923\"\u003earXiv\u003c/a\u003e.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Mohammad Siavashi",
+      "Gerald Q. Maguire",
+      "Dejan Kostic",
+      "Marco Chiesa"
+    ],
+    "url": "https://arxiv.org/abs/2609.12923",
+    "published_at": "2026-09-11",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "inference",
+    "hardware",
+    "papers-this-week"
+  ],
+  "tags": [
+    "inference",
+    "efficiency",
+    "benchmark",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "deep",
+  "created_at": "2026-09-14",
+  "date": "2026-09-11",
+  "related": [
+    {
+      "id": "card_ef8b5f",
+      "slug": "paged-attention-vllm",
+      "type": "paper",
+      "title": "PagedAttention / vLLM: Efficient LLM Serving",
+      "hook": "LLM serving wastes huge amounts of GPU memory on the attention cache. PagedAttention borrows an OS trick — paging — to recover it and serve many more requests at once.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2023-09-12"
+    },
+    {
+      "id": "card_4791e2",
+      "slug": "flash-attention-3",
+      "type": "paper",
+      "title": "FlashAttention-3",
+      "hook": "FlashAttention-3 rewrote the attention kernel for Hopper GPUs — overlapping compute with the softmax and using FP8 to push attention close to the hardware's peak.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2024-07-11"
+    },
+    {
+      "id": "card_688904",
+      "slug": "kv-cache-and-batching",
+      "type": "concept",
+      "title": "The KV Cache \u0026 Continuous Batching",
+      "hook": "Generating one token reuses every prior key and value - that growing cache is why LLM inference is memory-bound, and continuous batching is how servers fight back.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2022-11-09"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_7a5cbe#0",
+      "format": "flip",
+      "prompt": "Why is SM utilization a misleading measure for LLM inference?",
+      "back_html": "\u003cp\u003eIt collapses several distinct mechanisms into one number. A kernel can register as busy while most of the work it issues is padding rather than real tokens.\u003c/p\u003e"
+    },
+    {
+      "id": "card_7a5cbe#1",
+      "format": "quiz",
+      "prompt": "Why does small-batch decode waste work on Hopper specifically?",
+      "choices": [
+        {
+          "text": "The bfloat16 GMMA path uses fixed 64-row fragments, so few rows hold real tokens",
+          "correct": true
+        },
+        {
+          "text": "Hopper lacks hardware support for bfloat16 matrix multiplication",
+          "correct": false
+        },
+        {
+          "text": "The KV cache must be recopied between every decode step",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eDecode contributes one new token per request, so the dense projection GEMMs are small-row — and the fixed 64-row fragment gets filled mostly with padding.\u003c/p\u003e"
+    },
+    {
+      "id": "card_7a5cbe#2",
+      "format": "flip",
+      "prompt": "What does this paper offer in place of a single utilization number?",
+      "back_html": "\u003cp\u003eEight counter-validated views derived from raw Nsight Compute reports, each pinned to a specific counter or formula, mapping gaps to fragment fill, occupancy, stalls, wave quantization, and kernel selection.\u003c/p\u003e"
+    }
+  ]
+}

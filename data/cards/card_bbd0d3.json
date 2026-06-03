@@ -1,0 +1,112 @@
+{
+  "id": "card_bbd0d3",
+  "slug": "mmflash-multimodal-speculative-decoding",
+  "type": "paper",
+  "title": "MMFlash: Speculative Decoding That Knows Which Tokens Need the Image",
+  "hook": "Speculative drafters stumble on exactly the tokens that depend most on visual input. Upweighting those tokens in training gives VLMs lossless speedups of up to 3.58x.",
+  "key_points": [
+    "Speculative decoding: a cheap drafter proposes tokens that the target model verifies in parallel, so output is unchanged.",
+    "Visual dependence is measured as the KL divergence between next-token distributions with and without the image.",
+    "Draft acceptance drops from 46% for the least visually dependent tokens to 22% for the most, even after multimodal training.",
+    "MMFlash upweights visually dependent tokens the drafter predicts poorly, and uses sparse attention for long video.",
+    "Reported lossless speedups reach 3.58x, beating EAGLE-3 and the diffusion drafter DFlash."
+  ],
+  "content_html": "\u003cp\u003eFeng et al. (arXiv, Nov 2026) bring block-wise diffusion drafting, as in DFlash, to vision-language models. They first show why naive multimodal drafting underperforms: the tokens that depend most on the image are the ones the drafter gets wrong most often.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eDefining visual dependence as how much a token's next-token distribution shifts when the image is removed, they find acceptance rates roughly halve from the least to the most image-dependent quartile, and that ordinary multimodal training doesn't close the gap. MMFlash's fix is simple: weight training toward visually dependent tokens the drafter currently predicts poorly, and add sparse attention to cut redundant computation on long videos. Because verification is unchanged, outputs are identical to the target model's; the authors report speedups up to 3.58x across multimodal benchmarks.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Sicheng Feng",
+      "Zigeng Chen",
+      "Song Wang",
+      "Gongfan Fang",
+      "Xinchao Wang"
+    ],
+    "url": "https://arxiv.org/abs/2611.18482",
+    "published_at": "2026-11-13",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "inference",
+    "vlms",
+    "papers-this-week"
+  ],
+  "tags": [
+    "inference",
+    "efficiency",
+    "multimodal",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-16",
+  "date": "2026-11-13",
+  "related": [
+    {
+      "id": "card_951958",
+      "slug": "speculative-decoding",
+      "type": "paper",
+      "title": "Speculative Decoding",
+      "hook": "Let a small, fast model guess the next few words, then have the big model check them all in one shot. Same output, fewer slow steps.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2022-11-30"
+    },
+    {
+      "id": "card_ad2c60",
+      "slug": "dspark-speculative-decoding",
+      "type": "paper",
+      "title": "DSpark: The Speculative Decoder Behind DeepSeek's Production Serving",
+      "hook": "Parallel drafters draft fast, but verifying all of it wastes capacity on likely rejects. DSpark schedules verification by confidence — and cut DeepSeek-V4's per-user latency 60-85% in production.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-07-06"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_951958",
+      "slug": "speculative-decoding",
+      "type": "paper",
+      "title": "Speculative Decoding",
+      "hook": "Let a small, fast model guess the next few words, then have the big model check them all in one shot. Same output, fewer slow steps.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2022-11-30"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_bbd0d3#0",
+      "format": "flip",
+      "prompt": "How does MMFlash measure a token's visual dependence?",
+      "back_html": "\u003cp\u003eBy the KL divergence between the model's next-token distribution with the visual input and without it.\u003c/p\u003e"
+    },
+    {
+      "id": "card_bbd0d3#1",
+      "format": "quiz",
+      "prompt": "What did the authors find about draft acceptance rates in VLMs?",
+      "choices": [
+        {
+          "text": "They fall sharply for tokens that depend heavily on the image",
+          "correct": true
+        },
+        {
+          "text": "They are uniform across tokens once the drafter is trained on multimodal data",
+          "correct": false
+        },
+        {
+          "text": "They rise for visually dependent tokens because the image constrains the answer",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eAcceptance falls from 46% in the lowest visual-dependence quartile to 22% in the highest, and the gap persists after multimodal training.\u003c/p\u003e"
+    },
+    {
+      "id": "card_bbd0d3#2",
+      "format": "flip",
+      "prompt": "Why are MMFlash's speedups called lossless?",
+      "back_html": "\u003cp\u003eThe target model still verifies every drafted token, so the output matches what the target would have generated alone; only speed changes.\u003c/p\u003e"
+    }
+  ]
+}

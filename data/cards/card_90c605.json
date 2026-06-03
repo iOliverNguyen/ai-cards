@@ -1,0 +1,126 @@
+{
+  "id": "card_90c605",
+  "slug": "codemidas",
+  "type": "paper",
+  "title": "CodeMidas: Turning Any Codebase into an RL Environment",
+  "hook": "Coding-agent RL is bottlenecked by tasks with reliable verifiers. CodeMidas mines them from source code alone — no issues, no commits, no human labels.",
+  "key_points": [
+    "Prior pipelines harvest tasks from development artifacts (issues, commits), which caps both volume and task variety.",
+    "CodeMidas reads implemented functionality, writes a behavioral spec, and grounds tests in executions of the original code.",
+    "Candidate tasks are filtered by execution checks and repeated solution rollouts before they become training environments.",
+    "Result: 5,545 tasks from 3,185 repos across 23 languages and 15 technical domains.",
+    "GRPO training on them lifts MiMo-V2.5 on all five benchmarks tested, including DeepSWE +11.7% and ProgramBench +17%.",
+    "Trajectory analysis shows the trained agent explores the codebase more and self-verifies in more varied ways."
+  ],
+  "content_html": "\u003cp\u003eReinforcement learning is how coding agents get good, but RL needs tasks that come with a trustworthy verifier — something that can say \u0026quot;this solution is correct\u0026quot; without a human in the loop. Most pipelines get those from development artifacts: GitHub issues paired with the commit that fixed them. That works, but it limits you to the bugs someone happened to file. CodeMidas, from a team at Xiaomi and collaborators, takes a different route: hand it a repository and it manufactures verified RL tasks from the source code alone.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eHow it works\u003c/h2\u003e\n\u003cp\u003eAgents do the work at every stage. One set explores what the codebase actually implements and writes that up as a behavioral specification. Another constructs tests by executing the original code and capturing its behavior — the existing implementation is the oracle. A third validates: run the checks, roll out candidate solutions repeatedly, and discard anything ambiguous or trivially solvable. What survives is an executable environment with a reward signal.\u003c/p\u003e\n\u003ch2\u003eWhat came out\u003c/h2\u003e\n\u003cp\u003e5,545 training tasks drawn from 3,185 open-source codebases, spanning 23 programming languages and 15 technical domains. Training MiMo-V2.5 on them with GRPO improved every benchmark the authors tried: issue repair (DeepSWE +11.7%), whole-program construction (ProgramBench +17%), and terminal work (Terminal-Bench v2.1 +8.5%). Ablations show the gains track the number of high-quality tasks, which is the whole point — if task supply is the bottleneck, a pipeline that scales with raw code is worth more than a cleverer algorithm. See the paper for the full pipeline and ablations.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Bowen Ye",
+      "Lei Li",
+      "Shicheng Li",
+      "Zihao Yue",
+      "Linghao Zhang",
+      "Fuli Luo"
+    ],
+    "url": "https://arxiv.org/abs/2609.22068",
+    "published_at": "2026-09-18",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "ai-for-code",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "paper",
+    "training",
+    "benchmark"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-09-21",
+  "date": "2026-09-18",
+  "related": [
+    {
+      "id": "card_3e4a5d",
+      "slug": "swe-bench",
+      "type": "paper",
+      "title": "SWE-bench: Can Language Models Resolve Real GitHub Issues?",
+      "hook": "Test a coding agent on real GitHub issues with real test suites - not toy problems - and the bar turns out to be much harder than HumanEval suggested.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2023-10-10"
+    },
+    {
+      "id": "card_a42d60",
+      "slug": "rubench-repo-level-agentic-coding",
+      "type": "paper",
+      "title": "RuBench: Benchmarking Coding Agents — and Catching a Silent Model Swap",
+      "hook": "A benchmark of real customer-style bug reports written in Russian. Its most striking result isn't the leaderboard — it's catching a deployed product quietly swapping in a different model mid-task.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-07"
+    },
+    {
+      "id": "card_a2a595",
+      "slug": "verification-horizon-coding-rewards",
+      "type": "paper",
+      "title": "The Verification Horizon: No Silver Bullet for Coding Agent Rewards",
+      "hook": "Checking a solution used to be easier than writing one. For coding agents that's flipped — and this paper argues no fixed reward works forever: verification must co-evolve with the model.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-06-24"
+    },
+    {
+      "id": "card_1b799b",
+      "slug": "agentic-environment-engineering-survey",
+      "type": "paper",
+      "title": "Agentic Environment Engineering: A Survey",
+      "hook": "Agents only get as good as the worlds they practice in. This survey maps the full lifecycle of agent environments — how we model, synthesize, evaluate, and grow them.",
+      "importance": 3,
+      "difficulty": "intro",
+      "date": "2026-06-10"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_90c605#0",
+      "format": "flip",
+      "prompt": "What is CodeMidas's only task-specific input, and why does that matter?",
+      "back_html": "\u003cp\u003eSource code itself. Because it needs no issues or commits, the supply of RL tasks scales with the amount of code that exists rather than with the development history someone happened to record.\u003c/p\u003e"
+    },
+    {
+      "id": "card_90c605#1",
+      "format": "quiz",
+      "prompt": "How does CodeMidas get a reliable verifier for a task it invented?",
+      "choices": [
+        {
+          "text": "It builds tests grounded in executing the original code, then filters candidates by execution checks and repeated rollouts",
+          "correct": true
+        },
+        {
+          "text": "It asks a stronger LLM to grade each agent trajectory",
+          "correct": false
+        },
+        {
+          "text": "It reuses the test suite that ships with each repository",
+          "correct": false
+        },
+        {
+          "text": "It compares the agent's diff to the maintainer's actual commit",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe original implementation acts as the oracle: run it, capture its behavior as tests, then throw away any candidate task that does not survive execution and rollout validation.\u003c/p\u003e"
+    },
+    {
+      "id": "card_90c605#2",
+      "format": "flip",
+      "prompt": "Beyond benchmark scores, what behavioral change did RL training on CodeMidas tasks produce?",
+      "back_html": "\u003cp\u003eAgents explored the codebase more before acting and used a more diverse set of self-verification moves.\u003c/p\u003e"
+    }
+  ]
+}

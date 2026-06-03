@@ -1,0 +1,111 @@
+{
+  "id": "card_a8d184",
+  "slug": "memonce-scalable-memory-architecture",
+  "type": "paper",
+  "title": "MemOnce: A Scalable Memory Architecture for LLMs",
+  "hook": "Transformers remember everything at huge cost; linear models remember cheaply but lose detail. MemOnce keeps a few final-layer states and rebuilds KV caches only for what each input needs.",
+  "key_points": [
+    "Standard Transformers keep a KV cache per layer and per token, so memory grows linearly and compute quadratically with context.",
+    "Linear-time architectures squeeze history into a fixed-size state but struggle to keep fine-grained details.",
+    "MemOnce caches only a small subset of final-layer hidden states and decodes them back into KV caches for attention layers on demand.",
+    "Memory sparse attention retrieves the relevant memories for each new input, computing the sparse indices once and sharing them across layers.",
+    "Adapting Qwen3.5-4B, the authors report a 1313x smaller memory-state cache and 6.9x lower prefill latency at 1M tokens."
+  ],
+  "content_html": "\u003cp\u003eLLMs that run for a long time, such as agents in continual conversations, need memory they can reuse across many future inputs. Nie et al. (November 2026) argue that both mainstream options fall short. Transformers keep a KV cache for every token at every layer, so memory grows linearly and compute quadratically. Linear-time models compress history into a fixed-size state, which is cheap but loses details.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eTwo pieces\u003c/h2\u003e\n\u003cp\u003e\u003cstrong\u003eMemOnce\u003c/strong\u003e combines two ideas. First, a \u003cem\u003ememory encoder-decoder\u003c/em\u003e: instead of every layer's keys and values, it caches only a small subset of final-layer hidden states as compact memories, and decodes them back into KV caches for the attention layers when needed. Second, \u003cem\u003ememory sparse attention\u003c/em\u003e: for each new input, the model retrieves only the relevant memories, and the sparse selection is computed once and shared across layers rather than recomputed per layer.\u003c/p\u003e\n\u003ch2\u003eReported results\u003c/h2\u003e\n\u003cp\u003eThe authors say MemOnce outperforms Transformers and other architectures across model sizes and context lengths, both when pretraining from scratch and when adapting an existing model. Adapting Qwen3.5-4B, they report a 1313x smaller memory-state cache and 6.9x lower prefill latency at 1M context, 3.5x higher throughput, and a +5.77% gain on memory tasks. These are the authors' claims and have not yet been independently reproduced.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Chang Nie",
+      "Chaoyou Fu",
+      "Songlin Liu",
+      "Yiqing Hu",
+      "Caifeng Shan"
+    ],
+    "url": "https://arxiv.org/abs/2611.27973",
+    "published_at": "2026-11-20",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "context-memory",
+    "inference",
+    "papers-this-week"
+  ],
+  "tags": [
+    "architecture",
+    "efficiency",
+    "inference",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "deep",
+  "created_at": "2026-11-23",
+  "date": "2026-11-20",
+  "related": [
+    {
+      "id": "card_5d2914",
+      "slug": "latent-context-language-models",
+      "type": "paper",
+      "title": "Latent Context Language Models: Compressing the Prompt, Not the Cache",
+      "hook": "Instead of shrinking the KV cache, compress the prompt itself: a small encoder folds a long context into a few latent embeddings that a bigger decoder reads — letting agents skim and expand on demand.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-06-08"
+    },
+    {
+      "id": "card_fef3e6",
+      "slug": "beaconkv",
+      "type": "paper",
+      "title": "BeaconKV: Keeping the Cache a Reasoning Model Will Come Back To",
+      "hook": "KV-cache compression guesses what a model will need next from its recent queries. Reasoning models break that guess by looping back to plans made thousands of tokens ago.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-04"
+    },
+    {
+      "id": "card_5217ab",
+      "slug": "deepseek-v4-1-flash-kv-compression",
+      "type": "paper",
+      "title": "DeepSeek V4.1-Flash: 890 Bytes of KV Cache per Token",
+      "hook": "Agents send far more tokens in than they get out. DeepSeek's answer: an architecture that spends half as many parameters reading as writing, and a KV cache squeezed to 890 bytes a token.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-17"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_a8d184#0",
+      "format": "quiz",
+      "prompt": "What does MemOnce store as long-term memory instead of a full per-layer KV cache?",
+      "choices": [
+        {
+          "text": "A small subset of final-layer hidden states, decoded back into KV caches when needed",
+          "correct": true
+        },
+        {
+          "text": "A single fixed-size recurrent state, like a linear-time model",
+          "correct": false
+        },
+        {
+          "text": "The raw input tokens, re-encoded from scratch for every query",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe memory encoder-decoder keeps compact final-layer states and reconstructs KV caches for the attention layers on the fly, avoiding both full caches and lossy fixed-size states.\u003c/p\u003e"
+    },
+    {
+      "id": "card_a8d184#1",
+      "format": "flip",
+      "prompt": "What does the \"Once\" in MemOnce's sparse attention refer to?",
+      "back_html": "\u003cp\u003eThe sparse indices that select which memories are relevant to a new input are computed only once and reused across all layers, instead of per layer.\u003c/p\u003e"
+    },
+    {
+      "id": "card_a8d184#2",
+      "format": "flip",
+      "prompt": "What trade-off between architectures does MemOnce try to escape?",
+      "back_html": "\u003cp\u003eTransformers keep full detail but pay linearly growing memory and quadratic compute. Linear-time models are cheap but lose fine-grained details in their fixed-size state.\u003c/p\u003e"
+    }
+  ]
+}

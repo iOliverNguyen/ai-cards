@@ -1,0 +1,141 @@
+{
+  "id": "card_ea2ede",
+  "slug": "multi-stream-attention-residuals",
+  "type": "paper",
+  "title": "Multi-Stream Attention Residuals: Multi-Head Attention, Turned Sideways Onto Depth",
+  "hook": "Residual connections just add each layer's output to a running sum. MSAR lets each layer look back over earlier layers with several attention heads, and reports a 1.58x compute-efficiency gain.",
+  "key_points": [
+    "Attention Residuals (AttnRes) replace the plain residual sum with softmax attention over earlier layers' outputs, one stream.",
+    "MSAR extends this to several heads across depth, mirroring how multi-head attention extended single-head attention.",
+    "Head diversity comes from multi-scale causal convolutions over the sequence, giving each head a different view.",
+    "Retrieved streams are mixed back into one layer input, so no persistent multi-stream storage or communication is needed.",
+    "Beat standard residuals, mHC and AttnRes on all 12 downstream benchmarks at 18B and 28B MoE scale, per the authors.",
+    "Iso-loss compute speedup over standard residuals: 1.58x, vs 1.35x for AttnRes and 1.30x for mHC."
+  ],
+  "content_html": "\u003cp\u003eIn a standard transformer, each layer's output is added to a running residual sum. Attention Residuals (AttnRes) made that step smarter: each layer \u003cem\u003eattends\u003c/em\u003e over earlier layers' outputs, retrieving what it needs by content. Xiaohan Qin, Junchi Yan and colleagues (arXiv, October 2026) observe that this is single-head attention along depth, and ask the obvious next question: what about multi-head?\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eMulti-Stream Attention Residuals (MSAR) gives each depth-attention head a distinct view of history using multi-scale causal convolutions over the sequence. The retrieved streams are then mixed back into one input. Unlike Hyper-Connections-style designs, which keep several residual streams alive, MSAR expands streams only on demand, so it adds no persistent storage or communication.\u003c/p\u003e\n\u003cp\u003eThe authors report consistent wins over standard residuals, manifold-constrained Hyper-Connections (mHC) and AttnRes across 12 benchmarks at 18B and 28B MoE scale. In scaling-law fits, MSAR needs 1.58x less compute to reach the same loss than the standard residual baseline. These are the authors' numbers on their own models. Still, they make the residual pathway one of the more interesting places architecture research is finding gains.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Xiaohan Qin",
+      "Xiangdong Zhang",
+      "Tuo Dai",
+      "Sunan Zou",
+      "Huaijin Wu",
+      "Yebin Yang",
+      "Zhuo Xia",
+      "Lin Yao",
+      "Yuliang Liu",
+      "Junchi Yan"
+    ],
+    "url": "https://arxiv.org/abs/2610.13630",
+    "published_at": "2026-10-09",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "moe",
+    "transformers",
+    "papers-this-week"
+  ],
+  "tags": [
+    "architecture",
+    "efficiency",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-10-15",
+  "date": "2026-10-09",
+  "related": [
+    {
+      "id": "card_d9e1c0",
+      "slug": "xhc-expanded-hyper-connections",
+      "type": "paper",
+      "title": "xHC: Expanded Hyper-Connections",
+      "hook": "Hyper-Connections let a transformer keep several parallel residual streams instead of one — a big win from 1 to 4 streams, then a wall. xHC breaks the wall, scaling cleanly to 16 on real MoE models.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-07-16"
+    },
+    {
+      "id": "card_eb40d3",
+      "slug": "multi-head-attention",
+      "type": "resource",
+      "title": "The Annotated Transformer",
+      "hook": "Want to truly get multi-head attention? Read the Transformer paper line by line — next to runnable PyTorch that implements every equation.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2018-04-03"
+    },
+    {
+      "id": "card_e778b2",
+      "slug": "resnet",
+      "type": "paper",
+      "title": "Deep Residual Learning (ResNet)",
+      "hook": "Stacking more layers used to make networks worse, not better. ResNet's fix — let each layer learn a tweak to its input — unlocked nets over 100 layers deep.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2015-12-10"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_eb40d3",
+      "slug": "multi-head-attention",
+      "type": "resource",
+      "title": "The Annotated Transformer",
+      "hook": "Want to truly get multi-head attention? Read the Transformer paper line by line — next to runnable PyTorch that implements every equation.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2018-04-03"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_ea2ede#0",
+      "format": "flip",
+      "prompt": "What does Attention Residuals (AttnRes) change about a standard residual connection?",
+      "back_html": "\u003cp\u003eInstead of a fixed sum of earlier layer outputs, each layer uses softmax attention over the depth axis. It retrieves earlier representations based on content, as a single attention stream.\u003c/p\u003e"
+    },
+    {
+      "id": "card_ea2ede#1",
+      "format": "quiz",
+      "prompt": "Where do MSAR's multiple depth-attention heads get their diversity?",
+      "choices": [
+        {
+          "text": "Multi-scale causal convolutions over the sequence context",
+          "correct": true
+        },
+        {
+          "text": "Separate residual streams kept in memory for every layer",
+          "correct": false
+        },
+        {
+          "text": "Randomly dropping different layers for each head",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eEach head sees the history through a different contextual view built by multi-scale causal convolutions. The streams are expanded on demand and mixed back into one, so nothing extra is stored.\u003c/p\u003e"
+    },
+    {
+      "id": "card_ea2ede#2",
+      "format": "quiz",
+      "prompt": "Why can MSAR add streams without the memory cost of persistent multi-stream designs?",
+      "choices": [
+        {
+          "text": "It keeps single-stream sources and expands them into streams only when needed",
+          "correct": true
+        },
+        {
+          "text": "It compresses every stream to low precision",
+          "correct": false
+        },
+        {
+          "text": "It only applies to the final few layers",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe retrieved streams are combined by lightweight adaptive mixing into a single-stream layer input, so no persistent multi-stream storage or communication is required.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "id": "card_a60781",
+  "slug": "cmhc-hyper-connection-contraction",
+  "type": "paper",
+  "title": "cmHC: Balancing Stream Mixing in Hyper-Connections via Geometric Contraction",
+  "hook": "Multi-stream residuals only help if the streams mix just right. cmHC shrinks the space of allowed mixing matrices toward its interior, so streams neither stay isolated nor blur into one.",
+  "key_points": [
+    "Manifold-constrained Hyper-Connections (mHC) keep several residual streams and restrict their mixing matrices to doubly stochastic ones (the Birkhoff polytope).",
+    "Under-mixing: matrices near the polytope's vertices act like permutations, so streams stay nearly independent.",
+    "Over-mixing: matrices near the uniform center average everything, so streams become indistinguishable.",
+    "cmHC geometrically contracts the polytope toward its interior: still exactly doubly stochastic, with no new parameters and a provable mixing bound.",
+    "Only moderate contraction is applied in shallow layers to avoid over-mixing, which keeps gradients stable in very large pretraining runs.",
+    "Tested on dense and MoE models at several scales; fused Ascend NPU kernels cut hyper-connection latency by up to 44.8%."
+  ],
+  "content_html": "\u003cp\u003eHyper-Connections widen a transformer's single residual stream into several parallel ones. The manifold-constrained variant (mHC) keeps this stable by requiring each stream-mixing matrix to be doubly stochastic, meaning every row and column sums to one. This paper (He et al., November 2026) asks a follow-up question: \u003cem\u003ewhere\u003c/em\u003e inside that allowed set should the matrices actually sit?\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe trade-off\u003c/h2\u003e\n\u003cp\u003eThe authors describe two failure modes. If the mixing matrices drift toward the polytope's corners, which are permutation matrices, the streams barely mix and the model is effectively running several separate residual paths. If they drift toward the uniform center, every stream turns into roughly the same average and the extra streams stop being useful. They back this up with theoretical bounds on cumulative mixing, stream differences, and gradient differences across layers.\u003c/p\u003e\n\u003ch2\u003eThe fix\u003c/h2\u003e\n\u003cp\u003e\u003cstrong\u003ecmHC\u003c/strong\u003e contracts the polytope toward its interior. The matrices are still exactly doubly stochastic and no new parameters are added, but they can no longer sit at the corners. Shallow layers get only a moderate contraction so they don't tip into over-mixing, which the authors say keeps gradients stable at very large pretraining scale. They report gains on both dense and mixture-of-experts models, plus fused Ascend NPU kernels that cut hyper-connection latency by up to 44.8%. For a different approach to scaling the number of streams, see xHC.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Haowei He",
+      "Ziwen Zhao",
+      "Chenshuo Pan",
+      "Gang Lin",
+      "Zhihao Yang",
+      "Chao Wang",
+      "Xinzhang Liu",
+      "Kaidong Yu",
+      "Han Gao",
+      "Dongfang Li",
+      "Menglin Yang",
+      "Shuangyong Song",
+      "Yongxiang Li"
+    ],
+    "url": "https://arxiv.org/abs/2611.27193",
+    "published_at": "2026-11-20",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "transformers",
+    "moe",
+    "papers-this-week"
+  ],
+  "tags": [
+    "architecture",
+    "training",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-11-23",
+  "date": "2026-11-20",
+  "related": [
+    {
+      "id": "card_d9e1c0",
+      "slug": "xhc-expanded-hyper-connections",
+      "type": "paper",
+      "title": "xHC: Expanded Hyper-Connections",
+      "hook": "Hyper-Connections let a transformer keep several parallel residual streams instead of one — a big win from 1 to 4 streams, then a wall. xHC breaks the wall, scaling cleanly to 16 on real MoE models.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-07-16"
+    },
+    {
+      "id": "card_ea2ede",
+      "slug": "multi-stream-attention-residuals",
+      "type": "paper",
+      "title": "Multi-Stream Attention Residuals: Multi-Head Attention, Turned Sideways Onto Depth",
+      "hook": "Residual connections just add each layer's output to a running sum. MSAR lets each layer look back over earlier layers with several attention heads, and reports a 1.58x compute-efficiency gain.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-10-09"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_a60781#0",
+      "format": "quiz",
+      "prompt": "In mHC, what goes wrong when stream-mixing matrices sit near the vertices of the Birkhoff polytope?",
+      "choices": [
+        {
+          "text": "Under-mixing: the streams behave like nearly independent residual paths",
+          "correct": true
+        },
+        {
+          "text": "Over-mixing: the streams collapse into indistinguishable averages",
+          "correct": false
+        },
+        {
+          "text": "The matrices stop being doubly stochastic and training diverges",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eVertices of the Birkhoff polytope are permutation matrices, so mixing barely happens and the streams stay nearly independent. Over-mixing is the opposite failure, near the uniform center.\u003c/p\u003e"
+    },
+    {
+      "id": "card_a60781#1",
+      "format": "flip",
+      "prompt": "How does cmHC fix under-mixing without adding parameters?",
+      "back_html": "\u003cp\u003eIt geometrically contracts the Birkhoff polytope toward its interior, so the mixing matrices stay exactly doubly stochastic but are pushed away from the vertices. This comes with a provable bound on stream mixing.\u003c/p\u003e"
+    },
+    {
+      "id": "card_a60781#2",
+      "format": "flip",
+      "prompt": "Why does cmHC use only moderate contraction in shallow layers?",
+      "back_html": "\u003cp\u003eContracting too hard pushes matrices toward the uniform center, which over-mixes the streams. Moderate contraction early on avoids that and keeps gradients stable in large-scale pretraining.\u003c/p\u003e"
+    }
+  ]
+}

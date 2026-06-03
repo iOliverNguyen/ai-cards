@@ -1,0 +1,111 @@
+{
+  "id": "card_827c40",
+  "slug": "test-time-scaling-generation-schedule",
+  "type": "paper",
+  "title": "N Candidates Is Half the Story: Batching Beats Serial Sampling",
+  "hook": "Same eight samples, same accuracy — but eight serial calls burn nearly five times the GPU energy and six times the tail latency of one batched call.",
+  "key_points": [
+    "Test-time scaling budgets are usually reported as N, the number of candidate responses generated.",
+    "N says nothing about how those candidates are executed — one batched call, or several sequential calls with smaller batches.",
+    "Raising N from 1 to 8 improved GSM8K accuracy by 8.4 points (Phi-3-mini) and 18.4 points (Qwen2.5-1.5B).",
+    "Holding N = 8 fixed, eight serial calls used 4.64-4.86x the gross GPU energy and 5.77-6.12x the P95 latency of one batched call on A100s.",
+    "The authors argue evaluations should report generation schedule and GPU-level systems metrics, not just candidate count and accuracy."
+  ],
+  "content_html": "\u003cp\u003eSampling several candidate answers and combining them is a reliable way to improve LLM reasoning, and the inference budget for it is almost always summarised by one number: N, the candidate count. Kashaniyan and Jannesari point out that N describes how many candidates exist, not how they were produced — and that the difference is expensive.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThey first confirm the accuracy side on 500 GSM8K prompts: going from N = 1 to N = 8 lifts Phi-3-mini by 8.4 points and Qwen2.5-1.5B by 18.4. Then they fix N = 8 and vary only the schedule — 1x8, 2x4, 4x2, 8x1, where a x b means a calls of b candidates each — measuring latency, throughput, GPU-hours and gross GPU-device energy. On A100s, the fully serial schedule consumes 4.64-4.86x the energy and shows 5.77-6.12x the P95 latency of a single batched call, for the same candidates. The pattern reproduces across three independently scheduled A100 nodes per model and in short-output SciQ experiments on V100s.\u003c/p\u003e\n\u003cp\u003eThe practical rule is simple — when candidates are independent and memory allows, prefer fewer calls with larger batches. The methodological point is the more useful one: a paper reporting only N and accuracy hasn't reported the cost of its method at all.\u003c/p\u003e",
+  "source": {
+    "name": "Hugging Face Daily Papers (arXiv)",
+    "authors": [
+      "Mobina Kashaniyan",
+      "Ali Jannesari"
+    ],
+    "url": "https://arxiv.org/abs/2609.19499",
+    "published_at": "2026-09-16",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "inference",
+    "papers-this-week"
+  ],
+  "tags": [
+    "inference",
+    "efficiency",
+    "benchmark",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "intro",
+  "created_at": "2026-09-21",
+  "date": "2026-09-16",
+  "related": [
+    {
+      "id": "card_dc2f5c",
+      "slug": "test-time-scaling-exploitation-bottleneck",
+      "type": "paper",
+      "title": "Test-Time Scaling in the Wild: Choosing Is the Bottleneck, Not Generating",
+      "hook": "Spend more inference compute on open-ended tasks and the best candidate in your pool keeps getting better. The problem is you can't tell which one it is.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2026-08-19"
+    },
+    {
+      "id": "card_92f80e",
+      "slug": "prefix-sliding-test-time-scaling",
+      "type": "paper",
+      "title": "Prefix Sliding for Efficient Test-Time Scaling",
+      "hook": "Most intermediate reasoning tokens stop mattering as the model reasons on. Keep only the prefix and the last few thousand tokens and you cap memory forever — 3x faster with no training.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2026-08-26"
+    },
+    {
+      "id": "card_7a5cbe",
+      "slug": "gpu-utilization-llm-inference-hopper",
+      "type": "paper",
+      "title": "Your GPU Says 90% Utilized. It Is Mostly Multiplying Zeros.",
+      "hook": "SM utilization collapses several mechanisms into one number. On Hopper, small-batch decode fills a sliver of each 64-row matrix fragment — and the counter still reads busy.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-09-11"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_827c40#0",
+      "format": "flip",
+      "prompt": "Why is the candidate count N an incomplete description of a test-time scaling budget?",
+      "back_html": "\u003cp\u003eN says how many candidates are produced, not how they're executed. The same N can come from one batched generation call or several sequential calls with smaller batches — and those cost wildly different amounts.\u003c/p\u003e"
+    },
+    {
+      "id": "card_827c40#1",
+      "format": "quiz",
+      "prompt": "Holding the candidate budget fixed at N = 8 on A100s, how did eight serial calls compare with one batched call?",
+      "choices": [
+        {
+          "text": "About 4.6-4.9x the gross GPU energy and 5.8-6.1x the P95 latency",
+          "correct": true
+        },
+        {
+          "text": "Roughly the same energy, since total tokens generated is identical",
+          "correct": false
+        },
+        {
+          "text": "Lower energy, because smaller batches fit better in memory",
+          "correct": false
+        },
+        {
+          "text": "Higher throughput at equal energy cost",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eTotal tokens generated is the same, but serial calls leave the GPU badly underutilized — the cost lives in the schedule, not the token count.\u003c/p\u003e"
+    },
+    {
+      "id": "card_827c40#2",
+      "format": "flip",
+      "prompt": "What practical rule and what reporting change does the paper recommend?",
+      "back_html": "\u003cp\u003eWhen candidates are independent and memory allows, use fewer generation calls with larger batches. And evaluations should report the generation schedule plus GPU-level systems metrics alongside candidate count and accuracy.\u003c/p\u003e"
+    }
+  ]
+}

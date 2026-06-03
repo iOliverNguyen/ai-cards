@@ -1,0 +1,110 @@
+{
+  "id": "card_24c8b0",
+  "slug": "introspection-localization-is-shallow",
+  "type": "paper",
+  "title": "When a Model 'Notices' a Perturbation, a Linear Probe Already Could",
+  "hook": "Models can sometimes say which sentence had its activations tampered with. But that signal is so close to the surface that a linear probe finds it, even in an untrained network.",
+  "key_points": [
+    "Introspection test: inject a perturbation into activations and ask the model which sentence was perturbed.",
+    "A simple linear probe on OLMo 3 32B hits 98.3% early in pretraining while the model's own answer is at chance (11.1%).",
+    "At the released base checkpoint, probe and model reach 99.1% and 89.6% respectively.",
+    "Perturbation location is already decodable in randomly initialized 7B and 32B networks.",
+    "So successful reporting need not imply broad access to the model's internal computation."
+  ],
+  "content_html": "\u003cp\u003eA popular way to test language-model introspection is to inject a perturbation into the model's activations and ask it which sentence was affected. In a paper posted 11 November 2026, Rubin et al. ask whether that task is as demanding as it looks. They train a linear classifier to find the perturbed sentence from activations and compare it with the model's own answers across pretraining.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eWith a strong injection at layer 0 and a probe reading layer 24 of OLMo 3 32B, the probe reaches 98.3% accuracy after 8.4B training tokens while the model's zero-shot answer is still at chance (11.1%). At the released checkpoint the two reach 99.1% and 89.6%. In 7B and 32B models the location is decodable even in randomly initialized networks.\u003c/p\u003e\n\u003cp\u003eThe authors conclude that the information sits close enough to the surface for a linear probe to recover it. A model reporting it correctly doesn't show broader access to its internal computation, which is what introspection research ultimately wants: faithful explanations of reasoning and reliable self-assessment.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Dustin Rubin",
+      "Vincenzo Timmel",
+      "Xufeng He",
+      "Aritra Saha",
+      "JooMan Kim",
+      "Vijay Madisetti"
+    ],
+    "url": "https://arxiv.org/abs/2611.15267",
+    "published_at": "2026-11-11",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "interpretability",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "interpretability",
+    "safety"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-11-16",
+  "date": "2026-11-11",
+  "related": [
+    {
+      "id": "card_1cd207",
+      "slug": "two-process-machine-self-report",
+      "type": "paper",
+      "title": "The Two-Process Theory of Machine Self-Report",
+      "hook": "When a chatbot describes its 'inner life' it isn't reporting facts — post-training installs a warm persona and gates unsafe first-person claims. A psychometric theory pulls the two apart.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-07-22"
+    },
+    {
+      "id": "card_3cca45",
+      "slug": "probe-of-internal-recognition",
+      "type": "paper",
+      "title": "A Lie Detector for Language Models",
+      "hook": "A model's output can't tell you whether it's hiding an answer or simply doesn't have one. Reading its internal states can — by borrowing a forensic interrogation trick.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-18"
+    },
+    {
+      "id": "card_0aa2e3",
+      "slug": "linguistic-vs-internal-confidence",
+      "type": "paper",
+      "title": "When a Model Says 90%, Does It Mean It?",
+      "hook": "Across 30 models, the confidence an LLM reports in words is only loosely coupled to the confidence in its logits — a lossy channel, not a readout.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-28"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_24c8b0#0",
+      "format": "flip",
+      "prompt": "Why does a linear probe's success weaken claims that a model 'introspects' when it locates a perturbation?",
+      "back_html": "\u003cp\u003eIf a simple probe can read the location off the activations, the model is reporting easily recoverable surface information, not necessarily accessing its deeper computation.\u003c/p\u003e"
+    },
+    {
+      "id": "card_24c8b0#1",
+      "format": "quiz",
+      "prompt": "What did the authors find in randomly initialized networks?",
+      "choices": [
+        {
+          "text": "The perturbation's location was already decodable from activations",
+          "correct": true
+        },
+        {
+          "text": "The models could already verbally report the perturbed sentence",
+          "correct": false
+        },
+        {
+          "text": "No trace of the perturbation survived to later layers",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eLocation was decodable even without pretraining, showing the architecture alone carries the trace. Verbal reporting only emerged with training.\u003c/p\u003e"
+    },
+    {
+      "id": "card_24c8b0#2",
+      "format": "flip",
+      "prompt": "Why does this matter for using introspection in safety research?",
+      "back_html": "\u003cp\u003eThe hope is that introspection helps models faithfully explain their reasoning. Passing an easy localization test doesn't show they can do that harder thing.\u003c/p\u003e"
+    }
+  ]
+}

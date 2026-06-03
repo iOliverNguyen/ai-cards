@@ -1,0 +1,116 @@
+{
+  "id": "card_d57cb6",
+  "slug": "webfovea-reliable-web-agent-harness",
+  "type": "paper",
+  "title": "WebFovea: When the Model Is Right but the Click Is Wrong",
+  "hook": "Same model, four submissions, score from 31 to 57 — every gain came from fixing the harness. Many web-agent failures aren't reasoning errors; the right decision just never reaches the page.",
+  "key_points": [
+    "A vision-based web agent that placed 2nd in the WebRetriever Challenge 2026, scoring 57.0/100 on live websites.",
+    "Frames each step as a round trip with four stages: parse the reply, execute the action, report the result, show the model what it needs.",
+    "Many observed failures happened in one of those four stages, not in the model's reasoning.",
+    "A coordinate-space mismatch landed every click at 3/4 of its intended position; dropdown, iframe, and textbox actions failed silently.",
+    "Self-generated chat-template tokens contaminated 4.9% of episodes until the harness caught them.",
+    "With the model held fixed, the hidden-set score rose from 31.0 to 57.0 purely through harness changes."
+  ],
+  "content_html": "\u003cp\u003eA strong multimodal model is necessary for a web agent, but not sufficient. Jiangang Han's \u003cstrong\u003eWebFovea\u003c/strong\u003e, runner-up in the WebRetriever Challenge 2026, argues that on live websites many failures happen \u003cem\u003ebetween\u003c/em\u003e the model and the page — in the harness — and shows that fixing them alone nearly doubled the score.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eThe four-stage round trip\u003c/h2\u003e\n\u003cp\u003eEvery step has to survive four handoffs: the model's reply is parsed into the intended action, the action actually takes effect, the result is reported back accurately, and the model is shown what it needs to decide next. The failures the author found were mundane but devastating: a coordinate-space mismatch put every click at 3/4 of its intended position; actions on native dropdowns, inside iframes, and in text boxes failed without any error; and the model's own chat-template tokens leaked into 4.9% of episodes. WebFovea hardens each stage and wraps the loop in guardrails that keep the agent within the rules and its budget.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eBecause all four submissions used the same model, the climb from 31.0 to 57.0 on the hidden set is attributable to harness changes (within run-to-run variance on live sites). The four-stage framing is model-independent even if some fixes aren't, which makes it a useful debugging checklist for any computer-use agent. The report includes negative results, a failure analysis, and open-source code. arXiv, October 2026.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Jiangang Han"
+    ],
+    "url": "https://arxiv.org/abs/2610.03036",
+    "published_at": "2026-10-07",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "agents",
+    "papers-this-week"
+  ],
+  "tags": [
+    "agent",
+    "multimodal",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-08",
+  "date": "2026-10-07",
+  "related": [
+    {
+      "id": "card_c24f1d",
+      "slug": "harness-handbook",
+      "type": "paper",
+      "title": "Harness Handbook: Making Evolving Agent Harnesses Readable, Navigable, and Editable",
+      "hook": "An agent is only as good as its harness — the code that builds prompts, manages state, calls tools. The real bottleneck isn't editing that code, it's finding where a behavior lives in a huge codebase.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-14"
+    },
+    {
+      "id": "card_5b4da3",
+      "slug": "antrap-gui-agent-runtime-anomalies",
+      "type": "paper",
+      "title": "AnTrap: Are Android GUI Agents Robust Against Runtime Anomalies?",
+      "hook": "Real phones throw pop-ups, misfired taps, and dead-end screens at you. Inject those into GUI agent runs and all 16 leading models degrade — some in ways adversarial training can't fix.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-25"
+    },
+    {
+      "id": "card_3a0d83",
+      "slug": "gui-vs-cli-computer-use-agents",
+      "type": "paper",
+      "title": "GUI vs. CLI: Where Computer-Use Agents Get Stuck",
+      "hook": "Should an agent click buttons or type commands? A matched benchmark giving both the same 440 tasks finds GUI agents win by default — but CLI agents leap ahead once their skill library is filled in.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-06-22"
+    },
+    {
+      "id": "card_797266",
+      "slug": "webswarm-recursive-web-agents",
+      "type": "paper",
+      "title": "WebSwarm: Recursive Multi-Agent Orchestration for Deep-and-Wide Web Search",
+      "hook": "One long search trajectory can't be both deep and wide at once. WebSwarm lets the search tree grow instead: any node that can't solve its own piece just spawns children and waits for their evidence.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-09"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_d57cb6#0",
+      "format": "flip",
+      "prompt": "What are the four stages of WebFovea's round-trip view of a web-agent step?",
+      "back_html": "\u003cp\u003eThe reply is parsed into the intended action, the action takes effect on the page, the result is reported back accurately, and the model is shown the information it needs.\u003c/p\u003e"
+    },
+    {
+      "id": "card_d57cb6#1",
+      "format": "quiz",
+      "prompt": "WebFovea's hidden-set score rose from 31.0 to 57.0 across submissions. What changed?",
+      "choices": [
+        {
+          "text": "Only the harness — the model stayed the same",
+          "correct": true
+        },
+        {
+          "text": "A larger multimodal model was swapped in",
+          "correct": false
+        },
+        {
+          "text": "The model was fine-tuned on WebRetriever tasks",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eAll four submissions used the same model, so the gain reflects harness fixes (up to run-to-run variance on live sites).\u003c/p\u003e"
+    },
+    {
+      "id": "card_d57cb6#2",
+      "format": "flip",
+      "prompt": "Why are harness bugs like the 3/4-coordinate click offset easy to mistake for model failures?",
+      "back_html": "\u003cp\u003eThe model chose the right target, but the action landed elsewhere or failed silently — so the trajectory looks like bad reasoning unless you inspect each stage of the round trip.\u003c/p\u003e"
+    }
+  ]
+}

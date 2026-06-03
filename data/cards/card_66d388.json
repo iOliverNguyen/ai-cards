@@ -1,0 +1,112 @@
+{
+  "id": "card_66d388",
+  "slug": "r-quest-sustaining-self-evolution",
+  "type": "paper",
+  "title": "R-Quest: Why Self-Evolving Reasoners Collapse, and How to Keep Them Improving",
+  "hook": "Models that train on their own questions tend to get worse after a few rounds. The culprit is the questions: more of them are invalid, and many are the same math problem in new words.",
+  "key_points": [
+    "Self-evolving reasoners generate their own training questions; repeated rounds of this often end in performance collapse.",
+    "Failure 1: invalid questions grow across rounds, and answer-consistency filtering actually raises their share of training data.",
+    "Failure 2: lexical diversity checks miss mathematically equivalent questions phrased differently, so question diversity collapses.",
+    "R-Quest trains the solver to reject invalid questions, then uses those judgments to reward the questioner and filter training data.",
+    "A frozen base model compares sampled question pairs to give novelty feedback against disguised repeats.",
+    "Authors report stable gains over ten rounds, peaking in the last, and the best average across 12 math, reasoning, and code benchmarks."
+  ],
+  "content_html": "\u003cp\u003eSelf-evolving reasoning models improve by writing their own practice problems and learning to solve them, with no human data. The catch is that several rounds of this usually end in collapse. Li, Huang, and colleagues trace the collapse to question quality. Over successive rounds, more of the generated questions are invalid, and more are the same mathematical problem phrased differently. Their method, R-Quest, adds feedback on both.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eTwo ways the questions go wrong\u003c/h2\u003e\n\u003cp\u003eFirst, invalid questions become more common across rounds, and the standard answer-consistency filter makes this worse, because it increases their share of the training data. Second, diversity controls that compare wording can't see that two differently phrased questions are mathematically the same, so the question pool quietly narrows.\u003c/p\u003e\n\u003ch2\u003eThe fix\u003c/h2\u003e\n\u003cp\u003eR-Quest first teaches the solver to recognize and reject invalid questions, then uses those judgments both to reward the questioner and to filter the solver's training data. For novelty, a frozen base model compares pairs of sampled questions, so it can't drift along with the training models. The authors report the highest average score across 12 benchmarks in math, general reasoning, and code on two model families. Performance keeps climbing for ten rounds and peaks in the final one, beating R-Zero by 17.32 points. The broader lesson for self-training loops is that the generator's output needs auditing, not just the learner's. Details are in the paper.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Jinyuan Li",
+      "Chengsong Huang",
+      "Langlin Huang",
+      "Donghong Cai",
+      "Shiping Gao",
+      "Yuyi Yang",
+      "Jiaxin Huang"
+    ],
+    "url": "https://arxiv.org/abs/2610.04299",
+    "published_at": "2026-10-03",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "synthetic-data",
+    "papers-this-week"
+  ],
+  "tags": [
+    "training",
+    "reasoning",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-10-08",
+  "date": "2026-10-03",
+  "related": [
+    {
+      "id": "card_ce94ba",
+      "slug": "j-zero-challenger-solver-judge",
+      "type": "paper",
+      "title": "J-Zero: Co-Evolving a Challenger, a Solver, and a Judge From Zero Data",
+      "hook": "Self-improvement works when answers can be checked. J-Zero's trick for the unverifiable half: derive the judge's training labels from how each answer was produced, not from the judge's own scores.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-08-27"
+    },
+    {
+      "id": "card_439589",
+      "slug": "skill-self-play",
+      "type": "paper",
+      "title": "Skill Self-Play: Pushing the Frontier of LLM Capability with Co-Evolving Skills",
+      "hook": "Self-evolving models face a dilemma: verifiable environments are narrow, open-ended task generation is unreliable. This uses agent skills as the middle ground.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-24"
+    },
+    {
+      "id": "card_aa452b",
+      "slug": "model-collapse-fisher-rao-bound",
+      "type": "paper",
+      "title": "How Much Real Data Do You Need to Avoid Model Collapse?",
+      "hook": "Mixing fresh human data into synthetic training prevents collapse — but how little can you get away with? The old bound goes vacuous in high dimensions. A change of geometry fixes it.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-16"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_66d388#0",
+      "format": "quiz",
+      "prompt": "Why does answer-consistency filtering make self-evolution worse rather than better?",
+      "choices": [
+        {
+          "text": "It raises the share of invalid questions in the training data",
+          "correct": true
+        },
+        {
+          "text": "It throws away the hardest valid questions, so the curriculum stalls",
+          "correct": false
+        },
+        {
+          "text": "It makes the solver overconfident on questions it already answers well",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe authors find invalid questions become more common across rounds, and consistency filtering further increases their proportion in what the solver trains on.\u003c/p\u003e"
+    },
+    {
+      "id": "card_66d388#1",
+      "format": "flip",
+      "prompt": "Why do lexical-similarity diversity controls fail for self-generated math questions?",
+      "back_html": "\u003cp\u003eThey miss mathematically equivalent questions written in different words, so the model keeps training on disguised repeats and question diversity collapses in later rounds.\u003c/p\u003e"
+    },
+    {
+      "id": "card_66d388#2",
+      "format": "flip",
+      "prompt": "How does R-Quest get validity and novelty feedback?",
+      "back_html": "\u003cp\u003eValidity: the solver is trained to recognize and reject invalid questions, and its judgments shape questioner rewards and filter training data. Novelty: a frozen base model compares sampled question pairs.\u003c/p\u003e"
+    }
+  ]
+}

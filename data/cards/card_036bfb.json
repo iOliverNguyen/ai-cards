@@ -1,0 +1,123 @@
+{
+  "id": "card_036bfb",
+  "slug": "distance-generalization-positional-encoding",
+  "type": "paper",
+  "title": "Distance Generalization: Why Bother With Positional Encoding?",
+  "hook": "Length generalization is well studied. This paper isolates a different axis — changing the distance between tokens while holding context length fixed — and asks what RoPE and ALiBi actually buy.",
+  "key_points": [
+    "Length generalization extrapolates to longer contexts; distance generalization changes inter-token distances at fixed context length.",
+    "Tested on two synthetic delay-copy tasks where a source token must be recalled after a delay, with delays unseen in training.",
+    "Question A: do RoPE and ALiBi improve distance resolution over no positional encoding (NoPE)?",
+    "Question B: how does data diversity — the number of distinct training distances — affect performance?",
+    "Question C: when is transfer across distances positive versus negative?",
+    "The authors' conclusion is that understanding the underlying mechanisms, not just picking a scheme, is what matters."
+  ],
+  "content_html": "\u003cp\u003ePositional encoding is one of those transformer components everyone picks by convention — RoPE because everyone uses RoPE. Daniel Nevermann and Claudius Gros probe it along an axis that's been less studied than length extrapolation: \u003cem\u003edistance\u003c/em\u003e generalization. Context length stays fixed; what changes between training and inference is how far apart the tokens that need to interact actually are.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe testbed is deliberately synthetic — two delay-copy tasks where a source token must be recalled after a finite delay, copied either fully or selectively — and models are evaluated on delays never seen in training. That setup lets the authors ask three clean questions. Do RoPE and ALiBi improve distance resolution relative to using no positional encoding at all? How much does data diversity, meaning the number of distinct inter-token distances seen during training, matter? And when does learning one set of distances help versus actively hurt performance on others?\u003c/p\u003e\n\u003cp\u003eThe paper reads as a careful empirical investigation rather than a new method, and the authors' own framing of the takeaway is that improving our understanding of the underlying mechanisms is paramount — the choice of encoding scheme interacts with training data diversity in ways that a benchmark number alone won't tell you. Nevermann and Gros, arXiv 2026.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Daniel Henrik Nevermann",
+      "Claudius Gros"
+    ],
+    "url": "https://arxiv.org/abs/2609.11913",
+    "published_at": "2026-09-10",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "transformers",
+    "papers-this-week"
+  ],
+  "tags": [
+    "architecture",
+    "attention",
+    "paper",
+    "foundational"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-09-14",
+  "date": "2026-09-10",
+  "related": [
+    {
+      "id": "card_80120a",
+      "slug": "transformer-length-generalization-algebra",
+      "type": "paper",
+      "title": "Which Tasks Do Transformers Extrapolate To? Now Decidable",
+      "hook": "Transformers sometimes handle sequences longer than they trained on, sometimes not. For regular languages there's now a complete characterization — and a polynomial-time algorithm to check.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-08-13"
+    },
+    {
+      "id": "card_e8632a",
+      "slug": "position-interpolation",
+      "type": "paper",
+      "title": "Extending Context Windows via Positional Interpolation",
+      "hook": "Don't extrapolate to positions the model never saw - squeeze the position indices back inside the trained range, and a short fine-tune stretches the context window many times over.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2023-06-27"
+    },
+    {
+      "id": "card_a7468c",
+      "slug": "attention-is-all-you-need",
+      "type": "paper",
+      "title": "Attention Is All You Need",
+      "hook": "Drop recurrence and convolution, keep only attention — and you get a model that trains in parallel and powers nearly every LLM since.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2017-06-12"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_a7468c",
+      "slug": "attention-is-all-you-need",
+      "type": "paper",
+      "title": "Attention Is All You Need",
+      "hook": "Drop recurrence and convolution, keep only attention — and you get a model that trains in parallel and powers nearly every LLM since.",
+      "importance": 5,
+      "difficulty": "core",
+      "date": "2017-06-12"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_036bfb#0",
+      "format": "quiz",
+      "prompt": "How does distance generalization differ from length generalization?",
+      "choices": [
+        {
+          "text": "It varies the distance between related tokens while keeping context length fixed",
+          "correct": true
+        },
+        {
+          "text": "It extends the context window beyond the training length",
+          "correct": false
+        },
+        {
+          "text": "It measures accuracy as vocabulary size grows",
+          "correct": false
+        },
+        {
+          "text": "It tests transfer between different languages",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eLength generalization is about longer contexts. Distance generalization holds the context length fixed and changes how far apart the tokens that matter are.\u003c/p\u003e"
+    },
+    {
+      "id": "card_036bfb#1",
+      "format": "flip",
+      "prompt": "What tasks does the paper use to probe distance generalization?",
+      "back_html": "\u003cp\u003eTwo synthetic delay-copy tasks — a source token must be recalled after a finite delay, either copied fully or selectively — evaluated on delays never seen during training.\u003c/p\u003e"
+    },
+    {
+      "id": "card_036bfb#2",
+      "format": "flip",
+      "prompt": "Besides the encoding scheme, what factor does the paper investigate?",
+      "back_html": "\u003cp\u003eData diversity: how many distinct inter-token distances appear in training, and whether transfer across distances ends up positive or negative.\u003c/p\u003e"
+    }
+  ]
+}

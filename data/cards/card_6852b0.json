@@ -1,0 +1,118 @@
+{
+  "id": "card_6852b0",
+  "slug": "arm-edge-ai-model-pipelines",
+  "type": "blog",
+  "title": "Edge AI Apps Are Pipelines of Small Models",
+  "hook": "Offline live translation on a phone isn't one big model. It's four small specialists chained together, with a voice detector that keeps the rest asleep during silence.",
+  "key_points": [
+    "Arm's demo translator chains four models: voice activity detection, speech-to-text, a translation LLM, and text-to-speech.",
+    "Silero VAD gates the pipeline, so the heavier stages run only when someone is speaking, which also enables hands-free use.",
+    "A 1.8B translation model (Tencent Hy-MT2) quantized to 2 bits covers 33 languages in about 600 MB.",
+    "2-bit weights take 16x less raw storage than fp32. Arm says accuracy is largely kept but gives no benchmark.",
+    "Reported TTS latency: about 240 ms for Qwen3-TTS 0.6B on one phone CPU core, and about 128 ms for Phonon-31M on a Raspberry Pi 5.",
+    "The same building blocks get reused across apps; an e-book reader shares most of the translator's models."
+  ],
+  "content_html": "\u003cp\u003eIn a Hugging Face post for Arm, Gian Marco Iodice argues that useful edge AI apps are rarely one model. They are pipelines of small, specialized models running fully offline. His main example is live translation on a phone, built from four stages: Silero VAD detects speech, Parakeet TDT 0.6B transcribes it and identifies the language, Tencent's Hy-MT2 1.8B translates it, and Qwen3-TTS or Phonon-31M speaks the result.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eWhat makes it fit\u003c/h2\u003e\n\u003cp\u003eTwo tricks do most of the work. First, the voice detector gates everything after it, so the expensive models run only while someone is talking. Second, quantization is aggressive: the translation model ships as a 2-bit GGUF and covers 33 languages in about 600 MB. Arm says translation quality is largely preserved but publishes no accuracy numbers. The models run on runtimes such as LiteRT, ExecuTorch, and llama.cpp, with Arm's KleidiAI libraries speeding up the CPU.\u003c/p\u003e\n\u003ch2\u003eCaveats\u003c/h2\u003e\n\u003cp\u003eThis is a vendor post, not a benchmark study. The latency figures (about 240 ms for Qwen3-TTS on one Galaxy S26 core, about 128 ms for Phonon-31M on a Raspberry Pi 5) come without full test conditions. The robotics and meeting-assistant examples are described as possibilities, not measured systems. The lasting lesson is the design pattern: chain small models, put a cheap gate in front, and reuse the blocks across apps.\u003c/p\u003e",
+  "source": {
+    "name": "Hugging Face Blog (Arm)",
+    "authors": [
+      "Gian Marco Iodice"
+    ],
+    "url": "https://huggingface.co/blog/Arm/edge-ai-in-wonderland",
+    "published_at": "2026-11-30",
+    "license": "Hugging Face blog"
+  },
+  "topic_ids": [
+    "inference",
+    "quantization",
+    "lab-updates"
+  ],
+  "tags": [
+    "efficiency",
+    "inference",
+    "speech",
+    "news"
+  ],
+  "importance": 2,
+  "difficulty": "intro",
+  "created_at": "2026-11-30",
+  "date": "2026-11-30",
+  "related": [
+    {
+      "id": "card_c65c77",
+      "slug": "phonon-tts",
+      "type": "news",
+      "title": "Phonon TTS: Open On-Device Speech in About 30M Parameters",
+      "hook": "A text-to-speech model of about 65 MB that runs on phones, laptops, and browser tabs. Gradium reports first audio in tens of milliseconds and top-three intelligibility in every language it tested.",
+      "importance": 3,
+      "difficulty": "intro",
+      "date": "2026-11-05"
+    },
+    {
+      "id": "card_674beb",
+      "slug": "oido-speech-recognition-microcontroller",
+      "type": "paper",
+      "title": "Oído: Open-Vocabulary Speech Recognition on a $5 Microcontroller",
+      "hook": "Cheap microcontrollers usually only spot keywords. Oído runs full open-vocabulary English transcription on an ESP32-S3 — and beats Whisper tiny on a laptop.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-09"
+    },
+    {
+      "id": "card_94fdfa",
+      "slug": "edge-vlm-energy-bottleneck",
+      "type": "paper",
+      "title": "Seeing Is Free, Speaking Is Not: The Real Energy Bottleneck in Edge VLM Inference",
+      "hook": "Prune every visual token an edge VLM sees and you save at most 10% of its energy. Shorten what it says instead and save up to 97% — vision was never the bottleneck.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-10"
+    },
+    {
+      "id": "card_233637",
+      "slug": "local-llm-inference-guide",
+      "type": "resource",
+      "title": "Local LLM Inference Optimization: The Complete Guide",
+      "hook": "A year of llama.cpp experiments, distilled: how to actually fit a model in your VRAM, tune the KV cache, and stop hitting out-of-memory walls.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-06-21"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_6852b0#0",
+      "format": "quiz",
+      "prompt": "Why does Arm's on-device translator put a voice activity detector first?",
+      "choices": [
+        {
+          "text": "So the speech-to-text, translation, and TTS models run only when someone is speaking",
+          "correct": true
+        },
+        {
+          "text": "To raise the transcription accuracy of the speech-to-text model",
+          "correct": false
+        },
+        {
+          "text": "To detect which language the speaker is using",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe VAD gates the rest of the pipeline, so the heavier models stay idle during silence and the app can work hands-free. Language detection happens in the speech-to-text stage.\u003c/p\u003e"
+    },
+    {
+      "id": "card_6852b0#1",
+      "format": "flip",
+      "prompt": "How does 2-bit quantization let a 1.8B translation model run on a phone?",
+      "back_html": "\u003cp\u003e2-bit weights take 16x less raw storage than fp32, which brings a 33-language model down to about 600 MB.\u003c/p\u003e"
+    },
+    {
+      "id": "card_6852b0#2",
+      "format": "flip",
+      "prompt": "What design pattern does the post argue edge AI apps follow?",
+      "back_html": "\u003cp\u003eChain several small, specialized models (VAD → STT → LLM → TTS) instead of running one big model, and reuse those blocks across apps.\u003c/p\u003e"
+    }
+  ]
+}

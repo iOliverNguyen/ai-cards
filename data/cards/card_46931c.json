@@ -1,0 +1,135 @@
+{
+  "id": "card_46931c",
+  "slug": "dense-rewards-grpo-matched-compute",
+  "type": "paper",
+  "title": "Are Dense Rewards Worth Their Tokens in GRPO? Not at Matched Compute",
+  "hook": "Step-level rewards look better than plain GRPO per update. Charge them for the tokens they burn, and the ranking flips: across 1,668 runs, none of four dense-reward variants beat GRPO.",
+  "key_points": [
+    "GRPO gives every token in a solution the same credit. Dense process rewards try to credit individual steps instead.",
+    "A Monte-Carlo step reward samples continuations from each step. In this setup those rollouts were 91% of all generated tokens.",
+    "Matched on tokens or GPU-hours, the Monte-Carlo reward ended 14.3 points behind GRPO on Qwen2.5-1.5B despite leading per update.",
+    "What did help at equal compute: training on prompts whose predicted success is closest to 1/2.",
+    "Lesson for any RL tweak: compare at equal compute budget, not per training step."
+  ],
+  "content_html": "\u003cp\u003eReinforcement learning with verifiable rewards (RLVR) trains language models to reason by rewarding correct final answers. Its workhorse, GRPO, gives every token of a solution the same credit, so researchers have proposed dense process rewards that score intermediate steps. A popular version is a Monte-Carlo reward that rates each step by sampling continuations from it. Singh and colleagues ask what that extra signal actually costs.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eA lot, it turns out. In their setup the continuations alone were 91% of all generated tokens. They built a matched-compute protocol that gives every intervention the same budget in generated tokens and training GPU-hours, and ran preregistered studies: 1,668 runs on six models. Matching compute reversed the ranking. On Qwen2.5-1.5B, the Monte-Carlo reward led GRPO per update but finished 14.3 points lower at equal tokens and 7.8 lower at equal training time. None of four dense-reward variants beat GRPO even with as much training time. A per-token gradient test, sometimes used to vet rewards quickly, ranked them correctly but overestimated each by one to two points. That's about the size of the gains it's meant to detect.\u003c/p\u003e\n\u003cp\u003eWhat did work was prompt selection: training on prompts whose predicted success is closest to 1/2 gained 1.7 points on Qwen3-0.6B and 0.8 on Qwen2.5-1.5B, and the gains replicated. The authors note that plain GRPO with twice the initial learning rate came within half a point of these gains too. The broader lesson is to judge training tricks at equal compute, not per step.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Vikash Singh",
+      "Weicong Chen",
+      "Debargha Ganguly",
+      "Yanyan Zhang",
+      "Mohsen Hariri",
+      "Sreehari Sankar",
+      "Wang Yang",
+      "Chaoda Song",
+      "Alexander Nemecek",
+      "Osama Zafar",
+      "Yuting Shao",
+      "Kai Ye",
+      "Biyao Zhang",
+      "Xinpeng Li",
+      "Shouren Wang",
+      "Erman Ayday",
+      "Jing Ma",
+      "Sanmukh Rao Kuppannagari",
+      "Vipin Chaudhary"
+    ],
+    "url": "https://arxiv.org/abs/2611.13560",
+    "published_at": "2026-11-10",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "rlhf",
+    "training-alignment",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "training",
+    "reasoning",
+    "efficiency"
+  ],
+  "importance": 4,
+  "difficulty": "deep",
+  "created_at": "2026-11-12",
+  "date": "2026-11-10",
+  "related": [
+    {
+      "id": "card_19d697",
+      "slug": "spurious-advantage-grpo",
+      "type": "paper",
+      "title": "GRPO Rewards Lucky Guesses",
+      "hook": "GRPO's advantage estimator can't tell reasoning from guessing — a rollout that stumbles onto the right answer gets the same high magnitude, quietly training the policy to gamble.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-03"
+    },
+    {
+      "id": "card_6e3a4e",
+      "slug": "slca-grpo-segment-credit",
+      "type": "paper",
+      "title": "SLCA-GRPO: Resolving Cross-Segment Credit Misattribution in Tool-Calling RL",
+      "hook": "A tool-calling agent's output is part API call, part chat summary, yet GRPO gives every token the same advantage. SLCA-GRPO gives each segment its own credit.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-09-24"
+    },
+    {
+      "id": "card_f4c6de",
+      "slug": "opd-vs-grpo-compute-efficiency",
+      "type": "paper",
+      "title": "Is On-Policy Distillation Cheaper Than RL? It Depends on the Teacher",
+      "hook": "Dense teacher supervision should beat sparse RL rewards per FLOP — yet with an outside teacher, on-policy distillation usually loses to GRPO. Distill from your own RL checkpoint and it wins 50x.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2026-11-05"
+    },
+    {
+      "id": "card_4cd8fd",
+      "slug": "deepseek-r1",
+      "type": "paper",
+      "title": "DeepSeek-R1: Incentivizing Reasoning via Reinforcement Learning",
+      "hook": "DeepSeek shows strong reasoning can emerge from RL on verifiable rewards with minimal supervised data - and those reasoning traces can be distilled into smaller models.",
+      "importance": 5,
+      "difficulty": "deep",
+      "date": "2025-01-22"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_46931c#0",
+      "format": "flip",
+      "prompt": "Why can a dense reward win per update but lose at equal compute?",
+      "back_html": "\u003cp\u003eScoring each step needs extra sampled continuations, 91% of all generated tokens in this setup. Spend that budget on plain GRPO updates instead and GRPO comes out ahead.\u003c/p\u003e"
+    },
+    {
+      "id": "card_46931c#1",
+      "format": "quiz",
+      "prompt": "Which intervention did improve accuracy at matched compute?",
+      "choices": [
+        {
+          "text": "Training on prompts whose predicted success rate is closest to 1/2",
+          "correct": true
+        },
+        {
+          "text": "A Monte-Carlo reward that scores each reasoning step",
+          "correct": false
+        },
+        {
+          "text": "Training only on prompts the model already solves reliably",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003ePrompts near 50% predicted success gave gains (1.7 points on Qwen3-0.6B), and those gains replicated on fresh seeds. None of the dense-reward variants beat GRPO.\u003c/p\u003e"
+    },
+    {
+      "id": "card_46931c#2",
+      "format": "flip",
+      "prompt": "What credit-assignment gap in GRPO do dense process rewards try to fix?",
+      "back_html": "\u003cp\u003eGRPO gives every token of a solution the same credit based on the final answer. Process rewards try to score intermediate steps individually.\u003c/p\u003e"
+    }
+  ]
+}

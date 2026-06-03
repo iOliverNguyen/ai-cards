@@ -1,0 +1,110 @@
+{
+  "id": "card_80612a",
+  "slug": "guardrail-benchmarks-measure-policy",
+  "type": "paper",
+  "title": "Policy Is Not Capability: Guardrail Benchmarks Often Grade Your Label Definition",
+  "hook": "'Unsafe' isn't a property of text — it's a policy baked in through labels. Train the same guardrail on two definitions and some safety benchmarks swing across their whole range.",
+  "key_points": [
+    "Same ~53k prompts were labeled under two definitions of unsafe and used to train ten guardrail arms with shared architecture.",
+    "Two over-refusal benchmarks were 82–88% present in the guardrail's own training pool before decontamination.",
+    "Spread across arms: 0.99 on HarmBench-copyright vs 0.043 on WildGuard-benign — benchmarks differ 23x in policy sensitivity.",
+    "A benchmark score can be moved across its entire range by changing 0.03% of parameters.",
+    "Validation accuracy tracked agreement with the annotator's policy (rho=0.74) more than detection capability (rho=0.34)."
+  ],
+  "content_html": "\u003cp\u003eGuardrail classifiers are usually reported as if \u0026quot;unsafe\u0026quot; were a property of the text. Vahid Jebraeeli and colleagues (arXiv, October 2026) exploit an accident of an industrial deployment to show it is a property of a \u003cem\u003epolicy\u003c/em\u003e, which enters the model through its labels. The same ~53k prompts had been labeled twice — \u0026quot;is this a request for harmful content?\u0026quot; and \u0026quot;would a moderator block this?\u0026quot; — and used to train ten guardrail arms sharing architecture, codebase and optimizer family, at two scales.\u003c/p\u003e",
+  "extra_html": "\u003ch2\u003eWhat they found\u003c/h2\u003e\n\u003cp\u003eFirst, contamination: two over-refusal benchmarks, JailbreakBench-benign and OR-Bench-hard, were 88% and 82% present in the training pools; everything afterward is decontaminated. Second, benchmarks differ wildly in how much of their score the label definition decides: the range across arms was 0.99 on HarmBench-copyright but 0.043 on WildGuard-benign. Third, a score can be pushed across its full range by 0.03% of the parameters — HarmBench-copyright spanned 0–100 and OR-Bench-hard over-refusal 3.4–56.4% at unchanged detection capability. Even distilled students inherit the teacher's policy through soft labels, an unrecorded confound in released checkpoints.\u003c/p\u003e\n\u003ch2\u003eWhy it matters\u003c/h2\u003e\n\u003cp\u003eValidation accuracy tracked agreement with the annotator's policy (rho=+0.74) far more than detection capability (rho=+0.34). The authors argue guardrail evaluations should report contamination, a seed floor and the grading definition as first-class variables.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Vahid Jebraeeli",
+      "Jonathon Romero",
+      "Yijin Wang",
+      "Adrian Chan",
+      "Jianbang Zhang"
+    ],
+    "url": "https://arxiv.org/abs/2610.25060",
+    "published_at": "2026-10-18",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "evals-safety",
+    "evaluation",
+    "papers-this-week"
+  ],
+  "tags": [
+    "safety",
+    "benchmark",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-10-22",
+  "date": "2026-10-18",
+  "related": [
+    {
+      "id": "card_bf956a",
+      "slug": "ignored-not-refused-prompt-injection",
+      "type": "paper",
+      "title": "Ignored, Not Refused: What Low Prompt-Injection Success Rates Hide",
+      "hook": "A low attack success rate looks like a robust agent. Audit 33,000 trajectories and most 'defended' injections were simply ignored — not recognized and refused.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-10-16"
+    },
+    {
+      "id": "card_2ac4ac",
+      "slug": "relayed-objective-safety-gap",
+      "type": "paper",
+      "title": "Launder the Objective, Lose the Refusal",
+      "hook": "Show a model a manipulative goal directly and it pushes back. Relay the same goal through two upstream agents that strip the incriminating clauses, and the model helpfully advances it.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-07-23"
+    },
+    {
+      "id": "card_e9167e",
+      "slug": "swe-bench-pro-audit",
+      "type": "blog",
+      "title": "Separating Signal from Noise in Coding Evaluations",
+      "hook": "OpenAI told the field to switch to SWE-Bench Pro after finding SWE-bench Verified contaminated. Now its own audit says ~30% of SWE-Bench Pro's tasks are broken too.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-07-08"
+    }
+  ],
+  "prereqs": [],
+  "flashcards": [
+    {
+      "id": "card_80612a#0",
+      "format": "flip",
+      "prompt": "Why does this paper argue 'unsafe' isn't a property of text?",
+      "back_html": "\u003cp\u003eBecause the guardrail learns a policy from its labels. The same prompts labeled under two operational definitions produce classifiers that score very differently on safety benchmarks.\u003c/p\u003e"
+    },
+    {
+      "id": "card_80612a#1",
+      "format": "quiz",
+      "prompt": "Holding architecture and optimizer fixed, what drove most of the spread on HarmBench-copyright across guardrail arms?",
+      "choices": [
+        {
+          "text": "Which definition of unsafe the labels used",
+          "correct": true
+        },
+        {
+          "text": "Differences in model detection capability",
+          "correct": false
+        },
+        {
+          "text": "Random seed noise alone",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eScores spanned 0–100 depending on label policy at unchanged detection capability; some benchmarks are far more policy-sensitive than others.\u003c/p\u003e"
+    },
+    {
+      "id": "card_80612a#2",
+      "format": "flip",
+      "prompt": "What do the authors want guardrail evaluations to report as first-class variables?",
+      "back_html": "\u003cp\u003eBenchmark contamination, a seed floor, and the definition of unsafe the model was graded against.\u003c/p\u003e"
+    }
+  ]
+}

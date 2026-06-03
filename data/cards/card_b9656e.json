@@ -1,0 +1,123 @@
+{
+  "id": "card_b9656e",
+  "slug": "internw0-delta-world-action-model",
+  "type": "paper",
+  "title": "InternW0-Δ: A World Action Model Bridging Predictive Dynamics and Actions with 20K+ Hours of Open Data",
+  "hook": "A robot policy that learns to predict the future without having to render it. InternW0-Δ fuses video, semantic and 4D priors and trains on 20K+ hours of open data.",
+  "key_points": [
+    "A world action model (WAM) that jointly models visual dynamics and action generation for generalist robot manipulation.",
+    "A Mixture-of-Transformers pairs a pretrained video expert with an action expert, guided by a frozen VLM for scene semantics.",
+    "A pretrained 4D foundation model injects geometry and motion priors through distillation that is used only during training.",
+    "'Causal Imprint' learns future-relevant scene changes from future supervision, so inference needs no future-video rollout.",
+    "Pretrained on 20K+ hours of robot demos, UMI data, egocentric human video and Ego2Robot data, aligned to one state-action format.",
+    "Reported to beat prior methods in simulation and on real robots; code, weights and processed data are to be released where licenses permit."
+  ],
+  "content_html": "\u003cp\u003eWorld action models try to give robots foresight: learn how the scene will change and pick actions to match. InternW0-Δ (Xingyu Miao, Chunhua Shen and a large team, arXiv, September 2026) combines several pretrained priors in one Mixture-of-Transformers. A video expert supplies dynamics, a frozen VLM supplies scene semantics, and a 4D foundation model contributes geometry and motion through training-only distillation.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe key trick is Causal Imprint. The model is supervised on future frames during training, but at inference the action expert receives predictive representations directly and never generates future video, which is expensive. The other contribution is data: more than 20K hours of robot demonstrations, UMI handheld-gripper data, egocentric human video and Ego2Robot data, all mapped to a common state-action format. The authors call it the largest open corpus of its kind. They report strong results in simulation and on real robots, and plan to release code, weights and processed data where licenses allow. The world-action-models survey card gives a map of where this design fits.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Xingyu Miao",
+      "Zizun Li",
+      "Baole Fang",
+      "Kaiwen Song",
+      "Weinan Zhang",
+      "Chunhua Shen"
+    ],
+    "url": "https://arxiv.org/abs/2609.31394",
+    "published_at": "2026-09-25",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "robotics",
+    "papers-this-week"
+  ],
+  "tags": [
+    "multimodal",
+    "dataset",
+    "open-source",
+    "paper"
+  ],
+  "importance": 3,
+  "difficulty": "core",
+  "created_at": "2026-09-28",
+  "date": "2026-09-25",
+  "related": [
+    {
+      "id": "card_b9d1db",
+      "slug": "world-action-models-survey",
+      "type": "paper",
+      "title": "World Action Models: A Survey",
+      "hook": "Robots are learning to imagine the future before acting. This survey untangles 'world action models' from video generators and VLA policies — and finds them converging on one idea.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-06-18"
+    },
+    {
+      "id": "card_f04c45",
+      "slug": "openwam",
+      "type": "paper",
+      "title": "OpenWAM: Taking World-Action Models Apart to See What Matters",
+      "hook": "World-action models are shipped as monoliths, so nobody can say which design choice earned the performance. OpenWAM factorizes the stack into swappable modules and runs the ablations.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2026-09-07"
+    },
+    {
+      "id": "card_0dc810",
+      "slug": "pi-zero",
+      "type": "paper",
+      "title": "π0: A Vision-Language-Action Model",
+      "hook": "π0 is a generalist robot policy: it takes camera images, joint angles, and a plain-language instruction, and outputs smooth action sequences — folding laundry, bussing tables, bagging groceries.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2024-10-31"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_b9d1db",
+      "slug": "world-action-models-survey",
+      "type": "paper",
+      "title": "World Action Models: A Survey",
+      "hook": "Robots are learning to imagine the future before acting. This survey untangles 'world action models' from video generators and VLA policies — and finds them converging on one idea.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-06-18"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_b9656e#0",
+      "format": "flip",
+      "prompt": "What does 'Causal Imprint' let InternW0-Δ avoid at inference time?",
+      "back_html": "\u003cp\u003eGenerating future video. It learns future-relevant scene changes from future supervision during training and passes those predictive representations straight to the action expert.\u003c/p\u003e"
+    },
+    {
+      "id": "card_b9656e#1",
+      "format": "quiz",
+      "prompt": "How do the 4D geometric and motion priors reach the InternW0-Δ policy?",
+      "choices": [
+        {
+          "text": "Through distillation from a pretrained 4D foundation model, used only during training",
+          "correct": true
+        },
+        {
+          "text": "By running the 4D model alongside the policy at every inference step",
+          "correct": false
+        },
+        {
+          "text": "From hand-engineered geometry features added to the input",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eThe 4D model's priors are distilled during training only, so the deployed policy doesn't need to run it.\u003c/p\u003e"
+    },
+    {
+      "id": "card_b9656e#2",
+      "format": "flip",
+      "prompt": "Why align robot demos, UMI data and egocentric human video under one state-action representation?",
+      "back_html": "\u003cp\u003eIt lets very different data sources be pooled into one pretraining corpus of 20K+ hours instead of being limited to a single embodiment's demos.\u003c/p\u003e"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "id": "card_8d7434",
+  "slug": "soft-multi-token-prediction",
+  "type": "paper",
+  "title": "Soft-MTP: Multi-Token Prediction With the Noise Taken Out",
+  "hook": "Standard multi-token prediction hides a useful self-distillation signal under a noisy residual. A one-line change keeps the signal and drops the noise.",
+  "key_points": [
+    "MTP trains extra heads to predict tokens further ahead; it's now common in pre-training and powers speculative decoding.",
+    "The MTP cross-entropy gradient splits exactly into a KL self-distillation term plus a low signal-to-noise residual.",
+    "The residual interferes with both next-token and multi-token learning, and more so as models scale.",
+    "Soft-MTP recovers only the KL gradient by reusing existing cross-entropy computations via straight-through routing.",
+    "No extra parameters or measurable overhead; works with both DeepSeek- and Meta-style MTP.",
+    "From 167M to 1.2B params: lower perplexity, faster speculative decoding, and higher zero-shot accuracy at every scale."
+  ],
+  "content_html": "\u003cp\u003eMulti-token prediction (MTP) adds heads that guess several tokens ahead, which helps downstream quality and supplies cheap drafts for speculative decoding. Jayden Teoh shows the standard MTP gradient is really two things: a KL self-distillation term that aligns the extra heads with the model's own next-token predictions, and a noisy residual that buries it and interferes with learning, increasingly so at scale.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe fix, Soft-MTP, rests on a \u0026quot;KL gradient-recovery trick\u0026quot;: when two distributions share a linear output head, the gradient of their KL divergence can be rebuilt exactly from their cross-entropy gradients using straight-through gradient routing. In practice it's a one-line code change that keeps fused cross-entropy kernels working and never materializes vocabulary-sized logit matrices.\u003c/p\u003e\n\u003cp\u003eAcross models from 167M to 1.2B parameters, the author reports lower next-token perplexity, faster speculative decoding and higher zero-shot accuracy than standard MTP at every scale, and roughly matching direct KL minimization on most metrics. The paper calls it \u0026quot;a free lunch\u0026quot; for MTP; the evidence so far stops at 1.2B parameters.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Jayden Teoh"
+    ],
+    "url": "https://arxiv.org/abs/2610.38331",
+    "published_at": "2026-10-28",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "pretraining",
+    "inference",
+    "papers-this-week"
+  ],
+  "tags": [
+    "paper",
+    "training",
+    "efficiency",
+    "nlp"
+  ],
+  "importance": 3,
+  "difficulty": "deep",
+  "created_at": "2026-11-02",
+  "date": "2026-10-28",
+  "related": [
+    {
+      "id": "card_951958",
+      "slug": "speculative-decoding",
+      "type": "paper",
+      "title": "Speculative Decoding",
+      "hook": "Let a small, fast model guess the next few words, then have the big model check them all in one shot. Same output, fewer slow steps.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2022-11-30"
+    },
+    {
+      "id": "card_de5399",
+      "slug": "deepseek-v3",
+      "type": "paper",
+      "title": "DeepSeek-V3 Technical Report",
+      "hook": "DeepSeek-V3 trained a frontier-class MoE model for a fraction of the cost of comparable closed models, using FP8 training and a novel load-balancing scheme to make efficiency the headline result.",
+      "importance": 4,
+      "difficulty": "deep",
+      "date": "2024-12-27"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_951958",
+      "slug": "speculative-decoding",
+      "type": "paper",
+      "title": "Speculative Decoding",
+      "hook": "Let a small, fast model guess the next few words, then have the big model check them all in one shot. Same output, fewer slow steps.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2022-11-30"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_8d7434#0",
+      "format": "flip",
+      "prompt": "What two parts does the standard MTP cross-entropy gradient decompose into?",
+      "back_html": "\u003cp\u003eA KL self-distillation term that pulls each MTP head toward the model's own next-token distribution, plus a noisy, low signal-to-noise residual.\u003c/p\u003e"
+    },
+    {
+      "id": "card_8d7434#1",
+      "format": "quiz",
+      "prompt": "What does Soft-MTP change about multi-token prediction training?",
+      "choices": [
+        {
+          "text": "It backpropagates only the KL self-distillation signal and drops the noisy residual",
+          "correct": true
+        },
+        {
+          "text": "It adds larger MTP heads with more parameters",
+          "correct": false
+        },
+        {
+          "text": "It replaces cross-entropy with a direct KL loss over full vocabulary logits",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eSoft-MTP reuses the existing NTP and MTP cross-entropy computations to recover the KL gradient exactly, with no new parameters and no vocabulary-sized logit matrices.\u003c/p\u003e"
+    },
+    {
+      "id": "card_8d7434#2",
+      "format": "flip",
+      "prompt": "Why does the KL self-distillation part of the MTP gradient help speculative decoding?",
+      "back_html": "\u003cp\u003eIt pulls the MTP heads toward the model's own next-token predictions, so their drafts agree more often with what the main model would produce.\u003c/p\u003e"
+    }
+  ]
+}

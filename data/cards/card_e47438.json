@@ -1,0 +1,128 @@
+{
+  "id": "card_e47438",
+  "slug": "cross-modal-attention-frequency-filter",
+  "type": "paper",
+  "title": "Why Padding Your Prompt Makes a VLM More Robust",
+  "hook": "\"Please look carefully and answer: is there a cat?\" beats \"Is there a cat?\" under image corruption — because the question shapes a frequency filter over the picture.",
+  "key_points": [
+    "Verbose questions make vision-language models substantially more robust to image corruption; fine-grained ones make them more fragile.",
+    "Both effects come from question-conditioned cross-modal attention acting as a spectral filter over image patches.",
+    "Verbose phrasing broadens the filter's frequency support; semantically complex questions concentrate it on fewer visual scales.",
+    "Answers drift most when the filter and the corruption occupy the same spatial frequencies.",
+    "On Qwen3-VL and LLaVA-OneVision across GQA and CLEVR, verbose paraphrasing cut drift variance 70-81% on the 8B models."
+  ],
+  "content_html": "\u003cp\u003eVision-language models are notoriously brittle when images are corrupted, but Wani and colleagues find that the \u003cem\u003equestion\u003c/em\u003e moves robustness in two opposite directions. Padding a question out — turning \u0026quot;Is there a cat?\u0026quot; into \u0026quot;Please look carefully and answer: is there a cat?\u0026quot; — makes the model markedly more robust. Making a question finer-grained — \u0026quot;what colour is the cup left of the chair?\u0026quot; instead of \u0026quot;is there a cup?\u0026quot; — makes it more fragile.\u003c/p\u003e",
+  "extra_html": "\u003cp\u003eThe proposed explanation ties both effects to one mechanism. Cross-modal attention is conditioned on the question, and the authors show it behaves like a spectral filter over image patches. Verbose wording broadens the filter's frequency support; semantically complex wording narrows it onto fewer visual scales. Answers then drift most when that filter and the image corruption happen to occupy the same spatial frequencies — an overlap effect rather than a property of the corruption alone.\u003c/p\u003e\n\u003cp\u003eThey test the account on Qwen3-VL and LLaVA-OneVision across GQA and CLEVR, reporting that verbose paraphrasing reduces drift variance by 70-81% on the 8B models, with measurable accuracy gains even under corruption. The practical recipe is almost embarrassingly simple: pad the prompt.\u003c/p\u003e",
+  "source": {
+    "name": "arXiv",
+    "authors": [
+      "Farooq Ahmad Wani",
+      "Maria Sofia Bucarelli",
+      "Mujtaba Hussain Mirza",
+      "Oleksandr Pryymak",
+      "Aryo Pradipta Gema",
+      "Iacopo Masi",
+      "Pasquale Minervini",
+      "Fabrizio Silvestri"
+    ],
+    "url": "https://arxiv.org/abs/2609.20139",
+    "published_at": "2026-09-17",
+    "license": "arXiv (open access)"
+  },
+  "topic_ids": [
+    "vlms",
+    "papers-this-week"
+  ],
+  "tags": [
+    "attention",
+    "multimodal",
+    "vision",
+    "paper"
+  ],
+  "importance": 4,
+  "difficulty": "core",
+  "created_at": "2026-09-21",
+  "date": "2026-09-17",
+  "related": [
+    {
+      "id": "card_a9cdbe",
+      "slug": "visual-scaffolds-vlm-spatial-reasoning",
+      "type": "paper",
+      "title": "Visual Scaffolds Reveal What VLM Benchmarks Measure",
+      "hook": "Redraw the same spatial puzzle to make its structure legible and accuracy jumps up to 34 points — so was the benchmark ever testing reasoning?",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-21"
+    },
+    {
+      "id": "card_07dccf",
+      "slug": "color-bias-vision-language-models",
+      "type": "paper",
+      "title": "Seeing Red, Thinking Bad: Color Bias in VLMs",
+      "hook": "Render the same sentence with the positive words in green and a vision-language model reads it more positively. The text didn't change — only its styling did.",
+      "importance": 3,
+      "difficulty": "core",
+      "date": "2026-08-14"
+    },
+    {
+      "id": "card_892cbb",
+      "slug": "vlm-condition-encoder-localization-gap",
+      "type": "paper",
+      "title": "Where VLM Localization Signal Actually Hides in Editing Pipelines",
+      "hook": "VLMs are great at pointing to objects on their own — but bolt one onto a diffusion image editor and that skill seems to vanish. It didn't leave, it just hid somewhere editing pipelines don't look.",
+      "importance": 3,
+      "difficulty": "deep",
+      "date": "2026-07-07"
+    }
+  ],
+  "prereqs": [
+    {
+      "id": "card_7ed03d",
+      "slug": "what-is-attention",
+      "type": "concept",
+      "title": "What Is Attention?",
+      "hook": "Attention lets a model decide what to focus on: it scores how relevant each piece of input is to the current question, then blends them by those scores.",
+      "importance": 4,
+      "difficulty": "core",
+      "date": "2018-06-24"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "card_e47438#0",
+      "format": "flip",
+      "prompt": "What mechanism does the paper propose to explain why prompt wording changes VLM robustness?",
+      "back_html": "\u003cp\u003eQuestion-conditioned cross-modal attention induces a spectral filter over image patches. The wording of the question determines which spatial frequencies that filter passes through.\u003c/p\u003e"
+    },
+    {
+      "id": "card_e47438#1",
+      "format": "quiz",
+      "prompt": "According to the frequency-filter account, when does a VLM's answer drift most under image corruption?",
+      "choices": [
+        {
+          "text": "When the attention filter and the corruption sit on the same spatial frequencies",
+          "correct": true
+        },
+        {
+          "text": "Whenever the corruption is high-frequency, regardless of the question",
+          "correct": false
+        },
+        {
+          "text": "When the question is phrased verbosely rather than tersely",
+          "correct": false
+        },
+        {
+          "text": "Only when the image contains more than one object",
+          "correct": false
+        }
+      ],
+      "explanation_html": "\u003cp\u003eIt's an overlap effect, not a property of either alone — damage matters when it lands where the model happens to be looking, in the frequency sense.\u003c/p\u003e"
+    },
+    {
+      "id": "card_e47438#2",
+      "format": "flip",
+      "prompt": "Why do fine-grained questions hurt robustness while verbose ones help?",
+      "back_html": "\u003cp\u003eVerbose phrasing broadens the filter's frequency support, spreading the model's reliance across scales. Semantically complex, fine-grained questions concentrate it onto fewer visual scales, so corruption at those scales does more damage.\u003c/p\u003e"
+    }
+  ]
+}
